@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Print the kernel axioms of the theorems named in docs/LEAN.md.
+# Run from anywhere. Requires the lean/ toolchain and a built or buildable project.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT/lean"
+lake env lean --stdin << 'EOF'
+import SphereTriangles.Theorem
+import SphereTriangles.SeparationBound
+import SphereTriangles.N3Classify
+import SphereTriangles.N3Distinct
+import SphereTriangles.N3Rigidity
+import SphereTriangles.N4Unique
+import SphereTriangles.N8Octahedron
+import SphereTriangles.N8Attain
+import SphereTriangles.N8Twist
+import SphereTriangles.N8Cover
+import SphereTriangles.SquaresN3
+import SphereTriangles.GlobalCertificate
+
+#print axioms SphereTriangles.n5_existence_at_optimal_angle
+#print axioms SphereTriangles.n5_sharp_upper_bound
+#print axioms SphereTriangles.n5_uniqueness_at_optimal_angle
+#print axioms SphereTriangles.n5_equilateral_spherical_triangles_sharp_bound
+#print axioms SphereTriangles.local_uniqueness_from_positivstellensatz
+#print axioms SphereTriangles.n3_packing_cos_edge_ge
+#print axioms SphereTriangles.n4_packing_cos_edge_ge
+#print axioms SphereTriangles.n3_n4_sharp_bound
+#print axioms SphereTriangles.n3_classification
+#print axioms SphereTriangles.classI_not_map_classII
+#print axioms SphereTriangles.n3_rigidity
+#print axioms SphereTriangles.n4_uniqueness
+#print axioms SphereTriangles.N8.n8_packing_cos_edge_nonneg
+#print axioms SphereTriangles.N8.n8_sharp_bound
+#print axioms SphereTriangles.N8.n8_not_unique
+#print axioms SphereTriangles.N8.n8_cover
+#print axioms SphereTriangles.SquaresN3.n3_squares_bound
+#print axioms SphereTriangles.SquaresN3.n3_squares_equality_centres
+#print axioms SphereTriangles.SquaresN3.n3_squares_attained
+#print axioms SphereTriangles.example_ac3_certificate_verified
+#print axioms SphereTriangles.example_ac3_infeasible
+EOF

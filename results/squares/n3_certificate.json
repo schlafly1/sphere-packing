@@ -1,0 +1,18 @@
+{
+ "N": 3,
+ "R_star_deg": "67.792345701403512513",
+ "R_star_exact": "arccos(1/sqrt(7)) = arctan(sqrt(6))",
+ "inradius_deg": "60.0",
+ "side_deg": "81.786789298261811211",
+ "side_exact": "2*arcsin(sqrt(3/7))",
+ "interior_angle_deg": "138.59037789072914066",
+ "area": "3.3922483159259240322",
+ "cap_triangle_area": "1.1948128332907004286",
+ "density": "0.80983963151215234436",
+ "configuration": "lateral faces of inscribed triangular prism with square faces; centres on equator at 0/120/240 deg, spin 45 deg (edges along meridians); squares share full edges pairwise",
+ "sat_depth_at_Rstar": 4.996003610813204e-16,
+ "sat_depth_at_Rstar_plus_1em9": 1.8708293247904347e-09,
+ "montecarlo_feasible_above_Rstar": 0,
+ "proof": "inscribed-cap (r=60deg at R*) + Tammes N=3 bound; global, analytic; equality case unique up to isometry",
+ "status": "PROVED (global)"
+}

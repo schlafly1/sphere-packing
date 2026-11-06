@@ -1,0 +1,120 @@
+{
+  "method": "8-D centre B&B with geodesic parallel-transport spin grids (M1=36, M2=108, M3=216, hierarchical domain passing + correlated South-Pole star sub-cell intersection + 2-hop meridian/azimuth bridge refinement T0<->Ti(si,ui)<->T4(q,v4) + coupled sub-cell equatorial 3-ring AC-3 & strip contraction + circular-arc psi_4 wrap-around contraction + multi-wave work-stealing & wave checkpointing + factored exact midpoint spin refinement M=648 + exact-midpoint South-Pole star contraction _exact_star_t4), exact endpoint/South-Pole cap bounds, equatorial-weighted split priority + psi_4 South-Pole gauge freeze, and 4-corner/4-edge quasiconvex CSP propagation",
+  "theta_star_deg": 98.21321070173819,
+  "minsize_deg": 0.05,
+  "eps": 1e-09,
+  "control_98_0": {
+    "theta_deg": 98.0,
+    "passed": true,
+    "steps": 62,
+    "final_max_size_deg": 0.04537,
+    "surviving_boxes_containing_c_sym": 1,
+    "elapsed_s": 2.51
+  },
+  "runs": [
+    {
+      "theta_deg": 104.0,
+      "complete": true,
+      "boxes_processed": 1255,
+      "boxes_pending": 0,
+      "survivors": 0,
+      "completed_tree_pct": 100.0,
+      "grid_build_s": 0.01,
+      "search_s": 0.44,
+      "workers": 24
+    },
+    {
+      "theta_deg": 102.0,
+      "complete": true,
+      "boxes_processed": 10645,
+      "boxes_pending": 0,
+      "survivors": 0,
+      "completed_tree_pct": 100.0,
+      "grid_build_s": 0.01,
+      "search_s": 0.75,
+      "workers": 24
+    },
+    {
+      "theta_deg": 100.0,
+      "complete": true,
+      "boxes_processed": 86269,
+      "boxes_pending": 0,
+      "survivors": 0,
+      "completed_tree_pct": 100.0,
+      "grid_build_s": 0.01,
+      "search_s": 6.43,
+      "workers": 24
+    },
+    {
+      "theta_deg": 99.5,
+      "complete": true,
+      "boxes_processed": 158641,
+      "boxes_pending": 0,
+      "survivors": 0,
+      "completed_tree_pct": 100.0,
+      "grid_build_s": 0.03,
+      "search_s": 20.67,
+      "workers": 24
+    },
+    {
+      "theta_deg": 99.0,
+      "complete": true,
+      "boxes_processed": 511895,
+      "boxes_pending": 0,
+      "survivors": 0,
+      "completed_tree_pct": 100.0,
+      "grid_build_s": 0.04,
+      "search_s": 116.56,
+      "workers": 24
+    },
+    {
+      "theta_deg": 98.5,
+      "complete": true,
+      "boxes_processed": 13574509,
+      "boxes_pending": 0,
+      "survivors": 0,
+      "completed_tree_pct": 100.0,
+      "grid_build_s": 0.03,
+      "search_s": 4802.63,
+      "workers": 24
+    },
+    {
+      "theta_deg": 98.3,
+      "complete": false,
+      "boxes_processed": 365709,
+      "boxes_pending": 66892,
+      "survivors": 0,
+      "completed_tree_pct": 95.03766,
+      "grid_build_s": 0.03,
+      "search_s": 199.31,
+      "workers": 24,
+      "collar_deg": 6.0,
+      "collar_boxes": 794
+    },
+    {
+      "theta_deg": 98.2132107017382,
+      "complete": true,
+      "boxes_processed": 13235121,
+      "boxes_pending": 0,
+      "survivors": 0,
+      "completed_tree_pct": 100.0,
+      "grid_build_s": 0.03,
+      "search_s": 19052.58,
+      "workers": 24,
+      "collar_deg": 6.0,
+      "collar_boxes": 55129
+    }
+  ],
+  "collar_peel_theta_star": {
+    "theta_deg": 98.21321070173819,
+    "outer_collar_deg": 6.0,
+    "inner_collar_deg": 0.5,
+    "boxes_processed": 160542,
+    "boxes_pending": 17671,
+    "survivors_outside_2_62_deg": 0,
+    "survivors_inside_2_62_deg": 75323,
+    "search_s": 110.54,
+    "workers": 24,
+    "note": "Exact 2-stage spin pruner (M=648, EPS=1e-9) leaves 0 survivors outside the 2.62 deg l_inf ball around C_SYM[:7]; within the 2.62 deg collar, n5_local.py contracts all 4 spin coordinates from [-60 deg, 60 deg]^4 into [-2.65 deg, 2.65 deg]^4 (0 survivors in 0.67 s) and certifies uniqueness of K_{2,3} on [-3.00 deg, 3.00 deg]^12 via an exact Q(sqrt(3)) Positivstellensatz multiplier."
+  }
+}

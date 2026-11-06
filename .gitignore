@@ -1,0 +1,24 @@
+# Lean build tree and caches
+.lake/
+*.olean
+*.ilean
+*.hash
+/lean/build/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Search caches and checkpoints that are not the small published chain files
+*.npz
+*.npy
+!programs/squares/lam_lp.npy
+checkpoints/
+*_cache/
+programs/n5/results/
+programs/n6/n6_local_out.json
+programs/squares/n3_certificate.json
+programs/squares/n4_local_iv.json

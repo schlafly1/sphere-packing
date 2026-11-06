@@ -1,0 +1,11 @@
+name: sphere-packing
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=2.4.1
+  - mpmath
+  - sympy
+  - pip
+  - pip:
+      - python-flint

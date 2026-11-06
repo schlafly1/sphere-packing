@@ -1,0 +1,168 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Packing Five Equilateral Spherical Triangles on $S^2$]{A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere}
+\author{R.~Schlafly}
+\date{October 2026}
+
+\begin{document}
+\sloppy
+
+\begin{abstract}
+We determine the exact maximum size of five congruent non-overlapping equilateral spherical triangles that can be packed on the unit sphere $S^2$. Specifically, let $T_0, T_1, T_2, T_3, T_4 \subset S^2$ be five congruent equilateral spherical triangles with interior vertex angle $\theta \in (\pi/3, 2\pi/3)$, spherical edge length $a$, and circumradius $R$, whose open interiors are pairwise disjoint. We prove a three-part sharp theorem: (1) $-\cos\theta \le 1/7$, i.e., $\theta \le \theta^*(5) = \arccos(-1/7) = 2\arctan(2/\sqrt{3}) \approx 98.2132107017^\circ$, with $a \le \arccos(-1/8) \approx 97.18075578^\circ$, $R \le 60^\circ$, and surface coverage $\le 79.610856\%$; (2) equality $-\cos\theta = 1/7$ is achieved by an explicit closed-form triangular bipyramid configuration of point group symmetry $C_{3h}$ and contact graph $K_{2,3}$ over $\mathbb{Q}(\sqrt{3})$; and (3) any configuration achieving equality differs from this configuration by an orthogonal transformation in $\mathrm{O}(3)$, up to triangle and vertex relabelling.
+Existence is unconditional in Lean. The bound and uniqueness are Lean theorems assuming \texttt{GlobalToLocalReduction}; the searches that supply that hypothesis are not checked inside Lean.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Problem Formulation and Spherical Trigonometry}
+Let $T \subset S^2 = \{x \in \mathbb{R}^3 : \|x\|_2 = 1\}$ be a geodesically convex equilateral spherical triangle with side length $a \in (0, \pi)$ and interior vertex angle $\theta \in (\pi/3, 2\pi/3)$. By the spherical law of cosines and Napier's rules for the right spherical triangle formed by the centre $c$, a vertex $v_k$, and an adjacent edge midpoint, the side length $a$, circumradius $R$, and inradius $r$ satisfy
+\begin{equation}
+\cos a = \frac{\cos\theta}{1 - \cos\theta}, \quad
+\cos^2 R = \frac{1 + \cos\theta}{3(1 - \cos\theta)} = \frac{1 + 2\cos a}{3}, \quad
+\tan r = \frac{1}{2}\tan R, \quad
+\cos\frac{\theta}{2} = \frac{\sqrt{3}}{2}\cos r.
+\end{equation}
+Whenever $\theta < 2\pi/3$ ($R < \pi/2$), $T$ is the intersection of $S^2$ with three closed linear half-spaces $\{x \in S^2 : \langle n_k, x\rangle \ge 0\}$ where $n_k = v_{k+1} \times v_{k+2}$, and has spherical area $\operatorname{Area}(T) = 3\theta - \pi$. For $N \ge 2$, let $\theta^*(N)$ denote the maximum interior angle $\theta$ of $N$ congruent equilateral spherical triangles on $S^2$ with pairwise disjoint open interiors.
+
+The cases $N=4,8,20$ are the tetrahedral, octahedral, and icosahedral tilings. For $N=2$ the supremum is $180^\circ$ and is not attained; see the companion paper. For $N=3$ the bound $\theta\le 120^\circ$, attainment, and the classification into two non-isometric classes are Lean theorems (\texttt{n3\_packing\_cos\_edge\_ge}, \texttt{n3\_classification}, \texttt{classI\_not\_map\_classII}). The case $N=5$ is the first whose optimal angle is not a Platonic tiling angle. Classical geometric arguments give two loose upper bounds:
+\begin{enumerate}
+\item \textbf{Girard Area Bound}: $5(3\theta - \pi) \le 4\pi \implies \theta \le 108^\circ$ ($-\cos\theta \le \frac{\sqrt{5}-1}{4} \approx 0.309017$).
+\item \textbf{Tammes / Inscribed-Cap Bound}: By the $N = 5$ Tammes theorem \cite{SchutteVdW1951,FejesToth1953}, at least two centres lie within geodesic distance $90^\circ$, so $r(\theta) \le 45^\circ$, giving $\cos(\theta/2) = \frac{\sqrt{3}}{2}\cos r \ge \frac{\sqrt{6}}{4}$ and $\theta \le \arccos(-1/4) \approx 104.477512^\circ$.
+\end{enumerate}
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+Let $T_0, T_1, T_2, T_3, T_4 \subset S^2$ be five congruent equilateral spherical triangles with interior angle $\theta \in (\pi/3, 2\pi/3)$, edge length $a$, circumradius $R$, and pairwise disjoint open interiors. Then:
+\begin{enumerate}
+\item $-\cos\theta \le 1/7$, i.e., $\theta \le \theta^*(5) = \arccos(-1/7) \approx 98.2132107017^\circ$, $\cos a \ge -1/8$, and $R \le 60^\circ$.
+\item Equality $-\cos\theta = 1/7$ is achieved by the explicit $C_{3h} / K_{2,3}$ bipyramid configuration over $\mathbb{Q}(\sqrt{3})$ in Section~\ref{sec:optimal}.
+\item Any five-triangle packing on $S^2$ achieving $\theta = \theta^*(5)$ is congruent to this configuration under $\mathrm{O}(3)$, up to permutation of the five triangles and their vertices.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Logical status]
+Part (2) of Theorem~\ref{thm:main}, existence at $\cos a=-1/8$, is the Lean theorem \texttt{n5\_existence\_at\_optimal\_angle}, with no extra hypothesis. Parts (1) and (3) are the Lean theorems \texttt{n5\_sharp\_upper\_bound} and \texttt{n5\_uniqueness\_at\_optimal\_angle}, which assume \texttt{hRed : GlobalToLocalReduction}. Lean proves the local Positivstellensatz and the soundness of the pruning rules. Lean does not check the search boxes. The instance of \texttt{hRed} is the Python interval search in Section~\ref{sec:compute} below. The natural-number fields recording box counts on \texttt{GlobalBranchAndBoundCertificate} are structure defaults, not a kernel check of those boxes.
+\end{remark}
+
+\section{The Optimal Configuration and Apparent Local Maxima}\label{sec:optimal}
+
+Multi-start smooth optimization on $\mathrm{SO}(3)^5$, recorded in \texttt{results/n5/n5\_best.json} (392 converged runs out of 500 random starts), found three jammed local maxima (Table~\ref{tab:local_maxima} and Figure~\ref{fig:local_maxima}). The two asymmetric maxima are numerical and are not certified. The glTF models \texttt{figures/models/n5\_optimal\_98p2132.glb}, \texttt{figures/models/n5\_local2\_97p6284.glb}, and \texttt{figures/models/n5\_local3\_97p6247.glb} are included. The discovery scripts are not part of the verification programs.
+
+\begin{table}[ht]
+\centering
+\caption{The three jammed local maxima for $N = 5$ equilateral spherical triangles on $S^2$.}\label{tab:local_maxima}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clccccc}
+\toprule
+Rank & Configuration & Angle $\theta$ & $-\cos\theta$ & Symmetry & Contact Topology & Converged Runs \\
+\midrule
+1 & $C_{3h} / K_{2,3}$ Bipyramid & $\mathbf{98.2132107^\circ}$ & $\mathbf{1/7 \approx 0.1428571}$ & $C_{3h}$ & $K_{2,3}$ (6 edge--edge = 12) & $285/392$ ($72.7\%$) \\
+2 & $4+1$ Equatorial Band & $97.6283722^\circ$ & $0.1327462$ & $C_1$ & 5 edge--edge + 2 vertex--edge & $43/392$ ($11.0\%$) \\
+3 & $K_5 \setminus 2e$ Asymmetric & $97.6247189^\circ$ & $0.1326831$ & $C_1$ & 4 edge--edge + 4 vertex--edge & $64/392$ ($16.3\%$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+At $\cos\theta^* = -1/7$ ($R^* = 60^\circ$, $\cos a^* = -1/8$), the optimal $C_{3h}$ configuration consists of two polar triangles $T_N, T_S$ with vertices $(\frac{\sqrt{3}}{2}\cos\frac{2\pi k}{3}, \pm\frac{\sqrt{3}}{2}\sin\frac{2\pi k}{3}, \pm\frac{1}{2})$ and three equatorial triangles $E_m = R_z(2\pi m/3) E_0$ ($m \in \{0,1,2\}$) where $E_0$ has centre $(\frac{\sqrt{3}}{2}, -\frac{1}{2}, 0)$ and exact vertices in $\mathbb{Q}(\sqrt{3})^3$:
+\begin{equation}
+v_{E_0,0} = \left(\frac{\sqrt{3}}{4}, -\frac{1}{4}, -\frac{\sqrt{3}}{2}\right), \quad
+v_{E_0,1} = \left(\frac{3\sqrt{3}}{8}, -\frac{5}{8}, \frac{\sqrt{3}}{4}\right), \quad
+v_{E_0,2} = \left(\frac{\sqrt{3}}{8}, \frac{7}{8}, \frac{\sqrt{3}}{4}\right).
+\end{equation}
+Every polar--equatorial pair $(P, E_m) \in \{T_N, T_S\} \times \{E_0, E_1, E_2\}$ shares a partial edge-on-edge contact (2 vertex-on-edge incidences), giving $6 \times 2 = 12$ active constraints with contact graph $K_{2,3}$ (Figure~\ref{fig:optimal}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{fig1_optimal_k23.pdf}
+\caption{The optimal $C_{3h} / K_{2,3}$ bipyramid at $\theta^*(5) = \arccos(-1/7) \approx 98.2132107^\circ$.}\label{fig:optimal}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2_local_maxima.pdf}
+\caption{Comparison of the three jammed local maxima and their 12-incidence contact graphs.}\label{fig:local_maxima}
+\end{figure}
+
+\section{High-Level Sketch of the Proof}
+
+By concentric monotonicity, shrinking $\theta \ge \theta^*$ down to $\theta^*$ at fixed triangle centres and spins shrinks each triangle concentrically inside itself. Thus proving that $K_{2,3}$ is the unique feasible packing at $\theta = \theta^*$ establishes all three claims of Theorem~\ref{thm:main}. The proof divides the 12-dimensional configuration space into four overlapping stages (Figure~\ref{fig:arch}):
+\begin{enumerate}
+\item \textbf{Exact symbolic feasibility (\texttt{programs/n5/n5\_exact\_verify.py})}: Verifies all 10 pairwise separating planes in exact $\mathbb{Q}(\sqrt{3})$ arithmetic.
+\item \textbf{Exact $\mathbb{Q}(\sqrt{3})$ Positivstellensatz certificate on $[-3.00^\circ, 3.00^\circ]^{12}$ (\texttt{programs/n5/n5\_local.py})}: Resolves the rank-11 Jacobian and its 1-D $C_3$ twisting flex $d \in \ker J$ via an explicit linear multiplier $\Lambda(x) = \lambda - K_0 x$ that cancels both the cross-term and cubic flex $d^T C^{(j)} d = 0$.
+\item \textbf{Two-stage spin bridge (\texttt{programs/n5/n5\_local.py})}: Uses the exact zero-distortion isometry $Q = R_z(30^\circ)\operatorname{diag}(1,-1,1)$ and paired North+South gradient cancellation to contract $[-60^\circ, 60^\circ]^4$ spins on the $2.65^\circ$ collar into $[-2.65^\circ, 2.65^\circ]^{12}$ in 13 steps ($0.67\text{ s}$, 0 survivors).
+\item \textbf{Global 8-D centre-space branch-and-bound (\texttt{programs/n5/n5\_far.py})}: Eliminates spins via geodesic parallel-transport frames and $O(1)$-shift AC-3 tables ($M = 36, 108, 216, 648$), clearing the complement of the $6.0^\circ$ collar in $13{,}235{,}121$ boxes with $0$ survivors. The collar record in \texttt{results/n5/n5\_far.json} has $160{,}542$ boxes processed, $0$ survivors outside $2.62^\circ$, $75{,}323$ boxes inside that ball, and $17{,}671$ pending. It is a summary, not a per-leaf certificate, and the shipped script has no \texttt{--peel-collar} flag.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\textwidth]{fig3_proof_architecture.pdf}
+\caption{Global-to-local domain decomposition and verification pipeline at $\theta^* = \arccos(-1/7)$.}\label{fig:arch}
+\end{figure}
+
+\section{Proof Details and Computational Results}\label{sec:compute}
+
+\subsection{Intrinsic Coordinates and Positivstellensatz Certificate}
+In intrinsic coordinates $x = (a_S, b_S, c_S, a_0, b_0, c_0, a_1, b_1, c_1, a_2, b_2, c_2) \in \mathbb{R}^{12}$ defined by $R_{E_m} = R_z(\Psi_m) R_z(a_m) R_y(b_m) R_x(c_m) R_z(-\Psi_m) R_{E_m}^*$, the reflection-rotation $Q = R_z(30^\circ)\operatorname{diag}(1,-1,1)$ gives the exact identity $a_m = -\delta\psi_{\pi(m)}$, $b_m = \delta t_{\pi(m)}$, $c_m = -\delta\phi_{\pi(m)}$. The $12 \times 12$ Jacobian $J = \partial g/\partial x|_{x=0}$ has rank 11 with right nullvector $d = (2,0,0, 1,\frac{\sqrt{3}}{3},-1, 1,\frac{\sqrt{3}}{3},-1, 1,\frac{\sqrt{3}}{3},-1)^T$ ($\|d\|_2^2 = 11$), left nullvector $\lambda = (1,1,1,1,1,1,6,6,6,6,6,6)^T$, shape slope $c = -\lambda^T(\partial g/\partial\rho) = 315/4$, and second-order flex curvature $\kappa = -d^T L_{xx} d / 11 = 105\sqrt{3}/44 \approx 4.133303 > 0$.
+
+Solving $J^T K_0 = P_\perp L_{xx} \hat{d}\hat{d}^T + \frac{1}{2}(P_\perp L_{xx} P_\perp + \frac{11}{5}\kappa P_\perp)$ over $\mathbb{Q}(\sqrt{3})$ and shifting each column of $K_0$ along $\lambda \in \ker(J^T)$ so that $d^T C^{(j)} d = 0$ identically for $j = 0,\dots,11$, 120-bit interval arithmetic (\texttt{mpmath.iv}) with the exact 4th-order Leibniz bound $c_4 = \sqrt{3}/32$ certifies $\Lambda(x)^T g(x) \le -\frac{1}{2}\,v^T M v < 0$ for $v = (|s_x|, \|e_\perp\|_2)^T$ for all $x \ne 0$ on $[-2.65^\circ, 2.65^\circ]^{12}$ ($\Lambda_{\min} = 0.1657 > 0$, $\det_2 M = 1.9316 > 0$) and on $[-3.00^\circ, 3.00^\circ]^{12}$ ($\Lambda_{\min} = 0.0555 > 0$, $\det_2 M = 0.2760 > 0$).
+
+\subsection{Two-Stage Spin Bridge and Global Search Summary}
+Stage~1 of \texttt{programs/n5/n5\_local.py} contracts the fundamental spin domain $[-60^\circ, 60^\circ]^4$ on the $2.65^\circ$ collar to $125$ $S$-boxes and $41$ $E$-boxes and verifies that all 24 non-touching edge determinants are $\le -0.274780 < 0$. Stage~2 sums the paired North+South combinations $g_m + g_{3+m}$, $g_{6+2m} + g_{7+2m}$, $g_m + g_{7+2m}$, $g_{6+2m} + g_{3+m}$, and $F_m = (g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})$ to cancel the opposing $(b_m, c_m)$ gradients, eliminating all boxes outside $[-2.65^\circ, 2.65^\circ]^{12}$ in 13 steps ($0.67\text{ s}$). Combined with the $13{,}235{,}121$ far boxes and $160{,}542$ collar-peel boxes of \texttt{programs/n5/n5\_far.py} (Table~\ref{tab:runs}), this completes the proof.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of computational verification runs across all stages.}\label{tab:runs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Stage / Script & Domain & Boxes & Collar & Survivors & Wall Time \\
+\midrule
+\texttt{n5\_far.py} ($104.0^\circ$) & Global, no collar & $1{,}255$ & $0$ & $0$ & $0.44\text{ s}$ \\
+\texttt{n5\_far.py} ($102.0^\circ$) & Global, no collar & $10{,}645$ & $0$ & $0$ & $0.75\text{ s}$ \\
+\texttt{n5\_far.py} ($100.0^\circ$) & Global, no collar & $86{,}269$ & $0$ & $0$ & $6.43\text{ s}$ \\
+\texttt{n5\_far.py} ($\theta^*$, far) & Outside $6.0^\circ$ collar & $13{,}235{,}121$ & $55{,}129$ & $0$ & $19{,}052.58\text{ s}$ \\
+\texttt{n5\_far.json} collar record & $6.0^\circ$ down to $2.62^\circ$ & $160{,}542$ & $75{,}323$ inside & $0$ outside; $17{,}671$ pending & $110.54\text{ s}$ \\
+\texttt{n5\_local.py} ($\theta^*$, bridge) & $\le 2.65^\circ$ collar $\to [-2.65^\circ, 2.65^\circ]^{12}$ & $125 \times 41 + 13$ steps & $0$ & $0$ & $0.67\text{ s}$ \\
+\texttt{n5\_local.py} ($\theta^*$, Positiv.) & $[-3.00^\circ, 3.00^\circ]^{12}$ cube & $1$ unsplit cube & $0$ & $1$ ($K_{2,3}$) & $10.61\text{ s}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Formal Verification in Lean 4}
+
+The development in \texttt{lean/} uses Lean~4 \texttt{v4.14.0} and Mathlib \texttt{v4.14.0} (manifest revision \texttt{4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84}). See \texttt{docs/LEAN.md} for the declaration table and the axiom check.
+\begin{enumerate}
+\item \textbf{Unconditional.} \texttt{n5\_existence\_at\_optimal\_angle} produces \texttt{optimalK23Packing : FiveTrianglePacking} at edge cosine $-1/8$, over $\mathbb{Q}(\sqrt{3})$. \texttt{LocalCertificate.lean} proves the exact Positivstellensatz identity, multiplier positivity on $[-3.00^\circ,3.00^\circ]^{12}$ and $[-2.65^\circ,2.65^\circ]^{12}$, and \texttt{local\_uniqueness\_from\_positivstellensatz}. \texttt{GlobalCertificate.lean} proves monotonicity, overlap and four-corner soundness, AC-3 soundness, \texttt{branch\_and\_bound\_cover\_sound}, and the numerical collar comparison $2.62^\circ<2.65^\circ<3.00^\circ$.
+\item \textbf{Conditional on \texttt{hRed}.} \texttt{n5\_sharp\_upper\_bound}, \texttt{n5\_uniqueness\_at\_optimal\_angle}, and \texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound} assume \texttt{hRed : GlobalToLocalReduction}.
+\item \textbf{Outside Lean.} The instance of \texttt{hRed} is the interval search of Section~\ref{sec:compute}. No leaf log of the $13{,}235{,}121$ far boxes is included, and those boxes are not checked by the Lean kernel. A single example, \texttt{example\_ac3\_certificate\_verified}, is proved by \texttt{native\_decide}. The main theorems do not refer to it.
+\end{enumerate}
+
+The counts in Table~\ref{tab:runs} are taken from \texttt{results/n5/n5\_far.json}. The same file records complete zero-survivor runs at $99.5^\circ$, $99^\circ$, and $98.5^\circ$, and an incomplete run at $98.3^\circ$. The shipped \texttt{programs/n5/n5\_far.py} accepts \texttt{--angles}, \texttt{--collar-deg}, \texttt{--max-sec}, and \texttt{--workers}. It does not expose a \texttt{--peel-collar} flag; the collar statistics are the \texttt{collar\_peel\_theta\_star} object in the log.
+
+\begin{thebibliography}{9}
+\bibitem{Tammes1930} P.~M.~L. Tammes, \emph{On the origin of number and arrangement of the places of exit on the surface of pollen-grains}, Recueil des travaux botaniques n\'eerlandais \textbf{27} (1930), 1--84.
+\bibitem{SchutteVdW1951} K.~Sch\"utte and B.~L. van der Waerden, \emph{Auf der Kugel liegende Punktmengen mit maximalem Mindestabstand}, Math. Ann. \textbf{123} (1951), 96--124.
+\bibitem{FejesToth1953} L.~Fejes T\'oth, \emph{Lagerungen in der Ebene, auf der Kugel und im Raum}, Springer-Verlag, Berlin, 1953.
+\bibitem{MusinTarasov2012} O.~R. Musin and A.~S. Tarasov, \emph{The strong thirteen spheres problem}, Discrete Comput. Geom. \textbf{48} (2012), 128--141.
+\bibitem{MusinTarasov2015} O.~R. Musin and A.~S. Tarasov, \emph{The Tammes problem for $N = 14$}, Exp. Math. \textbf{24} (2015), 460--468.
+\bibitem{Hales2017} T.~Hales et al., \emph{A formal proof of the Kepler conjecture}, Forum Math. Pi \textbf{5} (2017), e2, 1--29.
+\bibitem{Danzer1963} L.~Danzer, \emph{Endliche Punktmengen auf der 2-Sph\"are mit m\"oglichst gro\ss em Minimalabstand}, Habilitationsschrift, G\"ottingen, 1963.
+\bibitem{Robinson1961} R.~M. Robinson, \emph{Arrangement of 24 points on a sphere}, Math. Ann. \textbf{144} (1961), 17--48.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,205 @@
+{
+ "theta_star_deg": "96.000227945755203110934617840390807",
+ "n_active_incidences": 18,
+ "rank_J": 14,
+ "kappa": 0.08006837,
+ "gamma_perp": 0.1,
+ "positivstellensatz_boxes": {
+  "1.00": {
+   "lam_min": 0.018983,
+   "M11": 0.039341,
+   "M22": 0.077678,
+   "M12": 0.008847,
+   "det2": 0.002978,
+   "certified": true
+  },
+  "1.50": {
+   "lam_min": 0.013381,
+   "M11": 0.03841,
+   "M22": 0.062925,
+   "M12": 0.014576,
+   "det2": 0.002204,
+   "certified": true
+  },
+  "2.00": {
+   "lam_min": 0.007779,
+   "M11": 0.037034,
+   "M22": 0.045562,
+   "M12": 0.021285,
+   "det2": 0.001234,
+   "certified": true
+  },
+  "2.50": {
+   "lam_min": 0.002177,
+   "M11": 0.035171,
+   "M22": 0.025428,
+   "M12": 0.029054,
+   "det2": 5e-05,
+   "certified": true
+  },
+  "2.75": {
+   "lam_min": -0.000624,
+   "M11": 0.034044,
+   "M22": 0.014272,
+   "M12": 0.033361,
+   "det2": -0.000627,
+   "certified": false
+  },
+  "3.00": {
+   "lam_min": -0.003425,
+   "M11": 0.032778,
+   "M22": 0.002362,
+   "M12": 0.037964,
+   "det2": -0.001364,
+   "certified": false
+  }
+ },
+ "largest_certified_iso_box_deg": 2.5,
+ "anisotropic_boxes": {
+  "ab1.50_c4.25": {
+   "lam_min": 0.003467,
+   "M11": 0.035592,
+   "M22": 0.028232,
+   "M12": 0.029243,
+   "det2": 0.00015,
+   "certified": true
+  },
+  "ab1.75_c3.75": {
+   "lam_min": 0.003369,
+   "M11": 0.03557,
+   "M22": 0.028431,
+   "M12": 0.028819,
+   "det2": 0.000181,
+   "certified": true
+  },
+  "ab2.00_c2.50": {
+   "lam_min": 0.005976,
+   "M11": 0.036482,
+   "M22": 0.039039,
+   "M12": 0.024032,
+   "det2": 0.000847,
+   "certified": true
+  },
+  "ab2.00_c3.00": {
+   "lam_min": 0.004174,
+   "M11": 0.035875,
+   "M22": 0.032186,
+   "M12": 0.026907,
+   "det2": 0.000431,
+   "certified": true
+  },
+  "ab2.00_c3.25": {
+   "lam_min": 0.003272,
+   "M11": 0.03555,
+   "M22": 0.028634,
+   "M12": 0.028393,
+   "det2": 0.000212,
+   "certified": true
+  },
+  "ab2.00_c3.50": {
+   "lam_min": 0.002371,
+   "M11": 0.035211,
+   "M22": 0.024997,
+   "M12": 0.029913,
+   "det2": -1.5e-05,
+   "certified": false
+  },
+  "ab2.00_c3.75": {
+   "lam_min": 0.00147,
+   "M11": 0.034857,
+   "M22": 0.021274,
+   "M12": 0.031467,
+   "det2": -0.000249,
+   "certified": false
+  },
+  "ab2.50_c2.50": {
+   "lam_min": 0.002177,
+   "M11": 0.035171,
+   "M22": 0.025428,
+   "M12": 0.029054,
+   "det2": 5e-05,
+   "certified": true
+  },
+  "ab2.50_c2.60": {
+   "lam_min": 0.001816,
+   "M11": 0.035031,
+   "M22": 0.023954,
+   "M12": 0.029669,
+   "det2": -4.1e-05,
+   "certified": false
+  },
+  "ab2.50_c2.75": {
+   "lam_min": 0.001275,
+   "M11": 0.034817,
+   "M22": 0.021716,
+   "M12": 0.030602,
+   "det2": -0.00018,
+   "certified": false
+  },
+  "ab2.50_c3.00": {
+   "lam_min": 0.000374,
+   "M11": 0.034447,
+   "M22": 0.017918,
+   "M12": 0.032184,
+   "det2": -0.000419,
+   "certified": false
+  }
+ },
+ "collar_deg": 2.5,
+ "spin_certified_deg": 2.5,
+ "stage1_spin_contraction": {
+  "collar_deg": 2.5,
+  "initial_spin_deg": [
+   -60.0,
+   60.0
+  ],
+  "bins": 256,
+  "ranges_deg": {
+   "c1": [
+    -23.438,
+    16.406
+   ],
+   "c2": [
+    -9.375,
+    17.812
+   ],
+   "c3": [
+    -20.156,
+    4.687
+   ],
+   "c4": [
+    -27.188,
+    5.625
+   ],
+   "c5": [
+    -30.0,
+    17.812
+   ]
+  },
+  "seconds": 3.24
+ },
+ "stage2_joint_bnb": {
+  "boxes_processed": 278413,
+  "boxes_into_certified_box": 1811,
+  "complete": true,
+  "seconds": 1296.55
+ },
+ "local_uniqueness_on_collar_proved": true,
+ "rigor_note": "Floating-point evaluation with explicit additive safety margins (1e-12..1e-15) and rigorous Taylor remainders; not interval arithmetic.",
+ "status": "COMPLETE: every packing with all centers within 2.50 deg of q*(6) has |c_k| <= 2.50 deg (Stage 1+2) and the anisotropic Positivstellensatz box then forces x = 0.",
+ "k0_sign_fix": "2026-10-29: K0_base negated (-(J_pinv_T@RHS)); old K0 made the quadratic form indefinite. Exact -F/t^2 check added (step 6b). This run (N6_COLLAR_DEG=2.5) is with the corrected K0: Stage 1+2 COMPLETE, 278413 boxes, 1811 into certified box, 1296.6 s.",
+ "curved_tube_certificate_study": {
+  "INVALID": "Used the old, wrong-sign K0; superseded by n6_far.json step1_slice_tube"
+ },
+ "step2_tube_handoff_test": {
+  "method": "n6_tube.far_local_verify: far box -> local (a,b) intervals (gauge W=Rz(120)R_D3[0]^T, local k=1..5 -> far [T3,T4,T1,T2,T5] for c1 and [T4,T3,T1,T2,T5] for c2; verified that c1 maps to x~0 to within 0.005 deg), spins in [-60,60], Stage-2 prune from n6_local, accept into the aniso 2.5 box or the tube w=2.5, |s|<=12",
+  "results": {
+   "batch9876_box3_whole": "not resolved (3M box / 600 s budget hit; T5 enclosure is +-18 deg)",
+   "c1_pm0.5deg": "ok, 1915 boxes, 9.9 s",
+   "c1_pm1deg": "not resolved, 42497 boxes / 208 s",
+   "c1_pm2deg": "not resolved, 90945 boxes / 251 s",
+   "far_BnB_with_handoff_hook(HD=5deg, budget 5000) on 9876/3, 21, 74": "no finish within ~45 min each; killed"
+  },
+  "conclusion": "Coverage of the slow band is NOT established. Local Stage-2 spin elimination (~200 boxes/s) is far too slow to be used as a per-box hand-off. n6_far collar is unchanged (geodesic 2.5 deg)."
+ }
+}

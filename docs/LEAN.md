@@ -1,0 +1,105 @@
+# Checking the Lean proofs
+
+The project in `lean/` is the Lean 4 tree from the authors' development repository, copied without edits to the proof files. It is the package `sphere-triangles`. There is no separate Lean development for squares: `SphereTriangles/SquaresN3.lean` is the \(N=3\) squares proof.
+
+## Versions
+
+| Piece | Pin |
+|---|---|
+| Toolchain file `lean/lean-toolchain` | `leanprover/lean4:v4.14.0` |
+| Lean | `4.14.0`, commit `410fab728470` (the toolchain reported this commit when the build below was run) |
+| Mathlib | git tag `v4.14.0`, revision `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84` in `lean/lake-manifest.json` |
+| Lake | `5.0.0-410fab7`, shipped with that toolchain |
+
+## Build
+
+```bash
+cd lean
+lake exe cache get   # Mathlib oleans; needs network the first time
+lake build
+```
+
+`lake exe cache get` in this environment reported `Completed successfully!` (5685 cached files). `lake build` then printed `Build completed successfully` and exited 0. The log also contains linter warnings: unused variables in several modules, a deprecation of `Real.pi_gt_3141592` in `SphereTriangles/FarShift.lean`, and an informational `Try this: ring_nf` in `N8Octahedron.lean`. Those warnings do not fail the build. This is not a warning-free build.
+
+## Sorry, admit, axiom
+
+A search of `lean/**/*.lean` for the tokens `sorry` and `admit` finds them only inside comments (the phrase "zero `sorry`s" in docstrings, and comments about a future `native_decide` checker). There is no `axiom` declaration. The proof files were not edited.
+
+`native_decide` occurs in 24 files. The one that the main \(N=5\) file actually mentions is the toy AC-3 example in `SphereTriangles/GlobalCertificate.lean` (`example_ac3_certificate_verified`, `example_ac3_infeasible`). The files under `SphereTriangles/Certs/`, `EtaTest/`, and `FarEtaCert.lean` are partial attempts to import search data. They are built, because `lakefile.lean` globs every module under `SphereTriangles`. They do not discharge `hRed`.
+
+```bash
+# comments included; inspect hits by hand
+grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean'
+```
+
+## Axiom check
+
+`docs/print_axioms.sh` runs `#print axioms` on the declarations in the table below. The output of that script in this environment, with exit code 0, was exactly:
+
+```
+'SphereTriangles.n5_existence_at_optimal_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n5_sharp_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n5_uniqueness_at_optimal_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n5_equilateral_spherical_triangles_sharp_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SphereTriangles.local_uniqueness_from_positivstellensatz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n3_packing_cos_edge_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n4_packing_cos_edge_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n3_n4_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n3_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.classI_not_map_classII' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n3_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.n4_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.n8_packing_cos_edge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.n8_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.n8_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.n8_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.SquaresN3.n3_squares_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.SquaresN3.n3_squares_equality_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.SquaresN3.n3_squares_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.example_ac3_certificate_verified' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'SphereTriangles.example_ac3_infeasible' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+```
+
+`Lean.ofReduceBool` is the axiom introduced by `native_decide`. It appears on the toy AC-3 example and not on the packing theorems above. `Classical.choice` is the usual classical axiom; it is not a custom geometric axiom.
+
+The conditional \(N=5\) theorems depend only on those three standard axioms **and** on their hypothesis `hRed`. `#print axioms` does not list hypotheses. `hRed` is still an assumption. The fields `far_boxes_verified` and `peel_boxes_verified` on `GlobalBranchAndBoundCertificate` are default natural numbers in a structure, not theorems.
+
+## Theorem index
+
+| Statement | Lean name | File | Status |
+|---|---|---|---|
+| \(N=5\) packing exists at \(\cos a=-1/8\) | `n5_existence_at_optimal_angle` | `SphereTriangles/Theorem.lean` | unconditional |
+| \(N=5\) local uniqueness from the Positivstellensatz inequalities | `local_uniqueness_from_positivstellensatz` | `SphereTriangles/LocalCertificate.lean` | unconditional (about the cube, not about every packing) |
+| \(N=5\) no packing with \(\cos a<-1/8\) | `n5_sharp_upper_bound` | `SphereTriangles/Theorem.lean` | modulo `hRed : GlobalToLocalReduction` |
+| \(N=5\) uniqueness at \(\cos a=-1/8\) | `n5_uniqueness_at_optimal_angle` | `SphereTriangles/Theorem.lean` | modulo `hRed` |
+| \(N=5\) existence, bound, and uniqueness together | `n5_equilateral_spherical_triangles_sharp_bound` | `SphereTriangles/Theorem.lean` | modulo `hRed` |
+| The Python search checked 13,235,121 boxes | — | — | not in Lean. Those counts are defaults on `GlobalBranchAndBoundCertificate` and a summary in `results/n5/n5_far.json` |
+| \(N=3\) triangles, \(\cos a\ge -1/3\) | `n3_packing_cos_edge_ge` | `SphereTriangles/SeparationBound.lean` | unconditional |
+| \(N=4\) triangles, \(\cos a\ge -1/3\) | `n4_packing_cos_edge_ge` | `SphereTriangles/SeparationBound.lean` | unconditional (no Girard hypothesis) |
+| \(N=3\) and \(N=4\) bound and attainment | `n3_n4_sharp_bound` | `SphereTriangles/SeparationBound.lean` | unconditional |
+| \(N=3\) classification | `n3_classification` | `SphereTriangles/N3Classify.lean` | unconditional |
+| Class I is not the image of Class II | `classI_not_map_classII` | `SphereTriangles/N3Distinct.lean` | unconditional |
+| \(N=3\) rigidity given separators and poles | `n3_rigidity` | `SphereTriangles/N3Rigidity.lean` | unconditional |
+| \(N=4\) uniqueness | `n4_uniqueness` | `SphereTriangles/N4Unique.lean` | unconditional |
+| \(N=2\), \(\theta^*=180^\circ\) not attained | — | — | not in Lean. `n2PackingAt120` in `N3Optimal.lean` is a packing at edge cosine \(-1/3\). `girard_area_bound_n2` assumes the area inequality |
+| \(N=8\), edge cosine \(\ge 0\) | `N8.n8_packing_cos_edge_nonneg` | `SphereTriangles/N8Octahedron.lean` | unconditional |
+| \(N=8\) bound and attainment | `N8.n8_sharp_bound` | `SphereTriangles/N8Attain.lean` | unconditional |
+| \(N=8\) not unique | `N8.n8_not_unique` | `SphereTriangles/N8Twist.lean` | unconditional |
+| \(N=8\) cones cover \(\mathbb{R}^3\) at cosine 0 | `N8.n8_cover` | `SphereTriangles/N8Cover.lean` | unconditional |
+| \(N=8\) corner-to-corner uniqueness | — | — | not in Lean |
+| \(N=3\) squares, \(\cos^2 R\ge 1/7\) | `SquaresN3.n3_squares_bound` | `SphereTriangles/SquaresN3.lean` | unconditional |
+| \(N=3\) squares, centres at equality | `SquaresN3.n3_squares_equality_centres` | `SphereTriangles/SquaresN3.lean` | unconditional |
+| \(N=3\) squares, prism attains the bound | `SquaresN3.n3_squares_attained` | `SphereTriangles/SquaresN3.lean` | unconditional |
+| \(N=3\) squares, spin uniqueness | — | — | not in Lean |
+| \(N=4\) squares, \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) | — | — | not in Lean. Interval search in `results/squares/` |
+| Toy AC-3 certificate | `example_ac3_certificate_verified` | `SphereTriangles/GlobalCertificate.lean` | proved by `native_decide`; axioms include `Lean.ofReduceBool` |
+
+Names are in the namespace `SphereTriangles` unless the table already shows `N8.` or `SquaresN3.`.
+
+## lean4checker and blueprint
+
+`lean4checker` was not run. Building it against Lean 4.14.0 and replaying every Mathlib olean is a separate project, and this environment did not have the checker installed. The kernel check that was run is `lake build` together with `#print axioms`.
+
+`leanblueprint` and Verso are optional ways to present the manuscripts next to the Lean names. They are not required to check the proofs, and this repository does not set them up.

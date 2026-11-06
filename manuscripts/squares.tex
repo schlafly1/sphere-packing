@@ -1,0 +1,145 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Spherical squares for $N=3$ and $N=4$]{Congruent Regular Spherical Squares for $N=3$ and $N=4$}
+\author{R.~Schlafly}
+\date{November 2026}
+
+\begin{document}
+\begin{abstract}
+Let $R_{\mathrm{opt}}(N)$ be the largest circumradius of $N$ congruent regular spherical squares on $S^2$ with pairwise disjoint open interiors.
+For $N=3$, Lean proves $R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})$, attained by a right triangular prism with square lateral faces, and proves that equality forces the centres to be pairwise at $120^\circ$ and to sum to zero.
+Spin uniqueness is not a Lean theorem.
+For $N=4$, an explicit $D_2$ packing attains $R^*=\arctan\sqrt{1+\sqrt{5}}$, so $\cos^2 R^*=\sqrt{5}-2$.
+An interval branch-and-bound gives $R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01$, where $\mathrm{fl}(R^*)$ is the IEEE-754 double value of that arctangent.
+Exact optimality is open.
+\end{abstract}
+\maketitle
+
+\section{Regular spherical squares}
+A regular spherical square of circumradius $R\in(0,\pi/2)$ is given by a centre $c\in S^2$ and an orthonormal tangent frame $(e_1,e_2)$.
+Write $s=\sin r$ and $t=\cos r$ for the inradius $r$, so $s^2+t^2=1$ and $\tan r=\tan R/\sqrt{2}$.
+The inward edge normals are $s\,c\pm t\,e_i$, and the open interior is the set where all four normals are positive.
+The open cap of radius $r$ about $c$ lies in that interior, so disjoint interiors force centre separations at least $2r$.
+The vertices are the normalizations of $t\,c+s(\pm e_1\pm e_2)$, and $\cos^2 R=t^2/(1+s^2)$.
+
+\section{Three squares}
+\begin{theorem}[Lean]\label{thm:n3}
+Three regular spherical squares with inradius cosine $t$ and pairwise disjoint open interiors satisfy $t^2\ge 1/4$, hence $\cos^2 R\ge 1/7$, i.e.\ $R\le\arccos(1/\sqrt{7})=\arctan\sqrt{6}$.
+If $t^2=1/4$, the centres satisfy $c_i\cdot c_j=-1/2$ and $c_0+c_1+c_2=0$.
+The bound is attained by the right-prism frame with $s=\sqrt{3}/2$ and $t=1/2$.
+\end{theorem}
+
+The declarations are \texttt{SquaresN3.n3\_squares\_bound}, \texttt{SquaresN3.n3\_squares\_equality\_centres}, and \texttt{SquaresN3.n3\_squares\_attained} in \texttt{lean/SphereTriangles/SquaresN3.lean}.
+They use the inscribed cap and $|c_0+c_1+c_2|^2\ge 0$.
+A hand sketch in the development notes continues from the cap-tangency points to a unique spin.
+That step is not formalized, and this paper does not claim it.
+The script \texttt{programs/squares/n3\_proof.py} rechecks the closed forms and prints a uniqueness status line; that line restates the sketch.
+Figure~\ref{fig:n3} shows the prism.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_n3.png}
+\caption{The $N=3$ prism at $R=\arccos(1/\sqrt{7})$.}\label{fig:n3}
+\end{figure}
+
+\section{The $N=4$ candidate}
+Let $\tau=(\sqrt{5}-1)/2$, so $\tau^2=1-\tau$, and
+\[
+R^*=\arctan\sqrt{1+\sqrt{5}},\qquad \cos^2 R^*=\sqrt{5}-2.
+\]
+Numerically $R^*\approx 1.0634400235777521$ radians $\approx 60.9306251163^\circ$.
+The vertices lie in $\mathbb{Q}(\sqrt{2},\sqrt{\tau})$.
+In \texttt{programs/squares/n4\_exact.py}, square~0 has vertices $(a,b,-a)$, $(-d,-e,-c)$, $(-c,-e,-d)$, and $(-a,b,a)$ with $a=\tau/\sqrt{2}$ and $b=\sqrt{\tau}$, and squares $1,2,3$ are its images under $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$, and $\mathrm{diag}(-1,-1,1)$.
+The symmetry group is the Klein four-group.
+Every pair meets edge to edge, with $24$ active vertex-on-plane contacts.
+
+\begin{proposition}\label{prop:lower}
+These four squares are regular of circumradius $R^*$ and have pairwise disjoint open interiors.
+Hence $R^*\le R_{\mathrm{opt}}(4)$.
+\end{proposition}
+
+\texttt{programs/squares/n4\_upper\_exact.py} checks the proposition in $\mathbb{Q}(\sqrt{2},\sqrt{\tau})$, deciding nonzero vertex signs by a $200$-bit enclosure.
+A rerun printed \texttt{PACKING AT R* VERIFIED (exact)}.
+
+\section{The $0.01$ radian upper bound}
+Let $\mathrm{fl}(R^*)$ be the IEEE-754 double value of $\arctan\sqrt{1+\sqrt{5}}$ and set
+\[
+R_T=\mathrm{fl}(R^*)+0.01=1.0734400235777521,
+\]
+so $R_T<R^*+0.01+10^{-15}$.
+
+\begin{theorem}\label{thm:n4}
+$R^*\le R_{\mathrm{opt}}(4)<R_T$.
+\end{theorem}
+
+The lower bound is Proposition~\ref{prop:lower}.
+The upper bound is the nonexistence of a packing at circumradius $R_T$, plus two paper lemmas: shrinking a square about its centre preserves a packing, and the set of packings is closed, so the optimum is attained and the inequality is strict.
+Neither lemma is machine-checked.
+
+The search coordinates are $(\theta_1,\psi_0,\psi_1,\theta_2,\phi_2,\psi_2,\theta_3,\phi_3,\psi_3)$, with square~0 at the north pole and square~1 on $\phi=0$.
+The closest-pair labelling, the mirror $\phi_2\in[0,\pi]$, spins modulo $\pi/2$, the cap bound $d_{ij}\ge 2r$, and the Tammes bound $d_{\min}\le\arccos(-1/3)$ for four points are paper lemmas.
+The domain is widened by $10^{-12}$, and \texttt{n4\_verify\_chain.py} checks at $200$ bits that the float box contains the true domain.
+
+Kills in \texttt{n4\_bb\_iv.py} are accepted only after an \texttt{mpmath.iv} test at precision $60$: a centre distance below $2r$; a centre distance below the lower end of $\theta_1$; a witness point interior to two squares beyond the motion budget on all eight edge normals; or a pair bisection whose leaves are of those types.
+A box with every pair free would be reported as feasible.
+On the main pass the log field \texttt{iv\_reject} is $0$.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Pass & Boxes & Nodes & Survivors & Wall time (s) & Finished \\
+\midrule
+main & $4096$ & $44{,}399{,}176$ & $98$ & $152{,}898$ & 2026-11-02 \\
+tail & $784$ & $25{,}117{,}144$ & $36$ & $85{,}349$ & 2026-11-03 \\
+tail2 & $288$ & $2{,}793{,}246$ & $0$ & $43{,}045$ & 2026-11-04 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No pass reported a feasible box.
+Main-pass kill counts include cap $1{,}010{,}024$, pair-reference $18{,}934{,}067$, overlap $1{,}927{,}829$, and minimum-pair $329{,}618$.
+\texttt{n4\_verify\_chain.py} checks the partition and the survivor nesting.
+It does not replay kills.
+On NumPy $2.4.1$ it prints \texttt{CHAIN OK}, and the SHA-256 values of the three JSON files are
+\begin{verbatim}
+34cb13bf4046aa01a44718b0a4375d4edb1b01b6943b35dda9430aee2dfc68ae
+0c796ab0f5536f5ba4ba82b1208efa05c5bbaf71f4766ac1c05eda135c5b65c2
+a0fc1a0cd8d872e639deb529c9c8cba498cbdf1b2a10119b352e3279bb677796
+\end{verbatim}
+NumPy $1.26$ rebuilds one domain endpoint one unit in the last place away from the stored edges, and the inclusion test then fails.
+
+\begin{remark}
+\texttt{ivsmax} subtracts $R_T$ in floating point before the interval sine.
+The development note estimates a possible budget error of size about one unit in the last place times the half-width, and records that a fully formal claim would rerun after widening that argument.
+The verifier does not replay leaves.
+There is no per-leaf kill certificate in this repository.
+The motion lemma, the cap inequality, Tammes' theorem for four points, the gauge reductions, monotonicity, and compactness are paper lemmas.
+The interval library \texttt{mpmath.iv} is trusted.
+\end{remark}
+
+\section{Local collar}
+\texttt{results/squares/n4\_local\_iv.json} reports $\rho_w=0.016169038107441098$ at $\beta=0.45$ and $Z=0.07606658935546874$.
+The development history describes this as an interval certificate that no packing with $R>R^*$ lies in the corresponding neighbourhood.
+Theorem~\ref{thm:n4} does not use the collar.
+The file \texttt{N4\_THEOREM.md} in the development tree quotes an earlier collar $9.733\times 10^{-3}$.
+The shipped JSON matches the later value $1.617\times 10^{-2}$.
+
+\section{What is open}
+Exact optimality $R_{\mathrm{opt}}(4)=R^*$ is open: the remaining region is $R^*<R<R_T$ outside the local neighbourhood.
+Spin uniqueness for $N=3$ is open in Lean.
+No $N=4$ statement in this paper has been formalized in Lean.
+
+The four-point Tammes bound used above is the regular tetrahedron, as cited in the companion triangle paper: K.~Sch\"utte and B.~L.~van der Waerden, Math.\ Ann.\ \textbf{123} (1951), 96--124, and L.~Fejes T\'oth, \emph{Lagerungen in der Ebene, auf der Kugel und im Raum}, Springer, 1953.
+
+\end{document}

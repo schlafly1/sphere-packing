@@ -1,0 +1,554 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Packing $N = 2, 3, 4$ Equilateral Spherical Triangles on $S^2$]{Exact Packings, Minimax Saddles, and Anti-Optimal Equilibria for $N = 2, 3, 4$ Congruent Equilateral Spherical Triangles on $S^2$}
+\author{R.~Schlafly}
+\date{October 2026}
+
+\begin{document}
+\sloppy
+
+\maketitle
+
+\section{Problem Formulation and Elementary Cases (\texorpdfstring{$N = 2, 3, 4$}{N = 2, 3, 4})}\label{sec:problem}
+
+\subsection{Spherical Equilateral Triangles and Dual-Cone Identities}
+Let $S^2 = \{x \in \mathbb{R}^3 : \|x\|_2 = 1\}$ denote the unit sphere in $\mathbb{R}^3$. An equilateral spherical triangle $T(\theta) \subset S^2$ with interior vertex angle $\theta \in (\pi/3, \pi)$ is determined by a positively oriented polar basis $U = (u_1, u_2, u_3) \in (S^2)^3$ of unit inward edge-normal vectors with $\det(U) = (u_1 \times u_2) \cdot u_3 > 0$ and pairwise inner products
+\begin{equation}\label{eq:polar_basis}
+u_i \cdot u_j = -\cos\theta \qquad (1 \le i \ne j \le 3),
+\end{equation}
+as the intersection of $S^2$ with three closed linear half-spaces:
+\begin{equation}\label{eq:halfspace_def}
+T(U) = \left\{x \in S^2 : u_i \cdot x \ge 0 \text{ for } i = 1, 2, 3\right\}.
+\end{equation}
+Let $c := \cos\theta \in (-1, 1/2)$ denote the interior-angle cosine. By the spherical law of cosines for angles and sides and Napier's rules for the right spherical triangle formed by the spherical circumcentre (and incentre) $C \in S^2$, a vertex $V_k \in S^2$, and an adjacent edge midpoint, the spherical side length $a \in (0, \pi)$, circumradius $R \in (0, \pi/2)$, inradius $r \in (0, \pi/2)$, tangent parameter $t := \tan R \in (0, \infty)$, and spherical surface area $\operatorname{Area}(T(\theta))$ are given in terms of $c = \cos\theta$ by
+\begin{equation}\label{eq:trig_identities}
+\cos a = \frac{c}{1 - c}, \;
+\cos R = \sqrt{\frac{1 + c}{3(1 - c)}}, \;
+\tan r = \frac{1}{2}\tan R, \;
+t = \sqrt{\frac{2 - 4c}{1 + c}}, \;
+\operatorname{Area}(T(\theta)) = 3\theta - \pi.
+\end{equation}
+Inverting $t^2 = \frac{2 - 4c}{1 + c}$ expresses $c = \cos\theta$, $\cos a$, $\cos R$, and $\sin R$ rationally in terms of $t = \tan R$:
+\begin{equation}\label{eq:c_from_t}
+c = \cos\theta = \frac{2 - t^2}{t^2 + 4}, \qquad
+\cos a = \frac{2 - t^2}{2(t^2 + 1)}, \qquad
+\cos R = \frac{1}{\sqrt{t^2 + 1}}, \qquad
+\sin R = \frac{t}{\sqrt{t^2 + 1}}.
+\end{equation}
+Thus $\theta \in (\pi/3, \pi)$ is a strictly increasing function of $t = \tan R \in (0, \infty)$ (and strictly decreasing in $c = \cos\theta \in (-1, 1/2)$), passing through $\theta = 90^\circ$ ($c = 0$, $a = 90^\circ$) at $t = \sqrt{2}$, $\theta = \arccos(-1/4) \approx 104.47751219^\circ$ ($\cos a = -1/5$) at $t = 2$, and $\theta = 120^\circ$ ($c = -1/2$, $\cos a = -1/3$, $\cos R = 1/3$, $\sin R = 2\sqrt{2}/3$) at $t = 2\sqrt{2}$.
+
+\begin{lemma}[Dual-Cone Equivalence and Separation]\label{lem:dual_cone}
+Let $T(U) \subset S^2$ be an equilateral spherical triangle with inward unit edge normals $U = (u_1, u_2, u_3)$ satisfying $\det(U) > 0$ and $u_i \cdot u_j = -\cos\theta$ ($i \ne j$), and let $V = (v_1, v_2, v_3) \in (S^2)^3$ be its unit vertices, defined by $v_i = \frac{u_j \times u_k}{\|u_j \times u_k\|_2}$ for cyclic permutations $(i, j, k)$ of $(1, 2, 3)$. Then:
+\begin{enumerate}
+\item The dihedral angle between the inward half-spaces $\{x : u_i \cdot x \ge 0\}$ and $\{x : u_j \cdot x \ge 0\}$ equals $\theta$, so that
+\begin{equation}\label{eq:dual_angle}
+u_i \cdot u_j = -\cos\theta \quad\Longleftrightarrow\quad \angle(u_i, u_j) = \pi - \theta.
+\end{equation}
+\item A unit vector $n \in S^2$ satisfies $n \cdot x \ge 0$ for all $x \in T(U)$ if and only if $n$ belongs to the dual cone
+\begin{equation}\label{eq:dual_cone_set}
+T^*(U) := \left\{n \in S^2 : n \cdot v_k \ge 0 \text{ for } k = 1, 2, 3\right\} = \left\{\sum_{i=1}^3 \alpha_i u_i \in S^2 : \alpha_1, \alpha_2, \alpha_3 \ge 0\right\}.
+\end{equation}
+\item For $\theta \in [\pi/2, \pi)$ (so $c = \cos\theta \in (-1, 0]$), any two unit vectors $n_1, n_2 \in T^*(U)$ satisfy
+\begin{equation}\label{eq:dual_cone_ineq}
+n_1 \cdot n_2 \ge -\cos\theta \quad\Longleftrightarrow\quad \angle(n_1, n_2) \le \pi - \theta,
+\end{equation}
+with equality (when $\theta > \pi/2$) if and only if $\{n_1, n_2\} = \{u_i, u_j\}$ is a pair of distinct inward unit edge normals of $T(U)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At vertex $v_k = \frac{u_i \times u_j}{\sin\theta}$, the outward normals to the two meeting edges are $-u_i$ and $-u_j$, so the interior spherical vertex angle $\theta$ is the supplement of $\angle(u_i, u_j)$, giving $u_i \cdot u_j = \cos(\pi - \theta) = -\cos\theta$. Since $T(U) = S^2 \cap \{x \in \mathbb{R}^3 : u_i \cdot x \ge 0\}$ is the spherical slice of a pointed polyhedral cone with extreme rays $v_1, v_2, v_3$, its dual cone is generated by the nonnegative combinations of $u_1, u_2, u_3$. For (3), write $n_1 = \sum_{i=1}^3 \alpha_i u_i$ and $n_2 = \sum_{i=1}^3 \beta_i u_i$ with $\alpha_i, \beta_i \ge 0$. Since $u_i \cdot u_j = -c \ge 0$ for $i \ne j$ and $1 + c > 0$, expanding $\|n_1\|_2^2 = 1$ gives
+\[
+1 = \|n_1\|_2^2 = (1 + c)\sum_{i=1}^3 \alpha_i^2 - c\left(\sum_{i=1}^3 \alpha_i\right)^2 \le (1 + c)\left(\sum_{i=1}^3 \alpha_i\right)^2 - c\left(\sum_{i=1}^3 \alpha_i\right)^2 = \left(\sum_{i=1}^3 \alpha_i\right)^2,
+\]
+so $\sum_{i=1}^3 \alpha_i \ge 1$ and likewise $\sum_{i=1}^3 \beta_i \ge 1$. Because $1 + c > 0$, $-c \ge 0$, and $\sum_{i=1}^3 \alpha_i \beta_i \ge 0$, we obtain
+\[
+n_1 \cdot n_2 = (1 + c)\sum_{i=1}^3 \alpha_i \beta_i + (-c)\left(\sum_{i=1}^3 \alpha_i\right)\left(\sum_{j=1}^3 \beta_j\right) \ge -c = -\cos\theta.
+\]
+For $\theta > \pi/2$ ($-c > 0$), equality holds if and only if $\sum_{i=1}^3 \alpha_i \beta_i = 0$ and $\sum_{i=1}^3 \alpha_i = \sum_{i=1}^3 \beta_i = 1$, which requires $n_1 = u_i$ and $n_2 = u_j$ for some $i \ne j$.
+\end{proof}
+
+\subsection{The Packing Number \texorpdfstring{$N(\theta)$}{N(theta)} and Complete Solutions for \texorpdfstring{$N = 2$}{N = 2} and \texorpdfstring{$N = 4$}{N = 4}}
+For $\theta \in (\pi/3, \pi)$, let $N(\theta)$ denote the maximum number of congruent equilateral spherical triangles $T_1, \dots, T_N \subset S^2$ of interior vertex angle $\theta$ whose open interiors $\operatorname{int}(T_k)$ are pairwise disjoint. For each integer $N \ge 2$, the optimal packing angle is defined by
+\begin{equation}\label{eq:theta_star_def}
+\theta^*(N) := \sup\left\{\theta \in (\pi/3, \pi) : N(\theta) \ge N\right\}.
+\end{equation}
+
+\begin{proposition}[Complete Solution for $N = 2$]\label{prop:n2}
+For $N = 2$, the optimal angle is $\theta^*(2) = \pi = 180^\circ$. Specifically, for every $\theta \in (\pi/3, \pi)$, two antipodal equilateral triangles $T_1 = T(U)$ and $T_2 = -T(U) = T(-U)$ have disjoint open interiors (and are strictly disjoint whenever $\theta < \pi$), converging in the limit $\theta \to \pi^-$ ($a \to \pi$ in total spherical boundary arc or $a \to 2\pi/3$ per edge, $R \to \pi/2$, $r \to \pi/2$) to two opposing hemispheres separated by a great circle of area $2\pi$.
+\end{proposition}
+
+\begin{proof}
+For any $\theta \in (\pi/3, \pi)$, place $T_1$ centred at the North Pole $P_+ = (0,0,1)$ with circumradius $R(\theta) < \pi/2$. Then $T_1$ lies strictly in the open northern hemisphere $\{z > 0\}$, while its antipodal image $T_2 = -T_1$ lies strictly in the open southern hemisphere $\{z < 0\}$. Thus $N(\theta) \ge 2$ for all $\theta \in (\pi/3, \pi)$, proving $\theta^*(2) = \pi = 180^\circ$. As $\theta \to \pi^-$ ($c \to -1^+$), equation~\eqref{eq:trig_identities} gives $\cos R \to 0$ ($R \to \pi/2$), $\tan r = \frac{1}{2}\tan R \to \infty$ ($r \to \pi/2$), and $\operatorname{Area}(T(\theta)) = 3\theta - \pi \to 2\pi$, so the boundary of each triangle approaches the equatorial great circle $\{z = 0\}$ enclosing area $2\pi$.
+\end{proof}
+
+\begin{proposition}[Complete Solution for $N = 4$]\label{prop:n4}
+For $N = 4$, the optimal angle is $\theta^*(4) = \frac{2\pi}{3} = 120^\circ$ ($\cos\theta^*(4) = -1/2$), with $\cos a^*(4) = -1/3$ ($a^*(4) \approx 109.47122063^\circ$). Moreover, equality $\theta = 120^\circ$ is uniquely realized (up to $\mathrm{O}(3)$ and relabelling) by the regular tetrahedral tiling $T_1, T_2, T_3, T_4$ of $S^2$.
+\end{proposition}
+
+\begin{proof}
+If $T_1, T_2, T_3, T_4 \subset S^2$ have pairwise disjoint open interiors, Girard's spherical excess formula gives
+\begin{equation}\label{eq:girard_n4}
+4\operatorname{Area}(T(\theta)) = 4(3\theta - \pi) \le \operatorname{Area}(S^2) = 4\pi \quad\Longrightarrow\quad \theta \le \frac{2\pi}{3} = 120^\circ,
+\end{equation}
+with equality if and only if the four triangles tile $S^2$ with zero gap. At $\theta = 120^\circ$, exactly three interior angles sum to $2\pi$, so three faces meet edge-to-edge at each of the four vertices of a regular spherical tetrahedron with pairwise vertex inner product $\cos a = -1/3$ ($a = \arccos(-1/3) \approx 109.47122063^\circ$). Under the primary parameterization~\eqref{eq:trig_identities}--\eqref{eq:c_from_t}, $\cos\theta = -1/2$ gives $\cos R = 1/3$ ($t = \tan R = 2\sqrt{2}$) and $\tan r = \sqrt{2}$ ($\cos r = 1/\sqrt{3} \approx 54.73561032^\circ$); in the dual tetrahedral face parameterization (where the face circumradius equals the complementary inradius $\arccos(1/\sqrt{3}) \approx 54.73561032^\circ$), the dual circumradius satisfies $\cos R_{\mathrm{dual}} = 1/\sqrt{3}$ ($t_{\mathrm{dual}} = \sqrt{2}$) and the dual inradius satisfies $\cos r_{\mathrm{dual}} = \sqrt{3}/2$ ($r_{\mathrm{dual}} = 30^\circ$).
+\end{proof}
+
+\subsection{The \texorpdfstring{$N = 3$}{N = 3} Problem}
+Monotonicity $N(2) \ge N(3) \ge N(4)$ implies $\theta^*(3) \ge \theta^*(4) = 120^\circ$ (realized immediately by deleting one face of the regular tetrahedron), whereas Girard's area bound for $N = 3$ yields only
+\[
+3\operatorname{Area}(T(\theta)) = 3(3\theta - \pi) \le 4\pi \quad\Longrightarrow\quad \theta \le \frac{7\pi}{9} = 140^\circ.
+\]
+Removing the fourth face of the regular tetrahedral tiling breaks the rigidity of $N = 4$: while the three remaining faces are still confined to three $120^\circ$ longitudinal lunes at $\theta = 120^\circ$, any one face can be reflected across the equator to the antipodal pole of its lune, creating a disconnected second global optimum (Class~II) at $\theta^* = 120^\circ$, as well as two families of equatorial equilibrium configurations below $120^\circ$: the Tilted Equatorial minimax saddles ($\psi = 0^\circ$) and the Upright Equatorial anti-optima ($\psi = \pm 90^\circ$).
+
+\begin{definition}[Contact angle function and the meaning of optimal, saddle, and anti-optimal]\label{def:contact}
+If $\theta$ is varied freely, without requiring contact, every feasible configuration can trivially shrink its triangles into empty slack space ($\theta \downarrow 60^\circ$), so $\theta$ has no non-trivial minimum on the raw feasible set $\{(q,\theta)\}$. To classify critical configurations meaningfully we eliminate this trivial shrinking degree of freedom. For each fixed arrangement $q = (q_1,\dots,q_N) \in \mathrm{SO}(3)^N$ of triangle centres and spin orientations, define the \emph{contact (first-collision) angle}
+\[
+\theta_{\max}(q) := \sup\bigl\{\theta \in (\pi/3, \pi) : T_1(q_1, \theta), \dots, T_N(q_N, \theta)\ \text{have pairwise disjoint interiors}\bigr\},
+\]
+obtained by expanding all $N$ triangles simultaneously from $q$ until the first pair collides. Then $\theta^*(N) = \max_q \theta_{\max}(q)$, and:
+\begin{itemize}
+\item A \textbf{local maximum (optimal contact configuration)} is an arrangement $q^*$ such that every small perturbation of the positions/spins makes the triangles collide \emph{earlier}: $\theta_{\max}(q) \le \theta_{\max}(q^*)$.
+\item A \textbf{saddle point of $\theta_{\max}$} is an arrangement $q^*$ where some perturbations cause earlier collision ($\theta_{\max}$ decreases) while others open clearance so the triangles can expand to a larger angle before colliding ($\theta_{\max}$ increases).
+\item An \textbf{anti-optimal (jamming minimum / worst-spin contact) configuration} on a slice of arrangements (such as the equatorial-circumcentre slice $\delta = 0$) is an arrangement $q^*$ where \emph{every} perturbation of the orientation parameter on that slice opens clearance between the colliding vertices and lets the triangles expand to a \emph{strictly larger} contact angle, $\theta_{\max}(q) > \theta_{\max}(q^*)$.
+\end{itemize}
+Thus ``anti-optimal'' never means that $\theta$ itself is minimized (which is meaningless); it means the arrangement is a minimum of the first-collision angle $\theta_{\max}$ along the slice: the worst way to spin the triangles there, so that they jam earliest.
+\end{definition}
+
+\section{Closed-Form Formulas for the Configurations at \texorpdfstring{$N = 3$}{N = 3}}\label{sec:configs}
+
+Let $P_+ = (0, 0, 1)$ and $P_- = (0, 0, -1)$ denote the North and South Poles, and partition $S^2$ into three $120^\circ$ longitudinal lunes separated by the meridians $\phi = -60^\circ, +60^\circ, 180^\circ$:
+\begin{equation}\label{eq:lunes}
+L_0 = \{\phi \in [-60^\circ, 60^\circ]\}, \qquad
+L_1 = \{\phi \in [60^\circ, 180^\circ]\}, \qquad
+L_2 = \{\phi \in [-180^\circ, -60^\circ]\}.
+\end{equation}
+For a triangle $T_0$ whose circumcentre $C_0 = (\cos\delta, 0, \sin\delta)$ lies on the prime meridian $\phi = 0^\circ$ at latitude $\delta \in [-\pi/2 + R, \pi/2 - R]$ with spin angle $\psi \in (-\pi, \pi]$ measured counterclockwise from the due-East tangent vector $e_E = (0, 1, 0)$ toward the due-North tangent vector $e_N = (-\sin\delta, 0, \cos\delta)$, the three unit vertices $V_k(\delta, \psi, t)$ ($k = 0, 1, 2$, $\alpha_k = \psi + \frac{2\pi k}{3}$) are
+\begin{equation}\label{eq:vertex_param}
+V_k(\delta, \psi, t) = \frac{1}{\sqrt{t^2 + 1}}\begin{pmatrix}
+\cos\delta - t\sin\delta\sin\alpha_k \\
+t\cos\alpha_k \\
+\sin\delta + t\cos\delta\sin\alpha_k
+\end{pmatrix}, \qquad \alpha_k = \psi + \frac{2\pi k}{3},
+\end{equation}
+and the longitude $\phi_k \in (-\pi, \pi)$ of vertex $V_k$ is given by
+\begin{equation}\label{eq:phi_vertex}
+\phi_k(\delta, \psi, t) = \arctan\!\left(\frac{t\cos\alpha_k}{\cos\delta - t\sin\delta\sin\alpha_k}\right).
+\end{equation}
+Table~\ref{tab:n3_configs} and Figure~\ref{fig:n3_configs} display the four structural configuration families and all six closed-form configurations for $N = 3$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact closed-form summary of the 4 structural configuration families (and all 6 symmetric configurations) for $N = 3$ congruent equilateral spherical triangles on $S^2$.}\label{tab:n3_configs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{clccccc}
+\toprule
+Family / Variant & Configuration Name & Symmetry & Angle $\theta$ & Exact $\cos\theta$ & Exact $\cos a$ & Landscape Role \\
+\midrule
+\textbf{Optimal 1 (Class I)} & 3-Face Regular Tetrahedron $(F_0^+, F_1^+, F_2^+)$ & $D_{3h}$ / $C_{3v}$ & $\mathbf{120.00000000^\circ}$ & $-1/2 = -0.5000000000$ & $-1/3 \approx -0.3333333333$ & \textbf{Global Optimum 1} ($25\%$ of lune states) \\
+\textbf{Optimal 2 (Class II)} & Flipped Middle-Lune $(F_0^-, F_1^+, F_2^+)$ & $C_{2v}$ / $C_s$ & $\mathbf{120.00000000^\circ}$ & $-1/2 = -0.5000000000$ & $-1/3 \approx -0.3333333333$ & \textbf{Global Optimum 2} ($75\%$ of lune states) \\
+\midrule
+\textbf{Family 3 (Variant 3a / Saddle 1)} & Polar Pair + 1 Tilted Equatorial ($\psi = 0^\circ$) & $C_s$ & $118.26060233^\circ$ & Root of $4c^4 - 8c^3 + 4c^2 + 2c - 1 = 0$ & $\approx -0.3213357548$ & \textbf{Minimax Saddle} (Class I $\leftrightarrow$ Class II pass) \\
+\textbf{Family 3 (Variant 3b / Saddle 2)} & 3 Tilted Equatorial Turbine ($\psi = 0^\circ$) & $C_{3h}$ & $114.93154690^\circ$ & $-\dfrac{1 + \sqrt{33}}{16} \approx -0.4215351654$ & $\dfrac{1 - \sqrt{33}}{16} \approx -0.2965351654$ & \textbf{Minimax Saddle} ($120^\circ$-lune equator pass) \\
+\midrule
+\textbf{Family 4 (Variant 4a / Anti-Opt 3)} & Polar Pair + 1 Upright Equatorial ($\psi = \pm 90^\circ$) & $C_{2v}$ & $114.69498031^\circ$ & $\dfrac{5 - 2\cosh(\frac{1}{3}\operatorname{arcosh} 487)}{12} \approx -0.4177874778$ & $\approx -0.2946756720$ & \textbf{Equatorial Anti-Optimum} (untwisted pass) \\
+\textbf{Family 4 (Variant 4b / Anti-Opt 4)} & 3 Upright Equatorial Belt ($\psi = \pm 90^\circ$) & $D_{3h}$ & $104.47751219^\circ$ & $-1/4 = -0.2500000000$ & $-1/5 = -0.2000000000$ & \textbf{Equatorial Anti-Optimum} ($120^\circ$-lune upright belt) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.98\textwidth]{../figures/fig4_n3_configs.pdf}
+\caption{The six closed-form symmetric configurations for $N = 3$ congruent equilateral spherical triangles on $S^2$: Optimal Configurations 1 and 2 (Class~I and Class~II at $\theta^* = 120^\circ$), the Tilted Equatorial minimax saddles (Variants 3a and 3b / Saddles 1 and 2 at $118.2606^\circ$ and $114.9315^\circ$), and the Upright Equatorial anti-optimal configurations (Variants 4a and 4b / Saddles 3 and 4 at $114.6950^\circ$ and $104.4775^\circ$).}\label{fig:n3_configs}
+\end{figure}
+
+\subsection{Optimal Configuration 1 --- Class I (\texorpdfstring{$D_{3h} / C_{3v}$}{D3h / C3v} Three-Lune Tetrahedral Packing, \texorpdfstring{$\theta^* = 120^\circ$}{theta* = 120 deg})}
+At $\theta^* = 120^\circ$, we have $\cos\theta^* = -1/2$ and $\cos a^* = -1/3$ ($a^* = \arccos(-1/3) \approx 109.47122063^\circ$, with $t^* = \tan R^* = 2\sqrt{2}$ in~\eqref{eq:trig_identities}, or $t_{\mathrm{dual}} = \sqrt{2}$, $R_{\mathrm{dual}} \approx 54.73561032^\circ$, $r_{\mathrm{dual}} = 30^\circ$ in the dual tetrahedral face parameterization). Three triangles $T_0, T_1, T_2$ share the North Pole $V_{k,0} = P_+ = (0, 0, 1)$ and have lower vertices at latitude $z = -1/3$ ($\sqrt{1 - z^2} = \frac{2\sqrt{2}}{3}$) along three $120^\circ$-spaced meridians. With meridians at $\phi_k = \frac{2\pi k}{3}$ ($k = 0, 1, 2$), the lower vertices are
+\begin{equation}\label{eq:class1_meridians_0_120_240}
+B'_0 = \begin{pmatrix} \frac{2\sqrt{2}}{3} \\ 0 \\ -\frac{1}{3} \end{pmatrix}, \qquad
+B'_1 = \begin{pmatrix} -\frac{\sqrt{2}}{3} \\ \frac{\sqrt{6}}{3} \\ -\frac{1}{3} \end{pmatrix}, \qquad
+B'_2 = \begin{pmatrix} -\frac{\sqrt{2}}{3} \\ -\frac{\sqrt{6}}{3} \\ -\frac{1}{3} \end{pmatrix},
+\end{equation}
+or, rotated by $60^\circ$ so the bounding meridians of $L_0, L_1, L_2$ lie at $\phi = -60^\circ, +60^\circ, 180^\circ$,
+\begin{equation}\label{eq:class1_meridians_pm60_180}
+B_0 = \begin{pmatrix} \frac{\sqrt{2}}{3} \\ -\frac{\sqrt{6}}{3} \\ -\frac{1}{3} \end{pmatrix}, \qquad
+B_1 = \begin{pmatrix} \frac{\sqrt{2}}{3} \\ \frac{\sqrt{6}}{3} \\ -\frac{1}{3} \end{pmatrix}, \qquad
+B_2 = \begin{pmatrix} -\frac{2\sqrt{2}}{3} \\ 0 \\ -\frac{1}{3} \end{pmatrix},
+\end{equation}
+with $T_0 = (P_+, B_0, B_1) \subset L_0$, $T_1 = (P_+, B_1, B_2) \subset L_1$, and $T_2 = (P_+, B_2, B_0) \subset L_2$, leaving the fourth tetrahedral face $\{z \le -1/3\text{ cap}\}$ empty. All vertex coordinates lie in $\mathbb{Q}(\sqrt{2}, \sqrt{3})$, and in the cube-diagonal frame $V_0 = \frac{\sqrt{3}}{3}(1,1,1)$, $V_1 = \frac{\sqrt{3}}{3}(1,-1,-1)$, $V_2 = \frac{\sqrt{3}}{3}(-1,1,-1)$, $V_3 = \frac{\sqrt{3}}{3}(-1,-1,1)$, all coordinates lie in $\mathbb{Q}(\sqrt{3})$.
+
+\subsection{Optimal Configuration 2 --- Class II (\texorpdfstring{$C_{2v} / C_s$}{C2v / Cs} Flipped Middle-Lune Packing, \texorpdfstring{$\theta^* = 120^\circ$}{theta* = 120 deg})}
+Partition $S^2$ into the three $120^\circ$ longitudinal lunes $L_0 = [-60^\circ, 60^\circ]$, $L_1 = [60^\circ, 180^\circ]$, and $L_2 = [-180^\circ, -60^\circ]$ at $\theta^* = 120^\circ$ ($\cos\theta^* = -1/2$, $\cos a^* = -1/3$). Keep $T_1 = (P_+, B_1, B_2) \subset L_1$ and $T_2 = (P_+, B_2, B_0) \subset L_2$ in their Class~I northern positions meeting at the North Pole $P_+ = (0, 0, 1)$, and reflect the middle-lune triangle $T_0 \subset L_0$ across the equator $(x, y, z) \mapsto (x, y, -z)$ into $T_0^- = (P_-, B_1^-, B_0^-) \subset L_0$, whose apex sits at the South Pole $P_- = (0, 0, -1)$ and whose two upper vertices sit on the meridians $\phi = \pm 60^\circ$ at latitude $z = +1/3$:
+\begin{equation}\label{eq:class2_meridian_coords}
+P_- = \begin{pmatrix} 0 \\ 0 \\ -1 \end{pmatrix}, \qquad
+B_0^- = \begin{pmatrix} \frac{\sqrt{2}}{3} \\ -\frac{\sqrt{6}}{3} \\ +\frac{1}{3} \end{pmatrix}, \qquad
+B_1^- = \begin{pmatrix} \frac{\sqrt{2}}{3} \\ \frac{\sqrt{6}}{3} \\ +\frac{1}{3} \end{pmatrix}.
+\end{equation}
+Along each bounding meridian $\phi = \pm 60^\circ$, the northern edge of $T_1$ or $T_2$ ($z \in [-1/3, 1]$) and the southern edge of $T_0^-$ ($z \in [-1, +1/3]$) overlap along the geodesic segment $z \in [-1/3, +1/3]$ of length $2a^* - \pi = \arccos(7/9) \approx 38.94244127^\circ$. In the cube-diagonal $\mathbb{Q}(\sqrt{3})$ frame, the flipped triangle $F_2^- = (W_0, W_1, W_2)$ has exact vertices $W_0 = -\frac{\sqrt{3}}{3}(1,1,1)$, $W_1 = \frac{\sqrt{3}}{9}(5,-1,-1)$, and $W_2 = \frac{\sqrt{3}}{9}(-1,-1,5)$.
+
+\subsection{Configuration Family 3 --- Tilted Equatorial (\texorpdfstring{$\psi = 0^\circ$}{psi = 0 deg}, Minimax Saddle)}
+When a triangle has circumcentre on the equator ($\delta = 0$) and tilt $\psi = 0^\circ$, formula~\eqref{eq:phi_vertex} gives $\phi_0 = \arctan(t) = R$ (with $V_0$ on the equator $z = 0$) and $\phi_1 = \phi_2 = -\arctan(t/2) = -r$ (with $V_1, V_2$ on a common meridian at $z = \pm\frac{\sqrt{3}\,t}{2\sqrt{t^2+1}}$), so its longitudinal width is
+\begin{equation}\label{eq:W_tilted_eq}
+W(0, 0, t) = \arctan(t) + \arctan\!\left(\frac{t}{2}\right) = R + r.
+\end{equation}
+
+\subsubsection*{Variant 3b / Saddle 2 ($C_{3h}$ Three Tilted Equatorial, $\theta_2 \approx 114.93154690^\circ$)}
+Three tilted equatorial triangles ($\delta_k = 0$, $\psi_k = 0^\circ$) with circumcentres at longitudes $0^\circ, 120^\circ, 240^\circ$ touch cyclically in 3D---each equatorial vertex $V_{k,0}$ ($z = 0$) lying at the midpoint ($z = 0$) of the next triangle's vertical meridian edge $V_{k+1,1}V_{k+1,2}$---if and only if
+\begin{equation}\label{eq:saddle2_width}
+W(0, 0, t) = \arctan(t) + \arctan\!\left(\frac{t}{2}\right) = \frac{2\pi}{3}
+\quad\Longleftrightarrow\quad
+\frac{3t}{2 - t^2} = -\sqrt{3}
+\quad\Longrightarrow\quad
+t^2 - \sqrt{3}\,t - 2 = 0,
+\end{equation}
+so $t_2 = \frac{\sqrt{3} + \sqrt{11}}{2} \approx 2.5243377990$. Substituting $t^2 = \frac{2 - 4c}{1 + c}$ into $(2 - t^2)^2 = 3t^2$ yields the exact quadratic in $c = \cos\theta$:
+\begin{equation}\label{eq:saddle2_closed}
+8c^2 + c - 1 = 0 \implies \cos\theta_2 = -\frac{1 + \sqrt{33}}{16} \approx -0.4215351654, \;\; \cos a_2 = \frac{1 - \sqrt{33}}{16} \approx -0.2965351654,
+\end{equation}
+giving $\theta_2 = \arccos\!\left(-\frac{1+\sqrt{33}}{16}\right) \approx 114.93154690^\circ$ and $a_2 \approx 107.24961546^\circ$.
+
+\subsubsection*{Variant 3a / Saddle 1 ($C_s$ Polar Pair + Tilted Equatorial, $\theta_1 \approx 118.26060233^\circ$)}
+Two polar triangles $T_1, T_2$ sharing the North Pole $P_+$ along a common meridian edge leave an equatorial lune of width $2\pi - 2\theta$ between their outer meridian edges. A single tilted equatorial triangle $T_0$ ($\delta = 0$, $\psi = 0^\circ$) touches both outer meridian edges in 3D (along its vertical meridian edge $V_1 V_2$ on one side and at its equatorial vertex $V_0$ at $z = 0$ on the other) if and only if
+\begin{equation}\label{eq:saddle1_trans}
+W(0, 0, t) = \arctan(t) + \arctan\!\left(\frac{t}{2}\right) = 2\pi - 2\theta.
+\end{equation}
+Equating $\tan^2(R + r) = \frac{9t^2}{(2 - t^2)^2} = \frac{1 + c}{3c^2}(2 - 4c)$ to $\tan^2(2\theta) = \frac{4c^2(1 - c^2)}{(2c^2 - 1)^2}$ and clearing $(1 + c) \ne 0$ gives the exact quartic in $c = \cos\theta$:
+\begin{equation}\label{eq:saddle1_quartic}
+4c^4 - 8c^3 + 4c^2 + 2c - 1 = 0 \quad\Longleftrightarrow\quad \left(2c^2 - 2c\right)^2 + 2c - 1 = 0,
+\end{equation}
+with exact radical closed form
+\begin{equation}\label{eq:saddle1_radicals}
+A = \sqrt[3]{35 + 3\sqrt{129}}, \;\; S = \sqrt{\frac{1}{3} + \frac{A + 4/A}{6}}, \;\; \cos\theta_1 = \frac{1 - S - \sqrt{1 - S^2 + 1/S}}{2} \approx -0.4734826641,
+\end{equation}
+so $\theta_1 = \arccos(c_1) \approx 118.26060233^\circ$, $\cos a_1 \approx -0.321335754815$ ($a_1 \approx 108.74372492^\circ$), and $t_1 \approx 2.7194918964$.
+
+\subsection{Configuration Family 4 --- Upright Equatorial (\texorpdfstring{$\psi = \pm 90^\circ$}{psi = +/- 90 deg}, Equatorial Anti-Optimum)}
+Here ``equatorial anti-optimum'' means a \emph{jamming minimum (worst-spin contact minimum)} of the contact function $\theta_{\max}(0,\psi)$ on the equatorial slice $\delta = 0$ (Definition~\ref{def:contact}): among all spins of an equatorial triangle, $\psi = \pm 90^\circ$ makes the triangles collide earliest, and every change of $\psi$ on the slice opens clearance and strictly increases the contact angle (whereas the Tilted spin $\psi = 0^\circ$ is the best equatorial spin).
+
+When a triangle has its circumcentre on the equator ($\delta = 0$) and sits upright ($\psi = -90^\circ$ with $V_0$ pointing due South, or $\psi = +90^\circ$ with $V_0$ pointing due North), its two wide vertices $V_1, V_2$ have azimuths $\alpha_1 = \pi/6$ and $\alpha_2 = 5\pi/6$ (for $\psi = -90^\circ$), giving symmetric longitudes $\phi_{1,2} = \pm\arctan\!\left(\frac{\sqrt{3}}{2}\,t\right)$, identical latitude $z_1 = z_2 = \frac{t}{2\sqrt{t^2+1}}$, and longitudinal width
+\begin{equation}\label{eq:W_upright_eq}
+W_{\mathrm{up}}(0, 0, t) = 2\arctan\!\left(\frac{\sqrt{3}}{2}\,t\right).
+\end{equation}
+
+\subsubsection*{Variant 4b / Anti-Optimum 4 ($D_{3h}$ Three Upright Equatorial, $\theta_4 \approx 104.47751219^\circ$)}
+Three upright equatorial triangles ($\delta_k = 0$, $\psi_k = -90^\circ$) with circumcentres at longitudes $0^\circ, 120^\circ, 240^\circ$ touch pairwise at their upper vertices $V_{k,1}, V_{k,2}$ on the bounding meridians $\phi = \pm 60^\circ, 180^\circ$ in 3D if and only if
+\begin{equation}\label{eq:antiopt4_width}
+W_{\mathrm{up}}(0, 0, t) = 2\arctan\!\left(\frac{\sqrt{3}}{2}\,t\right) = \frac{2\pi}{3} \implies t_4 = 2 \implies \cos\theta_4 = -\frac{1}{4}, \;\; \cos a_4 = -\frac{1}{5}, \;\; \cos R_4 = \frac{1}{\sqrt{5}},
+\end{equation}
+giving $\theta_4 = \arccos(-1/4) \approx 104.47751219^\circ$, $a_4 = \arccos(-1/5) \approx 101.53695903^\circ$, and $R_4 = \arctan(2) \approx 63.43494882^\circ$.
+
+\subsubsection*{Variant 4a / Anti-Optimum 3 ($C_{2v}$ Polar Pair + Upright Equatorial, $\theta_3 \approx 114.69498031^\circ$)}
+Two polar triangles $T_1, T_2$ sharing the North Pole $P_+$ paired with one upright equatorial triangle $T_0$ ($\delta = 0$, $\psi = -90^\circ$) touch at the two upper vertices $V_1, V_2$ of $T_0$ along the outer meridian edges of $T_1$ and $T_2$ in 3D if and only if
+\begin{equation}\label{eq:antiopt3_trans}
+W_{\mathrm{up}}(0, 0, t) = 2\arctan\!\left(\frac{\sqrt{3}}{2}\,t\right) = 2\pi - 2\theta.
+\end{equation}
+In terms of $u = \cos^2 R = \frac{1 + c}{3(1 - c)}$ and $c = \cos\theta$, this is equivalent to the exact cubic
+\begin{equation}\label{eq:antiopt3_cubic}
+9u^3 + u^2 + 7u - 1 = 0 \qquad\Longleftrightarrow\qquad 4c^3 - 5c^2 + 2c + 2 = 0,
+\end{equation}
+whose unique real root has the Cardano closed form (using $487^2 - 36^2 \cdot 183 = 1$)
+\begin{equation}\label{eq:antiopt3_radicals}
+\cos\theta_3 = \frac{5 - \sqrt[3]{487 + 36\sqrt{183}} - \sqrt[3]{487 - 36\sqrt{183}}}{12} = \frac{5 - 2\cosh\!\left(\tfrac{1}{3}\operatorname{arcosh}(487)\right)}{12} \approx -0.417787477752,
+\end{equation}
+giving $\theta_3 = \arccos(c_3) \approx 114.69498031^\circ$, $\cos a_3 \approx -0.2946756720$ ($a_3 \approx 107.13809027^\circ$), and $t_3 \approx 2.5110784942$.
+
+\section{Proofs that Configurations 1 and 2 are Globally Optimal (\texorpdfstring{$\theta^*(3) = 120^\circ$}{theta*(3) = 120 deg})}\label{sec:optimal_proofs}
+
+\begin{theorem}[Global Optimality and Disconnectedness of Configurations 1 and 2]\label{thm:n3_optimal}
+Let $T_0, T_1, T_2 \subset S^2$ be three congruent equilateral spherical triangles with interior vertex angle $\theta \in (\pi/3, \pi)$ whose open interiors are pairwise disjoint. Then:
+\begin{enumerate}
+\item $\cos\theta \ge -1/2$, i.e., $\theta \le \theta^*(3) = 120^\circ$ and $\cos a \ge -1/3$.
+\item Both Optimal Configuration 1 (Class~I, $D_{3h}/C_{3v}$) and Optimal Configuration 2 (Class~II, $C_{2v}/C_s$) achieve $\theta = 120^\circ$ with exact coordinates in $\mathbb{Q}(\sqrt{2}, \sqrt{3})$ (and $\mathbb{Q}(\sqrt{3})$ in the cube-diagonal frame) and exact rational Gram matrices over $\mathbb{Q}$, and any three-triangle packing achieving $\theta = 120^\circ$ is congruent under $\mathrm{O}(3) \times S_3$ to either Class~I or Class~II.
+\item Class~I and Class~II lie in \textbf{disconnected path components} of the feasible configuration space $\mathcal{C}_3(120^\circ)$ (and of $\mathcal{C}_3(\theta)$ for every $\theta \in (\theta_1, 120^\circ]$ where $\theta_1 \approx 118.26060233^\circ$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[First Proof of $\theta^*(3) \le 120^\circ$ (Dual-Cone Proof)]
+Assume without loss of generality that $\theta \in [\pi/2, \pi)$, so each triangle $T_k = T(U^{(k)})$ is strictly contained in an open hemisphere. Since $\operatorname{int}(T_0), \operatorname{int}(T_1), \operatorname{int}(T_2)$ are pairwise disjoint, their polyhedral cones in $\mathbb{R}^3$ have pairwise disjoint interiors, so there exist three unit separating normals $w_{01}, w_{12}, w_{20} \in S^2$ oriented cyclically such that $w_{01}, -w_{20} \in T_0^*$, $-w_{01}, w_{12} \in T_1^*$, and $-w_{12}, w_{20} \in T_2^*$. Applying the Dual-Cone Inequality~\eqref{eq:dual_cone_ineq} of Lemma~\ref{lem:dual_cone}(3) to each of the three dual cones gives
+\begin{equation}\label{eq:three_dual_ineq}
+w_{01} \cdot (-w_{20}) \ge -\cos\theta, \qquad
+(-w_{01}) \cdot w_{12} \ge -\cos\theta, \qquad
+(-w_{12}) \cdot w_{20} \ge -\cos\theta,
+\end{equation}
+so $w_{01} \cdot w_{12} \le \cos\theta$, $w_{12} \cdot w_{20} \le \cos\theta$, and $w_{20} \cdot w_{01} \le \cos\theta$. Expanding the non-negative squared norm $\|w_{01} + w_{12} + w_{20}\|_2^2 \ge 0$ yields
+\begin{equation}\label{eq:sos_lune}
+0 \le \|w_{01} + w_{12} + w_{20}\|_2^2 = 3 + 2\left(w_{01} \cdot w_{12} + w_{12} \cdot w_{20} + w_{20} \cdot w_{01}\right) \le 3 + 6\cos\theta,
+\end{equation}
+which forces $\cos\theta \ge -1/2$, i.e., $\theta \le 120^\circ$ and $\cos a \ge -1/3$.
+\end{proof}
+
+\begin{proof}[Second Proof of $\theta^*(3) \le 120^\circ$ (Lune-Width / Separating Great-Circle Proof)]
+Let $w_{01}, w_{12}, w_{20} \in S^2$ be the cyclic separating unit normals as above. Each triangle $T_k$ is contained in the spherical wedge (lune)
+\[
+W_k = \left\{x \in S^2 : w_{k,k+1} \cdot x \ge 0 \text{ and } (-w_{k-1,k}) \cdot x \ge 0\right\},
+\]
+whose dihedral angle between its two bounding half-planes is $\gamma_k = \pi - \angle(w_{k,k+1}, -w_{k-1,k}) = \angle(w_{k-1,k}, w_{k,k+1})$. Because $T_k$ is an equilateral spherical triangle with vertex angle $\theta$ and edge length $a \ge \theta > \pi/2$ (for $\theta > \pi/2$), the minimum dihedral angle of any spherical lune containing $T_k$ is $\theta$, attained if and only if the two bounding meridians of $W_k$ contain two edges of $T_k$ meeting at a pole of $W_k$. Thus
+\begin{equation}\label{eq:lune_width_each}
+\gamma_k = \angle(w_{k-1,k}, w_{k,k+1}) \ge \theta \qquad (k = 0, 1, 2).
+\end{equation}
+On the other hand, the sum of the pairwise geodesic distances $\gamma_0 + \gamma_1 + \gamma_2 = \angle(w_{20}, w_{01}) + \angle(w_{01}, w_{12}) + \angle(w_{12}, w_{20})$ of any three points $w_{01}, w_{12}, w_{20} \in S^2$ is at most $2\pi$, with equality if and only if $w_{01}, w_{12}, w_{20}$ lie on a single great circle with $0 \in \operatorname{conv}(w_{01}, w_{12}, w_{20})$. Summing~\eqref{eq:lune_width_each} over $k = 0, 1, 2$ yields
+\begin{equation}\label{eq:lune_sum}
+3\theta \le \gamma_0 + \gamma_1 + \gamma_2 \le 2\pi \quad\Longrightarrow\quad \theta \le \frac{2\pi}{3} = 120^\circ.
+\end{equation}
+\end{proof}
+
+\begin{proof}[Proof of Parts (2) and (3) of Theorem~\ref{thm:n3_optimal}]
+In either proof, equality $\theta = 120^\circ$ holds if and only if $\|w_{01} + w_{12} + w_{20}\|_2^2 = 0$ and $w_{k-1,k} \cdot w_{k,k+1} = -1/2$ for $k = 0, 1, 2$, meaning $w_{01}, w_{12}, w_{20}$ are three coplanar unit vectors at $120^\circ$ angles whose orthogonal great circles are three meridians meeting at antipodal poles $\pm P = \pm\frac{w_{01} \times w_{12}}{\|w_{01} \times w_{12}\|_2} \in S^2$ and partitioning $S^2$ into three $120^\circ$ lunes $L_0, L_1, L_2$. Moreover, by Lemma~\ref{lem:dual_cone}(3), equality in~\eqref{eq:three_dual_ineq} requires that for each $T_k \subset L_k$, the two lune normals $w_{k,k+1}$ and $-w_{k-1,k}$ coincide with two inward edge normals of $T_k$, so the two meridian boundaries of $L_k$ contain two edges of $T_k$ and their shared vertex is either $+P$ (the northern position $F_k^+$) or $-P$ (the southern position $F_k^-$).
+
+In the meridian coordinates~\eqref{eq:class1_meridians_pm60_180} and~\eqref{eq:class2_meridian_coords}, all vertex coordinates of Class~I and Class~II belong to $\mathbb{Q}(\sqrt{2}, \sqrt{3})$, and the Gram matrices $G_{ij} = v_i \cdot v_j$ of all vertices have entries exclusively in $\mathbb{Q}$, namely $\{1, -1/3\}$ for Class~I and $\{1, -1, -1/3, +1/3, +7/9, -5/9\}$ for Class~II. The $2^3 = 8$ sign choices $(\epsilon_0, \epsilon_1, \epsilon_2) \in \{+, -\}^3$ partition into the two all-equal states $(+,+,+), (-,-,-)$ (Class~I, $25\%$) and the six mixed states with two of one sign and one of the other (Class~II, $75\%$).
+
+Finally, to prove that Class~I and Class~II lie in disconnected path components of $\mathcal{C}_3(\theta)$ for every $\theta \in (\theta_1, 120^\circ]$: at $\theta = 120^\circ$, the lune rigidity above shows that $\mathcal{C}_3(120^\circ) / \mathrm{O}(3)$ consists solely of the discrete points Class~I and Class~II (since the three separating meridians are rigid and each triangle is locked at $+P$ or $-P$ inside its lune). More generally, along any continuous path in $\mathrm{SO}(3)^3$ from Class~I to Class~II, the sign of the pole-pair distribution changes from $(+,+,+)$ to $(+,+,-)$, so by the intermediate value theorem at least one triangle $T_0$ must cross the equatorial plane $\delta = 0$ relative to the bisecting meridian of the other two triangles. As we prove in Section~\ref{sec:saddle_proof}, when $T_0$ lies at $\delta = 0$, its minimum longitudinal width over all spin orientations $\psi \in (-\pi, \pi]$ is attained at $\psi = 0^\circ$ (or $\pi$), where $W(0, 0, t) = \arctan(t) + \arctan(t/2)$. Since the remaining two triangles require longitudinal width at least $2\theta$, non-overlap at $\delta = 0$ forces $\arctan(t) + \arctan(t/2) \le 2\pi - 2\theta$, which holds if and only if $\theta \le \theta_1 \approx 118.26060233^\circ < 120^\circ$.
+\end{proof}
+
+\section{Proof that the Tilted Equatorial Configuration (\texorpdfstring{$\psi = 0^\circ$}{psi = 0 deg}) is a Minimax Saddle Point}\label{sec:saddle_proof}
+
+We now analyze the longitudinal width function $W(\delta, \psi, t)$ of an equatorial triangle $T_0$ near the Tilted Equatorial configuration $(\delta, \psi) = (0, 0)$ (Configuration Family~3, comprising Variant~3a / Saddle~1 at $\theta_1 \approx 118.26060233^\circ$ and Variant~3b / Saddle~2 at $\theta_2 \approx 114.93154690^\circ$) and prove that it is a piecewise-smooth minimax saddle point.
+
+For $(\delta, \psi)$ in a neighbourhood of $(0, 0)$ and $\theta \in (\pi/2, 2\pi/3)$ (so $t = \tan R \in (\sqrt{2}, 2\sqrt{2})$), vertex $V_0$ ($\alpha_0 = \psi$) is the unique easternmost vertex of $T_0$, while vertices $V_1$ ($\alpha_1 = \psi + 2\pi/3$) and $V_2$ ($\alpha_2 = \psi - 2\pi/3$) compete to be the westernmost vertex. Because the northern and southern halves of the Western edge $V_1 V_2$ curve concavely toward the prime meridian $\phi = 0$ (since $T_0$ contains the origin of the $(\phi, z)$ chart in its interior), the extreme western longitude of $T_0$ is $\min(\phi_1, \phi_2)$, and the longitudinal width of $T_0$ is the maximum of two smooth branch functions:
+\begin{equation}\label{eq:W_branches_def}
+W(\delta, \psi, t) = \max\bigl(W_1(\delta, \psi, t), W_2(\delta, \psi, t)\bigr), \quad
+W_k(\delta, \psi, t) := \phi_0(\delta, \psi, t) - \phi_k(\delta, \psi, t) \;\; (k = 1, 2),
+\end{equation}
+where by~\eqref{eq:phi_vertex},
+\begin{equation}\label{eq:phi_012_explicit}
+\begin{aligned}
+\phi_0(\delta, \psi, t) &= \arctan\!\left(\frac{t\cos\psi}{\cos\delta - t\sin\delta\sin\psi}\right), \\
+\phi_1(\delta, \psi, t) &= \arctan\!\left(\frac{t\cos(\psi + 2\pi/3)}{\cos\delta - t\sin\delta\sin(\psi + 2\pi/3)}\right), \\
+\phi_2(\delta, \psi, t) &= \arctan\!\left(\frac{t\cos(\psi - 2\pi/3)}{\cos\delta - t\sin\delta\sin(\psi - 2\pi/3)}\right).
+\end{aligned}
+\end{equation}
+Because the maximum allowable angle $\theta(\delta, \psi)$ (both in the fixed-$120^\circ$-lune problem $W(\delta, \psi, t(\theta)) = 2\pi/3$ of Saddle~2 and in the polar-pair lune problem $W(\delta, \psi, t(\theta)) + 2\theta = 2\pi$ of Saddle~1) is a strictly decreasing function of $W(\delta, \psi, t)$ at fixed $t$ (since $\frac{\partial W}{\partial t}(0,0,t) = \frac{1}{t^2+1} + \frac{2}{t^2+4} > 0$ and $\frac{dt}{d\theta} > 0$), minimizing $W(\delta, \psi, t)$ is equivalent to maximizing $\theta(\delta, \psi)$.
+
+\begin{theorem}[Minimax Saddle Structure of the Tilted Equatorial Configuration]\label{thm:tilted_saddle}
+For every $t = \tan R > \sqrt{2}$ (i.e., $\theta \in (\pi/2, \pi)$), the longitudinal width function $W(\delta, \psi, t) = \max(W_1, W_2)$ at the Tilted Equatorial configuration $(\delta, \psi) = (0, 0)$ satisfies the following four properties:
+\begin{enumerate}
+\item \textbf{Equal branch values at the origin:}
+\begin{equation}\label{eq:W_equal_origin}
+W_1(0, 0, t) = W_2(0, 0, t) = W(0, 0, t) = \arctan(t) + \arctan\!\left(\frac{t}{2}\right).
+\end{equation}
+\item \textbf{Opposite gradients and KKT / Farkas stationarity:}
+The gradients of $W_1$ and $W_2$ at $(\delta, \psi) = (0, 0)$ are nonzero and exactly opposite:
+\begin{equation}\label{eq:grad_W1_W2}
+\nabla_{(\delta, \psi)} W_1(0, 0, t) = -\nabla_{(\delta, \psi)} W_2(0, 0, t) = \frac{\sqrt{3}\,t}{t^2 + 4}\begin{pmatrix} t \\ 2 \end{pmatrix},
+\end{equation}
+so $(0, 0)$ is a Clarke / KKT stationary point of $W = \max(W_1, W_2)$ with equal convex multipliers $\lambda_1 = \lambda_2 = 1/2$:
+\begin{equation}\label{eq:kkt_farkas}
+\frac{1}{2}\nabla_{(\delta, \psi)} W_1(0, 0, t) + \frac{1}{2}\nabla_{(\delta, \psi)} W_2(0, 0, t) = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \in \partial_{(\delta, \psi)} W(0, 0, t).
+\end{equation}
+\item \textbf{Strict first-order V-shaped descent in $\theta$ transverse to the crease ($t\delta + 2\psi \ne 0$):}
+To first order around $(\delta, \psi) = (0, 0)$,
+\begin{equation}\label{eq:W_first_order_V}
+W(\delta, \psi, t) = W(0, 0, t) + \frac{\sqrt{3}\,t}{t^2 + 4}\bigl|t\delta + 2\psi\bigr| + O\!\left(\delta^2 + \psi^2\right).
+\end{equation}
+In particular, on the equator $\delta = 0$, $\psi = 0^\circ$ is a \textbf{strict local (and global on $(-\pi/3, \pi/3)$) minimum of $W(0, \psi, t)$} and hence a \textbf{strict V-shaped maximum of the allowable angle $\theta(0, \psi)$}:
+\begin{equation}\label{eq:W_equator_V}
+W(0, \psi, t) = W(0, 0, t) + \frac{2\sqrt{3}\,t}{t^2 + 4}\,|\psi| + O(\psi^2).
+\end{equation}
+\item \textbf{Strict second-order ascent in $\theta$ along the rolling crease $\psi = -\frac{t}{2}\delta$:}
+Along the linear crease direction $\psi = -\frac{t}{2}\delta$ (where the first-order term $t\delta + 2\psi = 0$ vanishes), both branches have the identical negative-definite quadratic Taylor expansion
+\begin{equation}\label{eq:W_crease_taylor}
+W_1\!\left(\delta, -\frac{t}{2}\delta, t\right) = W_2\!\left(\delta, -\frac{t}{2}\delta, t\right) + O(\delta^3) = W(0, 0, t) - \frac{3t(t^2 - 2)}{8(t^2 + 1)}\,\delta^2 + O\!\left(|\delta|^3\right),
+\end{equation}
+and along the exact nonlinear equal-meridian rolling curve $\psi_{\mathrm{roll}}(\delta) = -\arcsin\!\left(\frac{t}{2}\tan\delta\right) = -\frac{t}{2}\delta + O(\delta^3)$ (where $\phi_1(\delta, \psi_{\mathrm{roll}}(\delta), t) = \phi_2(\delta, \psi_{\mathrm{roll}}(\delta), t)$ identically, cancelling all odd powers of $\delta$),
+\begin{equation}\label{eq:W_exact_crease}
+W\!\left(\delta, \psi_{\mathrm{roll}}(\delta), t\right) = W_1\!\left(\delta, \psi_{\mathrm{roll}}(\delta), t\right) = W_2\!\left(\delta, \psi_{\mathrm{roll}}(\delta), t\right) = W(0, 0, t) - \frac{3t(t^2 - 2)}{8(t^2 + 1)}\,\delta^2 + O(\delta^4).
+\end{equation}
+Since $t^2 > 2$ for all $\theta > 90^\circ$, the quadratic coefficient $-\frac{3t(t^2-2)}{8(t^2+1)}$ is strictly negative, so $W$ \textbf{strictly decreases} and the allowable angle $\theta$ \textbf{strictly increases} quadratically as the triangle rolls off the equator toward either pole along $\psi = -\frac{t}{2}\delta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $u(\delta, \alpha) := \frac{t\cos\alpha}{\cos\delta - t\sin\delta\sin\alpha}$ so that $\phi(\delta, \alpha) = \arctan u(\delta, \alpha)$. At $\delta = 0$, we have $u(0, \alpha) = t\cos\alpha$, and differentiating $u(\delta, \alpha)$ at $\delta = 0$ gives
+\[
+\frac{\partial u}{\partial \delta}(0, \alpha) = t^2\cos\alpha\sin\alpha, \qquad
+\frac{\partial u}{\partial \alpha}(0, \alpha) = -t\sin\alpha.
+\]
+By the chain rule $\nabla\phi = \frac{1}{1 + u^2}\nabla u$:
+\begin{itemize}
+\item For $V_0$ at $(\delta, \psi) = (0, 0)$ ($\alpha_0 = 0$, $\cos\alpha_0 = 1$, $\sin\alpha_0 = 0$, $u_0 = t$):
+\[
+\phi_0(0, 0, t) = \arctan(t), \qquad
+\frac{\partial \phi_0}{\partial \delta}(0, 0, t) = 0, \qquad
+\frac{\partial \phi_0}{\partial \psi}(0, 0, t) = 0.
+\]
+\item For $V_1$ at $(\delta, \psi) = (0, 0)$ ($\alpha_1 = 2\pi/3$, $\cos\alpha_1 = -1/2$, $\sin\alpha_1 = \sqrt{3}/2$, $u_1 = -t/2$, $1 + u_1^2 = \frac{t^2+4}{4}$):
+\[
+\phi_1(0, 0, t) = -\arctan\!\left(\frac{t}{2}\right), \quad
+\frac{\partial \phi_1}{\partial \delta}(0, 0, t) = -\frac{\sqrt{3}\,t^2}{t^2 + 4}, \quad
+\frac{\partial \phi_1}{\partial \psi}(0, 0, t) = -\frac{2\sqrt{3}\,t}{t^2 + 4}.
+\]
+\item For $V_2$ at $(\delta, \psi) = (0, 0)$ ($\alpha_2 = -2\pi/3$, $\cos\alpha_2 = -1/2$, $\sin\alpha_2 = -\sqrt{3}/2$, $u_2 = -t/2$):
+\[
+\phi_2(0, 0, t) = -\arctan\!\left(\frac{t}{2}\right), \qquad
+\frac{\partial \phi_2}{\partial \delta}(0, 0, t) = +\frac{\sqrt{3}\,t^2}{t^2 + 4}, \qquad
+\frac{\partial \phi_2}{\partial \psi}(0, 0, t) = +\frac{2\sqrt{3}\,t}{t^2 + 4}.
+\]
+\end{itemize}
+Subtracting $\phi_1$ and $\phi_2$ from $\phi_0$ immediately proves claims (1), (2), and (3), since $\max(a, -a) = |a|$ for $a = \frac{\sqrt{3}\,t}{t^2+4}(t\delta + 2\psi)$.
+
+To prove (4), examine the equality condition $\phi_1(\delta, \psi, t) = \phi_2(\delta, \psi, t)$ for the two western vertices to remain on the same meridian as $\delta$ varies. Using $\cos(\psi \pm 2\pi/3) = -\frac{1}{2}\cos\psi \mp \frac{\sqrt{3}}{2}\sin\psi$ and $\sin(\psi \pm 2\pi/3) = -\frac{1}{2}\sin\psi \pm \frac{\sqrt{3}}{2}\cos\psi$, we have
+\[
+\tan\phi_1 - \tan\phi_2 = \frac{-\sqrt{3}\,t\cos\delta\left(2\sin\psi\cos\delta + t\sin\delta\right)}{(\cos\delta - t\sin\delta\sin\alpha_1)(\cos\delta - t\sin\delta\sin\alpha_2)}.
+\]
+Thus $W_1(\delta, \psi, t) = W_2(\delta, \psi, t)$ holds identically along the smooth rolling curve
+\begin{equation}\label{eq:exact_rolling_law}
+\sin\psi = -\frac{t}{2}\tan\delta \quad\Longleftrightarrow\quad \psi_{\mathrm{roll}}(\delta) = -\arcsin\!\left(\frac{t}{2}\tan\delta\right) = -\frac{t}{2}\delta - \frac{t(t^2+8)}{48}\,\delta^3 + O(\delta^5).
+\end{equation}
+Now substitute $\psi = -\frac{t}{2}\delta$ into $\phi_0(\delta, \psi, t)$ and $\phi_1(\delta, \psi, t)$ and expand to second order in $\delta$:
+\begin{itemize}
+\item For $\phi_0\!\left(\delta, -\frac{t}{2}\delta, t\right)$, since $\cos\psi = 1 - \frac{t^2}{8}\delta^2 + O(\delta^4)$, $\cos\delta = 1 - \frac{1}{2}\delta^2 + O(\delta^4)$, and $-t\sin\delta\sin\psi = +\frac{t^2}{2}\delta^2 + O(\delta^4)$, the ratio is
+\[
+\frac{t\cos\psi}{\cos\delta - t\sin\delta\sin\psi} = \frac{t\left(1 - \frac{t^2}{8}\delta^2\right)}{1 + \frac{t^2 - 1}{2}\delta^2} + O(\delta^4) = t\left[1 - \frac{5t^2 - 4}{8}\,\delta^2\right] + O(\delta^4),
+\]
+so differentiating $\arctan$ at $t$ (where $\frac{d}{du}\arctan(u)\big|_{u=t} = \frac{1}{t^2+1}$) gives
+\begin{equation}\label{eq:phi0_crease_deg2}
+\phi_0\!\left(\delta, -\frac{t}{2}\delta, t\right) = \arctan(t) - \frac{t(5t^2 - 4)}{8(t^2 + 1)}\,\delta^2 + O(\delta^4).
+\end{equation}
+\item For $\phi_1\!\left(\delta, \psi_{\mathrm{roll}}(\delta), t\right)$, on the exact rolling curve~\eqref{eq:exact_rolling_law} we have $\sin\psi = -\frac{t}{2}\tan\delta$ and $\cos^2\psi = 1 - \frac{t^2}{4}\tan^2\delta$, so $\cos\alpha_1 = -\frac{1}{2}\cos\psi - \frac{\sqrt{3}}{2}\sin\psi = -\frac{1}{2}\left(\cos\psi - \frac{\sqrt{3}\,t}{2}\tan\delta\right)$ and $\sin\alpha_1 = -\frac{1}{2}\sin\psi + \frac{\sqrt{3}}{2}\cos\psi = \frac{t}{4}\tan\delta + \frac{\sqrt{3}}{2}\cos\psi$. Thus the denominator of $\tan\phi_1$ factors as
+\[
+\cos\delta - t\sin\delta\sin\alpha_1 = \cos\delta\left(1 - \frac{t^2}{4}\tan^2\delta - \frac{\sqrt{3}\,t}{2}\tan\delta\cos\psi\right) = \cos\delta\cos\psi\left(\cos\psi - \frac{\sqrt{3}\,t}{2}\tan\delta\right).
+\]
+Cancelling the common factor $\left(\cos\psi - \frac{\sqrt{3}\,t}{2}\tan\delta\right)$ between numerator and denominator yields the exact identity
+\[
+\tan\phi_1\!\left(\delta, \psi_{\mathrm{roll}}(\delta), t\right) = -\frac{t}{2\cos\delta\cos\psi} = -\frac{t}{2\sqrt{\cos^2\delta - \frac{t^2}{4}\sin^2\delta}} = -\frac{t}{2}\left[1 + \frac{t^2 + 4}{8}\,\delta^2 + O(\delta^4)\right].
+\]
+Applying $\arctan$ at $-t/2$ (where $\frac{d}{du}\arctan(u)\big|_{u=-t/2} = \frac{4}{t^2+4}$) cancels the factor $t^2 + 4$ and gives
+\begin{equation}\label{eq:phi1_crease_deg2}
+-\phi_1\!\left(\delta, \psi_{\mathrm{roll}}(\delta), t\right) = \arctan\!\left(\frac{t}{2}\right) + \frac{t}{4}\,\delta^2 + O(\delta^4),
+\end{equation}
+while along the linear tangent $\psi = -\frac{t}{2}\delta$, $-\phi_{1,2}\!\left(\delta, -\frac{t}{2}\delta, t\right)$ has the exact same $\frac{t}{4}\delta^2$ quadratic term plus $\pm\frac{\sqrt{3}\,t^2(t^2+8)}{24(t^2+4)}\,\delta^3 + O(\delta^4)$ (which is cancelled at order $\delta^3$ along $\psi_{\mathrm{roll}}(\delta)$ by $-\frac{\partial\phi_{1,2}}{\partial\psi}(0,0,t)\cdot\left(-\frac{t(t^2+8)}{48}\delta^3\right)$).
+\end{itemize}
+Adding~\eqref{eq:phi0_crease_deg2} and~\eqref{eq:phi1_crease_deg2}, the $\delta^2$ coefficient of $W = \phi_0 - \phi_1$ along both the linear crease and the exact rolling curve is
+\begin{equation}\label{eq:crease_coeff_sum}
+-\frac{t(5t^2 - 4)}{8(t^2 + 1)} + \frac{t}{4}
+= \frac{t\bigl[-(5t^2 - 4) + 2(t^2 + 1)\bigr]}{8(t^2 + 1)}
+= -\frac{3t(t^2 - 2)}{8(t^2 + 1)} < 0 \qquad (t > \sqrt{2}),
+\end{equation}
+establishing~\eqref{eq:W_crease_taylor} and~\eqref{eq:W_exact_crease}. Including the fourth-order term on the exact rolling curve~\eqref{eq:exact_rolling_law} gives
+\[
+W\!\left(\delta, \psi_{\mathrm{roll}}(\delta), t\right) = W(0, 0, t) - \frac{3t(t^2 - 2)}{8(t^2 + 1)}\,\delta^2 - \frac{t(t^2 - 2)(9t^4 - 25t^2 + 20)}{128(t^2 + 1)^2}\,\delta^4 + O(\delta^6).
+\]
+Consequently, $(\delta, \psi) = (0, 0)$ is a piecewise-smooth KKT minimax saddle of $W(\delta, \psi, t)$ (and of the induced packing angle $\theta(\delta, \psi)$): at fixed latitude $\delta = 0$, $\psi = 0^\circ$ is the strict V-shaped minimum of $W$ (and hence the strict maximum of $\theta$ over equatorial spin), whereas along the balanced rolling crease $\psi = \psi_{\mathrm{roll}}(\delta)$ where $W_1 = W_2$, $W$ attains a strict local maximum (and hence $\theta$ attains a strict quadratic minimum) as the triangle rolls off the equator toward either pole $+P$ (Class~I) or $-P$ (Class~II). In Variant~3a (Saddle~1 at $\theta_1 \approx 118.26060233^\circ$), rolling $T_0$ along $\psi_{\mathrm{roll}}(\delta)$ for $\delta > 0$ (resp.\ $\delta < 0$) furnishes the exact mountain-pass trajectory converging monotonically to Optimal Configuration~1 (Class~I at $120^\circ$) and Optimal Configuration~2 (Class~II at $120^\circ$). In Variant~3b (Saddle~2 at $\theta_2 \approx 114.93154690^\circ$), rolling all three triangles synchronously along $(\delta_k, \psi_{\mathrm{roll}}(\delta_k))$ inside their $120^\circ$ lunes increases $\theta$ monotonically from $\theta_2 \approx 114.9315^\circ$ to $\theta^* = 120^\circ$.
+\end{proof}
+
+\section{Proof that the Upright Equatorial Configuration (\texorpdfstring{$\psi = \pm 90^\circ$}{psi = +/- 90 deg}) is Anti-Optimal}\label{sec:antioptimal_proof}
+
+Throughout this section, ``anti-optimal'' is meant in the sense of Definition~\ref{def:contact}: the Upright Equatorial arrangement is a \emph{jamming minimum (worst-spin contact minimum)} of the contact function $\theta_{\max}(0,\psi)$ on the equatorial slice $\delta = 0$. Since a narrower longitudinal width $W$ lets the triangles expand further before the lunes collide, a strict local maximum of $W_{\mathrm{up}}$ in $\Delta\psi$ is exactly a strict local minimum of $\theta_{\max}$ in the spin.
+
+Finally, we analyze the smooth longitudinal width function $W_{\mathrm{up}}(\delta, \Delta\psi, t)$ of $T_0$ near the Upright Equatorial orientation $\psi = -90^\circ + \Delta\psi$ (or by reflection $\psi = +90^\circ + \Delta\psi$), corresponding to Configuration Family~4 (Variant~4a / Anti-Optimum~3 at $\theta_3 \approx 114.69498031^\circ$ and Variant~4b / Anti-Optimum~4 at $\theta_4 = \arccos(-1/4) \approx 104.47751219^\circ$).
+
+For $\psi = -\frac{\pi}{2} + \Delta\psi$ with $(\delta, \Delta\psi)$ near $(0, 0)$, the southern apex $V_0$ has azimuth $\alpha_0 = -\frac{\pi}{2} + \Delta\psi$ near the prime meridian $\phi = 0$, while the two upper vertices $V_1$ ($\alpha_1 = \frac{\pi}{6} + \Delta\psi$) and $V_2$ ($\alpha_2 = \frac{5\pi}{6} + \Delta\psi$) form the unique easternmost and westernmost extremes of $T_0$. Thus the longitudinal width is smooth in $(\delta, \Delta\psi)$ and given by
+\begin{equation}\label{eq:W_up_def}
+W_{\mathrm{up}}(\delta, \Delta\psi, t) := \phi_1(\delta, \Delta\psi, t) - \phi_2(\delta, \Delta\psi, t),
+\end{equation}
+where
+\begin{equation}\label{eq:phi12_up_explicit}
+\begin{aligned}
+\phi_1(\delta, \Delta\psi, t) &= \arctan\!\left(\frac{t\cos(\frac{\pi}{6} + \Delta\psi)}{\cos\delta - t\sin\delta\sin(\frac{\pi}{6} + \Delta\psi)}\right), \\
+\phi_2(\delta, \Delta\psi, t) &= \arctan\!\left(\frac{-t\cos(\frac{\pi}{6} - \Delta\psi)}{\cos\delta - t\sin\delta\sin(\frac{\pi}{6} - \Delta\psi)}\right).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Anti-Optimality of the Upright Equatorial Configuration]\label{thm:upright_antioptimal}
+For every $t = \tan R > 0$ (and in particular for all $\theta \in (\pi/2, \pi)$, $t > \sqrt{2}$), the Upright Equatorial width function $W_{\mathrm{up}}(\delta, \Delta\psi, t)$ satisfies:
+\begin{enumerate}
+\item \textbf{Global maximum of width (and global minimum of $\theta$) over equatorial spin $\Delta\psi$:}
+On the equatorial slice $\delta = 0$,
+\begin{equation}\label{eq:W_up_eq_slice}
+W_{\mathrm{up}}(0, \Delta\psi, t) = \arctan\!\left(t\cos\!\left(\frac{\pi}{6} + \Delta\psi\right)\right) + \arctan\!\left(t\cos\!\left(\frac{\pi}{6} - \Delta\psi\right)\right),
+\end{equation}
+whose exact first derivative with respect to $\Delta\psi$ is
+\begin{equation}\label{eq:dW_up_ddpsi_exact}
+\frac{\partial W_{\mathrm{up}}}{\partial(\Delta\psi)}(0, \Delta\psi, t) = -\frac{\sqrt{3}\,t\sin(\Delta\psi)\bigl[(5 - 4\sin^2\Delta\psi)\,t^2 + 4\bigr]}{4\bigl(1 + t^2\cos^2(\frac{\pi}{6} + \Delta\psi)\bigr)\bigl(1 + t^2\cos^2(\frac{\pi}{6} - \Delta\psi)\bigr)}.
+\end{equation}
+Because $(5 - 4\sin^2\Delta\psi)t^2 + 4 \ge t^2 + 4 > 0$ for all $\Delta\psi$, $W_{\mathrm{up}}(0, \Delta\psi, t)$ is strictly decreasing in $|\Delta\psi|$ on $[-\pi/3, \pi/3]$, with a strict quadratic maximum at the upright orientation $\Delta\psi = 0$ ($\psi = \pm 90^\circ$):
+\begin{equation}\label{eq:W_up_dpsi_taylor}
+\frac{\partial W_{\mathrm{up}}}{\partial(\Delta\psi)}(0, 0, t) = 0, \qquad
+\frac{\partial^2 W_{\mathrm{up}}}{\partial(\Delta\psi)^2}(0, 0, t) = -\frac{4\sqrt{3}\,t(5t^2 + 4)}{(3t^2 + 4)^2} < 0.
+\end{equation}
+By $120^\circ$ rotational symmetry of $T_0$, the equatorial width $W(0, \psi, t)$ is $\frac{2\pi}{3}$-periodic and smooth except at the tilted creases $\psi \equiv 0^\circ \pmod{60^\circ}$, attaining its \textbf{strict global maximum} $2\arctan\!\left(\frac{\sqrt{3}}{2}t\right)$ (and hence the \textbf{strict global minimum of $\theta(0, \psi)$}) at the upright orientations $\psi \equiv \pm 90^\circ \pmod{120^\circ}$, and its \textbf{strict global minimum} $\arctan(t) + \arctan(t/2)$ (the \textbf{strict global maximum of $\theta(0, \psi)$}) at the tilted orientations $\psi \equiv 0^\circ \pmod{60^\circ}$.
+\item \textbf{Non-stationarity in latitude at $\delta = 0$:}
+Along the symmetric upright slice $\Delta\psi = 0$, the longitudinal width is
+\begin{equation}\label{eq:W_up_delta_slice}
+W_{\mathrm{up}}(\delta, 0, t) = 2\arctan\!\left(\frac{\sqrt{3}\,t}{2\cos\delta - t\sin\delta}\right), \qquad
+\frac{\partial W_{\mathrm{up}}}{\partial\delta}(\delta, 0, t) = \frac{2\sqrt{3}\,t(t\cos\delta + 2\sin\delta)}{(2\cos\delta - t\sin\delta)^2 + 3t^2},
+\end{equation}
+so at $(\delta, \Delta\psi) = (0, 0)$ we have
+\begin{equation}\label{eq:W_up_grad_hess_origin}
+\frac{\partial W_{\mathrm{up}}}{\partial\delta}(0, 0, t) = \frac{2\sqrt{3}\,t^2}{3t^2 + 4} > 0, \qquad
+\nabla^2_{(\delta, \Delta\psi)} W_{\mathrm{up}}(0, 0, t) = \frac{4\sqrt{3}\,t(5t^2 + 4)}{(3t^2 + 4)^2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\end{equation}
+Thus shifting the circumcentre $C_0$ toward the apex ($\delta < 0$ for $\psi = -90^\circ$, or $\delta > 0$ for $\psi = +90^\circ$) decreases $W_{\mathrm{up}}$ to first order, so $(\delta, \Delta\psi) = (0, 0)$ is stabilized at $\delta = 0$ only when equatorial reflection symmetry $z \mapsto -z$ is imposed, or in Variant~4b ($\theta_4 = \arccos(-1/4) \approx 104.4775^\circ$) when the three upright triangles alternate orientations $(+90^\circ, -90^\circ, \dots)$ or have their circumcentres constrained to the equator.
+\item \textbf{Unconstrained Morse saddle at $\delta^* = -\arctan(t/2)$ and polar-overhang infeasibility for $\theta > 90^\circ$:}
+The unique unconstrained stationary point of $W_{\mathrm{up}}(\delta, \Delta\psi, t)$ occurs at $(\delta^*, \Delta\psi^*) = \bigl(-\arctan(t/2),\, 0\bigr) = (-r, 0)$, where the two wide vertices $V_1, V_2$ lie directly on the equator $z_1 = z_2 = 0$, the edge $V_1 V_2$ lies along the equator with width equal to the spherical side length $W_{\mathrm{up}}(\delta^*, 0, t) = 2\arctan\!\left(\frac{\sqrt{3}\,t}{\sqrt{t^2 + 4}}\right) = a$, and
+\begin{equation}\label{eq:W_up_morse_saddle}
+\nabla_{(\delta, \Delta\psi)} W_{\mathrm{up}}(\delta^*, 0, t) = \begin{pmatrix} 0 \\ 0 \end{pmatrix}, \qquad
+\nabla^2_{(\delta, \Delta\psi)} W_{\mathrm{up}}(\delta^*, 0, t) = \begin{pmatrix}
+\dfrac{\sqrt{3}\,t\sqrt{t^2 + 4}}{2(t^2 + 1)} & 0 \\[10pt]
+0 & -\dfrac{2\sqrt{3}\,t}{(t^2 + 1)\sqrt{t^2 + 4}}
+\end{pmatrix}.
+\end{equation}
+Thus $(\delta^*, 0)$ is a smooth Morse saddle of $W_{\mathrm{up}}$ (a strict local minimum in $\delta$ and strict local maximum in $\Delta\psi$, hence an anti-optimal maximum of $\theta$ in $\delta$ and minimum of $\theta$ in $\Delta\psi$). However, at $(\delta^*, 0)$ the southern apex is located at
+\begin{equation}\label{eq:V0_at_delta_star}
+V_0(\delta^*, 0, t) = \frac{1}{\sqrt{(t^2 + 1)(t^2 + 4)}}\begin{pmatrix} 2 - t^2 \\ 0 \\ -3t \end{pmatrix},
+\end{equation}
+whose $x$-coordinate $x_0 = \frac{2 - t^2}{\sqrt{(t^2+1)(t^2+4)}} = \cos a$ is strictly negative for all $\theta > 90^\circ$ ($t > \sqrt{2}$). Equivalently, because $|\delta^*| + R = \arctan(t/2) + \arctan(t) > \pi/2$ for $t > \sqrt{2}$, the southern apex $V_0$ passes strictly beyond the South Pole $P_- = (0, 0, -1)$ onto the antipodal meridian $\phi = \pi$ before $\delta$ can reach $\delta^*$, causing $T_0$ to contain $P_-$ in its interior and violate the lune containment constraint $T_0 \subset L_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Setting $\delta = 0$ in~\eqref{eq:phi12_up_explicit} gives $\phi_1(0, \Delta\psi, t) = \arctan\bigl(t\cos(\frac{\pi}{6} + \Delta\psi)\bigr)$ and $-\phi_2(0, \Delta\psi, t) = \arctan\bigl(t\cos(\frac{\pi}{6} - \Delta\psi)\bigr)$, which sum to~\eqref{eq:W_up_eq_slice}. Writing $s = \sin(\Delta\psi)$ and $c_\psi = \cos(\Delta\psi)$, we have $\cos(\frac{\pi}{6} \pm \Delta\psi) = \frac{\sqrt{3}}{2}c_\psi \mp \frac{1}{2}s$ and $\sin(\frac{\pi}{6} \pm \Delta\psi) = \frac{1}{2}c_\psi \pm \frac{\sqrt{3}}{2}s$. Differentiating~\eqref{eq:W_up_eq_slice} with respect to $\Delta\psi$ and combining over the common denominator $D(\Delta\psi) := \bigl(1 + t^2\cos^2(\frac{\pi}{6} + \Delta\psi)\bigr)\bigl(1 + t^2\cos^2(\frac{\pi}{6} - \Delta\psi)\bigr)$ yields the numerator
+\[
+\begin{aligned}
+-t\sin\!\left(\frac{\pi}{6} + \Delta\psi\right)\!\left(1 + t^2\cos^2\!\left(\frac{\pi}{6} - \Delta\psi\right)\right)
++ t\sin\!\left(\frac{\pi}{6} - \Delta\psi\right)\!\left(1 + t^2\cos^2\!\left(\frac{\pi}{6} + \Delta\psi\right)\right) \\
+= -\sqrt{3}\,t s - \frac{\sqrt{3}}{4}\,t^3 s\bigl(3c_\psi^2 - s^2\bigr)
+= -\frac{\sqrt{3}\,t\sin(\Delta\psi)}{4}\bigl[(5 - 4\sin^2\Delta\psi)\,t^2 + 4\bigr],
+\end{aligned}
+\]
+where we used $3c_\psi^2 - s^2 = 3(1 - s^2) - s^2 = 3 - 4s^2$. This proves~\eqref{eq:dW_up_ddpsi_exact}. Differentiating~\eqref{eq:dW_up_ddpsi_exact} once more at $\Delta\psi = 0$ (where $D(0) = \left(1 + \frac{3}{4}t^2\right)^2 = \frac{(3t^2+4)^2}{16}$) immediately gives~\eqref{eq:W_up_dpsi_taylor}.
+
+For (2), setting $\Delta\psi = 0$ in~\eqref{eq:phi12_up_explicit} gives $\cos(\pi/6) = \sqrt{3}/2$ and $\sin(\pi/6) = 1/2$, so $\phi_1(\delta, 0, t) = -\phi_2(\delta, 0, t) = \arctan\!\left(\frac{\sqrt{3}\,t}{2\cos\delta - t\sin\delta}\right)$. Differentiating $u(\delta) = \frac{\sqrt{3}\,t}{2\cos\delta - t\sin\delta}$ gives $u'(\delta) = \frac{\sqrt{3}\,t(2\sin\delta + t\cos\delta)}{(2\cos\delta - t\sin\delta)^2}$, and multiplying by $\frac{2}{1 + u(\delta)^2}$ yields~\eqref{eq:W_up_delta_slice} and~\eqref{eq:W_up_grad_hess_origin} (with $\frac{\partial^2 W_{\mathrm{up}}}{\partial\delta\,\partial(\Delta\psi)}(\delta, 0, t) = 0$ by the even symmetry $W_{\mathrm{up}}(\delta, -\Delta\psi, t) = W_{\mathrm{up}}(\delta, \Delta\psi, t)$).
+
+For (3), $\frac{\partial W_{\mathrm{up}}}{\partial\delta}(\delta, 0, t) = 0$ in~\eqref{eq:W_up_delta_slice} holds if and only if $\tan\delta = -t/2$, i.e., $\delta^* = -\arctan(t/2) = -r$, where $\cos\delta^* = \frac{2}{\sqrt{t^2+4}}$ and $\sin\delta^* = -\frac{t}{\sqrt{t^2+4}}$. Substituting $(\delta^*, 0)$ into~\eqref{eq:vertex_param} gives $z_1 = z_2 = \frac{\sin\delta^* + \frac{t}{2}\cos\delta^*}{\sqrt{t^2+1}} = 0$, $V_0(\delta^*, 0, t)$ in~\eqref{eq:V0_at_delta_star}, and $2\cos\delta^* - t\sin\delta^* = \sqrt{t^2 + 4}$. Differentiating $\frac{\partial W_{\mathrm{up}}}{\partial\delta}(\delta, 0, t)$ at $\delta = \delta^*$ gives
+\[
+\frac{\partial^2 W_{\mathrm{up}}}{\partial\delta^2}(\delta^*, 0, t)
+= \frac{2\sqrt{3}\,t(-t\sin\delta^* + 2\cos\delta^*)}{(2\cos\delta^* - t\sin\delta^*)^2 + 3t^2}
+= \frac{2\sqrt{3}\,t\sqrt{t^2 + 4}}{(t^2 + 4) + 3t^2}
+= \frac{\sqrt{3}\,t\sqrt{t^2 + 4}}{2(t^2 + 1)} > 0.
+\]
+Similarly, expanding $\phi_1(\delta^*, \Delta\psi, t) - \phi_2(\delta^*, \Delta\psi, t)$ in $\Delta\psi$ at $\delta = \delta^*$, where $\cos\delta^* - t\sin\delta^*\sin(\frac{\pi}{6} \pm \Delta\psi) = \frac{2 + \frac{t^2}{2}\cos(\Delta\psi) \pm \frac{\sqrt{3}\,t^2}{2}\sin(\Delta\psi)}{\sqrt{t^2+4}}$, gives the second derivative
+\[
+\frac{\partial^2 W_{\mathrm{up}}}{\partial(\Delta\psi)^2}(\delta^*, 0, t) = -\frac{2\sqrt{3}\,t}{(t^2 + 1)\sqrt{t^2 + 4}} < 0,
+\]
+completing the proof of~\eqref{eq:W_up_morse_saddle} and Theorem~\ref{thm:upright_antioptimal}.
+\end{proof}
+
+\section{Lean 4 Formalization}\label{sec:lean}
+\sloppy
+The algebraic core of Sections~1--5 is machine-checked in Lean~4 (toolchain \texttt{leanprover/lean4:v4.14.0}, Mathlib \texttt{v4.14.0}) in \texttt{lean/SphereTriangles/N3Optimal.lean}. The axiom check for this repository is recorded in \texttt{docs/LEAN.md}. Later files prove the following with no extra hypothesis. The $N=3$ and $N=4$ bounds are \texttt{n3\_packing\_cos\_edge\_ge}, \texttt{n4\_packing\_cos\_edge\_ge}, and \texttt{n3\_n4\_sharp\_bound} in \texttt{SeparationBound.lean}; the $N=4$ bound restricts to three triangles and does not assume Girard. Classification of an optimal $N=3$ packing, up to one cyclic relabelling and one orthogonal map, as the vertex set of Class~I or Class~II, is \texttt{n3\_classification}. The two classes are distinct by \texttt{classI\_not\_map\_classII}. Uniqueness for $N=4$ is \texttt{n4\_uniqueness}. Proposition~2 is not a Lean theorem: Lean has \texttt{n2PackingAt120} at edge cosine $-1/3$, and \texttt{girard\_area\_bound\_n2} assumes the area inequality. The path-component statement in the $N=3$ theorem is not a named Lean declaration.
+\begin{itemize}
+\item \textbf{Section 1 (elementary cases):} \texttt{one\_add\_tanSq\_identity}, \texttt{tanSq\_sub\_two\_identity}, \texttt{tanSq\_gt\_two\_iff\_cos\_neg}, \texttt{cos\_from\_tanSq\_identity}, \texttt{cosEdge\_from\_tanSq\_identity}, \texttt{special\_trig\_values}, \texttt{girard\_area\_bound\_n2}, \texttt{girard\_area\_bound\_n3}, \texttt{girard\_area\_bound\_n4}, \texttt{antipodal\_hemisphere\_disjoint}, \texttt{F3\_tet\_equilateral}, \texttt{disjoint\_F$i$p\_F3tet}, \texttt{n4\_existence\_at\_optimal\_angle}.
+\item \textbf{Section 2 (closed forms):} \texttt{saddle1\_quartic\_depressed\_form}, \texttt{saddle1\_trans\_to\_quartic\_identity}, \texttt{saddle1\_ferrari\_resolvent\_identity}, \texttt{saddle1\_ferrari\_root\_identity}, \texttt{saddle1\_root\_rational\_bounds}, \texttt{saddle2\_width\_to\_quadratic\_identity}, \texttt{saddle2\_exact\_closed\_form}, \texttt{antiOpt3\_u\_c\_cubic\_equivalence}, \texttt{antiOpt3\_trans\_to\_cubic\_identity}, \texttt{antiOpt3\_pell\_unit\_norm}, \texttt{antiOpt3\_cardano\_root\_identity}, \texttt{antiOpt3\_root\_rational\_bounds}, \texttt{U$i$\_up\_equilateral}, \texttt{disjoint\_U0\_U1}, \texttt{disjoint\_U1\_U2}, \texttt{disjoint\_U2\_U0}.
+\item \textbf{Section 3 (global optimality, $\theta^*(3)=120^\circ$):} \texttt{F0\_plus\_equilateral}, \texttt{F1\_plus\_equilateral}, \texttt{F2\_plus\_equilateral}, \texttt{F2\_minus\_equilateral}, the five \texttt{disjoint\_*} lemmas, \texttt{n3\_existence\_at\_optimal\_angle}, \texttt{cramer3\_vec}, \texttt{lagrange\_dot\_cross}, \texttt{equilateral\_dual\_cone\_inner\_identity}, \texttt{equilateral\_dual\_cone\_norm\_identity}, \texttt{dual\_cone\_algebraic\_step}, \texttt{equilateral\_dual\_cone\_inequality}, \texttt{sum\_three\_unit\_vectors\_dot\_ge\_neg\_three\_halves}, \texttt{n3\_lune\_edge\_cos\_ge\_neg\_one\_third}.
+\item \textbf{Section 4 (tilted minimax saddle):} \texttt{tilted\_branches\_equal\_at\_origin}, \texttt{tilted\_opposite\_gradients\_and\_kkt}, \texttt{tilted\_first\_order\_V\_pos}, \texttt{tilted\_rolling\_locus\_factorization}, \texttt{tilted\_rolling\_tan\_phi12\_exact}, \texttt{tilted\_rolling\_tan\_W\_global\_identity}, \texttt{tilted\_crease\_quadratic\_coeff\_neg}.
+\item \textbf{Section 5 (upright anti-optimality):} \texttt{upright\_equatorial\_derivative\_identity}, \texttt{upright\_origin\_grad\_and\_hessian}, \texttt{upright\_morse\_saddle\_at\_delta\_star}.
+\end{itemize}
+
+\end{document}
