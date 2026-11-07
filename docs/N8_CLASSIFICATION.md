@@ -167,12 +167,14 @@ theorem n8_corner_to_corner_octahedron (P : EightTrianglePacking 0)
 | A unit vector in a closed octant is a vertex or lies on an open edge | `N8.support_edge_or_vertex` |
 | The ray just outside the positive quadrant is owned by the adjacent octant \(\{e_2,e_1,-e_0\}\) or by an edge-triangle through \(e_2\) with apex \(-e_0\) | `N8.past_e1_owner` |
 | The same dichotomy at \(e_0\), and the next quadrant once the west octant is present | `N8.past_owner_at_e0`, `N8.past_owner_after_west`, `N8.past_owner_after_sw` |
+| Four upper octants, or one edge through \(e_2\) with apex \(-e_0\) or \(-e_1\) | `N8.upper_or_edge`, `N8.edge_apex_e0_meets`, `N8.edges_through_e2_meet` |
+| Every other open cone lies in \(z\le 0\), and \(-e_2\) lies in a lower cone | `N8.other_open_z_nonpos`, `N8.negE2_lower`, `N8.legs_equatorial` |
 
 ## What remains in Lean
 
-1. Close the link. `past_e1_owner`, `past_owner_after_west`, and `past_owner_after_sw` give the first three quadrants, or an edge through \(e_2\) with apex \(-e_0\) or \(-e_1\). Still open: the edge branch with apex \(e_0\) after the southwest octant meets the standard octant, so that branch is impossible and the fourth quadrant is forced; and the T-junction branch produces its second corner.
+1. Close the link. `upper_or_edge` produces the four upper octants, or one edge through \(e_2\) with apex \(-e_0\) or \(-e_1\). `edge_apex_e0_meets` kills the apex-\(e_0\) branch, and `edges_through_e2_meet` says those two apices cannot both occur. Still open: the T-junction's second corner, and the proof that its partner is a pole.
 2. `tjunction_partner_is_pole`: the flip option at the outer vertex meets the edge-triangle, so the partner of a T-junction is a pole.
-3. Hemisphere tiling from a pole: the four upper octants fill \(\{\langle w,\cdot\rangle\ge 0\}\), and the four lower octants are the quadrants of one equatorial frame with third vertex \(-w\).
+3. Hemisphere tiling from a pole. `other_open_z_nonpos` puts every other open cone in \(\{z\le 0\}\) once the four upper octants are present, and `legs_equatorial` makes the other two vertices equatorial when \(-e_2\) is a vertex. The identification of those legs with one rotated frame is still open.
 4. Transport by `ONBFrame` / `preimage` to the standard twisted octahedron, giving `n8_classification`. The pullback lemmas `preimage_pull` and `hasVertices_of_pull` are proved; the hemisphere input is not.
 5. `n8_corner_to_corner_octahedron`: no open-edge incidence forces \(c=0\) or \(s=0\), hence a coordinate octahedron.
 
