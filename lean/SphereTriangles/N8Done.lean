@@ -478,6 +478,94 @@ lemma pair01_negE2 {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
     simpa [Matrix.vecHead, Matrix.vecTail] using hc1
   exact negE2_of_cross (T.v 2) hxy0 hxy1 hval
 
+/-- Cyclic relabeling `(v0,v1,v2) ↦ (v1,v2,v0)`. Determinant is unchanged. -/
+def cycleTri (T : SphericalTriangle) : SphericalTriangle where
+  v k := T.v (k + 1)
+  unit_vertices k := T.unit_vertices (k + 1)
+  pos_oriented := by
+    rw [det3_cycle, det3_cycle]
+    exact T.pos_oriented
+
+lemma cycleTri_equilateral {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0) :
+    (cycleTri T).IsEquilateralWithEdgeCos 0 := by
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [cycleTri] using hT.2.1
+  · simpa [cycleTri] using hT.2.2
+  · simpa [cycleTri] using hT.1
+
+lemma cycleTri_z (T : SphericalTriangle) (k : Fin 3) :
+    (cycleTri T).v k 2 = T.v (k + 1) 2 := rfl
+
+/-- Any equatorial pair forces the remaining vertex to be `-e₂`, by cycling onto `pair01_negE2`. -/
+lemma any_pair_negE2 {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    (hz : ∀ k, (T.v k) 2 ≤ 0) {a b : Fin 3} (hab : a ≠ b)
+    (ha : (T.v a) 2 = 0) (hb : (T.v b) 2 = 0) :
+    ∃ k, T.v k = negBasis 2 := by
+  rcases a with ⟨va, hva⟩
+  rcases b with ⟨vb, hvb⟩
+  interval_cases va <;> interval_cases vb
+  · exact False.elim (hab (Fin.ext (by rfl)))
+  · -- a=0, b=1
+    have ea : (⟨0, hva⟩ : Fin 3) = 0 := Fin.ext (by simp)
+    have eb : (⟨1, hvb⟩ : Fin 3) = 1 := Fin.ext (by simp)
+    rw [ea] at ha; rw [eb] at hb
+    exact ⟨2, pair01_negE2 hT (hz 2) ha hb⟩
+  · -- a=0, b=2: cycle twice, so new v0 = old v2, new v1 = old v0, new v2 = old v1
+    have ea : (⟨0, hva⟩ : Fin 3) = 0 := Fin.ext (by simp)
+    have eb : (⟨2, hvb⟩ : Fin 3) = 2 := Fin.ext (by simp)
+    rw [ea] at ha; rw [eb] at hb
+    let T2 := cycleTri (cycleTri T)
+    have hT2 := cycleTri_equilateral (cycleTri_equilateral hT)
+    have h0 : (T2.v 0) 2 = 0 := by simpa [T2, cycleTri] using hb
+    have h1 : (T2.v 1) 2 = 0 := by simpa [T2, cycleTri] using ha
+    have hz2 : (T2.v 2) 2 ≤ 0 := by simpa [T2, cycleTri] using hz 1
+    have hv := pair01_negE2 hT2 hz2 h0 h1
+    refine ⟨1, ?_⟩
+    simpa [T2, cycleTri] using hv
+  · -- a=1, b=0: same as (0,1) with the pair swapped; both z are 0
+    have ea : (⟨1, hva⟩ : Fin 3) = 1 := Fin.ext (by simp)
+    have eb : (⟨0, hvb⟩ : Fin 3) = 0 := Fin.ext (by simp)
+    rw [ea] at ha; rw [eb] at hb
+    exact ⟨2, pair01_negE2 hT (hz 2) hb ha⟩
+  · exact False.elim (hab (Fin.ext (by rfl)))
+  · -- a=1, b=2: one cycle, new v0 = old v1, new v1 = old v2, new v2 = old v0
+    have ea : (⟨1, hva⟩ : Fin 3) = 1 := Fin.ext (by simp)
+    have eb : (⟨2, hvb⟩ : Fin 3) = 2 := Fin.ext (by simp)
+    rw [ea] at ha; rw [eb] at hb
+    let T1 := cycleTri T
+    have hT1 := cycleTri_equilateral hT
+    have h0 : (T1.v 0) 2 = 0 := by simpa [T1, cycleTri] using ha
+    have h1 : (T1.v 1) 2 = 0 := by simpa [T1, cycleTri] using hb
+    have hz2 : (T1.v 2) 2 ≤ 0 := by simpa [T1, cycleTri] using hz 0
+    have hv := pair01_negE2 hT1 hz2 h0 h1
+    refine ⟨0, ?_⟩
+    simpa [T1, cycleTri] using hv
+  · -- a=2, b=0: one cycle the other way, same as cycle twice from (0,2) swapped
+    have ea : (⟨2, hva⟩ : Fin 3) = 2 := Fin.ext (by simp)
+    have eb : (⟨0, hvb⟩ : Fin 3) = 0 := Fin.ext (by simp)
+    rw [ea] at ha; rw [eb] at hb
+    let T2 := cycleTri (cycleTri T)
+    have hT2 := cycleTri_equilateral (cycleTri_equilateral hT)
+    have h0 : (T2.v 0) 2 = 0 := by simpa [T2, cycleTri] using ha
+    have h1 : (T2.v 1) 2 = 0 := by simpa [T2, cycleTri] using hb
+    have hz2 : (T2.v 2) 2 ≤ 0 := by simpa [T2, cycleTri] using hz 1
+    have hv := pair01_negE2 hT2 hz2 h0 h1
+    refine ⟨1, ?_⟩
+    simpa [T2, cycleTri] using hv
+  · -- a=2, b=1: one cycle, new v0=old v1 has z=0, new v1=old v2 has z=0
+    have ea : (⟨2, hva⟩ : Fin 3) = 2 := Fin.ext (by simp)
+    have eb : (⟨1, hvb⟩ : Fin 3) = 1 := Fin.ext (by simp)
+    rw [ea] at ha; rw [eb] at hb
+    let T1 := cycleTri T
+    have hT1 := cycleTri_equilateral hT
+    have h0 : (T1.v 0) 2 = 0 := by simpa [T1, cycleTri] using hb
+    have h1 : (T1.v 1) 2 = 0 := by simpa [T1, cycleTri] using ha
+    have hz2 : (T1.v 2) 2 ≤ 0 := by simpa [T1, cycleTri] using hz 0
+    have hv := pair01_negE2 hT1 hz2 h0 h1
+    refine ⟨0, ?_⟩
+    simpa [T1, cycleTri] using hv
+  · exact False.elim (hab (Fin.ext (by rfl)))
+
 end N8
 
 end
