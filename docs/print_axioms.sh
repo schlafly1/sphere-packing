@@ -15,6 +15,8 @@ import SphereTriangles.N8Octahedron
 import SphereTriangles.N8Attain
 import SphereTriangles.N8Twist
 import SphereTriangles.N8Cover
+import SphereTriangles.N8Classification
+import SphereTriangles.N8ClassProof
 import SphereTriangles.SquaresN3
 import SphereTriangles.GlobalCertificate
 
@@ -34,6 +36,12 @@ import SphereTriangles.GlobalCertificate
 #print axioms SphereTriangles.N8.n8_sharp_bound
 #print axioms SphereTriangles.N8.n8_not_unique
 #print axioms SphereTriangles.N8.n8_cover
+#print axioms SphereTriangles.N8.octant_det_eq_one
+#print axioms SphereTriangles.N8.edgeNormal_eq_vertex
+#print axioms SphereTriangles.N8.closedCone_cover
+#print axioms SphereTriangles.N8.vertex_not_mem_openCone
+#print axioms SphereTriangles.N8.pullTri_disjoint
+#print axioms SphereTriangles.N8.pull_octant_vertex
 #print axioms SphereTriangles.SquaresN3.n3_squares_bound
 #print axioms SphereTriangles.SquaresN3.n3_squares_equality_centres
 #print axioms SphereTriangles.SquaresN3.n3_squares_attained

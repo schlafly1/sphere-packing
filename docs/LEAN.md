@@ -55,6 +55,12 @@ grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean'
 'SphereTriangles.N8.n8_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphereTriangles.N8.n8_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphereTriangles.N8.n8_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.octant_det_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.edgeNormal_eq_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.closedCone_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.vertex_not_mem_openCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.pullTri_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.N8.pull_octant_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphereTriangles.SquaresN3.n3_squares_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphereTriangles.SquaresN3.n3_squares_equality_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphereTriangles.SquaresN3.n3_squares_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -88,7 +94,10 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 | \(N=8\) bound and attainment | `N8.n8_sharp_bound` | `SphereTriangles/N8Attain.lean` | unconditional |
 | \(N=8\) not unique | `N8.n8_not_unique` | `SphereTriangles/N8Twist.lean` | unconditional |
 | \(N=8\) cones cover \(\mathbb{R}^3\) at cosine 0 | `N8.n8_cover` | `SphereTriangles/N8Cover.lean` | unconditional |
-| \(N=8\) corner-to-corner uniqueness | — | — | not in Lean |
+| \(N=8\) octant determinant and edge normals | `N8.octant_det_eq_one`, `N8.edgeNormal_eq_vertex` | `SphereTriangles/N8Classification.lean` | unconditional |
+| \(N=8\) a vertex lies in no open octant | `N8.vertex_not_mem_openCone` | `SphereTriangles/N8Classification.lean` | unconditional |
+| \(N=8\) orthogonal pullback of an octant packing | `N8.pullTri_disjoint`, `N8.pull_octant_vertex` | `SphereTriangles/N8ClassProof.lean` | unconditional |
+| \(N=8\) classification as a twisted octahedron | — | `docs/N8_CLASSIFICATION.md` | paper proof; not a Lean theorem. The intended declarations `n8_classification` and `n8_corner_to_corner_octahedron` are written there and are not in the Lean sources |
 | \(N=3\) squares, \(\cos^2 R\ge 1/7\) | `SquaresN3.n3_squares_bound` | `SphereTriangles/SquaresN3.lean` | unconditional |
 | \(N=3\) squares, centres at equality | `SquaresN3.n3_squares_equality_centres` | `SphereTriangles/SquaresN3.lean` | unconditional |
 | \(N=3\) squares, prism attains the bound | `SquaresN3.n3_squares_attained` | `SphereTriangles/SquaresN3.lean` | unconditional |
