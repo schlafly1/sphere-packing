@@ -418,6 +418,66 @@ lemma exists_double_equatorial (P : EightTrianglePacking 0) (i0 i1 i2 i3 : Fin 8
   have : eqCand i = eqCand j := by rw [hxi, huniq, hxj]
   exact eqCand_ne i j hij this
 
+lemma cross_xy (f g : Vec3) (hf : f 2 = 0) (hg : g 2 = 0) :
+    cross f g = ![0, 0, f 0 * g 1 - f 1 * g 0] := by
+  ext i
+  fin_cases i <;> simp [cross, hf, hg, Matrix.vecHead, Matrix.vecTail]
+
+lemma cross_xy_sq (f g : Vec3) (hf2 : f 2 = 0) (hg2 : g 2 = 0)
+    (hfu : dot f f = 1) (hgu : dot g g = 1) (horth : dot f g = 0) :
+    (f 0 * g 1 - f 1 * g 0) ^ 2 = 1 := by
+  have hn := cross_norm_sq f g
+  rw [hfu, hgu, horth] at hn
+  have hc := cross_xy f g hf2 hg2
+  have hdot : dot (cross f g) (cross f g) = (f 0 * g 1 - f 1 * g 0) ^ 2 := by
+    rw [hc]
+    simp [dot, Matrix.vecHead, Matrix.vecTail]
+    ring
+  nlinarith [hn, hdot]
+
+
+lemma negE2_of_cross (v : Vec3) (hv0 : v 0 = 0) (hv1 : v 1 = 0) (hv2 : v 2 = -1) :
+    v = negBasis 2 := by
+  ext i
+  fin_cases i <;> simp [negBasis, basisVec, hv0, hv1, hv2]
+
+lemma pair01_negE2 {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    (hz : (T.v 2) 2 ≤ 0) (h0 : (T.v 0) 2 = 0) (h1 : (T.v 1) 2 = 0) :
+    T.v 2 = negBasis 2 := by
+  have hv := cross_octant_01 hT
+  have hd := cross_xy_sq (T.v 0) (T.v 1) h0 h1 (T.unit_vertices 0) (T.unit_vertices 1)
+    (orth_off hT (by decide : (0 : Fin 3) ≠ 1))
+  have hc := cross_xy (T.v 0) (T.v 1) h0 h1
+  have hz2 : (T.v 2) 2 = (T.v 0) 0 * (T.v 1) 1 - (T.v 0) 1 * (T.v 1) 0 := by
+    have hcz := congr_fun hc 2
+    have hvz := congr_fun hv 2
+    rw [hvz] at hcz
+    simpa [Matrix.vecHead, Matrix.vecTail] using hcz
+  have hpm : (T.v 2) 2 = 1 ∨ (T.v 2) 2 = -1 := by
+    have hsq : ((T.v 2) 2) ^ 2 = 1 := by
+      rw [hz2]; exact hd
+    have hfac : ((T.v 2) 2) ^ 2 - 1 = ((T.v 2) 2 - 1) * ((T.v 2) 2 + 1) := by ring
+    have hzero : ((T.v 2) 2) ^ 2 - 1 = 0 := by linarith [hsq]
+    rw [hfac] at hzero
+    rcases mul_eq_zero.mp hzero with h | h
+    · left; linarith
+    · right; linarith
+  have hval : (T.v 2) 2 = -1 := by
+    rcases hpm with hp | hm
+    · linarith [hz, hp]
+    · exact hm
+  have hxy0 : (T.v 2) 0 = 0 := by
+    have hv0 := congr_fun hv 0
+    have hc0 := congr_fun hc 0
+    rw [hv0] at hc0
+    simpa [Matrix.vecHead, Matrix.vecTail] using hc0
+  have hxy1 : (T.v 2) 1 = 0 := by
+    have hv1 := congr_fun hv 1
+    have hc1 := congr_fun hc 1
+    rw [hv1] at hc1
+    simpa [Matrix.vecHead, Matrix.vecTail] using hc1
+  exact negE2_of_cross (T.v 2) hxy0 hxy1 hval
+
 end N8
 
 end
