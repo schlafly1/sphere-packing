@@ -180,6 +180,244 @@ lemma upper_idx_ne_23 (P : EightTrianglePacking 0) {i2 i3 : Fin 8}
   · have := congr_fun (hk.symm.trans hv) 0; simp [basisVec, negBasis] at this
     norm_num at this
 
+lemma equatorial_in_lower (P : EightTrianglePacking 0) (i0 i1 i2 i3 : Fin 8)
+    (h0 : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2))
+    (h1 : HasVertices (P.triangles i1) (basisVec 2) (basisVec 1) (negBasis 0))
+    (h2 : HasVertices (P.triangles i2) (basisVec 2) (negBasis 0) (negBasis 1))
+    (h3 : HasVertices (P.triangles i3) (basisVec 2) (negBasis 1) (basisVec 0))
+    {y : Vec3} (hy2 : y 2 = 0) (hyu : dot y y = 1) :
+    ∃ j, j ≠ i0 ∧ j ≠ i1 ∧ j ≠ i2 ∧ j ≠ i3 ∧ y ∈ closedCone (P.triangles j) := by
+  let p : ℕ → Vec3 := fun n => fun t => y t + (1 / ((n : ℝ) + 1)) * (negBasis 2) t
+  have hpz : ∀ n, (p n) 2 < 0 := by
+    intro n
+    have : (p n) 2 = y 2 + (1 / ((n : ℝ) + 1)) * (negBasis 2) 2 := by
+      simp [p, Pi.add_apply]
+    rw [this, hy2]
+    have hn : (negBasis 2) 2 = -1 := by simp [negBasis, basisVec]
+    rw [hn]
+    have hpos : 0 < 1 / ((n : ℝ) + 1) := by positivity
+    linarith
+  have hnot (n) (i) (he : ∃ k, (P.triangles i).v k = basisVec 2) :
+      p n ∉ closedCone (P.triangles i) := by
+    intro h
+    have hz := closed_e2_z (P.equilateral i) he h
+    linarith [hpz n, hz]
+  choose f hf using fun n => closedCone_cover P (p n)
+  obtain ⟨j, hj⟩ := pigeon8 f
+  have hmem : ∀ N, ∃ n, N ≤ n ∧ p n ∈ closedCone (P.triangles j) := by
+    intro N
+    obtain ⟨n, hn, hn'⟩ := hj N
+    exact ⟨n, hn, by simpa [hn'] using hf n⟩
+  have hne0 : j ≠ i0 := by
+    intro h
+    obtain ⟨n, _, hn⟩ := hmem 0
+    have hn' : p n ∈ closedCone (P.triangles i0) := by simpa [h] using hn
+    exact hnot n i0 h0.2.2.2 hn'
+  have hne1 : j ≠ i1 := by
+    intro h
+    obtain ⟨n, _, hn⟩ := hmem 0
+    have hn' : p n ∈ closedCone (P.triangles i1) := by simpa [h] using hn
+    exact hnot n i1 h1.2.1 hn'
+  have hne2 : j ≠ i2 := by
+    intro h
+    obtain ⟨n, _, hn⟩ := hmem 0
+    have hn' : p n ∈ closedCone (P.triangles i2) := by simpa [h] using hn
+    exact hnot n i2 h2.2.1 hn'
+  have hne3 : j ≠ i3 := by
+    intro h
+    obtain ⟨n, _, hn⟩ := hmem 0
+    have hn' : p n ∈ closedCone (P.triangles i3) := by simpa [h] using hn
+    exact hnot n i3 h3.2.1 hn'
+  have hycone : y ∈ closedCone (P.triangles j) := by
+    rw [mem_closedCone_iff (P.equilateral j)]
+    intro k
+    apply nonneg_of_arbitrarily_small (dot ((P.triangles j).v k) y)
+      (dot ((P.triangles j).v k) (negBasis 2))
+    intro N
+    obtain ⟨n, hn, hpn⟩ := hmem N
+    rw [mem_closedCone_iff (P.equilateral j)] at hpn
+    refine ⟨n, hn, ?_⟩
+    have hd := hpn k
+    have hdot : dot ((P.triangles j).v k) (p n) =
+        dot ((P.triangles j).v k) y +
+          (1 / ((n : ℝ) + 1)) * dot ((P.triangles j).v k) (negBasis 2) := by
+      simp only [p, dot, Pi.add_apply]
+      ring
+    exact hdot ▸ hd
+  exact ⟨j, hne0, hne1, hne2, hne3, hycone⟩
+
+lemma dot_self_scale (c : ℝ) (v : Vec3) :
+    dot (fun t => c * v t) (fun t => c * v t) = c * c * dot v v := by
+  simp only [dot]
+  ring
+
+lemma atMostOne_eq_vertex {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    (hz : ∀ k, (T.v k) 2 ≤ 0)
+    (hone : ∀ i j : Fin 3, i ≠ j → (T.v i) 2 = 0 → (T.v j) 2 ≠ 0)
+    {x : Vec3} (hx : x ∈ closedCone T) (hunit : dot x x = 1) (hx2 : x 2 = 0) :
+    ∃ k, (T.v k) 2 = 0 ∧ x = T.v k := by
+  rw [mem_closedCone_iff hT] at hx
+  have hrec := coords_recompose hT x
+  have hzcomp : x 2 = dot (T.v 0) x * (T.v 0) 2 + dot (T.v 1) x * (T.v 1) 2 +
+      dot (T.v 2) x * (T.v 2) 2 := by
+    simpa using congr_fun hrec 2
+  have hterm (k : Fin 3) : dot (T.v k) x * (T.v k) 2 ≤ 0 := by
+    have hdot : 0 ≤ dot (T.v k) x := hx k
+    nlinarith [hz k]
+  have hz0 : dot (T.v 0) x * (T.v 0) 2 = 0 := by
+    nlinarith [hterm 0, hterm 1, hterm 2, hzcomp, hx2]
+  have hz1 : dot (T.v 1) x * (T.v 1) 2 = 0 := by
+    nlinarith [hterm 0, hterm 1, hterm 2, hzcomp, hx2]
+  have hz2 : dot (T.v 2) x * (T.v 2) 2 = 0 := by
+    nlinarith [hterm 0, hterm 1, hterm 2, hzcomp, hx2]
+  have hkill (k : Fin 3) (hnz : (T.v k) 2 ≠ 0) : dot (T.v k) x = 0 := by
+    rcases k with ⟨n, hn⟩
+    interval_cases n
+    · have e : (⟨0, hn⟩ : Fin 3) = 0 := Fin.ext (by simp)
+      rw [e] at hnz
+      have : (T.v 0) 2 ≠ 0 := hnz
+      exact (mul_eq_zero.mp hz0).resolve_right this
+    · have e : (⟨1, hn⟩ : Fin 3) = 1 := Fin.ext (by simp)
+      rw [e] at hnz
+      exact (mul_eq_zero.mp hz1).resolve_right hnz
+    · have e : (⟨2, hn⟩ : Fin 3) = 2 := Fin.ext (by simp)
+      rw [e] at hnz
+      exact (mul_eq_zero.mp hz2).resolve_right hnz
+  have hexists : ∃ k, (T.v k) 2 = 0 := by
+    by_contra hnone
+    push_neg at hnone
+    have h0 := hkill 0 (hnone 0)
+    have h1 := hkill 1 (hnone 1)
+    have h2 := hkill 2 (hnone 2)
+    have hx0 : x = 0 := by
+      rw [hrec, h0, h1, h2]
+      funext t
+      simp
+    have : dot x x = 0 := by simp [hx0, dot]
+    linarith [hunit, this]
+  by_cases h0 : (T.v 0) 2 = 0
+  · have hd1 := hkill 1 (hone 0 1 (by decide) h0)
+    have hd2 := hkill 2 (hone 0 2 (by decide) h0)
+    have hxeq : x = fun t => dot (T.v 0) x * (T.v 0) t := by
+      funext t
+      have ht := congr_fun hrec t
+      rw [ht, hd1, hd2]
+      ring
+    have hcoeff : dot (T.v 0) x = 1 := by
+      have hxx : dot x x = dot (T.v 0) x * dot (T.v 0) x := by
+        have h1 : dot x x = dot (fun t => dot (T.v 0) x * (T.v 0) t)
+            (fun t => dot (T.v 0) x * (T.v 0) t) := by
+          conv_lhs => rw [hxeq]
+        rw [h1, dot_self_scale, T.unit_vertices 0]
+        ring
+      nlinarith [hunit, hxx, hx 0]
+    refine ⟨0, h0, ?_⟩
+    funext t
+    have ht := congr_fun hxeq t
+    rw [hcoeff] at ht
+    simpa using ht
+  · by_cases h1 : (T.v 1) 2 = 0
+    · have hd0 := hkill 0 (hone 1 0 (by decide) h1)
+      have hd2 := hkill 2 (hone 1 2 (by decide) h1)
+      have hxeq : x = fun t => dot (T.v 1) x * (T.v 1) t := by
+        funext t
+        have ht := congr_fun hrec t
+        rw [ht, hd0, hd2]
+        ring
+      have hcoeff : dot (T.v 1) x = 1 := by
+        have hxx : dot x x = dot (T.v 1) x * dot (T.v 1) x := by
+          have h1 : dot x x = dot (fun t => dot (T.v 1) x * (T.v 1) t)
+              (fun t => dot (T.v 1) x * (T.v 1) t) := by
+            conv_lhs => rw [hxeq]
+          rw [h1, dot_self_scale, T.unit_vertices 1]
+          ring
+        nlinarith [hunit, hxx, hx 1]
+      refine ⟨1, h1, ?_⟩
+      funext t
+      have ht := congr_fun hxeq t
+      rw [hcoeff] at ht
+      simpa using ht
+    · have h2 : (T.v 2) 2 = 0 := by
+        obtain ⟨k, hkz⟩ := hexists
+        rcases k with ⟨n, hn⟩
+        interval_cases n
+        · have e : (⟨0, hn⟩ : Fin 3) = 0 := Fin.ext (by simp)
+          exact absurd (by simpa [e] using hkz) h0
+        · have e : (⟨1, hn⟩ : Fin 3) = 1 := Fin.ext (by simp)
+          exact absurd (by simpa [e] using hkz) h1
+        · have e : (⟨2, hn⟩ : Fin 3) = 2 := Fin.ext (by simp)
+          simpa [e] using hkz
+      have hd0 := hkill 0 (hone 2 0 (by decide) h2)
+      have hd1 := hkill 1 (hone 2 1 (by decide) h2)
+      have hxeq : x = fun t => dot (T.v 2) x * (T.v 2) t := by
+        funext t
+        have ht := congr_fun hrec t
+        rw [ht, hd0, hd1]
+        ring
+      have hcoeff : dot (T.v 2) x = 1 := by
+        have hxx : dot x x = dot (T.v 2) x * dot (T.v 2) x := by
+          have h1 : dot x x = dot (fun t => dot (T.v 2) x * (T.v 2) t)
+              (fun t => dot (T.v 2) x * (T.v 2) t) := by
+            conv_lhs => rw [hxeq]
+          rw [h1, dot_self_scale, T.unit_vertices 2]
+          ring
+        nlinarith [hunit, hxx, hx 2]
+      refine ⟨2, h2, ?_⟩
+      funext t
+      have ht := congr_fun hxeq t
+      rw [hcoeff] at ht
+      simpa using ht
+
+lemma exists_double_equatorial (P : EightTrianglePacking 0) (i0 i1 i2 i3 : Fin 8)
+    (h0 : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2))
+    (h1 : HasVertices (P.triangles i1) (basisVec 2) (basisVec 1) (negBasis 0))
+    (h2 : HasVertices (P.triangles i2) (basisVec 2) (negBasis 0) (negBasis 1))
+    (h3 : HasVertices (P.triangles i3) (basisVec 2) (negBasis 1) (basisVec 0)) :
+    ∃ j, j ≠ i0 ∧ j ≠ i1 ∧ j ≠ i2 ∧ j ≠ i3 ∧
+      ∃ a b : Fin 3, a ≠ b ∧ ((P.triangles j).v a) 2 = 0 ∧ ((P.triangles j).v b) 2 = 0 := by
+  by_contra hno
+  push_neg at hno
+  have h01 := upper_idx_ne_01 P h0 h1
+  have h02 := upper_idx_ne_02 P h0 h2
+  have h03 := upper_idx_ne_03 P h0 h3
+  have h12 := upper_idx_ne_12 P h1 h2
+  have h13 := upper_idx_ne_13 P h1 h3
+  have h23 := upper_idx_ne_23 P h2 h3
+  let bad := Finset.univ.filter (fun i : Fin 8 => i ≠ i0 ∧ i ≠ i1 ∧ i ≠ i2 ∧ i ≠ i3)
+  have hcard : bad.card = 4 := card_compl4 h01 h02 h03 h12 h13 h23
+  choose owner howner using fun i : Fin 5 =>
+    equatorial_in_lower P i0 i1 i2 i3 h0 h1 h2 h3 (eqCand_z i) (eqCand_unit i)
+  have hown_bad : ∀ i, owner i ∈ bad := by
+    intro i
+    obtain ⟨hne0, hne1, hne2, hne3, _⟩ := howner i
+    simp [bad, hne0, hne1, hne2, hne3]
+  have hlt : bad.card < Fintype.card (Fin 5) := by
+    rw [hcard]
+    simp
+  obtain ⟨i, _, j, _, hij, hf⟩ :=
+    Finset.exists_ne_map_eq_of_card_lt_of_maps_to (s := Finset.univ) hlt
+      (by intro a _; exact hown_bad a)
+  have hci := howner i
+  have hcj := howner j
+  rw [hf] at hci
+  have hone : ∀ a b : Fin 3, a ≠ b → ((P.triangles (owner j)).v a) 2 = 0 →
+      ((P.triangles (owner j)).v b) 2 ≠ 0 := by
+    intro a b hab ha hb
+    exact hno (owner j) hcj.1 hcj.2.1 hcj.2.2.1 hcj.2.2.2.1 a b hab ha hb
+  have hzv : ∀ k, ((P.triangles (owner j)).v k) 2 ≤ 0 :=
+    lower_vertex_z P i0 i1 i2 i3 (owner j) h0 h1 h2 h3 hcj.1 hcj.2.1 hcj.2.2.1 hcj.2.2.2.1
+  have hi_eq := atMostOne_eq_vertex (P.equilateral (owner j)) hzv hone hci.2.2.2.2
+      (eqCand_unit i) (eqCand_z i)
+  have hj_eq := atMostOne_eq_vertex (P.equilateral (owner j)) hzv hone hcj.2.2.2.2
+      (eqCand_unit j) (eqCand_z j)
+  obtain ⟨ki, _, hxi⟩ := hi_eq
+  obtain ⟨kj, _, hxj⟩ := hj_eq
+  have huniq : ki = kj := by
+    by_contra hne
+    exact hone ki kj hne (by rw [← hxi, eqCand_z]) (by rw [← hxj, eqCand_z])
+  have : eqCand i = eqCand j := by rw [hxi, huniq, hxj]
+  exact eqCand_ne i j hij this
+
 end N8
 
 end
