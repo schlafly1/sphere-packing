@@ -34,7 +34,13 @@ grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean'
 
 ## Axiom check
 
-`docs/print_axioms.sh` runs `#print axioms` on the declarations in the table below. The output of that script in this environment, with exit code 0, was exactly:
+`docs/print_axioms.sh` runs `#print axioms` on the declarations in the table below. The PowerShell script `docs/print_axioms.ps1` sends the same Lean text to `lake env lean --stdin`. From the repository root, after `lake build` in `lean/`:
+
+```powershell
+pwsh -File docs/print_axioms.ps1
+```
+
+Both scripts were run in this environment after `lake build` of the imported modules. `docs/print_axioms.sh` exited 0. `pwsh -File docs/print_axioms.ps1` (PowerShell 7.4.6) exited 0 and printed the same lines, followed by one extra blank line. The bash output was exactly:
 
 ```
 'SphereTriangles.n5_existence_at_optimal_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -64,6 +70,7 @@ grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean'
 'SphereTriangles.SquaresN3.n3_squares_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphereTriangles.SquaresN3.n3_squares_equality_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphereTriangles.SquaresN3.n3_squares_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SphereTriangles.SquaresN3.n3_squares_forced_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
 'SphereTriangles.example_ac3_certificate_verified' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
 'SphereTriangles.example_ac3_infeasible' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
 ```
@@ -101,7 +108,7 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 | \(N=3\) squares, \(\cos^2 R\ge 1/7\) | `SquaresN3.n3_squares_bound` | `SphereTriangles/SquaresN3.lean` | unconditional |
 | \(N=3\) squares, centres at equality | `SquaresN3.n3_squares_equality_centres` | `SphereTriangles/SquaresN3.lean` | unconditional |
 | \(N=3\) squares, prism attains the bound | `SquaresN3.n3_squares_attained` | `SphereTriangles/SquaresN3.lean` | unconditional |
-| \(N=3\) squares, spin uniqueness | — | — | not in Lean |
+| \(N=3\) squares, spin forced by the neighbouring cap | `SquaresN3.n3_squares_forced_axis` | `SphereTriangles/SquaresN3Spin.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
 | \(N=4\) squares, \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) | — | — | not in Lean. Interval search in `results/squares/` |
 | Toy AC-3 certificate | `example_ac3_certificate_verified` | `SphereTriangles/GlobalCertificate.lean` | proved by `native_decide`; axioms include `Lean.ofReduceBool` |
 

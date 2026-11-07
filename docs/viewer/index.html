@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spherical triangle and square packings</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: #0f172a; color: #e2e8f0; }
+  header { padding: 14px 18px 8px; }
+  h1 { font-size: 1.15rem; margin: 0 0 6px; }
+  p { margin: 0; color: #94a3b8; max-width: 70rem; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px; align-items: center; }
+  select, a.btn { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 6px 8px; }
+  a.btn { text-decoration: none; }
+  canvas { width: min(920px, 100vw); height: min(680px, 78vh); display: block; margin: 0 auto; touch-action: none; background: radial-gradient(circle at 50% 45%, #1e293b, #020617 72%); }
+  footer { padding: 8px 18px 18px; color: #94a3b8; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Spherical triangle and square packings</h1>
+  <p id="blurb"></p>
+</header>
+<div class="bar">
+  <label>Packing <select id="pick"></select></label>
+  <a class="btn" id="all" href="index.html">All packings</a>
+</div>
+<canvas id="c" width="920" height="680"></canvas>
+<footer>Drag to rotate. Scroll to zoom. Vertices are embedded in this file. No model file is loaded.</footer>
+<script>
+const PACKINGS = [{"id": "n3-triangles-class-I", "title": "N=3 triangles, Class I", "blurb": "Lean: one of the two optimal classes at 120 degrees. Three faces of the regular tetrahedron.", "faces": [[[0.0, 0.0, 1.0], [0.4714045207910318, -0.816496580927726, -0.33333333333333337], [0.4714045207910318, 0.816496580927726, -0.33333333333333337]], [[0.0, 0.0, 1.0], [0.4714045207910318, 0.816496580927726, -0.33333333333333337], [-0.9428090415820635, 0.0, -0.3333333333333333]], [[0.0, 0.0, 1.0], [-0.9428090415820635, 0.0, -0.3333333333333333], [0.4714045207910318, -0.816496580927726, -0.33333333333333337]]], "kind": "triangle"}, {"id": "n3-triangles-class-II", "title": "N=3 triangles, Class II", "blurb": "Lean: the other optimal class at 120 degrees. One triangle is the antipode of a tetrahedron face.", "faces": [[[0.0, 0.0, -1.0], [0.4714045207910318, 0.816496580927726, 0.33333333333333337], [0.4714045207910318, -0.816496580927726, 0.33333333333333337]], [[0.0, 0.0, 1.0], [0.4714045207910318, 0.816496580927726, -0.33333333333333337], [-0.9428090415820635, 0.0, -0.3333333333333333]], [[0.0, 0.0, 1.0], [-0.9428090415820635, 0.0, -0.3333333333333333], [0.4714045207910318, -0.816496580927726, -0.33333333333333337]]], "kind": "triangle"}, {"id": "n4-triangles", "title": "N=4 triangles, tetrahedron", "blurb": "Lean: the unique optimal packing at 120 degrees, as a vertex set.", "faces": [[[0.5773502691896258, -0.5773502691896258, -0.5773502691896258], [-0.5773502691896258, 0.5773502691896258, -0.5773502691896258], [-0.5773502691896258, -0.5773502691896258, 0.5773502691896258]], [[0.5773502691896258, 0.5773502691896258, 0.5773502691896258], [-0.5773502691896258, 0.5773502691896258, -0.5773502691896258], [-0.5773502691896258, -0.5773502691896258, 0.5773502691896258]], [[0.5773502691896258, 0.5773502691896258, 0.5773502691896258], [0.5773502691896258, -0.5773502691896258, -0.5773502691896258], [-0.5773502691896258, -0.5773502691896258, 0.5773502691896258]], [[0.5773502691896258, 0.5773502691896258, 0.5773502691896258], [0.5773502691896258, -0.5773502691896258, -0.5773502691896258], [-0.5773502691896258, 0.5773502691896258, -0.5773502691896258]]], "kind": "triangle"}, {"id": "n5-triangles", "title": "N=5 triangles, K2,3", "blurb": "Lean proves this packing exists at cos theta = -1/7. The upper bound assumes the search hypothesis hRed.", "faces": [[[0.75, 0.4330127018922193, 0.5], [-0.75, 0.4330127018922193, 0.5], [0.0, -0.8660254037844386, 0.5]], [[0.75, 0.4330127018922193, -0.5], [-0.75, 0.4330127018922193, -0.5], [0.0, -0.8660254037844386, -0.5]], [[0.5, 0.8660254037844386, 0.0], [0.5, -0.4330127018922193, 0.75], [0.5, -0.4330127018922193, -0.75]], [[-1.0, 0.0, 0.0], [0.125, 0.649519052838329, 0.75], [0.125, 0.649519052838329, -0.75]], [[0.5, -0.8660254037844386, 0.0], [-0.625, -0.21650635094610965, 0.75], [-0.625, -0.21650635094610965, -0.75]]], "kind": "triangle"}, {"id": "n5-triangles-local-a", "title": "N=5 triangles, numerical local A", "blurb": "A numerical local maximum near 97.628 degrees from results/n5/n5_best.json. Not a certified optimum.", "faces": [[[0.0828006497042152, 0.024685706311369068, -0.9962603416338865], [-0.7302404336623927, 0.6791959433337676, 0.07376841874077388], [0.7584182639190209, 0.6215787273071416, 0.1960653531690188]], [[-0.4873316669306989, 0.8629643197409476, 0.13341824935364005], [-0.14396393146124428, -0.35963227198942727, 0.921921371583252], [0.9199038612686831, 0.35945194948201736, 0.15675197618066863]], [[0.6016095745235591, 0.011921110339709325, 0.798701325258604], [0.22195598445674394, -0.9277375756870739, -0.3000642124981072], [0.6215559837933573, 0.4762035868736583, -0.6220114973690877]], [[0.6629268167080437, -0.2746548952660692, 0.6964859827704535], [-0.8212056038365799, -0.20491658745136807, 0.5325697592003173], [0.017491137066523055, -0.8531647568400448, -0.5213482116687344]], [[-0.41071203846243387, 0.46689511881434265, -0.7831504130685073], [-0.5447404066833894, -0.8362189409342538, -0.06321212027143923], [-0.5515080118959709, 0.4461326070609867, 0.7048436775140435]]], "kind": "triangle"}, {"id": "n5-triangles-local-b", "title": "N=5 triangles, numerical local B", "blurb": "A numerical local maximum near 97.625 degrees from results/n5/n5_best.json. Not a certified optimum.", "faces": [[[0.793405712771961, -0.3280071619743885, -0.5127559620660924], [0.40517594860829703, -0.0856916144427433, 0.9102139297349624], [-0.4984999875533567, -0.8668120630072524, 0.01160214783625016]], [[-0.018151276422576162, 0.995750595402263, -0.09028445558494907], [-0.5267242690196796, -0.050305181964142014, 0.8485463647280795], [0.9052645675958049, -0.06304492224402074, 0.4201444994699161]], [[-0.6033250895619326, -0.510679316096408, -0.6125401802464809], [-0.008969004061627208, -0.6605211027720135, 0.7507539075882228], [-0.6997814665279167, 0.6097887462137721, 0.3721069524949432]], [[0.2696022983865969, -0.16551452602577016, -0.948640892213239], [0.18941104604323508, 0.9818795542964901, 0.005999707604032231], [0.8613275765658016, -0.2880161982487623, 0.41852296877664136]], [[-0.4014139673433426, 0.7287781234895179, 0.55475154217431], [0.3470994979177755, 0.5871230827125375, -0.7313059717323216], [-0.8438685660482251, -0.27470847952824534, -0.4608916298990381]]], "kind": "triangle"}, {"id": "n6-triangles", "title": "N=6 triangles, D3 candidate", "blurb": "The local certificate in results/n6. Global optimality is open.", "faces": [[[0.8416860711762064, 0.3748404620106227, -0.38866333198235337], [0.07907799790993109, 0.4773659991923796, 0.8751390592709355], [0.41450887708049866, -0.8522064612030021, 0.3192593589940946]], [[-0.745464398055598, 0.5415012886448007, -0.38866333198235337], [-0.45295008115850816, -0.17019944452577657, 0.8751390592709355], [0.5307780061307882, 0.7850784482473739, 0.3192593589940946]], [[-0.0962216731206086, -0.9163417506554232, -0.38866333198235337], [0.37387208324857685, -0.30716655466660303, 0.8751390592709355], [-0.9452868832112867, 0.0671280129556285, 0.3192593589940946]], [[0.2163935410247374, -0.8956085360106558, 0.38866333198235337], [-0.3300322007638922, -0.3538507784325532, -0.8751390592709355], [0.9281423380549376, 0.19137727661505086, -0.3192593589940946]], [[0.6674229735190496, 0.6352065717476204, 0.38866333198235337], [0.47145986365343595, -0.10889088071214023, -0.8751390592709355], [-0.6298087522831842, 0.7081062047759349, -0.3192593589940946]], [[-0.8838165145437867, 0.26040196426303563, 0.38866333198235337], [-0.14142766288954342, 0.4627416591446935, -0.8751390592709355], [-0.2983335857717536, -0.8994834813909856, -0.3192593589940946]]], "kind": "triangle"}, {"id": "n8-triangles-octahedron", "title": "N=8 triangles, regular octahedron", "blurb": "Lean: the corner-to-corner case of the twisted-octahedron classification. Edge cosine 0.", "faces": [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[1, 0, 0], [0, 0, -1], [0, 1, 0]], [[1, 0, 0], [0, 0, 1], [0, -1, 0]], [[1, 0, 0], [0, -1, 0], [0, 0, -1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[-1, 0, 0], [0, 1, 0], [0, 0, -1]], [[-1, 0, 0], [0, -1, 0], [0, 0, 1]], [[-1, 0, 0], [0, 0, -1], [0, -1, 0]]], "kind": "triangle"}, {"id": "n8-triangles-twist", "title": "N=8 triangles, twist cosine 3/5", "blurb": "Lean: another optimal packing, the lower octants rotated by the angle with cosine 3/5. Not an orthogonal image of the regular octahedron.", "faces": [[[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0.6, 0.8, 0], [0.0, 0.0, -1], [-0.8, 0.6, 0]], [[1, 0, 0], [0, 0, 1], [0, -1, 0]], [[0.6, 0.8, 0], [0.8, -0.6, 0], [0.0, 0.0, -1]], [[-1, 0, 0], [0, 0, 1], [0, 1, 0]], [[-0.6, -0.8, 0], [-0.8, 0.6, 0], [0.0, 0.0, -1]], [[-1, 0, 0], [0, -1, 0], [0, 0, 1]], [[-0.6, -0.8, 0], [0.0, 0.0, -1], [0.8, -0.6, 0]]], "kind": "triangle"}, {"id": "n3-squares", "title": "N=3 squares, right prism", "blurb": "Lean: the unique optimal packing, including the spin about each centre. Circumradius arccos(1/sqrt(7)).", "faces": [[[0.37796447300922725, 0.6546536707079772, 0.6546536707079772], [0.37796447300922725, 0.6546536707079772, -0.6546536707079772], [0.37796447300922725, -0.6546536707079772, -0.6546536707079772], [0.37796447300922725, -0.6546536707079772, 0.6546536707079772]], [[-0.7559289460184545, 0.0, 0.6546536707079772], [-0.7559289460184545, 0.0, -0.6546536707079772], [0.3779644730092272, 0.6546536707079772, -0.6546536707079772], [0.3779644730092272, 0.6546536707079772, 0.6546536707079772]], [[0.3779644730092272, -0.6546536707079772, 0.6546536707079772], [0.3779644730092272, -0.6546536707079772, -0.6546536707079772], [-0.7559289460184545, 0.0, -0.6546536707079772], [-0.7559289460184545, 0.0, 0.6546536707079772]]], "kind": "square"}, {"id": "n4-squares", "title": "N=4 squares, D2 candidate", "blurb": "The exact packing at R* = arctan sqrt(1+sqrt(5)). The interval search gives an upper bound 0.01 above the floating-point value. Exact optimality is open.", "faces": [[[0.4370160244488211, 0.7861513777574233, -0.4370160244488211], [-0.10316548902663172, -0.18558516575586786, -0.977197537924274], [-0.977197537924274, -0.18558516575586786, -0.10316548902663172], [-0.4370160244488211, 0.7861513777574233, 0.4370160244488211]], [[0.4370160244488211, -0.7861513777574233, 0.4370160244488211], [-0.10316548902663172, 0.18558516575586786, 0.977197537924274], [-0.977197537924274, 0.18558516575586786, 0.10316548902663172], [-0.4370160244488211, -0.7861513777574233, -0.4370160244488211]], [[-0.4370160244488211, 0.7861513777574233, 0.4370160244488211], [0.10316548902663172, -0.18558516575586786, 0.977197537924274], [0.977197537924274, -0.18558516575586786, 0.10316548902663172], [0.4370160244488211, 0.7861513777574233, -0.4370160244488211]], [[-0.4370160244488211, -0.7861513777574233, -0.4370160244488211], [0.10316548902663172, 0.18558516575586786, -0.977197537924274], [0.977197537924274, 0.18558516575586786, -0.10316548902663172], [0.4370160244488211, -0.7861513777574233, 0.4370160244488211]]], "kind": "square"}];
+const ONLY = null;
+const canvas = document.getElementById("c");
+const ctx = canvas.getContext("2d");
+const pick = document.getElementById("pick");
+const title = document.getElementById("title");
+const blurb = document.getElementById("blurb");
+const list = ONLY ? PACKINGS.filter(p => p.id === ONLY) : PACKINGS;
+list.forEach(p => {
+  const o = document.createElement("option");
+  o.value = p.id; o.textContent = p.title; pick.appendChild(o);
+});
+let yaw = 0.6, pitch = 0.35, dist = 2.6;
+function current() {
+  const id = (location.hash || "").slice(1);
+  return list.find(p => p.id === id) || list[0];
+}
+function show(p) {
+  pick.value = p.id; title.textContent = p.title; blurb.textContent = p.blurb;
+  if (!ONLY) history.replaceState(null, "", "#" + p.id);
+}
+pick.onchange = () => { location.hash = pick.value; draw(); };
+let drag = null;
+canvas.onpointerdown = e => { drag = {x: e.clientX, y: e.clientY, yaw, pitch}; canvas.setPointerCapture(e.pointerId); };
+canvas.onpointermove = e => {
+  if (!drag) return;
+  yaw = drag.yaw + (e.clientX - drag.x) * 0.01;
+  pitch = Math.max(-1.2, Math.min(1.2, drag.pitch + (e.clientY - drag.y) * 0.01));
+  draw();
+};
+canvas.onpointerup = () => { drag = null; };
+canvas.onwheel = e => { dist = Math.max(1.6, Math.min(6, dist * (e.deltaY > 0 ? 1.06 : 0.94))); e.preventDefault(); draw(); };
+function rot(v) {
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  let x = cy * v[0] + sy * v[2], z = -sy * v[0] + cy * v[2], y = v[1];
+  return [x, cp * y - sp * z, sp * y + cp * z];
+}
+function proj(v) {
+  const p = rot(v), z = p[2] + dist;
+  const s = 0.46 * canvas.width / z;
+  return [canvas.width / 2 + p[0] * s, canvas.height / 2 - p[1] * s, z];
+}
+function slerp(a, b, n) {
+  const d = Math.max(-1, Math.min(1, a[0]*b[0] + a[1]*b[1] + a[2]*b[2]));
+  const th = Math.acos(d), pts = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    let v;
+    if (th < 1e-6) v = a.map((x, k) => (1 - t) * x + t * b[k]);
+    else v = a.map((x, k) => (Math.sin((1 - t) * th) * x + Math.sin(t * th) * b[k]) / Math.sin(th));
+    const nr = Math.hypot(v[0], v[1], v[2]);
+    pts.push(v.map(x => x / nr));
+  }
+  return pts;
+}
+function draw() {
+  const p = current(); show(p);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "#334155"; ctx.lineWidth = 1;
+  for (const ring of [0, 1]) {
+    ctx.beginPath();
+    for (let i = 0; i <= 96; i++) {
+      const t = 2 * Math.PI * i / 96;
+      const v = ring ? [Math.cos(t), 0, Math.sin(t)] : [Math.cos(t), Math.sin(t), 0];
+      const q = proj(v);
+      i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]);
+    }
+    ctx.stroke();
+  }
+  const faces = p.faces.map(face => {
+    const r = face.reduce((s, v) => s.map((x, i) => x + v[i]), [0, 0, 0]).map(x => x / face.length);
+    const view = rot(r);
+    return {face, depth: view[2]};
+  }).sort((a, b) => a.depth - b.depth);
+  const cols = ["#38bdf8", "#f59e0b", "#a3e635", "#f472b6", "#c4b5fd", "#fb7185", "#22d3ee", "#facc15"];
+  faces.forEach((item, idx) => {
+    const face = item.face;
+    ctx.beginPath();
+    let started = false;
+    for (let i = 0; i < face.length; i++) {
+      for (const v of slerp(face[i], face[(i + 1) % face.length], 18)) {
+        const q = proj(v);
+        if (!started) { ctx.moveTo(q[0], q[1]); started = true; } else ctx.lineTo(q[0], q[1]);
+      }
+    }
+    ctx.closePath();
+    ctx.fillStyle = cols[idx % cols.length] + "99";
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 1.4;
+    ctx.fill(); ctx.stroke();
+  });
+}
+draw();
+window.onhashchange = draw;
+</script>
+</body>
+</html>

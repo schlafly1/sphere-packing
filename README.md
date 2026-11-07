@@ -2,6 +2,8 @@
 
 This repository records what is proved, as of the development snapshot used to assemble it, about packing congruent equilateral spherical triangles and congruent regular spherical squares on the unit sphere \(S^2\). The author is R. Schlafly.
 
+The announcement of the results is [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)). Read that first. The table below is the same list, with the Lean names and the searches named separately.
+
 Three kinds of evidence are kept separate.
 
 - **Unconditional Lean theorems.** The Lean kernel accepts the statement with no extra hypothesis.
@@ -22,7 +24,7 @@ Nothing in this repository asserts more than those three. In particular, Lean do
 | Triangles, \(N=5\): no packing has edge cosine \(< -1/8\), and equality is unique up to \(\mathrm{O}(3)\) and relabelling | Lean, assuming `hRed : GlobalToLocalReduction`: `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`. The instance of `hRed` is the Python search in `results/n5/`, not a Lean check of those boxes |
 | Triangles, \(N=6\): local certificate about the \(D_3\) antiprism | `results/n6/n6_local.json`. The script's own note says floating-point with explicit margins and Taylor remainders, not interval arithmetic. Global optimality is not proved |
 | Triangles, \(N=8\): edge cosine \(\ge 0\), attained by the octants; every packing at cosine \(0\) is a twisted octahedron, and the corner-to-corner ones are the regular octahedron | Lean: `N8.n8_sharp_bound`, `N8.n8_not_unique`, `N8.n8_classification`, `N8.n8_corner_to_corner_octahedron`. The argument is `docs/N8_CLASSIFICATION.md` |
-| Squares, \(N=3\): \(\cos^2 R\ge 1/7\), attained by the right prism; at equality the centres sum to zero | Lean, unconditional: `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`. Spin uniqueness is open |
+| Squares, \(N=3\): \(\cos^2 R\ge 1/7\), attained by the right prism; at equality the centres sum to zero and each spin is the prism spin | Lean, unconditional: `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`, `n3_squares_forced_axis` |
 | Squares, \(N=4\): \(R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01\), with \(R^*=\arctan\sqrt{1+\sqrt{5}}\) and \(\cos^2 R^*=\sqrt{5}-2\) | Exact lower bound in `n4_upper_exact.py`. Upper bound by the interval branch-and-bound in `results/squares/`, with the paper lemmas and the `ivsmax` gap stated in `manuscripts/squares.md`. Not a Lean theorem. Exact optimality is open |
 
 ## How to verify
@@ -33,6 +35,7 @@ Lean, from `lean/` after [elan](https://github.com/leanprover/elan) is installed
 lake exe cache get
 lake build
 bash ../docs/print_axioms.sh
+# Windows:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
 The pinned toolchain is `leanprover/lean4:v4.14.0`. Mathlib is `v4.14.0` at revision `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`. Details, the declaration table, and the axiom listing are in [`docs/LEAN.md`](docs/LEAN.md).
@@ -51,18 +54,23 @@ python3 programs/n5/n5_local.py
 ## Layout
 
 ```text
-manuscripts/     n5-triangles, n234-triangles, squares  (.md and .tex)
+summary/         announcement of the results (summary.tex and summary.pdf)
+manuscripts/     n5-triangles, n234-triangles, squares  (.md, .tex, and .pdf)
 lean/            Lean 4 project (do not treat build products as sources)
-docs/LEAN.md     declaration table and axiom check
+docs/            LEAN.md, axiom scripts, and the Pages viewer
+viewer pages     docs/viewer/index.html  (self-contained; no local model files)
+background/      course notes and working notes, with TeX and PDF
 programs/        scripts for the published computer checks
 figures/         figures cited by the manuscripts, plus three glTF models
 results/         small logs. No per-leaf search certificates
 SUMMARY.md       what is proved, and what is left for a later paper
 ```
 
+Pictures of the packings are in [`docs/viewer/index.html`](docs/viewer/index.html). After GitHub Pages is enabled for this repository, the same file is intended at `https://schlafly1.github.io/sphere-packing/viewer/index.html` when the Pages source is the `docs/` folder on `main`. The page does not load other files from the repository. Enabling Pages is the owner's step. GitHub serves Pages for a private repository only on a paid plan; a public repository can use the free Pages hosting.
+
 ## Follow-up, not claimed here
 
-A Lean proof of `hRed`, a finished global search for six triangles, exact optimality for four squares, and spin uniqueness for three squares. The eight-triangle classification is `N8.n8_classification`.
+A Lean proof of `hRed`, a finished global search for six triangles, and exact optimality for four squares. The eight-triangle classification is `N8.n8_classification`. The three-square spin is `SquaresN3.n3_squares_forced_axis`.
 
 ## Open choices
 

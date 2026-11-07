@@ -28,7 +28,7 @@ Expected endings:
 - `n5_local.py` prints a collar bridge with 0 survivors outside \([-2.65^\circ,2.65^\circ]^{12}\) and a certified Positivstellensatz on the \(3^\circ\) cube. A rerun here took well under a minute and reported the bridge in \(0.66\) seconds. The script writes `programs/n5/results/n5_local.json` because it does not live in a directory named `python`.
 - The \(104^\circ\) far run is a smoke test, not the proof. A rerun here with `--workers 2` finished with \(1{,}167\) boxes, \(0\) survivors, and `search_s` \(8.76\). The archived log's \(104^\circ\) row is \(1{,}255\) boxes and `search_s` \(0.44\) on 24 workers. The `method` string written by the shipped script is shorter than the `method` string stored in `results/n5/n5_far.json`. The log is the record cited by the manuscript. This rerun shows that the shipped script still returns \(0\) survivors at \(104^\circ\); it does not reproduce the log's box count.
 
-`programs/squares/n3_proof.py` checks the \(N=3\) square identities at 50 decimals and a Monte Carlo sample. It imports `sq.py`. Its status line claims spin uniqueness. That claim is the hand sketch, and it is not a Lean theorem. The script writes `n3_certificate.json` in the working directory.
+`programs/squares/n3_proof.py` checks the \(N=3\) square identities at 50 decimals and a Monte Carlo sample. It imports `sq.py`. Its uniqueness status line is the statement proved by `SquaresN3.n3_squares_forced_axis`. The script writes `n3_certificate.json` in the working directory.
 
 ## The \(N=5\) search that supplies `hRed`
 

@@ -36,7 +36,7 @@ The classification is `N8.n8_classification` in `N8ClassMain.lean`, with the arg
 
 Manuscript: `manuscripts/squares.md` and `manuscripts/squares.tex`, written from `N3_PROOF.md`, `N4_THEOREM.md`, `N4_PROOF.md`, and the Lean file `SquaresN3.lean`.
 
-\(N=3\) bound, attainment, and centre equality are unconditional Lean theorems. The development note sketches spin uniqueness. Lean does not prove it, and the manuscript does not claim it.
+\(N=3\) bound, attainment, centre equality, and the forcing of each spin are unconditional Lean theorems. `SquaresN3.n3_squares_forced_axis` says that at equality every frame has an axis along the inward tangent of each neighbouring cap. If it does not, the contact point lies in the open square and a push into the neighbouring cap lies in both open squares. A quarter-turn of the frame does not change the square, and the two neighbours determine the same axis, so the square is the prism square once the centres are placed. The centres are the equilateral triple already given by `n3_squares_equality_centres`, so the packing is the prism up to an orthogonal map. Axioms of the spin theorem: `propext`, `Classical.choice`, `Quot.sound`. The flat estimates \(r d^2/2\) and \(r d^2/8\) are not the spherical penetration; on the unit sphere the contact point crosses the turned edge by \((\sqrt{3}/4)(1-\cos d)\).
 
 \(N=4\): \(R^*=\arctan\sqrt{1+\sqrt{5}}\), so \(\cos^2 R^*=\sqrt{5}-2\). The exact packing is checked by `n4_upper_exact.py`. The interval search finished. It is not still running. The three passes in `N4_THEOREM.md` are the files in `results/squares/`:
 
@@ -66,6 +66,6 @@ The outline said the \(N=6\) far search had 0 survivors, and it said the \(N=4\)
 1. Discharge `hRed` inside Lean, including a leaf log of the \(N=5\) search. No such log is in this repository. The development notes say `n5_far.py` does not keep one.
 2. Finish a global search for six triangles at the candidate angle.
 3. Prove \(R_{\mathrm{opt}}(4)=R^*\) for squares, or prove that the gap \(R^*<R<R_T\) outside the local neighbourhood is empty.
-4. Spin uniqueness for three squares.
+4. The three-square spin is the Lean theorem `SquaresN3.n3_squares_forced_axis`, recorded in `manuscripts/squares.md`.
 5. The eight-triangle classification is the Lean pair `N8.n8_classification` and `N8.n8_corner_to_corner_octahedron`. The argument is `docs/N8_CLASSIFICATION.md`.
 6. Choose a license and a journal. Some Lean headers mention Apache 2.0. The source archive had no `LICENSE` file, and this repository does not add one.
