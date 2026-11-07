@@ -1,6 +1,6 @@
 # Classification of optimal packings of eight equilateral spherical triangles
 
-Every packing of eight congruent equilateral spherical triangles of side \(90^\circ\) (edge cosine \(0\)) is a twisted octahedron. The regular octahedron is the special case in which the twist is a multiple of \(90^\circ\), and it is exactly the corner-to-corner (edge-to-edge) case. This note is the argument formalized in `lean/SphereTriangles/N8Classification.lean`.
+Every packing of eight congruent equilateral spherical triangles of side \(90^\circ\) (edge cosine \(0\)) is a twisted octahedron. The regular octahedron is the special case in which the twist is a multiple of \(90^\circ\), and it is exactly the corner-to-corner (edge-to-edge) case. This note is the argument. The Lean development is `N8Classification.lean`, `N8ClassProof.lean`, `N8Link.lean`, `N8Hemi.lean`, `N8Classify.lean`, and `N8Final.lean`; the two classification theorems are not yet declarations.
 
 ## Definitions
 
@@ -164,13 +164,16 @@ theorem n8_corner_to_corner_octahedron (P : EightTrianglePacking 0)
 | A vertex lies in no open octant of the packing | `N8.vertex_not_mem_openCone` |
 | Orthonormal expansion and Parseval | `N8.expand_onb`, `N8.parseval_onb` |
 | Pullback along a positive orthonormal frame preserves octant packings, and sends the source triangle to the standard basis | `N8.pullTri_equilateral`, `N8.pullTri_disjoint`, `N8.pull_octant_vertex` |
+| A unit vector in a closed octant is a vertex or lies on an open edge | `N8.support_edge_or_vertex` |
+| The ray just outside the positive quadrant is owned by the adjacent octant \(\{e_2,e_1,-e_0\}\) or by an edge-triangle through \(e_2\) with apex \(-e_0\) | `N8.past_e1_owner` |
+| The same dichotomy at \(e_0\), and the next quadrant once the west octant is present | `N8.past_owner_at_e0`, `N8.past_owner_after_west`, `N8.past_owner_after_sw` |
 
 ## What remains in Lean
 
-1. `vertex_link`: at each vertex the incident closed octants are either four quadrants \(Q(a), Q(Ja), Q(-a), Q(-Ja)\) or two quadrants \(Q(u), Q(-Ju)\) plus one edge-triangle with apex \(-u\). The sector-covering pigeonhole, the half-plane/quadrant algebra in \(w^\perp\), and the rigid normal forms are still to be formalized. `vertex_not_mem_openCone` is the first step (no open-octant incidence).
+1. Close the link. `past_e1_owner`, `past_owner_after_west`, and `past_owner_after_sw` give the first three quadrants, or an edge through \(e_2\) with apex \(-e_0\) or \(-e_1\). Still open: the edge branch with apex \(e_0\) after the southwest octant meets the standard octant, so that branch is impossible and the fourth quadrant is forced; and the T-junction branch produces its second corner.
 2. `tjunction_partner_is_pole`: the flip option at the outer vertex meets the edge-triangle, so the partner of a T-junction is a pole.
 3. Hemisphere tiling from a pole: the four upper octants fill \(\{\langle w,\cdot\rangle\ge 0\}\), and the four lower octants are the quadrants of one equatorial frame with third vertex \(-w\).
-4. Transport by `ONBFrame` / `preimage` to the standard twisted octahedron, giving `n8_classification`.
+4. Transport by `ONBFrame` / `preimage` to the standard twisted octahedron, giving `n8_classification`. The pullback lemmas `preimage_pull` and `hasVertices_of_pull` are proved; the hemisphere input is not.
 5. `n8_corner_to_corner_octahedron`: no open-edge incidence forces \(c=0\) or \(s=0\), hence a coordinate octahedron.
 
-No declaration of these five items is in the Lean sources.
+`n8_classification` and `n8_corner_to_corner_octahedron` are not Lean declarations. No `sorry` is used.
