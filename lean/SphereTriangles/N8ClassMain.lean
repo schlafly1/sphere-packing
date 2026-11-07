@@ -1450,6 +1450,620 @@ def PartnerDoubleEdge (P : EightTrianglePacking 0) : Prop :=
     OnOpenEdge (P.triangles iL) (basisVec 1) ∧
       (∃ k, (P.triangles iL).v k = negBasis 2)
 
+/-- Point `(1/(n+1), -1/(n+1)², 1)`, just off the ray `e₀` on the side `y < 0`. -/
+def probeSE (n : ℕ) : Vec3 :=
+  ![1 / ((n : ℝ) + 1), -1 / (((n : ℝ) + 1) * ((n : ℝ) + 1)), 1]
+
+lemma probeSE_0 (n : ℕ) : probeSE n 0 = 1 / ((n : ℝ) + 1) := by
+  simp [probeSE]
+
+lemma probeSE_1 (n : ℕ) : probeSE n 1 = -1 / (((n : ℝ) + 1) * ((n : ℝ) + 1)) := by
+  simp [probeSE]
+
+lemma probeSE_2 (n : ℕ) : probeSE n 2 = 1 := by
+  simp [probeSE]
+
+lemma probeSE_x_pos (n : ℕ) : 0 < probeSE n 0 := by
+  rw [probeSE_0]
+  exact div_pos (by norm_num) (by positivity)
+
+lemma probeSE_y_neg (n : ℕ) : probeSE n 1 < 0 := by
+  rw [probeSE_1]
+  have : 0 < ((n : ℝ) + 1) * ((n : ℝ) + 1) := by positivity
+  exact div_neg_of_neg_of_pos (by norm_num) this
+
+lemma dot_probeSE (v : Vec3) (n : ℕ) :
+    dot v (probeSE n) =
+      v 0 * (1 / ((n : ℝ) + 1)) + v 1 * (-1 / (((n : ℝ) + 1) * ((n : ℝ) + 1))) + v 2 := by
+  simp only [dot, probeSE_0, probeSE_1, probeSE_2]
+  ring
+
+lemma frequent_probeSE (P : EightTrianglePacking 0) :
+    ∃ i, ∀ N : ℕ, ∃ n, N ≤ n ∧ probeSE n ∈ closedCone (P.triangles i) := by
+  choose f hf using fun n : ℕ => closedCone_cover P (probeSE n)
+  obtain ⟨i, hi⟩ := pigeon8 f
+  refine ⟨i, ?_⟩
+  intro N
+  obtain ⟨n, hn, hn'⟩ := hi N
+  exact ⟨n, hn, by simpa [hn'] using hf n⟩
+
+lemma eq_negBasis1 {r : Vec3} (h0 : r 0 = 0) (h1 : r 1 = -1) (h2 : r 2 = 0) :
+    r = negBasis 1 := by
+  ext i
+  fin_cases i <;> simp [negBasis, basisVec, Matrix.vecHead, Matrix.vecTail, h0, h1, h2]
+
+/-- The apex of an edge through `e₂` disjoint from the standard octant lies in the closed
+third quadrant of the tangent plane. -/
+lemma apex_xy_nonpos (P : EightTrianglePacking 0) (i0 i : Fin 8)
+    (hstd : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2))
+    (hine : i ≠ i0) (hedge : OnOpenEdge (P.triangles i) (basisVec 2)) :
+    ∃ k, ((P.triangles i).v k) 0 ≤ 0 ∧ ((P.triangles i).v k) 1 ≤ 0 ∧
+      ((P.triangles i).v k) 2 = 0 := by
+  obtain ⟨a, b, hab, α, β, hα, hβ, _, hcomb⟩ := hedge
+  obtain ⟨k, hka, hkb, _⟩ := third_of_ne a b hab
+  set T := P.triangles i
+  set r := T.v k
+  have hrepr : basisVec 2 = fun t => α * (T.v a) t + β * (T.v b) t := funext hcomb
+  have hda0 : dot (T.v a) (basisVec 2) = α := by
+    rw [hrepr, dot_comb2, T.unit_vertices a, orth_off (P.equilateral i) hab]
+    ring
+  have hdb0 : dot (T.v b) (basisVec 2) = β := by
+    rw [hrepr, dot_comb2, T.unit_vertices b]
+    have hba : dot (T.v b) (T.v a) = 0 := by
+      rw [dot_comm]; exact orth_off (P.equilateral i) hab
+    rw [hba]
+    ring
+  have hr_orth : dot r (basisVec 2) = 0 := by
+    rw [hrepr, dot_comb2, orth_off (P.equilateral i) hka, orth_off (P.equilateral i) hkb]
+    ring
+  have hr2 : r 2 = 0 := by
+    have hcomm : dot (basisVec 2) r = 0 := by rw [dot_comm]; exact hr_orth
+    rw [basis_coord] at hcomm
+    exact hcomm
+  have hr_nonpos : r 0 ≤ 0 ∧ r 1 ≤ 0 := by
+    by_contra hbad
+    push_neg at hbad
+    have hpos : 0 < r 0 ∨ 0 < r 1 := by
+      rcases lt_or_ge 0 (r 0) with h0 | h0
+      · exact Or.inl h0
+      · exact Or.inr (hbad h0)
+    obtain ⟨t, ht, hhalf⟩ := witness_halfplane (r 0) (r 1) hpos
+    let y : Vec3 := ![1, t, 0]
+    have hy0 : y 0 = 1 := by simp [y]
+    have hy1 : y 1 = t := by simp [y]
+    have hy2 : y 2 = 0 := by simp [y]
+    have hry : dot r y = r 0 + t * r 1 := by
+      simp only [dot, hy0, hy1, hy2, hr2]; ring
+    let M : ℝ := |dot (T.v a) y| + |dot (T.v b) y| + 1
+    have hM : 0 < M := by positivity
+    let δ : ℝ := min (α / (2 * M)) (β / (2 * M))
+    have hδ : 0 < δ := lt_min (div_pos hα (by positivity)) (div_pos hβ (by positivity))
+    let x : Vec3 := fun s => (basisVec 2) s + δ * y s
+    have hx0 : x 0 = δ := by simp [x, hy0, basisVec]
+    have hx1 : x 1 = δ * t := by simp [x, hy1, basisVec]
+    have hx2 : x 2 = 1 := by simp [x, hy2, basisVec]
+    have hxstd : x ∈ openCone (P.triangles i0) := by
+      rw [mem_openCone_iff (P.equilateral i0)]
+      intro m
+      rcases hstd.1 m with hm | hm | hm
+      · rw [hm, basis_coord, hx0]; exact hδ
+      · rw [hm, basis_coord, hx1]; positivity
+      · rw [hm, basis_coord, hx2]; norm_num
+    have hle_a : |dot (T.v a) y| ≤ M := by
+      have : |dot (T.v a) y| ≤ |dot (T.v a) y| + |dot (T.v b) y| + 1 := by
+        linarith [abs_nonneg (dot (T.v b) y)]
+      simpa [M] using this
+    have hle_b : |dot (T.v b) y| ≤ M := by
+      have : |dot (T.v b) y| ≤ |dot (T.v a) y| + |dot (T.v b) y| + 1 := by
+        linarith [abs_nonneg (dot (T.v a) y)]
+      simpa [M] using this
+    have hcap_a : δ * |dot (T.v a) y| ≤ α / 2 :=
+      half_budget (le_of_lt hα) hM (abs_nonneg _) hle_a (min_le_left _ _)
+    have hcap_b : δ * |dot (T.v b) y| ≤ β / 2 :=
+      half_budget (le_of_lt hβ) hM (abs_nonneg _) hle_b (min_le_right _ _)
+    have hda : 0 < dot (T.v a) x := by
+      have hid : dot (T.v a) x = α + δ * dot (T.v a) y := by
+        simpa [x, hda0] using dot_lin (T.v a) (basisVec 2) y δ
+      have hlow : α + δ * dot (T.v a) y ≥ α - δ * |dot (T.v a) y| := by
+        nlinarith [neg_abs_le (dot (T.v a) y)]
+      linarith [hα, hcap_a]
+    have hdb : 0 < dot (T.v b) x := by
+      have hid : dot (T.v b) x = β + δ * dot (T.v b) y := by
+        simpa [x, hdb0] using dot_lin (T.v b) (basisVec 2) y δ
+      have hlow : β + δ * dot (T.v b) y ≥ β - δ * |dot (T.v b) y| := by
+        nlinarith [neg_abs_le (dot (T.v b) y)]
+      linarith [hβ, hcap_b]
+    have hdr : 0 < dot r x := by
+      have hid : dot r x = δ * dot r y := by
+        simpa [x, hr_orth] using dot_lin r (basisVec 2) y δ
+      rw [hid, hry]
+      positivity
+    have hxT : x ∈ openCone T := by
+      rw [mem_openCone_iff (P.equilateral i)]
+      intro m
+      rcases third_of_ne a b hab with ⟨k0, hka0, hkb0, hall⟩
+      have hk0 : k = k0 := by
+        rcases hall k with hk | hk | hk
+        · exact absurd hk hka
+        · exact absurd hk hkb
+        · exact hk
+      rcases hall m with hm | hm | hm
+      · rw [hm]; exact hda
+      · rw [hm]; exact hdb
+      · rw [hm, ← hk0]; exact hdr
+    have hdis := openCone_of_packing_disjoint P hine
+    exact Set.disjoint_left.mp hdis hxT hxstd
+  exact ⟨k, hr_nonpos.1, hr_nonpos.2, hr2⟩
+
+set_option maxHeartbeats 1500000 in
+lemma se_edge_apex (P : EightTrianglePacking 0) (i0 i : Fin 8)
+    (hstd : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2))
+    (hine : i ≠ i0) (hedge : OnOpenEdge (P.triangles i) (basisVec 2))
+    (hi : ∀ N : ℕ, ∃ n, N ≤ n ∧ probeSE n ∈ closedCone (P.triangles i)) :
+    ∃ k, (P.triangles i).v k = negBasis 1 := by
+  obtain ⟨k, hr0le, hr1le, hr2⟩ := apex_xy_nonpos P i0 i hstd hine hedge
+  set r := (P.triangles i).v k
+  have hrunit : dot r r = 1 := (P.triangles i).unit_vertices k
+  have hr0 : 0 ≤ r 0 :=
+    nonneg_of_arbitrarily_small (r 0) (-r 1) (by
+      intro N
+      obtain ⟨n, hn, hmem⟩ := hi N
+      rw [mem_closedCone_iff (P.equilateral i)] at hmem
+      refine ⟨n, hn, ?_⟩
+      have hd := hmem k
+      have hden : 0 < (n : ℝ) + 1 := by positivity
+      have hscaled : 0 ≤ ((n : ℝ) + 1) * dot r (probeSE n) :=
+        mul_nonneg (le_of_lt hden) hd
+      have hid : ((n : ℝ) + 1) * dot r (probeSE n) =
+          r 0 + (1 / ((n : ℝ) + 1)) * (-r 1) := by
+        rw [dot_probeSE, hr2]
+        field_simp
+        ring
+      linarith)
+  have hr0eq : r 0 = 0 := le_antisymm hr0le hr0
+  have hr1 : r 1 = -1 := by
+    have hsq : r 0 * r 0 + r 1 * r 1 + r 2 * r 2 = 1 := by simpa [dot] using hrunit
+    have hr1sq : r 1 ^ 2 = 1 := by nlinarith [hsq, hr0eq, hr2]
+    rcases (sq_eq_one_iff).mp hr1sq with h | h
+    · linarith [hr1le, h]
+    · exact h
+  exact ⟨k, eq_negBasis1 hr0eq hr1 hr2⟩
+
+lemma se_vertex (P : EightTrianglePacking 0) (i0 i : Fin 8)
+    (hstd : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2))
+    (hine : i ≠ i0) {k : Fin 3}
+    (hk : (P.triangles i).v k = basisVec 2)
+    (horth : dot ((P.triangles i).v (k + 1)) (basisVec 2) = 0)
+    (hcross : cross (basisVec 2) ((P.triangles i).v (k + 1)) = (P.triangles i).v (k + 2))
+    (hunit : dot ((P.triangles i).v (k + 1)) ((P.triangles i).v (k + 1)) = 1)
+    (hi : ∀ N : ℕ, ∃ n, N ≤ n ∧ probeSE n ∈ closedCone (P.triangles i)) :
+    HasVertices (P.triangles i) (basisVec 2) (negBasis 1) (basisVec 0) := by
+  set p : Vec3 := (P.triangles i).v (k + 1)
+  have hp2 : p 2 = 0 := by
+    have hcomm : dot (basisVec 2) p = 0 := by rw [dot_comm]; exact horth
+    rw [basis_coord] at hcomm
+    exact hcomm
+  have hp0le : p 0 ≤ 0 := leg_nonpos P i0 i hstd hine hk hcross hp2
+  have hp0 : 0 ≤ p 0 :=
+    nonneg_of_arbitrarily_small (p 0) (-p 1) (by
+      intro N
+      obtain ⟨n, hn, hmem⟩ := hi N
+      rw [mem_closedCone_iff (P.equilateral i)] at hmem
+      refine ⟨n, hn, ?_⟩
+      have hd := hmem (k + 1)
+      have hden : 0 < (n : ℝ) + 1 := by positivity
+      have hscaled : 0 ≤ ((n : ℝ) + 1) * dot p (probeSE n) :=
+        mul_nonneg (le_of_lt hden) hd
+      have hid : ((n : ℝ) + 1) * dot p (probeSE n) =
+          p 0 + (1 / ((n : ℝ) + 1)) * (-p 1) := by
+        rw [dot_probeSE, hp2]
+        field_simp
+        ring
+      linarith)
+  have hp1le : p 1 ≤ 0 := by
+    have hneg : 0 ≤ -p 1 :=
+      nonneg_of_arbitrarily_small (-p 1) (-p 0) (by
+        intro N
+        obtain ⟨n, hn, hmem⟩ := hi N
+        rw [mem_closedCone_iff (P.equilateral i)] at hmem
+        refine ⟨n, hn, ?_⟩
+        have hd := hmem (k + 2)
+        rw [← hcross] at hd
+        have hc : cross (basisVec 2) p = ![-p 1, p 0, 0] := cross_e2_xy p hp2
+        have hdot : dot (cross (basisVec 2) p) (probeSE n) =
+            -p 1 * (1 / ((n : ℝ) + 1)) + p 0 * (-1 / (((n : ℝ) + 1) * ((n : ℝ) + 1))) := by
+          have h0 : (cross (basisVec 2) p) 0 = -p 1 := by rw [hc]; simp
+          have h1 : (cross (basisVec 2) p) 1 = p 0 := by rw [hc]; simp
+          have h2 : (cross (basisVec 2) p) 2 = 0 := by rw [hc]; simp
+          simp only [dot, h0, h1, h2, probeSE_0, probeSE_1, probeSE_2]
+          ring
+        have hden : 0 < (n : ℝ) + 1 := by positivity
+        have hscaled : 0 ≤ ((n : ℝ) + 1) * dot (cross (basisVec 2) p) (probeSE n) :=
+          mul_nonneg (le_of_lt hden) (by simpa [hdot] using hd)
+        have hid : ((n : ℝ) + 1) * dot (cross (basisVec 2) p) (probeSE n) =
+            -p 1 + (1 / ((n : ℝ) + 1)) * (-p 0) := by
+          rw [hdot]
+          field_simp
+          ring
+        linarith)
+    linarith
+  have hp0eq : p 0 = 0 := le_antisymm hp0le hp0
+  have hp1 : p 1 = -1 := by
+    have hsq : p 0 * p 0 + p 1 * p 1 + p 2 * p 2 = 1 := by simpa [dot] using hunit
+    have hp1sq : p 1 ^ 2 = 1 := by nlinarith [hsq, hp0eq, hp2]
+    rcases (sq_eq_one_iff).mp hp1sq with h | h
+    · linarith [hp1le, h]
+    · exact h
+  have hp : p = negBasis 1 := eq_negBasis1 hp0eq hp1 hp2
+  have hthird : (P.triangles i).v (k + 2) = basisVec 0 := by
+    rw [← hcross, hp, cross_e2_neg1]
+  refine ⟨?_, ⟨k, hk⟩, ⟨k + 1, hp⟩, ⟨k + 2, hthird⟩⟩
+  intro j
+  rcases fin3_cycle k j with hj | hj | hj
+  · rw [hj, hk]; exact Or.inl rfl
+  · rw [hj]; exact Or.inr (Or.inl (by simpa [p] using hp))
+  · rw [hj, hthird]; exact Or.inr (Or.inr rfl)
+
+/-- Owner of the probe just outside the standard octant on the side `y < 0`: the southeast
+octant, or an edge through `e₂` with apex `-e₁`. -/
+theorem se_or_edge (P : EightTrianglePacking 0) (i0 : Fin 8)
+    (hstd : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2)) :
+    ∃ i, i ≠ i0 ∧
+      (HasVertices (P.triangles i) (basisVec 2) (negBasis 1) (basisVec 0) ∨
+        OnOpenEdge (P.triangles i) (basisVec 2) ∧
+          ∃ k, (P.triangles i).v k = negBasis 1) := by
+  obtain ⟨i, hi⟩ := frequent_probeSE P
+  have hnot : ∀ n, probeSE n ∉ closedCone (P.triangles i0) := by
+    intro n hn
+    rw [hasVertices_closedCone_std (P.equilateral i0) hstd] at hn
+    exact not_le_of_gt (probeSE_y_neg n) hn.2.1
+  have hine : i ≠ i0 := by
+    intro h
+    subst h
+    obtain ⟨n, _, hn⟩ := hi 0
+    exact hnot n hn
+  have hlim : ∀ k, 0 ≤ ((P.triangles i).v k) 2 := by
+    intro k
+    apply nonneg_quad (((P.triangles i).v k) 2) (((P.triangles i).v k) 0)
+      (-((P.triangles i).v k) 1)
+    intro N
+    obtain ⟨n, hn, hmem⟩ := hi N
+    rw [mem_closedCone_iff (P.equilateral i)] at hmem
+    refine ⟨n, hn, ?_⟩
+    have hd := hmem k
+    rw [dot_probeSE] at hd
+    have heq : ((P.triangles i).v k) 2 + ((P.triangles i).v k) 0 / ((n : ℝ) + 1) +
+        (-((P.triangles i).v k) 1) / ((n : ℝ) + 1) ^ 2 =
+        ((P.triangles i).v k) 0 * (1 / ((n : ℝ) + 1)) +
+          ((P.triangles i).v k) 1 * (-1 / (((n : ℝ) + 1) * ((n : ℝ) + 1))) +
+          ((P.triangles i).v k) 2 := by
+      field_simp
+      ring
+    linarith
+  have he2cone : basisVec 2 ∈ closedCone (P.triangles i) := by
+    rw [mem_closedCone_iff (P.equilateral i)]
+    intro k
+    have hdot : 0 ≤ dot (basisVec 2) ((P.triangles i).v k) := by
+      rw [basis_coord]; exact hlim k
+    rw [dot_comm]; exact hdot
+  have he2unit : dot (basisVec 2) (basisVec 2) = 1 := by simp [basisVec, dot]
+  have he2open : basisVec 2 ∉ openCone (P.triangles i) := by
+    obtain ⟨k0, hk0⟩ := hstd.2.2.2
+    rw [← hk0]
+    exact vertex_not_mem_openCone P i0 i k0
+  rcases support_edge_or_vertex (P.equilateral i) he2cone he2unit he2open with hvert | hedge
+  · refine ⟨i, hine, Or.inl ?_⟩
+    rcases hvert with hk | hk | hk
+    · have hleg := leg_of_e2 (P.equilateral i) (0 : Fin 3) hk.symm
+      exact se_vertex P i0 i hstd hine hk.symm hleg.1 hleg.2.1 hleg.2.2 hi
+    · have hleg := leg_of_e2 (P.equilateral i) (1 : Fin 3) hk.symm
+      exact se_vertex P i0 i hstd hine hk.symm hleg.1 hleg.2.1 hleg.2.2 hi
+    · have hleg := leg_of_e2 (P.equilateral i) (2 : Fin 3) hk.symm
+      exact se_vertex P i0 i hstd hine hk.symm hleg.1 hleg.2.1 hleg.2.2 hi
+  · refine ⟨i, hine, Or.inr ⟨hedge, se_edge_apex P i0 i hstd hine hedge hi⟩⟩
+
+/-- An edge through `e₂` with apex `-e₀` forces the southeast octant. The quarter `x > 0`, `y < 0`
+is not covered by that edge, and an edge through `e₂` with apex `-e₁` meets it. -/
+theorem se_of_apex0 (P : EightTrianglePacking 0) (i0 iE : Fin 8)
+    (hstd : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2))
+    (hedge : OnOpenEdge (P.triangles iE) (basisVec 2))
+    (hapex : ∃ k, (P.triangles iE).v k = negBasis 0) :
+    ∃ i, HasVertices (P.triangles i) (basisVec 2) (negBasis 1) (basisVec 0) := by
+  obtain ⟨i, hi⟩ := frequent_probeSE P
+  have hnot : ∀ n, probeSE n ∉ closedCone (P.triangles i0) := by
+    intro n hn
+    rw [hasVertices_closedCone_std (P.equilateral i0) hstd] at hn
+    exact not_le_of_gt (probeSE_y_neg n) hn.2.1
+  have hnotE : ∀ n, probeSE n ∉ closedCone (P.triangles iE) := by
+    intro n hn
+    exact not_le_of_gt (probeSE_x_pos n) (edge_x_nonpos (P.equilateral iE) hapex hn)
+  have hine : i ≠ i0 := by
+    intro h
+    subst h
+    obtain ⟨n, _, hn⟩ := hi 0
+    exact hnot n hn
+  have hneE : i ≠ iE := by
+    intro h
+    subst h
+    obtain ⟨n, _, hn⟩ := hi 0
+    exact hnotE n hn
+  have hlim : ∀ k, 0 ≤ ((P.triangles i).v k) 2 := by
+    intro k
+    apply nonneg_quad (((P.triangles i).v k) 2) (((P.triangles i).v k) 0)
+      (-((P.triangles i).v k) 1)
+    intro N
+    obtain ⟨n, hn, hmem⟩ := hi N
+    rw [mem_closedCone_iff (P.equilateral i)] at hmem
+    refine ⟨n, hn, ?_⟩
+    have hd := hmem k
+    rw [dot_probeSE] at hd
+    have heq : ((P.triangles i).v k) 2 + ((P.triangles i).v k) 0 / ((n : ℝ) + 1) +
+        (-((P.triangles i).v k) 1) / ((n : ℝ) + 1) ^ 2 =
+        ((P.triangles i).v k) 0 * (1 / ((n : ℝ) + 1)) +
+          ((P.triangles i).v k) 1 * (-1 / (((n : ℝ) + 1) * ((n : ℝ) + 1))) +
+          ((P.triangles i).v k) 2 := by
+      field_simp
+      ring
+    linarith
+  have he2cone : basisVec 2 ∈ closedCone (P.triangles i) := by
+    rw [mem_closedCone_iff (P.equilateral i)]
+    intro k
+    have hdot : 0 ≤ dot (basisVec 2) ((P.triangles i).v k) := by
+      rw [basis_coord]; exact hlim k
+    rw [dot_comm]; exact hdot
+  have he2unit : dot (basisVec 2) (basisVec 2) = 1 := by simp [basisVec, dot]
+  have he2open : basisVec 2 ∉ openCone (P.triangles i) := by
+    obtain ⟨k0, hk0⟩ := hstd.2.2.2
+    rw [← hk0]
+    exact vertex_not_mem_openCone P i0 i k0
+  rcases support_edge_or_vertex (P.equilateral i) he2cone he2unit he2open with hvert | hedge1
+  · rcases hvert with hk | hk | hk
+    · have hleg := leg_of_e2 (P.equilateral i) (0 : Fin 3) hk.symm
+      exact ⟨i, se_vertex P i0 i hstd hine hk.symm hleg.1 hleg.2.1 hleg.2.2 hi⟩
+    · have hleg := leg_of_e2 (P.equilateral i) (1 : Fin 3) hk.symm
+      exact ⟨i, se_vertex P i0 i hstd hine hk.symm hleg.1 hleg.2.1 hleg.2.2 hi⟩
+    · have hleg := leg_of_e2 (P.equilateral i) (2 : Fin 3) hk.symm
+      exact ⟨i, se_vertex P i0 i hstd hine hk.symm hleg.1 hleg.2.1 hleg.2.2 hi⟩
+  · have hapex1 := se_edge_apex P i0 i hstd hine hedge1 hi
+    exact False.elim (edges_through_e2_meet P iE i hneE.symm hedge hapex hedge1 hapex1)
+
+lemma pullVertex_comp (F G : ONBFrame) (v : Vec3) :
+    pullVertex (frameComp F G) v = pullVertex G (pullVertex F v) := by
+  ext i
+  fin_cases i
+  · calc (pullVertex (frameComp F G) v) 0
+        = dot (preimage F G.q0) v := by
+          simp [pullVertex, frameComp, Matrix.vecHead, Matrix.vecTail]
+      _ = dot v (preimage F G.q0) := dot_comm _ _
+      _ = dot (pullVertex F v) G.q0 := dot_preimage F v G.q0
+      _ = dot G.q0 (pullVertex F v) := dot_comm _ _
+      _ = (pullVertex G (pullVertex F v)) 0 := by
+          simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
+  · calc (pullVertex (frameComp F G) v) 1
+        = dot (preimage F G.q1) v := by
+          simp [pullVertex, frameComp, Matrix.vecHead, Matrix.vecTail]
+      _ = dot v (preimage F G.q1) := dot_comm _ _
+      _ = dot (pullVertex F v) G.q1 := dot_preimage F v G.q1
+      _ = dot G.q1 (pullVertex F v) := dot_comm _ _
+      _ = (pullVertex G (pullVertex F v)) 1 := by
+          simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
+  · calc (pullVertex (frameComp F G) v) 2
+        = dot (preimage F G.q2) v := by
+          simp [pullVertex, frameComp, Matrix.vecHead, Matrix.vecTail]
+      _ = dot v (preimage F G.q2) := dot_comm _ _
+      _ = dot (pullVertex F v) G.q2 := dot_preimage F v G.q2
+      _ = dot G.q2 (pullVertex F v) := dot_comm _ _
+      _ = (pullVertex G (pullVertex F v)) 2 := by
+          simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
+
+lemma hasVertices_v_eq {T S : SphericalTriangle} (hv : ∀ k, T.v k = S.v k) {a b c : Vec3}
+    (hS : HasVertices S a b c) : HasVertices T a b c := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro k
+    rcases hS.1 k with hk | hk | hk
+    · exact Or.inl ((hv k).trans hk)
+    · exact Or.inr (Or.inl ((hv k).trans hk))
+    · exact Or.inr (Or.inr ((hv k).trans hk))
+  · obtain ⟨k, hk⟩ := hS.2.1
+    exact ⟨k, (hv k).trans hk⟩
+  · obtain ⟨k, hk⟩ := hS.2.2.1
+    exact ⟨k, (hv k).trans hk⟩
+  · obtain ⟨k, hk⟩ := hS.2.2.2
+    exact ⟨k, (hv k).trans hk⟩
+
+lemma four_pull (F : ONBFrame) {P : EightTrianglePacking 0}
+    (h : FourOctants (pullPack F P)) : FourOctants P := by
+  rcases h with ⟨G, i0, i1, i2, i3, h0, h1, h2, h3⟩
+  refine ⟨frameComp F G, i0, i1, i2, i3, ?_, ?_, ?_, ?_⟩
+  · simpa [pullPack, pullTri, pullVertex_comp] using h0
+  · simpa [pullPack, pullTri, pullVertex_comp] using h1
+  · simpa [pullPack, pullTri, pullVertex_comp] using h2
+  · simpa [pullPack, pullTri, pullVertex_comp] using h3
+
+lemma pull240_coord (v : Vec3) : pullVertex frame240 v = ![v 2, v 0, v 1] := by
+  ext i
+  fin_cases i <;> simp [pullVertex, frame240, basisVec, dot, Matrix.vecHead, Matrix.vecTail]
+
+lemma pullSE_coord (v : Vec3) : pullVertex frameSE v = ![-v 1, v 0, v 2] := by
+  ext i
+  fin_cases i <;>
+    simp [pullVertex, frameSE, negBasis, basisVec, dot, Matrix.vecHead, Matrix.vecTail]
+
+/-- The link at `e₂`, keeping the west octant in the apex `-e₁` branch. -/
+theorem link_at_e2 (P : EightTrianglePacking 0) (i0 : Fin 8)
+    (hstd : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2)) :
+    (∃ i1 i2 i3,
+      HasVertices (P.triangles i1) (basisVec 2) (basisVec 1) (negBasis 0) ∧
+      HasVertices (P.triangles i2) (basisVec 2) (negBasis 0) (negBasis 1) ∧
+      HasVertices (P.triangles i3) (basisVec 2) (negBasis 1) (basisVec 0)) ∨
+    (∃ i, OnOpenEdge (P.triangles i) (basisVec 2) ∧
+      ∃ k, (P.triangles i).v k = negBasis 0) ∨
+    (∃ iW i, HasVertices (P.triangles iW) (basisVec 2) (basisVec 1) (negBasis 0) ∧
+      OnOpenEdge (P.triangles i) (basisVec 2) ∧
+        ∃ k, (P.triangles i).v k = negBasis 1) := by
+  obtain ⟨i, _, howner⟩ := past_e1_owner P i0 hstd
+  rcases howner with hwest | hedge0
+  · obtain ⟨j, _, hj⟩ := past_owner_after_west P i hwest
+    rcases hj with hsw | hedge1
+    · obtain ⟨k, hkne, hk⟩ := past_owner_after_sw P j hsw
+      rcases hk with hse | hedge2
+      · exact Or.inl ⟨i, j, k, hwest, hsw, hse⟩
+      · obtain ⟨hedge, m, hm⟩ := hedge2
+        have hk0 : k ≠ i0 := by
+          intro hk0
+          rw [hk0] at hedge
+          obtain ⟨t, ht⟩ := hstd.2.2.2
+          have hedge' : OnOpenEdge (P.triangles i0) ((P.triangles i0).v t) := by
+            simpa [ht] using hedge
+          exact not_openEdge_of_vertex (P.equilateral i0) t hedge'
+        exact False.elim (edge_apex_e0_meets P i0 k hstd hk0 hedge ⟨m, hm⟩)
+    · exact Or.inr (Or.inr ⟨i, j, hwest, hedge1⟩)
+  · exact Or.inr (Or.inl ⟨i, hedge0⟩)
+
+/-- Standard octant, west octant, and an edge through `e₂` with apex `-e₁` force four octants
+around the partner `e₁`. -/
+theorem four_of_apex1 (P : EightTrianglePacking 0) (i0 iW iE : Fin 8)
+    (hstd : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2))
+    (hwest : HasVertices (P.triangles iW) (basisVec 2) (basisVec 1) (negBasis 0))
+    (hedge : OnOpenEdge (P.triangles iE) (basisVec 2))
+    (hapex : ∃ k, (P.triangles iE).v k = negBasis 1) : FourOctants P := by
+  let R := pullPack frame120 P
+  have hstdR : HasVertices (R.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2) :=
+    std_pull120 hstd
+  obtain ⟨i, hine, howner⟩ := past_e1_owner R i0 hstdR
+  have hpole : ∃ iS, HasVertices (P.triangles iS) (basisVec 0) (negBasis 2) (basisVec 1) := by
+    rcases howner with hwestR | hedgeR
+    · have hback := hasVertices_of_pull frame120 hwestR
+      have h2 : preimage frame120 (basisVec 2) = basisVec 0 := by
+        simpa [frame120] using (preimage_basis frame120).2.2
+      have h1 : preimage frame120 (basisVec 1) = basisVec 2 := by
+        simpa [frame120] using (preimage_basis frame120).2.1
+      have h0 : preimage frame120 (negBasis 0) = negBasis 1 := by
+        simpa [frame120, negBasis, basisVec] using preimage_negBasis0 frame120
+      rw [h2, h1, h0] at hback
+      have hse := hasVertices_cycle hback
+      have hne : i ≠ iE := by
+        intro h
+        obtain ⟨t, ht⟩ := hse.2.1
+        have hedge' : OnOpenEdge (P.triangles i) (basisVec 2) := by simpa [h] using hedge
+        exact not_openEdge_of_vertex (P.equilateral i) t (by simpa [ht] using hedge')
+      exact False.elim (edge_meets_se P i iE hse hne.symm hedge hapex)
+    · obtain ⟨hedgeR, hapexR⟩ := hedgeR
+      obtain ⟨iS, hseR⟩ := se_of_apex0 R i0 i hstdR hedgeR hapexR
+      have hback := hasVertices_of_pull frame120 hseR
+      have h2 : preimage frame120 (basisVec 2) = basisVec 0 := by
+        simpa [frame120] using (preimage_basis frame120).2.2
+      have h1 : preimage frame120 (negBasis 1) = negBasis 2 := by
+        ext t
+        fin_cases t <;>
+          simp [preimage, negBasis, frame120, basisVec, Matrix.vecHead, Matrix.vecTail]
+      have h0 : preimage frame120 (basisVec 0) = basisVec 1 := by
+        simpa [frame120] using (preimage_basis frame120).1
+      rw [h2, h1, h0] at hback
+      exact ⟨iS, hback⟩
+  obtain ⟨iS, hpole⟩ := hpole
+  let Q := pullPack frame240 P
+  have hstdQ : HasVertices (Q.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2) :=
+    std_pull240 hstd
+  have hseQ : HasVertices (Q.triangles iW) (basisVec 2) (negBasis 1) (basisVec 0) := by
+    have hpull := hasVertices_pull frame240 hwest
+    have he2 : pullVertex frame240 (basisVec 2) = basisVec 0 := by
+      simp [pull240_coord, basisVec]
+    have he1 : pullVertex frame240 (basisVec 1) = basisVec 2 := by
+      simp [pull240_coord, basisVec]
+    have he0 : pullVertex frame240 (negBasis 0) = negBasis 1 := by
+      simp [pull240_coord, negBasis_coords]
+    rw [he2, he1, he0] at hpull
+    exact hasVertices_cycle hpull
+  have hwestQ : HasVertices (Q.triangles iS) (basisVec 2) (basisVec 1) (negBasis 0) := by
+    have hpull := hasVertices_pull frame240 hpole
+    have he0 : pullVertex frame240 (basisVec 0) = basisVec 1 := by
+      simp [pull240_coord, basisVec]
+    have he2 : pullVertex frame240 (negBasis 2) = negBasis 0 := by
+      simp [pull240_coord, negBasis_coords]
+    have he1 : pullVertex frame240 (basisVec 1) = basisVec 2 := by
+      simp [pull240_coord, basisVec]
+    rw [he0, he2, he1] at hpull
+    exact hasVertices_cycle (hasVertices_cycle hpull)
+  obtain h4 | hE0 | hE1 := upper_or_edge Q i0 hstdQ
+  · rcases h4 with ⟨i1, i2, i3, h1, h2, h3⟩
+    exact ⟨frame240, i0, i1, i2, i3, hstdQ, h1, h2, h3⟩
+  · obtain ⟨j, hedgeQ, hapexQ⟩ := hE0
+    have hne : j ≠ iS := by
+      intro h
+      obtain ⟨t, ht⟩ := hwestQ.2.1
+      have hedge' : OnOpenEdge (Q.triangles iS) (basisVec 2) := by simpa [h] using hedgeQ
+      exact not_openEdge_of_vertex (Q.equilateral iS) t (by simpa [ht] using hedge')
+    exact False.elim (edge_meets_west Q iS j hwestQ hne hedgeQ hapexQ)
+  · obtain ⟨j, hedgeQ, hapexQ⟩ := hE1
+    have hne : j ≠ iW := by
+      intro h
+      obtain ⟨t, ht⟩ := hseQ.2.1
+      have hedge' : OnOpenEdge (Q.triangles iW) (basisVec 2) := by simpa [h] using hedgeQ
+      exact not_openEdge_of_vertex (Q.equilateral iW) t (by simpa [ht] using hedge')
+    exact False.elim (edge_meets_se Q iW j hseQ hne hedgeQ hapexQ)
+
+/-- An edge through `e₂` with apex `-e₀` is the frameSE image of the previous configuration. -/
+theorem four_of_apex0 (P : EightTrianglePacking 0) (i0 iE : Fin 8)
+    (hstd : HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2))
+    (hedge : OnOpenEdge (P.triangles iE) (basisVec 2))
+    (hapex : ∃ k, (P.triangles iE).v k = negBasis 0) : FourOctants P := by
+  obtain ⟨iS, hse⟩ := se_of_apex0 P i0 iE hstd hedge hapex
+  let R := pullPack frameSE P
+  have hstdR : HasVertices (R.triangles iS) (basisVec 0) (basisVec 1) (basisVec 2) := by
+    have hpull := hasVertices_pull frameSE hse
+    have he2 : pullVertex frameSE (basisVec 2) = basisVec 2 := by
+      simp [pullSE_coord, basisVec]
+    have he1 : pullVertex frameSE (negBasis 1) = basisVec 0 := by
+      ext t
+      fin_cases t <;>
+        simp [pullSE_coord, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have he0 : pullVertex frameSE (basisVec 0) = basisVec 1 := by
+      simp [pullSE_coord, basisVec]
+    rw [he2, he1, he0] at hpull
+    exact hasVertices_cycle hpull
+  have hwestR : HasVertices (R.triangles i0) (basisVec 2) (basisVec 1) (negBasis 0) := by
+    have hpull := hasVertices_pull frameSE hstd
+    have he0 : pullVertex frameSE (basisVec 0) = basisVec 1 := by
+      simp [pullSE_coord, basisVec]
+    have he1 : pullVertex frameSE (basisVec 1) = negBasis 0 := by
+      simp [pullSE_coord, basisVec, negBasis_coords]
+    have he2 : pullVertex frameSE (basisVec 2) = basisVec 2 := by
+      simp [pullSE_coord, basisVec]
+    rw [he0, he1, he2] at hpull
+    exact hasVertices_cycle (hasVertices_cycle hpull)
+  have hedgeR : OnOpenEdge (R.triangles iE) (basisVec 2) := by
+    have h := onOpenEdge_pull frameSE hedge
+    simpa [R, pullPack, pullSE_coord, basisVec] using h
+  have hapexR : ∃ k, (R.triangles iE).v k = negBasis 1 := by
+    obtain ⟨k, hk⟩ := hapex
+    refine ⟨k, ?_⟩
+    simp [R, pullPack, pullTri, hk, pullSE_coord, negBasis_coords]
+  exact four_pull frameSE (four_of_apex1 R iS i0 iE hstdR hwestR hedgeR hapexR)
+
+lemma hasVertices_ofOctant (P : EightTrianglePacking 0) (i : Fin 8) :
+    HasVertices ((pullPack (ONBFrame.ofOctant (P.equilateral i)) P).triangles i)
+      (basisVec 0) (basisVec 1) (basisVec 2) := by
+  refine ⟨?_, ⟨0, ?_⟩, ⟨1, ?_⟩, ⟨2, ?_⟩⟩
+  · intro k
+    fin_cases k <;> simp [pullPack, pull_octant_vertex (P.equilateral i)]
+  · simp [pullPack, pull_octant_vertex (P.equilateral i)]
+  · simp [pullPack, pull_octant_vertex (P.equilateral i)]
+  · simp [pullPack, pull_octant_vertex (P.equilateral i)]
+
+lemma exists_four_octant_frame (P : EightTrianglePacking 0) : FourOctants P := by
+  let F := ONBFrame.ofOctant (P.equilateral 0)
+  let R := pullPack F P
+  have hstd : HasVertices (R.triangles 0) (basisVec 0) (basisVec 1) (basisVec 2) :=
+    hasVertices_ofOctant P 0
+  obtain h4 | h0 | h1 := link_at_e2 R 0 hstd
+  · rcases h4 with ⟨i1, i2, i3, h1, h2, h3⟩
+    exact ⟨F, 0, i1, i2, i3, hstd, h1, h2, h3⟩
+  · obtain ⟨iE, hedge, hapex⟩ := h0
+    exact four_pull F (four_of_apex0 R 0 iE hstd hedge hapex)
+  · obtain ⟨iW, iE, hwest, hedge, hapex⟩ := h1
+    exact four_pull F (four_of_apex1 R 0 iW iE hstd hwest hedge hapex)
+
 lemma classification_of_four_octants {P : EightTrianglePacking 0} (h : FourOctants P) :
     ∃ F : ONBFrame, ∃ c s : ℝ, c ^ 2 + s ^ 2 = 1 ∧
       ∀ i : Fin 8, ∃ upper b0 b1,
@@ -1460,6 +2074,478 @@ lemma classification_of_four_octants {P : EightTrianglePacking 0} (h : FourOctan
   rcases h with ⟨F, i0, i1, i2, i3, h0, h1, h2, h3⟩
   obtain ⟨c, s, hcs, hall⟩ := classify_pull F P i0 h0 ⟨i1, i2, i3, h1, h2, h3⟩
   exact ⟨F, c, s, hcs, hall⟩
+
+theorem n8_classification (P : EightTrianglePacking 0) :
+    ∃ F : ONBFrame, ∃ c s : ℝ, c ^ 2 + s ^ 2 = 1 ∧
+      ∀ i : Fin 8, ∃ upper : Bool, ∃ b0 b1 : Bool,
+        HasVertices (P.triangles i)
+          (preimage F (refVertex c s upper b0 b1 0))
+          (preimage F (refVertex c s upper b0 b1 1))
+          (preimage F (refVertex c s upper b0 b1 2)) :=
+  classification_of_four_octants (exists_four_octant_frame P)
+
+lemma hasVertices_perm {T : SphericalTriangle} {a b c x y z : Vec3}
+    (h : HasVertices T a b c)
+    (hx : x = a ∨ x = b ∨ x = c) (hy : y = a ∨ y = b ∨ y = c) (hz : z = a ∨ z = b ∨ z = c)
+    (ha : a = x ∨ a = y ∨ a = z) (hb : b = x ∨ b = y ∨ b = z) (hc : c = x ∨ c = y ∨ c = z) :
+    HasVertices T x y z := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro k
+    rcases h.1 k with hk | hk | hk
+    · rcases ha with ha | ha | ha <;> simp [hk, ha]
+    · rcases hb with hb | hb | hb <;> simp [hk, hb]
+    · rcases hc with hc | hc | hc <;> simp [hk, hc]
+  · rcases hx with hx | hx | hx
+    · obtain ⟨k, hk⟩ := h.2.1; exact ⟨k, hk.trans hx.symm⟩
+    · obtain ⟨k, hk⟩ := h.2.2.1; exact ⟨k, hk.trans hx.symm⟩
+    · obtain ⟨k, hk⟩ := h.2.2.2; exact ⟨k, hk.trans hx.symm⟩
+  · rcases hy with hy | hy | hy
+    · obtain ⟨k, hk⟩ := h.2.1; exact ⟨k, hk.trans hy.symm⟩
+    · obtain ⟨k, hk⟩ := h.2.2.1; exact ⟨k, hk.trans hy.symm⟩
+    · obtain ⟨k, hk⟩ := h.2.2.2; exact ⟨k, hk.trans hy.symm⟩
+  · rcases hz with hz | hz | hz
+    · obtain ⟨k, hk⟩ := h.2.1; exact ⟨k, hk.trans hz.symm⟩
+    · obtain ⟨k, hk⟩ := h.2.2.1; exact ⟨k, hk.trans hz.symm⟩
+    · obtain ⟨k, hk⟩ := h.2.2.2; exact ⟨k, hk.trans hz.symm⟩
+
+set_option maxHeartbeats 4000000 in
+/-- A lower vertex with both coordinates nonzero lies on an open upper edge. -/
+lemma twist_not_corner (P : EightTrianglePacking 0)
+    (hcc : CornerToCorner P) (F : ONBFrame) {c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1)
+    (hall : ∀ i : Fin 8, ∃ upper b0 b1,
+      HasVertices (P.triangles i)
+        (preimage F (refVertex c s upper b0 b1 0))
+        (preimage F (refVertex c s upper b0 b1 1))
+        (preimage F (refVertex c s upper b0 b1 2)))
+    (hc : c ≠ 0) (hs : s ≠ 0) : False := by
+  let upper : Fin 8 → Bool := fun i => Classical.choose (hall i)
+  have hupper : ∀ i, ∃ b0 b1, HasVertices (P.triangles i)
+      (preimage F (refVertex c s (upper i) b0 b1 0))
+      (preimage F (refVertex c s (upper i) b0 b1 1))
+      (preimage F (refVertex c s (upper i) b0 b1 2)) :=
+    fun i => Classical.choose_spec (hall i)
+  let b0f : Fin 8 → Bool := fun i => Classical.choose (hupper i)
+  have hb0 : ∀ i, ∃ b1, HasVertices (P.triangles i)
+      (preimage F (refVertex c s (upper i) (b0f i) b1 0))
+      (preimage F (refVertex c s (upper i) (b0f i) b1 1))
+      (preimage F (refVertex c s (upper i) (b0f i) b1 2)) :=
+    fun i => Classical.choose_spec (hupper i)
+  let b1f : Fin 8 → Bool := fun i => Classical.choose (hb0 i)
+  have hv : ∀ i, HasVertices (P.triangles i)
+      (preimage F (refVertex c s (upper i) (b0f i) (b1f i) 0))
+      (preimage F (refVertex c s (upper i) (b0f i) (b1f i) 1))
+      (preimage F (refVertex c s (upper i) (b0f i) (b1f i) 2)) :=
+    fun i => Classical.choose_spec (hb0 i)
+  let pat : Fin 8 → Bool × Bool × Bool := fun i => (upper i, b0f i, b1f i)
+  have hinj : Function.Injective pat := by
+    intro i j hij
+    have hui : upper i = upper j := by simpa [pat] using congrArg Prod.fst hij
+    have h0i : b0f i = b0f j := by
+      have h := congrArg Prod.snd hij
+      simpa [pat] using congrArg Prod.fst h
+    have h1i : b1f i = b1f j := by
+      have h := congrArg Prod.snd hij
+      simpa [pat] using congrArg Prod.snd h
+    by_contra hne
+    let Ti := P.triangles i
+    let sm : Vec3 := fun t => Ti.v 0 t + Ti.v 1 t + Ti.v 2 t
+    have hdot1 : ∀ k, dot (Ti.v k) sm = 1 := by
+      intro k
+      have hexpand : dot (Ti.v k) sm =
+          dot (Ti.v k) (Ti.v 0) + dot (Ti.v k) (Ti.v 1) + dot (Ti.v k) (Ti.v 2) := by
+        simp only [sm, dot]; ring
+      rcases k with ⟨n, hn⟩
+      interval_cases n
+      · have hk0 : (⟨0, hn⟩ : Fin 3) = 0 := Fin.ext (by simp)
+        rw [hk0] at hexpand ⊢
+        rw [hexpand, Ti.unit_vertices 0,
+          orth_off (P.equilateral i) (by decide : (0 : Fin 3) ≠ 1),
+          orth_off (P.equilateral i) (by decide : (0 : Fin 3) ≠ 2)]
+        norm_num
+      · have hk1 : (⟨1, hn⟩ : Fin 3) = 1 := Fin.ext (by simp)
+        rw [hk1] at hexpand ⊢
+        rw [hexpand, orth_off (P.equilateral i) (by decide : (1 : Fin 3) ≠ 0),
+          Ti.unit_vertices 1,
+          orth_off (P.equilateral i) (by decide : (1 : Fin 3) ≠ 2)]
+        norm_num
+      · have hk2 : (⟨2, hn⟩ : Fin 3) = 2 := Fin.ext (by simp)
+        rw [hk2] at hexpand ⊢
+        rw [hexpand, orth_off (P.equilateral i) (by decide : (2 : Fin 3) ≠ 0),
+          orth_off (P.equilateral i) (by decide : (2 : Fin 3) ≠ 1),
+          Ti.unit_vertices 2]
+        norm_num
+    have hone : ∀ q : Fin 3,
+        dot (preimage F (refVertex c s (upper i) (b0f i) (b1f i) q)) sm = 1 := by
+      intro q
+      rcases q with ⟨n, hn⟩
+      interval_cases n
+      · have hq : (⟨0, hn⟩ : Fin 3) = 0 := Fin.ext (by simp)
+        obtain ⟨k, hk⟩ := (hv i).2.1
+        rw [hq, ← hk]; exact hdot1 k
+      · have hq : (⟨1, hn⟩ : Fin 3) = 1 := Fin.ext (by simp)
+        obtain ⟨k, hk⟩ := (hv i).2.2.1
+        rw [hq, ← hk]; exact hdot1 k
+      · have hq : (⟨2, hn⟩ : Fin 3) = 2 := Fin.ext (by simp)
+        obtain ⟨k, hk⟩ := (hv i).2.2.2
+        rw [hq, ← hk]; exact hdot1 k
+    have hsm : sm ∈ openCone Ti := by
+      rw [mem_openCone_iff (P.equilateral i)]
+      intro k
+      have h1 := hdot1 k
+      linarith
+    have hsmj : sm ∈ openCone (P.triangles j) := by
+      rw [mem_openCone_iff (P.equilateral j)]
+      intro k
+      have hvj := hv j
+      rw [← hui, ← h0i, ← h1i] at hvj
+      rcases hvj.1 k with hk | hk | hk
+      · rw [hk]; have h1 := hone 0; linarith
+      · rw [hk]; have h1 := hone 1; linarith
+      · rw [hk]; have h1 := hone 2; linarith
+    exact Set.disjoint_left.mp (openCone_of_packing_disjoint P hne) hsm hsmj
+  let img : Finset (Bool × Bool × Bool) := Finset.univ.image pat
+  have himg : img.card = 8 := by
+    rw [Finset.card_image_of_injective _ hinj, Finset.card_univ]
+    decide
+  have huniv : img = Finset.univ := by
+    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ img)
+    rw [himg, Finset.card_univ]
+    decide
+  have hmem : ∀ p : Bool × Bool × Bool, ∃ i, pat i = p := by
+    intro p
+    have hp : p ∈ img := by rw [huniv]; exact Finset.mem_univ p
+    simpa [img] using hp
+  have hstd : ∃ i, HasVertices (P.triangles i)
+      (preimage F (basisVec 0)) (preimage F (basisVec 1)) (preimage F (basisVec 2)) := by
+    obtain ⟨i, hi⟩ := hmem (true, true, true)
+    refine ⟨i, ?_⟩
+    have hvi := hv i
+    have hu : upper i = true := by simpa [pat] using congrArg Prod.fst hi
+    have h0 : b0f i = true := by
+      have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.fst h
+    have h1 : b1f i = true := by
+      have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.snd h
+    simpa [hu, h0, h1, ref_std c s] using hvi
+  have hlow : ∃ i, HasVertices (P.triangles i)
+      (preimage F ![c, s, 0]) (preimage F ![s, -c, 0]) (preimage F (negBasis 2)) := by
+    obtain ⟨i, hi⟩ := hmem (false, true, false)
+    refine ⟨i, ?_⟩
+    have hvi := hv i
+    have hu : upper i = false := by simpa [pat] using congrArg Prod.fst hi
+    have h0 : b0f i = true := by
+      have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.fst h
+    have h1 : b1f i = false := by
+      have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.snd h
+    simpa [hu, h0, h1, ref_lower_tf c s] using hvi
+  obtain ⟨iU, hU⟩ := hstd
+  obtain ⟨iL, hL⟩ := hlow
+  obtain ⟨kL, hkL⟩ := hL.2.1
+  rcases lt_trichotomy 0 c with hc0 | hc0 | hc0
+  · rcases lt_trichotomy 0 s with hs0 | hs0 | hs0
+    · obtain ⟨k0, hk0⟩ := hU.2.1
+      obtain ⟨k1, hk1⟩ := hU.2.2.1
+      have hkne : k0 ≠ k1 := by
+        intro h
+        have h1 : (P.triangles iU).v k0 = preimage F (basisVec 1) := by simpa [h] using hk1
+        have hpre : preimage F (basisVec 0) = preimage F (basisVec 1) := hk0.symm.trans h1
+        have : basisVec 0 = basisVec 1 := by simpa [pull_preimage] using congrArg (pullVertex F) hpre
+        have hc0' := congr_fun this 0
+        simp [basisVec] at hc0'
+      have hedge : OnOpenEdge (pullTri F (P.triangles iU)) ![c, s, 0] := by
+        refine ⟨k0, k1, hkne, c, s, hc0, hs0, hcs, ?_⟩
+        intro t
+        have h0 : (pullTri F (P.triangles iU)).v k0 = basisVec 0 := by
+          simpa [pullTri, pull_preimage] using congrArg (pullVertex F) hk0
+        have h1 : (pullTri F (P.triangles iU)).v k1 = basisVec 1 := by
+          simpa [pullTri, pull_preimage] using congrArg (pullVertex F) hk1
+        fin_cases t <;> simp [h0, h1, basisVec, Matrix.vecHead, Matrix.vecTail]
+      exact hcc iL iU kL (by simpa [hkL] using onOpenEdge_of_pull F hedge)
+    · exact absurd hs0.symm hs
+    · let a : ℝ := -s
+      have ha : 0 < a := by unfold a; linarith
+      have hsq : c ^ 2 + a ^ 2 = 1 := by simp only [a, neg_sq, hcs]
+      have hse : ∃ i, HasVertices (P.triangles i)
+          (preimage F (basisVec 0)) (preimage F (basisVec 2)) (preimage F (negBasis 1)) := by
+        obtain ⟨i, hi⟩ := hmem (true, true, false)
+        refine ⟨i, ?_⟩
+        have hvi := hv i
+        have hu : upper i = true := by simpa [pat] using congrArg Prod.fst hi
+        have h0 : b0f i = true := by
+          have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.fst h
+        have h1 : b1f i = false := by
+          have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.snd h
+        simpa [hu, h0, h1, ref_se c s] using hvi
+      obtain ⟨iS, hS⟩ := hse
+      obtain ⟨k0, hk0⟩ := hS.2.1
+      obtain ⟨k1, hk1⟩ := hS.2.2.2
+      have hkne : k0 ≠ k1 := by
+        intro h
+        have h1 : (P.triangles iS).v k0 = preimage F (negBasis 1) := by simpa [h] using hk1
+        have hpre : preimage F (basisVec 0) = preimage F (negBasis 1) := hk0.symm.trans h1
+        have : basisVec 0 = negBasis 1 := by simpa [pull_preimage] using congrArg (pullVertex F) hpre
+        have hc0' := congr_fun this 0
+        simp [basisVec, negBasis] at hc0'
+      have hedge : OnOpenEdge (pullTri F (P.triangles iS)) ![c, s, 0] := by
+        refine ⟨k0, k1, hkne, c, a, hc0, ha, hsq, ?_⟩
+        intro t
+        have h0 : (pullTri F (P.triangles iS)).v k0 = basisVec 0 := by
+          simpa [pullTri, pull_preimage] using congrArg (pullVertex F) hk0
+        have h1 : (pullTri F (P.triangles iS)).v k1 = negBasis 1 := by
+          simpa [pullTri, pull_preimage] using congrArg (pullVertex F) hk1
+        fin_cases t <;>
+          simp [h0, h1, a, basisVec, negBasis, Matrix.vecHead, Matrix.vecTail]
+      exact hcc iL iS kL (by simpa [hkL] using onOpenEdge_of_pull F hedge)
+  · exact absurd hc0.symm hc
+  · rcases lt_trichotomy 0 s with hs0 | hs0 | hs0
+    · let a : ℝ := -c
+      have ha : 0 < a := by unfold a; linarith
+      have hsq : a ^ 2 + s ^ 2 = 1 := by simp only [a, neg_sq, hcs]
+      have hwest : ∃ i, HasVertices (P.triangles i)
+          (preimage F (negBasis 0)) (preimage F (basisVec 2)) (preimage F (basisVec 1)) := by
+        obtain ⟨i, hi⟩ := hmem (true, false, true)
+        refine ⟨i, ?_⟩
+        have hvi := hv i
+        have hu : upper i = true := by simpa [pat] using congrArg Prod.fst hi
+        have h0 : b0f i = false := by
+          have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.fst h
+        have h1 : b1f i = true := by
+          have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.snd h
+        simpa [hu, h0, h1, ref_west c s] using hvi
+      obtain ⟨iW, hW⟩ := hwest
+      obtain ⟨k0, hk0⟩ := hW.2.1
+      obtain ⟨k1, hk1⟩ := hW.2.2.2
+      have hkne : k0 ≠ k1 := by
+        intro h
+        have h1 : (P.triangles iW).v k0 = preimage F (basisVec 1) := by simpa [h] using hk1
+        have hpre : preimage F (negBasis 0) = preimage F (basisVec 1) := hk0.symm.trans h1
+        have : negBasis 0 = basisVec 1 := by simpa [pull_preimage] using congrArg (pullVertex F) hpre
+        have hc0' := congr_fun this 1
+        simp [basisVec, negBasis] at hc0'
+      have hedge : OnOpenEdge (pullTri F (P.triangles iW)) ![c, s, 0] := by
+        refine ⟨k0, k1, hkne, a, s, ha, hs0, hsq, ?_⟩
+        intro t
+        have h0 : (pullTri F (P.triangles iW)).v k0 = negBasis 0 := by
+          simpa [pullTri, pull_preimage] using congrArg (pullVertex F) hk0
+        have h1 : (pullTri F (P.triangles iW)).v k1 = basisVec 1 := by
+          simpa [pullTri, pull_preimage] using congrArg (pullVertex F) hk1
+        fin_cases t <;>
+          simp [h0, h1, a, basisVec, negBasis, Matrix.vecHead, Matrix.vecTail]
+      exact hcc iL iW kL (by simpa [hkL] using onOpenEdge_of_pull F hedge)
+    · exact absurd hs0.symm hs
+    · let a : ℝ := -c
+      let b : ℝ := -s
+      have ha : 0 < a := by unfold a; linarith
+      have hb : 0 < b := by unfold b; linarith
+      have hsq : a ^ 2 + b ^ 2 = 1 := by simp only [a, b, neg_sq, hcs]
+      have hsw : ∃ i, HasVertices (P.triangles i)
+          (preimage F (negBasis 0)) (preimage F (negBasis 1)) (preimage F (basisVec 2)) := by
+        obtain ⟨i, hi⟩ := hmem (true, false, false)
+        refine ⟨i, ?_⟩
+        have hvi := hv i
+        have hu : upper i = true := by simpa [pat] using congrArg Prod.fst hi
+        have h0 : b0f i = false := by
+          have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.fst h
+        have h1 : b1f i = false := by
+          have h := congrArg Prod.snd hi; simpa [pat] using congrArg Prod.snd h
+        simpa [hu, h0, h1, ref_sw c s] using hvi
+      obtain ⟨iW, hW⟩ := hsw
+      obtain ⟨k0, hk0⟩ := hW.2.1
+      obtain ⟨k1, hk1⟩ := hW.2.2.1
+      have hkne : k0 ≠ k1 := by
+        intro h
+        have h1 : (P.triangles iW).v k0 = preimage F (negBasis 1) := by simpa [h] using hk1
+        have hpre : preimage F (negBasis 0) = preimage F (negBasis 1) := hk0.symm.trans h1
+        have : negBasis 0 = negBasis 1 := by simpa [pull_preimage] using congrArg (pullVertex F) hpre
+        have hc0' := congr_fun this 0
+        simp [negBasis, basisVec] at hc0'
+      have hedge : OnOpenEdge (pullTri F (P.triangles iW)) ![c, s, 0] := by
+        refine ⟨k0, k1, hkne, a, b, ha, hb, hsq, ?_⟩
+        intro t
+        have h0 : (pullTri F (P.triangles iW)).v k0 = negBasis 0 := by
+          simpa [pullTri, pull_preimage] using congrArg (pullVertex F) hk0
+        have h1 : (pullTri F (P.triangles iW)).v k1 = negBasis 1 := by
+          simpa [pullTri, pull_preimage] using congrArg (pullVertex F) hk1
+        fin_cases t <;>
+          simp [h0, h1, a, b, basisVec, negBasis, Matrix.vecHead, Matrix.vecTail]
+      exact hcc iL iW kL (by simpa [hkL] using onOpenEdge_of_pull F hedge)
+
+lemma ref_upper_oct {c s : ℝ} {b0 b1 : Bool} {T : SphericalTriangle}
+    (h : HasVertices T (refVertex c s true b0 b1 0) (refVertex c s true b0 b1 1)
+      (refVertex c s true b0 b1 2)) :
+    HasVertices T (octV b0 b1 true 0) (octV b0 b1 true 1) (octV b0 b1 true 2) := by
+  simpa [refVertex] using h
+
+lemma ref_lower_oct_c1 {b0 b1 : Bool} {T : SphericalTriangle}
+    (h : HasVertices T (refVertex 1 0 false b0 b1 0) (refVertex 1 0 false b0 b1 1)
+      (refVertex 1 0 false b0 b1 2)) :
+    ∃ b0' b1' b2', HasVertices T (octV b0' b1' b2' 0) (octV b0' b1' b2' 1)
+      (octV b0' b1' b2' 2) := by
+  cases b0 <;> cases b1
+  · exact ⟨false, false, false, by
+      simpa [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] using h⟩
+  · exact ⟨false, true, false, by
+      simpa [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] using h⟩
+  · exact ⟨true, false, false, by
+      simpa [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] using h⟩
+  · exact ⟨true, true, false, by
+      simpa [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] using h⟩
+
+lemma ref_lower_oct_cm1 {b0 b1 : Bool} {T : SphericalTriangle}
+    (h : HasVertices T (refVertex (-1) 0 false b0 b1 0) (refVertex (-1) 0 false b0 b1 1)
+      (refVertex (-1) 0 false b0 b1 2)) :
+    ∃ b0' b1' b2', HasVertices T (octV b0' b1' b2' 0) (octV b0' b1' b2' 1)
+      (octV b0' b1' b2' 2) := by
+  cases b0 <;> cases b1
+  · exact ⟨true, true, false, by
+      simpa [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] using h⟩
+  · exact ⟨true, false, false, by
+      simpa [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] using h⟩
+  · exact ⟨false, true, false, by
+      simpa [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] using h⟩
+  · exact ⟨false, false, false, by
+      simpa [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] using h⟩
+
+lemma ref_lower_oct_s1 {b0 b1 : Bool} {T : SphericalTriangle}
+    (h : HasVertices T (refVertex 0 1 false b0 b1 0) (refVertex 0 1 false b0 b1 1)
+      (refVertex 0 1 false b0 b1 2)) :
+    ∃ b0' b1' b2', HasVertices T (octV b0' b1' b2' 0) (octV b0' b1' b2' 1)
+      (octV b0' b1' b2' 2) := by
+  cases b0 <;> cases b1
+  · have e0 : octV true false false 0 = refVertex 0 1 false false false 2 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e1 : octV true false false 1 = refVertex 0 1 false false false 0 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e2 : octV true false false 2 = refVertex 0 1 false false false 1 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    exact ⟨true, false, false, hasVertices_perm h
+      (Or.inr (Or.inr e0)) (Or.inl e1) (Or.inr (Or.inl e2))
+      (Or.inr (Or.inl e1.symm)) (Or.inr (Or.inr e2.symm)) (Or.inl e0.symm)⟩
+  · have e0 : octV false false false 0 = refVertex 0 1 false false true 1 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e1 : octV false false false 1 = refVertex 0 1 false false true 2 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e2 : octV false false false 2 = refVertex 0 1 false false true 0 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    exact ⟨false, false, false, hasVertices_perm h
+      (Or.inr (Or.inl e0)) (Or.inr (Or.inr e1)) (Or.inl e2)
+      (Or.inr (Or.inr e2.symm)) (Or.inl e0.symm) (Or.inr (Or.inl e1.symm))⟩
+  · have e0 : octV true true false 0 = refVertex 0 1 false true false 1 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e1 : octV true true false 1 = refVertex 0 1 false true false 2 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e2 : octV true true false 2 = refVertex 0 1 false true false 0 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    exact ⟨true, true, false, hasVertices_perm h
+      (Or.inr (Or.inl e0)) (Or.inr (Or.inr e1)) (Or.inl e2)
+      (Or.inr (Or.inr e2.symm)) (Or.inl e0.symm) (Or.inr (Or.inl e1.symm))⟩
+  · have e0 : octV false true false 0 = refVertex 0 1 false true true 2 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e1 : octV false true false 1 = refVertex 0 1 false true true 0 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e2 : octV false true false 2 = refVertex 0 1 false true true 1 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    exact ⟨false, true, false, hasVertices_perm h
+      (Or.inr (Or.inr e0)) (Or.inl e1) (Or.inr (Or.inl e2))
+      (Or.inr (Or.inl e1.symm)) (Or.inr (Or.inr e2.symm)) (Or.inl e0.symm)⟩
+
+lemma ref_lower_oct_sm1 {b0 b1 : Bool} {T : SphericalTriangle}
+    (h : HasVertices T (refVertex 0 (-1) false b0 b1 0) (refVertex 0 (-1) false b0 b1 1)
+      (refVertex 0 (-1) false b0 b1 2)) :
+    ∃ b0' b1' b2', HasVertices T (octV b0' b1' b2' 0) (octV b0' b1' b2' 1)
+      (octV b0' b1' b2' 2) := by
+  cases b0 <;> cases b1
+  · have e0 : octV false true false 0 = refVertex 0 (-1) false false false 2 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e1 : octV false true false 1 = refVertex 0 (-1) false false false 0 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e2 : octV false true false 2 = refVertex 0 (-1) false false false 1 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    exact ⟨false, true, false, hasVertices_perm h
+      (Or.inr (Or.inr e0)) (Or.inl e1) (Or.inr (Or.inl e2))
+      (Or.inr (Or.inl e1.symm)) (Or.inr (Or.inr e2.symm)) (Or.inl e0.symm)⟩
+  · have e0 : octV true true false 0 = refVertex 0 (-1) false false true 1 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e1 : octV true true false 1 = refVertex 0 (-1) false false true 2 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e2 : octV true true false 2 = refVertex 0 (-1) false false true 0 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    exact ⟨true, true, false, hasVertices_perm h
+      (Or.inr (Or.inl e0)) (Or.inr (Or.inr e1)) (Or.inl e2)
+      (Or.inr (Or.inr e2.symm)) (Or.inl e0.symm) (Or.inr (Or.inl e1.symm))⟩
+  · have e0 : octV false false false 0 = refVertex 0 (-1) false true false 1 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e1 : octV false false false 1 = refVertex 0 (-1) false true false 2 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e2 : octV false false false 2 = refVertex 0 (-1) false true false 0 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    exact ⟨false, false, false, hasVertices_perm h
+      (Or.inr (Or.inl e0)) (Or.inr (Or.inr e1)) (Or.inl e2)
+      (Or.inr (Or.inr e2.symm)) (Or.inl e0.symm) (Or.inr (Or.inl e1.symm))⟩
+  · have e0 : octV true false false 0 = refVertex 0 (-1) false true true 2 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e1 : octV true false false 1 = refVertex 0 (-1) false true true 0 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    have e2 : octV true false false 2 = refVertex 0 (-1) false true true 1 := by
+      simp [refVertex, octV, sg, negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+    exact ⟨true, false, false, hasVertices_perm h
+      (Or.inr (Or.inr e0)) (Or.inl e1) (Or.inr (Or.inl e2))
+      (Or.inr (Or.inl e1.symm)) (Or.inr (Or.inr e2.symm)) (Or.inl e0.symm)⟩
+
+theorem n8_corner_to_corner_octahedron (P : EightTrianglePacking 0)
+    (hcc : CornerToCorner P) :
+    ∃ F : ONBFrame, ∀ i, ∃ b0 b1 b2 : Bool,
+      HasVertices (P.triangles i)
+        (preimage F (octV b0 b1 b2 0))
+        (preimage F (octV b0 b1 b2 1))
+        (preimage F (octV b0 b1 b2 2)) := by
+  obtain ⟨F, c, s, hcs, hall⟩ := n8_classification P
+  have haxis : c = 0 ∨ s = 0 := by
+    by_contra h
+    push_neg at h
+    exact twist_not_corner P hcc F hcs hall h.1 h.2
+  refine ⟨F, ?_⟩
+  intro i
+  obtain ⟨upper, b0, b1, hv⟩ := hall i
+  cases upper
+  · rcases haxis with hc | hs
+    · have hs1 : s ^ 2 = 1 := by nlinarith [hcs, hc]
+      rcases (sq_eq_one_iff).mp hs1 with hs' | hs'
+      · have hpull := hasVertices_pull F hv
+        have hv' : HasVertices (pullTri F (P.triangles i))
+            (refVertex 0 1 false b0 b1 0) (refVertex 0 1 false b0 b1 1)
+            (refVertex 0 1 false b0 b1 2) := by
+          simpa [pullTri, pull_preimage, hc, hs'] using hpull
+        obtain ⟨b0', b1', b2', hoct⟩ := ref_lower_oct_s1 hv'
+        exact ⟨b0', b1', b2', hasVertices_of_pull F hoct⟩
+      · have hpull := hasVertices_pull F hv
+        have hv' : HasVertices (pullTri F (P.triangles i))
+            (refVertex 0 (-1) false b0 b1 0) (refVertex 0 (-1) false b0 b1 1)
+            (refVertex 0 (-1) false b0 b1 2) := by
+          simpa [pullTri, pull_preimage, hc, hs'] using hpull
+        obtain ⟨b0', b1', b2', hoct⟩ := ref_lower_oct_sm1 hv'
+        exact ⟨b0', b1', b2', hasVertices_of_pull F hoct⟩
+    · have hc1 : c ^ 2 = 1 := by nlinarith [hcs, hs]
+      rcases (sq_eq_one_iff).mp hc1 with hc' | hc'
+      · have hpull := hasVertices_pull F hv
+        have hv' : HasVertices (pullTri F (P.triangles i))
+            (refVertex 1 0 false b0 b1 0) (refVertex 1 0 false b0 b1 1)
+            (refVertex 1 0 false b0 b1 2) := by
+          simpa [pullTri, pull_preimage, hc', hs] using hpull
+        obtain ⟨b0', b1', b2', hoct⟩ := ref_lower_oct_c1 hv'
+        exact ⟨b0', b1', b2', hasVertices_of_pull F hoct⟩
+      · have hpull := hasVertices_pull F hv
+        have hv' : HasVertices (pullTri F (P.triangles i))
+            (refVertex (-1) 0 false b0 b1 0) (refVertex (-1) 0 false b0 b1 1)
+            (refVertex (-1) 0 false b0 b1 2) := by
+          simpa [pullTri, pull_preimage, hc', hs] using hpull
+        obtain ⟨b0', b1', b2', hoct⟩ := ref_lower_oct_cm1 hv'
+        exact ⟨b0', b1', b2', hasVertices_of_pull F hoct⟩
+  · have hpull := hasVertices_pull F hv
+    have hv' : HasVertices (pullTri F (P.triangles i))
+        (refVertex c s true b0 b1 0) (refVertex c s true b0 b1 1)
+        (refVertex c s true b0 b1 2) := by
+      simpa [pullTri, pull_preimage] using hpull
+    exact ⟨b0, b1, true, hasVertices_of_pull F (ref_upper_oct hv')⟩
 
 end N8
 

@@ -21,7 +21,7 @@ Nothing in this repository asserts more than those three. In particular, Lean do
 | Triangles, \(N=5\): the \(C_{3h}/K_{2,3}\) packing over \(\mathbb{Q}(\sqrt{3})\) exists at \(\cos a=-1/8\) (\(\cos\theta=-1/7\)) | Lean, unconditional: `n5_existence_at_optimal_angle` |
 | Triangles, \(N=5\): no packing has edge cosine \(< -1/8\), and equality is unique up to \(\mathrm{O}(3)\) and relabelling | Lean, assuming `hRed : GlobalToLocalReduction`: `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`. The instance of `hRed` is the Python search in `results/n5/`, not a Lean check of those boxes |
 | Triangles, \(N=6\): local certificate about the \(D_3\) antiprism | `results/n6/n6_local.json`. The script's own note says floating-point with explicit margins and Taylor remainders, not interval arithmetic. Global optimality is not proved |
-| Triangles, \(N=8\): edge cosine \(\ge 0\), attained by the octants; every packing at cosine \(0\) is a twisted octahedron, and the corner-to-corner ones are the regular octahedron | Bound and non-uniqueness are Lean: `N8.n8_sharp_bound`, `N8.n8_not_unique`. The classification is the paper proof in `docs/N8_CLASSIFICATION.md`. Lean proves the link walk `N8.upper_or_edge` and, once four upper octants are present, `N8.class_of_four_upper`. `n8_classification` is not yet a Lean theorem |
+| Triangles, \(N=8\): edge cosine \(\ge 0\), attained by the octants; every packing at cosine \(0\) is a twisted octahedron, and the corner-to-corner ones are the regular octahedron | Lean: `N8.n8_sharp_bound`, `N8.n8_not_unique`, `N8.n8_classification`, `N8.n8_corner_to_corner_octahedron`. The argument is `docs/N8_CLASSIFICATION.md` |
 | Squares, \(N=3\): \(\cos^2 R\ge 1/7\), attained by the right prism; at equality the centres sum to zero | Lean, unconditional: `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`. Spin uniqueness is open |
 | Squares, \(N=4\): \(R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01\), with \(R^*=\arctan\sqrt{1+\sqrt{5}}\) and \(\cos^2 R^*=\sqrt{5}-2\) | Exact lower bound in `n4_upper_exact.py`. Upper bound by the interval branch-and-bound in `results/squares/`, with the paper lemmas and the `ivsmax` gap stated in `manuscripts/squares.md`. Not a Lean theorem. Exact optimality is open |
 
@@ -62,7 +62,7 @@ SUMMARY.md       what is proved, and what is left for a later paper
 
 ## Follow-up, not claimed here
 
-A Lean proof of `hRed`, a finished global search for six triangles, exact optimality for four squares, spin uniqueness for three squares, and the remaining Lean steps for the eight-triangle classification (the link of a vertex, the hemisphere tiling, and `n8_classification`; the paper argument is `docs/N8_CLASSIFICATION.md`).
+A Lean proof of `hRed`, a finished global search for six triangles, exact optimality for four squares, and spin uniqueness for three squares. The eight-triangle classification is `N8.n8_classification`.
 
 ## Open choices
 

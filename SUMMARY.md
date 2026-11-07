@@ -30,7 +30,7 @@ The high-angle rows in that draft (for example \(405\) boxes at \(104^\circ\)) d
 
 Not a separate manuscript. Lean proves `N8.n8_sharp_bound` (edge cosine at least \(0\), attained by the coordinate octants) and `N8.n8_not_unique` (a twist by the angle with cosine \(3/5\) is a second optimal packing, not the orthogonal image of the octants). `N8.n8_cover` says that at edge cosine \(0\) the eight closed cones cover \(\mathbb{R}^3\).
 
-The classification is proved in `docs/N8_CLASSIFICATION.md`: every packing at edge cosine \(0\) is a twisted octahedron. After an orthogonal map, the vertex sets are the four upper coordinate octants and the four lower coordinate octants rotated about the \(z\)-axis by an angle with cosine \(c\) and sine \(s\), \(c^2+s^2=1\). Corner-to-corner packings are exactly the case \(c=0\) or \(s=0\), i.e. the regular octahedron. Lean proves the octant form, orthogonal pullback, and the link walk `N8.upper_or_edge`. Once four upper octants are present, `N8.class_of_four_upper` is the twisted octahedron: the eight indices are pairwise distinct, hence exhaust `Fin 8`. The remaining Lean gap is the T-junction branch of `upper_or_edge`, in which the partner of the edge is sent to `e₂` and a second edge, with apex `-e₁`, is not yet ruled out. The theorems `n8_classification` and `n8_corner_to_corner_octahedron` are not yet Lean declarations.
+The classification is `N8.n8_classification` in `N8ClassMain.lean`, with the argument written in `docs/N8_CLASSIFICATION.md`: every packing at edge cosine \(0\) is a twisted octahedron. After an orthogonal map, the vertex sets are the four upper coordinate octants and the four lower coordinate octants rotated about the \(z\)-axis by an angle with cosine \(c\) and sine \(s\), \(c^2+s^2=1\). Corner-to-corner packings are exactly the case \(c=0\) or \(s=0\), i.e. the regular octahedron, which is `N8.n8_corner_to_corner_octahedron`. The T-junction branch is closed by filling the quarter an edge leaves open (`N8.se_of_apex0`) and reading the partner's link. Axioms of both theorems: `propext`, `Classical.choice`, `Quot.sound`.
 
 ### Regular squares, \(N=3\) and \(N=4\)
 
@@ -67,5 +67,5 @@ The outline said the \(N=6\) far search had 0 survivors, and it said the \(N=4\)
 2. Finish a global search for six triangles at the candidate angle.
 3. Prove \(R_{\mathrm{opt}}(4)=R^*\) for squares, or prove that the gap \(R^*<R<R_T\) outside the local neighbourhood is empty.
 4. Spin uniqueness for three squares.
-5. Finish the Lean formalization of the eight-triangle classification (`n8_classification` and the corner-to-corner corollary). The paper argument is `docs/N8_CLASSIFICATION.md`.
+5. The eight-triangle classification is the Lean pair `N8.n8_classification` and `N8.n8_corner_to_corner_octahedron`. The argument is `docs/N8_CLASSIFICATION.md`.
 6. Choose a license and a journal. Some Lean headers mention Apache 2.0. The source archive had no `LICENSE` file, and this repository does not add one.

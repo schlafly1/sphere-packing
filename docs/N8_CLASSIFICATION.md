@@ -1,6 +1,6 @@
 # Classification of optimal packings of eight equilateral spherical triangles
 
-Every packing of eight congruent equilateral spherical triangles of side \(90^\circ\) (edge cosine \(0\)) is a twisted octahedron. The regular octahedron is the special case in which the twist is a multiple of \(90^\circ\), and it is exactly the corner-to-corner (edge-to-edge) case. This note is the argument. The Lean development continues through `N8ClassMain.lean`; the two classification theorems are not yet declarations.
+Every packing of eight congruent equilateral spherical triangles of side \(90^\circ\) (edge cosine \(0\)) is a twisted octahedron. The regular octahedron is the special case in which the twist is a multiple of \(90^\circ\), and it is exactly the corner-to-corner (edge-to-edge) case. This note is the argument. Both classification theorems are Lean declarations in `N8ClassMain.lean`: `N8.n8_classification` and `N8.n8_corner_to_corner_octahedron`. No `sorry` is used.
 
 ## Definitions
 
@@ -66,16 +66,18 @@ Suppose \(w\) is type 2, with partner \(u\) and outer vertices \(\pm s\), where 
 
 Apply a rotation of \(\mathbb{R}^3\) carrying \(u\) to \(e_3\), \(w\) to \(e_1\) and \(s\) to \(e_2\), so one corner triangle is the standard octant \((e_1,e_2,e_3)\) and the other is \(\{e_1,-e_2,e_3\}\). The edge-triangle \(L\) then has apex \(-e_3\) and an equatorial edge through \(e_1\). Writing \(e_1=\alpha p+\beta q\) with \(\alpha,\beta>0\) and \(\alpha^2+\beta^2=1\), the endpoints are \(p=(\alpha,\beta,0)\) and \(q=(\beta,-\alpha,0)\), and \(p\) lies in the open edge from \(e_1\) to \(e_2\).
 
-Now stand at the vertex \(s=e_2\). Its known corner quadrant, in the plane \(e_2^\perp\), is \(\mathrm{cone}(e_3,e_1)\). A type-2 (or type-4) completion that places a second quadrant adjacent to this one, forming a half-plane on one side or the other, has exactly two possibilities:
+Now stand at the vertex \(s=e_2\). Its known corner quadrant, in the plane \(e_2^\perp\), is \(\mathrm{cone}(e_3,e_1)\). The link there is a pole or a T-junction.
 
-- **Pole option.** The second triangle has vertex set \(\{e_2,-e_1,e_3\}\). The shared ray is \(e_3\).
-- **Flip option.** The second triangle has vertex set \(\{e_1,e_2,-e_3\}\). The shared ray is \(e_1\).
+- If it is a pole, the four quadrants include \(\{e_2,e_3,-e_1\}\).
+- If it is a T-junction, the second quadrant shares the ray \(e_3\) or the ray \(e_1\).
+  - Sharing \(e_1\), the second quadrant is \(\{e_1,e_2,-e_3\}\), the octant \(\{x_1\ge 0,\ x_2\ge 0,\ x_3\le 0\}\). The point \(p+\varepsilon q-e_3\), for small \(\varepsilon>0\), lies in the open cone of \(L\) (coefficients \(1,\varepsilon,1\)) and in that octant (the \(e_2\)-coordinate \(\beta-\varepsilon\alpha\) stays positive). This case is impossible.
+  - Sharing \(e_3\), the second quadrant is \(\{e_2,e_3,-e_1\}\), and the edge through \(e_2\) has apex \(-e_3\).
 
-The flip option is the octant \(\{x_1\ge 0,\ x_2\ge 0,\ x_3\le 0\}\). The point \(p+\varepsilon q-e_3\), for small \(\varepsilon>0\), lies in the open cone of \(L\) (coefficients \(1,\varepsilon,1\)) and in that octant (the \(e_2\)-coordinate \(\beta-\varepsilon\alpha\) stays positive). The open cones would meet. The flip option is therefore impossible.
+The older wording, “the pole option must occur,” does not follow from deleting the flip alone. The link still allows an edge on the pole side of the ray \(e_3\). That edge is the partner of the quadrant \(\{e_2,e_3,-e_1\}\), not of the flip. Every completion other than the impossible flip therefore contains a triangle with vertex set \(\{e_2,-e_1,e_3\}\).
 
-The pole option must occur: the packing contains a triangle with vertex set \(\{e_3,e_2,-e_1\}\). Together with the two original corner triangles, the pole \(e_3\) is a vertex of at least three triangles. The link classification allows only two or four, so it is a vertex of four. It is a pole.
+Together with the two original corner triangles \(\{e_1,e_2,e_3\}\) and \(\{e_1,-e_2,e_3\}\), the point \(e_3\) is a vertex of three triangles. The link admits only two or four, so \(e_3\) is a pole.
 
-(The same conclusion holds in the original frame: the partner \(u\) of any T-junction is a pole.)
+(The same conclusion holds in the original frame: the partner \(u\) of any T-junction is a pole. In Lean this is `N8.se_of_apex0`, which fills the uncovered quarter next to an edge through \(e_2\), followed by `N8.four_of_apex0` and `N8.four_of_apex1`.)
 
 ## From a pole to the twisted octahedron
 
@@ -110,7 +112,7 @@ i.e. rotation by a multiple of \(90^\circ\). Each of these rotations permutes th
 
 ## Precise Lean statement still to be registered
 
-The argument above is the intended proof of the following statement, written against the existing definitions. It is **not yet a Lean theorem**. No `sorry` is used in the development.
+The argument above is the proof of the following statements. Both are Lean theorems in `N8ClassMain.lean`. No `sorry` is used.
 
 ```lean
 def HasVertices (T : SphericalTriangle) (a b c : Vec3) : Prop :=
@@ -134,7 +136,6 @@ def InOpenEdge (T : SphericalTriangle) (x : Vec3) : Prop :=
 def CornerToCorner (P : EightTrianglePacking 0) : Prop :=
   ∀ i j : Fin 8, ∀ k : Fin 3, ¬ InOpenEdge (P.triangles j) ((P.triangles i).v k)
 
--- target, not yet proved in Lean:
 theorem n8_classification (P : EightTrianglePacking 0) :
     ∃ F : ONBFrame, ∃ c s : ℝ, c ^ 2 + s ^ 2 = 1 ∧
       ∀ i : Fin 8, ∃ upper : Bool, ∃ b0 b1 : Bool,
@@ -174,18 +175,13 @@ theorem n8_corner_to_corner_octahedron (P : EightTrianglePacking 0)
 | An open edge through \(e_2\) with apex \(-e_0\) has endpoints in the \(yz\)-plane, and cannot occur once four cones meet at \(-e_2\) and the standard octant is present | `N8.edge_legs_negE0`, `N8.no_edge_apex0` |
 | The four upper sign patterns are `refVertex` with `upper = true` | `N8.refVertex`, `N8.hasVertices_ref_std`, `N8.hasVertices_ref_west`, `N8.hasVertices_ref_sw`, `N8.hasVertices_ref_se` |
 | Four upper octants determine the twisted octahedron, by exhausting `Fin 8` | `N8.class_of_four_upper`, `N8.eight_eq_univ` |
+| An edge through `e₂` with apex `-e₀` forces the southeast octant | `N8.se_of_apex0` |
+| Either edge branch of the link produces four octants about the partner | `N8.four_of_apex0`, `N8.four_of_apex1`, `N8.exists_four_octant_frame` |
+| Every packing is a twisted octahedron, and corner-to-corner packings are the regular octahedron | `N8.n8_classification`, `N8.n8_corner_to_corner_octahedron` |
 | An edge through `e₂` with apex `-e₀` meets the west octant, and one with apex `-e₁` meets the southeast octant | `N8.edge_meets_west`, `N8.edge_meets_se` |
 | Two distinct edges through `e₂` with the same apex `-e₀` meet | `N8.two_edges_meet` |
 | The closed cone of an edge through `e₂` with apex `-e₁` lies in `z ≥ 0` | `N8.edge_z_nonneg_negE1` |
 
 ## What remains in Lean
 
-`N8.classification_of_four_octants` turns `N8.FourOctants` into the twisted-octahedron statement. `FourOctants` is the four-octant branch of `upper_or_edge` after some orthonormal pull. The unproved lemma is
-
-```lean
-lemma exists_four_octant_frame (P : EightTrianglePacking 0) : FourOctants P
-```
-
-Corner counting does not prove it: 24 corners, a pole carries 4 and a T-junction carries 2, and `24 = 2 · 12`, so twelve T-junctions and no pole fit the count. In `N8.PartnerDoubleEdge` (standard octant, west octant, edge through `e₂` with apex `-e₁`, edge through `e₀` with apex `-e₁`, edge through `e₁` with apex `-e₂`), `upper_or_edge` at `e₂` and at `e₁` returns a forced edge. At `-e₀`, an edge through `-e₀` with apex `-e₂` stays disjoint from those five open cones for many endpoint angles, so `edge_meets_west` and `edge_meets_se` do not fire. The sixth triangle through `(-1,-1,-1)` is not known to be the coordinate negative octant.
-
-`n8_classification` and `n8_corner_to_corner_octahedron` are not Lean declarations. `class_of_four_upper`, `FourOctants`, `refVertex`, and `CornerToCorner` are. No `sorry` is used.
+Nothing in this classification. `N8.exists_four_octant_frame` is the lemma that every packing has four octants about some vertex. Corner counting does not prove it (`24 = 2 · 12`), and `N8.PartnerDoubleEdge` is not ruled out by a single cone intersection. The proof instead fills the quarter left open by an edge (`N8.se_of_apex0`) and reads the partner's link. `N8.n8_classification` and `N8.n8_corner_to_corner_octahedron` are Lean theorems. Their axioms are `propext`, `Classical.choice`, and `Quot.sound`. No `sorry` is used.
