@@ -180,7 +180,12 @@ theorem n8_corner_to_corner_octahedron (P : EightTrianglePacking 0)
 
 ## What remains in Lean
 
-1. The initial `upper_or_edge` edge branch, where the normalized `e₂` is a T-junction rather than a pole. The partner is `-apex`. `frame120` (apex `-e₀`) or `frame240` (apex `-e₁`) sends that partner to `e₂` and keeps the standard octant. `upper_or_edge` there returns four upper octants — and `N8.classify_comp` transports `class_of_four_upper` back — or another edge. An apex `-e₀` edge at the partner meets the west octant or a second such edge. The remaining case is an apex `-e₁` edge at the partner together with an edge through `e₀` whose apex is also `-e₁`, in the presence of the standard octant, the west octant, and the transported original edge. Those two open cones do not always meet. Their closed cones, with the other three, leave a complement that can contain four directions with pairwise negative dots, but every such quadruple moves with the endpoint angles: the negative octant itself is disjoint from all five open cones, so one fixed test point there is covered by a sixth triangle and does not by itself overflow `Fin 8`.
-2. `n8_corner_to_corner_octahedron` is the classification plus the observation that `c ≠ 0` and `s ≠ 0` put a lower vertex on an open upper edge.
+`N8.classification_of_four_octants` turns `N8.FourOctants` into the twisted-octahedron statement. `FourOctants` is the four-octant branch of `upper_or_edge` after some orthonormal pull. The unproved lemma is
 
-`n8_classification` and `n8_corner_to_corner_octahedron` are not Lean declarations. `class_of_four_upper`, `refVertex`, and `CornerToCorner` are. No `sorry` is used.
+```lean
+lemma exists_four_octant_frame (P : EightTrianglePacking 0) : FourOctants P
+```
+
+Corner counting does not prove it: 24 corners, a pole carries 4 and a T-junction carries 2, and `24 = 2 · 12`, so twelve T-junctions and no pole fit the count. In `N8.PartnerDoubleEdge` (standard octant, west octant, edge through `e₂` with apex `-e₁`, edge through `e₀` with apex `-e₁`, edge through `e₁` with apex `-e₂`), `upper_or_edge` at `e₂` and at `e₁` returns a forced edge. At `-e₀`, an edge through `-e₀` with apex `-e₂` stays disjoint from those five open cones for many endpoint angles, so `edge_meets_west` and `edge_meets_se` do not fire. The sixth triangle through `(-1,-1,-1)` is not known to be the coordinate negative octant.
+
+`n8_classification` and `n8_corner_to_corner_octahedron` are not Lean declarations. `class_of_four_upper`, `FourOctants`, `refVertex`, and `CornerToCorner` are. No `sorry` is used.

@@ -1428,6 +1428,39 @@ lemma edge_z_nonneg_negE1 {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeC
   have hd2 := hx 2
   nlinarith
 
+/-- Four upper octants are visible after some orthonormal change of coordinates. -/
+def FourOctants (P : EightTrianglePacking 0) : Prop :=
+  ∃ (F : ONBFrame) (i0 i1 i2 i3 : Fin 8),
+    HasVertices ((pullPack F P).triangles i0) (basisVec 0) (basisVec 1) (basisVec 2) ∧
+    HasVertices ((pullPack F P).triangles i1) (basisVec 2) (basisVec 1) (negBasis 0) ∧
+    HasVertices ((pullPack F P).triangles i2) (basisVec 2) (negBasis 0) (negBasis 1) ∧
+    HasVertices ((pullPack F P).triangles i3) (basisVec 2) (negBasis 1) (basisVec 0)
+
+/-- The configuration left after both the normalized vertex and its partner are T-junctions:
+the standard octant, the west octant, an edge through `e₂` with apex `-e₁`, an edge through
+`e₀` with apex `-e₁`, and an edge through `e₁` with apex `-e₂`. -/
+def PartnerDoubleEdge (P : EightTrianglePacking 0) : Prop :=
+  ∃ i0 iW iE2 iE0 iL : Fin 8,
+    HasVertices (P.triangles i0) (basisVec 0) (basisVec 1) (basisVec 2) ∧
+    HasVertices (P.triangles iW) (basisVec 2) (basisVec 1) (negBasis 0) ∧
+    OnOpenEdge (P.triangles iE2) (basisVec 2) ∧
+      (∃ k, (P.triangles iE2).v k = negBasis 1) ∧
+    OnOpenEdge (P.triangles iE0) (basisVec 0) ∧
+      (∃ k, (P.triangles iE0).v k = negBasis 1) ∧
+    OnOpenEdge (P.triangles iL) (basisVec 1) ∧
+      (∃ k, (P.triangles iL).v k = negBasis 2)
+
+lemma classification_of_four_octants {P : EightTrianglePacking 0} (h : FourOctants P) :
+    ∃ F : ONBFrame, ∃ c s : ℝ, c ^ 2 + s ^ 2 = 1 ∧
+      ∀ i : Fin 8, ∃ upper b0 b1,
+        HasVertices (P.triangles i)
+          (preimage F (refVertex c s upper b0 b1 0))
+          (preimage F (refVertex c s upper b0 b1 1))
+          (preimage F (refVertex c s upper b0 b1 2)) := by
+  rcases h with ⟨F, i0, i1, i2, i3, h0, h1, h2, h3⟩
+  obtain ⟨c, s, hcs, hall⟩ := classify_pull F P i0 h0 ⟨i1, i2, i3, h1, h2, h3⟩
+  exact ⟨F, c, s, hcs, hall⟩
+
 end N8
 
 end
