@@ -1348,6 +1348,85 @@ lemma edge_meets_se (P : EightTrianglePacking 0) (j i : Fin 8)
     simpa [pullPack, pullTri, hk, he1]
   exact edge_apex_e0_meets (pullPack frameSE P) j i hstd hne hedge' hapex'
 
+lemma pull120_coord (v : Vec3) :
+    pullVertex frame120 v = ![v 1, v 2, v 0] := by
+  ext i; fin_cases i <;>
+    simp [pullVertex, frame120, basisVec, dot, Matrix.vecHead, Matrix.vecTail]
+
+/-- In the closed cone of an edge through `e₂` with apex `-e₁`, the third coordinate
+is nonnegative: both endpoints have positive height and the apex has height zero. -/
+lemma edge_z_nonneg_negE1 {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    (hedge : OnOpenEdge T (basisVec 2)) (hk : ∃ k, T.v k = negBasis 1)
+    {x : Vec3} (hx : x ∈ closedCone T) : 0 ≤ x 2 := by
+  obtain ⟨a, b, hab, α, β, hα, hβ, _, hcomb⟩ := hedge
+  obtain ⟨k, hk⟩ := hk
+  have hrepr : basisVec 2 = fun t => α * (T.v a) t + β * (T.v b) t := funext hcomb
+  have hka : k ≠ a := by
+    intro hka
+    have hd := dot_comb2 (negBasis 1) (T.v a) (T.v b) α β
+    rw [← hrepr] at hd
+    have hv : T.v a = negBasis 1 := by simpa [hka] using hk
+    have horth : dot (negBasis 1) (T.v b) = 0 := by
+      rw [← hv]; exact orth_off hT (by simpa [hka] using hab)
+    have hself : dot (negBasis 1) (negBasis 1) = 1 := by simp [negBasis, basisVec, dot]
+    rw [hv, hself, horth] at hd
+    have : (0 : ℝ) = α := by simpa [negBasis, basisVec, dot] using hd
+    linarith
+  have hkb : k ≠ b := by
+    intro hkb
+    have hd := dot_comb2 (negBasis 1) (T.v a) (T.v b) α β
+    rw [← hrepr] at hd
+    have hv : T.v b = negBasis 1 := by simpa [hkb] using hk
+    have horth : dot (negBasis 1) (T.v a) = 0 := by
+      rw [← hv, dot_comm]; exact orth_off hT (by simpa [hkb] using hab)
+    have hself : dot (negBasis 1) (negBasis 1) = 1 := by simp [negBasis, basisVec, dot]
+    rw [hv, hself, horth] at hd
+    have : (0 : ℝ) = β := by simpa [negBasis, basisVec, dot] using hd
+    linarith
+  have ha2 : (T.v a) 2 = α := by
+    have hd := dot_comb2 (T.v a) (T.v a) (T.v b) α β
+    rw [← hrepr] at hd
+    rw [T.unit_vertices a, orth_off hT hab] at hd
+    have hb := basis_coord 2 (T.v a)
+    rw [dot_comm] at hb
+    linarith
+  have hb2 : (T.v b) 2 = β := by
+    have hd := dot_comb2 (T.v b) (T.v a) (T.v b) α β
+    rw [← hrepr] at hd
+    have hba : dot (T.v b) (T.v a) = 0 := by rw [dot_comm]; exact orth_off hT hab
+    rw [hba, T.unit_vertices b] at hd
+    have hb := basis_coord 2 (T.v b)
+    rw [dot_comm] at hb
+    linarith
+  have hk2 : (T.v k) 2 = 0 := by
+    rw [hk]; simp [negBasis, basisVec]
+  rw [mem_closedCone_iff hT] at hx
+  have hxrec := coords_recompose hT x
+  have hz : x 2 = dot (T.v 0) x * (T.v 0) 2 + dot (T.v 1) x * (T.v 1) 2 +
+      dot (T.v 2) x * (T.v 2) 2 := by
+    have hfun := congr_fun hxrec 2
+    simpa using hfun
+  -- Each vertex is `a`, `b`, or the apex, all of which have nonnegative height.
+  have hpos : ∀ j : Fin 3, 0 ≤ (T.v j) 2 := by
+    intro j
+    rcases third_of_ne a b hab with ⟨k0, hka0, hkb0, hall⟩
+    have hk0 : k = k0 := by
+      rcases hall k with hk | hk | hk
+      · exact absurd hk hka
+      · exact absurd hk hkb
+      · exact hk
+    rcases hall j with hj | hj | hj
+    · rw [hj, ha2]; exact le_of_lt hα
+    · rw [hj, hb2]; exact le_of_lt hβ
+    · have hz0 : (T.v k0) 2 = 0 := by simpa [hk0] using hk2
+      rw [hj, hz0]
+  have h0 := hpos 0
+  have h1 := hpos 1
+  have h2 := hpos 2
+  have hd0 := hx 0
+  have hd1 := hx 1
+  have hd2 := hx 2
+  nlinarith
 
 end N8
 
