@@ -262,6 +262,417 @@ lemma edge_x_nonpos {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
   rw [hk, dot_negBasis] at h
   linarith
 
+lemma dot_neg_self : dot (negBasis 0) (negBasis 0) = 1 := by
+  simp [negBasis, basisVec, dot]
+
+lemma dot_negE0_e2 : dot (negBasis 0) (basisVec 2) = 0 := by
+  simp [dot_negBasis, basisVec]
+
+/-- Endpoints of an open edge through `e₂` whose opposite vertex is `-e₀`. -/
+lemma edge_legs_negE0 {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    (hedge : OnOpenEdge T (basisVec 2)) (hk : ∃ k, T.v k = negBasis 0) :
+    ∃ α β : ℝ, 0 < α ∧ 0 < β ∧ α ^ 2 + β ^ 2 = 1 ∧
+      ((∃ i, T.v i = ![0, β, α]) ∧ (∃ j, T.v j = ![0, -α, β]) ∨
+        (∃ i, T.v i = ![0, -β, α]) ∧ (∃ j, T.v j = ![0, α, β])) := by
+  obtain ⟨a, b, hab, α, β, hα, hβ, hsq, hcomb⟩ := hedge
+  obtain ⟨k, hk⟩ := hk
+  have hrepr : basisVec 2 = fun t => α * (T.v a) t + β * (T.v b) t := funext hcomb
+  have hka : k ≠ a := by
+    intro hka
+    have hd := dot_comb2 (negBasis 0) (T.v a) (T.v b) α β
+    rw [← hrepr] at hd
+    have hva : T.v a = negBasis 0 := by simpa [hka] using hk
+    have horth : dot (negBasis 0) (T.v b) = 0 := by
+      have hne : k ≠ b := by simpa [hka] using hab
+      have ho := orth_off hT hne
+      simpa [hva, hka] using ho
+    rw [hva, horth, dot_neg_self, dot_negE0_e2] at hd
+    linarith
+  have hkb : k ≠ b := by
+    intro hkb
+    have hd := dot_comb2 (negBasis 0) (T.v a) (T.v b) α β
+    rw [← hrepr] at hd
+    have hvb : T.v b = negBasis 0 := by simpa [hkb] using hk
+    have horth : dot (negBasis 0) (T.v a) = 0 := by
+      have hne : k ≠ a := by simpa [hkb] using hab.symm
+      have ho := orth_off hT hne
+      simpa [hvb, hkb] using ho
+    rw [hvb, horth, dot_neg_self, dot_negE0_e2] at hd
+    linarith
+  have hax : (T.v a) 0 = 0 := by
+    have ho := orth_off hT hka
+    rw [hk, dot_negBasis] at ho
+    linarith
+  have hbx : (T.v b) 0 = 0 := by
+    have ho := orth_off hT hkb
+    rw [hk, dot_negBasis] at ho
+    linarith
+  have haz : (T.v a) 2 = α := by
+    have hd := dot_comb2 (T.v a) (T.v a) (T.v b) α β
+    rw [← hrepr] at hd
+    have horth := orth_off hT hab
+    rw [T.unit_vertices a, horth] at hd
+    have hb := basis_coord 2 (T.v a)
+    rw [dot_comm] at hb
+    linarith
+  have hbz : (T.v b) 2 = β := by
+    have hd := dot_comb2 (T.v b) (T.v a) (T.v b) α β
+    rw [← hrepr] at hd
+    have horth : dot (T.v b) (T.v a) = 0 := by rw [dot_comm]; exact orth_off hT hab
+    rw [horth, T.unit_vertices b] at hd
+    have hb := basis_coord 2 (T.v b)
+    rw [dot_comm] at hb
+    linarith
+  have hay : α * (T.v a) 1 + β * (T.v b) 1 = 0 := by
+    have hy := congr_fun hrepr 1
+    simp [basisVec] at hy
+    linarith
+  have ha_sq : (T.v a) 1 * (T.v a) 1 = β * β := by
+    have hu := T.unit_vertices a
+    have hdot : (T.v a) 0 * (T.v a) 0 + (T.v a) 1 * (T.v a) 1 + (T.v a) 2 * (T.v a) 2 = 1 := by
+      simpa [dot] using hu
+    nlinarith [hax, haz, hsq, hdot]
+  have hsign : (T.v a) 1 = β ∨ (T.v a) 1 = -β := by
+    have hfac : (T.v a) 1 * (T.v a) 1 - β * β =
+        ((T.v a) 1 - β) * ((T.v a) 1 + β) := by ring
+    have hzero : (T.v a) 1 * (T.v a) 1 - β * β = 0 := by linarith
+    rw [hfac] at hzero
+    rcases mul_eq_zero.mp hzero with h | h
+    · left; linarith
+    · right; linarith
+  rcases hsign with hp | hm
+  · have hby : (T.v b) 1 = -α := by nlinarith [hβ, hay, hp]
+    refine ⟨α, β, hα, hβ, hsq, Or.inl ⟨⟨a, ?_⟩, ⟨b, ?_⟩⟩⟩
+    · ext i; fin_cases i <;> simp [hax, hp, haz, Matrix.vecHead, Matrix.vecTail]
+    · ext i; fin_cases i <;> simp [hbx, hby, hbz, Matrix.vecHead, Matrix.vecTail]
+  · have hby : (T.v b) 1 = α := by nlinarith [hβ, hay, hm]
+    refine ⟨α, β, hα, hβ, hsq, Or.inr ⟨⟨a, ?_⟩, ⟨b, ?_⟩⟩⟩
+    · ext i; fin_cases i <;> simp [hax, hm, haz, Matrix.vecHead, Matrix.vecTail]
+    · ext i; fin_cases i <;> simp [hbx, hby, hbz, Matrix.vecHead, Matrix.vecTail]
+
+def gapW (α β : ℝ) : Vec3 := ![-1, α + β, α * β]
+
+def gapSW (α β : ℝ) : Vec3 := ![-1, -(α + β), α * β]
+
+def gapSE : Vec3 := ![1, -((1 : ℝ) / 4), (1 : ℝ) / 4]
+
+lemma gapW_z {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) : 0 < (gapW α β) 2 := by
+  simp [gapW, Matrix.vecHead, Matrix.vecTail]
+  nlinarith
+
+lemma gapSW_z {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) : 0 < (gapSW α β) 2 := by
+  simp [gapSW, Matrix.vecHead, Matrix.vecTail]
+  nlinarith
+
+lemma gapSE_z : 0 < gapSE 2 := by
+  simp [gapSE, Matrix.vecHead, Matrix.vecTail]
+
+lemma gap_dots {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hsq : α ^ 2 + β ^ 2 = 1) :
+    dot (gapW α β) (gapSW α β) < 0 ∧ dot (gapW α β) gapSE < 0 ∧
+      dot (gapSW α β) gapSE < 0 := by
+  have hab : α * β ≤ 1 / 2 := by nlinarith [sq_nonneg (α - β), hsq]
+  have ha1 : α ≤ 1 := by nlinarith [hsq, sq_nonneg β, hα]
+  have hb1 : β ≤ 1 := by nlinarith [hsq, sq_nonneg α, hβ]
+  refine ⟨?_, ?_, ?_⟩
+  · have hdot : dot (gapW α β) (gapSW α β) =
+        (α ^ 2 + β ^ 2) - (α + β) * (α + β) + (α * β) * (α * β) := by
+      simp [gapW, gapSW, dot, Matrix.vecHead, Matrix.vecTail]
+      linarith [hsq]
+    have hcalc : (α ^ 2 + β ^ 2) - (α + β) * (α + β) + (α * β) * (α * β) =
+        α * β * (α * β - 2) := by ring
+    nlinarith [hα, hβ, hab, hdot, hcalc]
+  · have hdot : dot (gapW α β) gapSE =
+        -1 + (α * β - α - β) / 4 := by
+      simp [gapW, gapSE, dot, Matrix.vecHead, Matrix.vecTail]; ring
+    nlinarith [hab, hα, hβ, hdot]
+  · have hdot : dot (gapSW α β) gapSE =
+        -1 + (α + β + α * β) / 4 := by
+      simp [gapSW, gapSE, dot, Matrix.vecHead, Matrix.vecTail]; ring
+    nlinarith [ha1, hb1, hdot]
+
+lemma gapW_not_cone {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hsq : α ^ 2 + β ^ 2 = 1)
+    (hlegs : (∃ i, T.v i = ![0, β, α]) ∧ (∃ j, T.v j = ![0, -α, β]) ∨
+      (∃ i, T.v i = ![0, -β, α]) ∧ (∃ j, T.v j = ![0, α, β])) :
+    gapW α β ∉ closedCone T := by
+  intro hx
+  rw [mem_closedCone_iff hT] at hx
+  rcases hlegs with ⟨_, ⟨j, hj⟩⟩ | ⟨⟨i, hi⟩, _⟩
+  · have h := hx j
+    rw [hj] at h
+    simp [gapW, dot, Matrix.vecHead, Matrix.vecTail] at h
+    have hdiv : α + β ≤ β * β := by
+      have hmul : α * (α + β) ≤ α * (β * β) := by linarith
+      exact le_of_mul_le_mul_left hmul hα
+    have hb1 : β ≤ 1 := by nlinarith [hsq, sq_nonneg α, hβ]
+    nlinarith [hα, hb1, hdiv]
+  · have h := hx i
+    rw [hi] at h
+    simp [gapW, dot, Matrix.vecHead, Matrix.vecTail] at h
+    have hdiv : β + α ≤ α * α := by
+      have hmul : β * (β + α) ≤ β * (α * α) := by linarith
+      exact le_of_mul_le_mul_left hmul hβ
+    have ha1 : α ≤ 1 := by nlinarith [hsq, sq_nonneg β, hα]
+    nlinarith [hβ, ha1, hdiv]
+
+lemma gapSW_not_cone {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) (hsq : α ^ 2 + β ^ 2 = 1)
+    (hlegs : (∃ i, T.v i = ![0, β, α]) ∧ (∃ j, T.v j = ![0, -α, β]) ∨
+      (∃ i, T.v i = ![0, -β, α]) ∧ (∃ j, T.v j = ![0, α, β])) :
+    gapSW α β ∉ closedCone T := by
+  intro hx
+  rw [mem_closedCone_iff hT] at hx
+  rcases hlegs with ⟨⟨i, hi⟩, _⟩ | ⟨_, ⟨j, hj⟩⟩
+  · have h := hx i
+    rw [hi] at h
+    simp [gapSW, dot, Matrix.vecHead, Matrix.vecTail] at h
+    have hnonneg : 0 ≤ α * α - α - β := by
+      have hmul : 0 ≤ (α * α - α - β) * β := by
+        have h0 : 0 ≤ β * (α * α - α - β) := by linarith
+        linarith
+      exact nonneg_of_mul_nonneg_left hmul hβ
+    have ha1 : α ≤ 1 := by nlinarith [hsq, sq_nonneg β, hα]
+    nlinarith [hβ, ha1, hnonneg]
+  · have h := hx j
+    rw [hj] at h
+    simp [gapSW, dot, Matrix.vecHead, Matrix.vecTail] at h
+    have hnonneg : 0 ≤ β * β - β - α := by
+      have hmul : 0 ≤ (β * β - β - α) * α := by
+        have h0 : 0 ≤ α * (β * β - β - α) := by linarith
+        linarith
+      exact nonneg_of_mul_nonneg_left hmul hα
+    have hb1 : β ≤ 1 := by nlinarith [hsq, sq_nonneg α, hβ]
+    nlinarith [hα, hb1, hnonneg]
+
+lemma std_miss_x {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    (h : HasVertices T (basisVec 0) (basisVec 1) (basisVec 2))
+    {x : Vec3} (hx : x 0 < 0) : x ∉ closedCone T := by
+  intro hxc
+  have hmem := (hasVertices_closedCone_std hT h x).1 hxc
+  linarith
+
+lemma std_miss_y {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    (h : HasVertices T (basisVec 0) (basisVec 1) (basisVec 2))
+    {x : Vec3} (hy : x 1 < 0) : x ∉ closedCone T := by
+  intro hxc
+  have hmem := (hasVertices_closedCone_std hT h x).1 hxc
+  linarith
+
+lemma card_compl6 {a b c d e f : Fin 8}
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hae : a ≠ e) (haf : a ≠ f)
+    (hbc : b ≠ c) (hbd : b ≠ d) (hbe : b ≠ e) (hbf : b ≠ f)
+    (hcd : c ≠ d) (hce : c ≠ e) (hcf : c ≠ f)
+    (hde : d ≠ e) (hdf : d ≠ f) (hef : e ≠ f) :
+    (Finset.univ.filter (fun i : Fin 8 =>
+      i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ e ∧ i ≠ f)).card = 2 := by
+  have hS : ({a, b, c, d, e, f} : Finset (Fin 8)).card = 6 := by
+    have ha : a ∉ ({b, c, d, e, f} : Finset _) := by
+      simp [hab, hac, had, hae, haf]
+    have hb : b ∉ ({c, d, e, f} : Finset _) := by
+      simp [hbc, hbd, hbe, hbf]
+    have hc : c ∉ ({d, e, f} : Finset _) := by simp [hcd, hce, hcf]
+    have hd : d ∉ ({e, f} : Finset _) := by simp [hde, hdf]
+    have he : e ∉ ({f} : Finset _) := by simp [hef]
+    rw [Finset.card_insert_of_not_mem ha, Finset.card_insert_of_not_mem hb,
+      Finset.card_insert_of_not_mem hc, Finset.card_insert_of_not_mem hd,
+      Finset.card_insert_of_not_mem he, Finset.card_singleton]
+  have hfil : Finset.univ.filter (fun i : Fin 8 =>
+        i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ e ∧ i ≠ f) =
+      Finset.univ \ ({a, b, c, d, e, f} : Finset (Fin 8)) := by
+    ext i
+    simp [Finset.mem_sdiff]
+  have hdiff : (Finset.univ \ ({a, b, c, d, e, f} : Finset (Fin 8))).card =
+      Finset.univ.card - ({a, b, c, d, e, f} : Finset (Fin 8)).card :=
+    Finset.card_sdiff (Finset.subset_univ _)
+  rw [hfil, hdiff, hS]
+  simp
+
+lemma e2_mem_edge0 {T : SphericalTriangle} (hT : T.IsEquilateralWithEdgeCos 0)
+    (hedge : OnOpenEdge T (basisVec 2)) (hapex : ∃ k, T.v k = negBasis 0) :
+    basisVec 2 ∈ closedCone T := by
+  obtain ⟨α, β, hα, hβ, _, hlegs⟩ := edge_legs_negE0 hT hedge hapex
+  obtain ⟨k, hk⟩ := hapex
+  rw [mem_closedCone_iff hT]
+  intro r
+  rcases hlegs with ⟨⟨i, hi⟩, ⟨j, hj⟩⟩ | ⟨⟨i, hi⟩, ⟨j, hj⟩⟩
+  · have hij : i ≠ j := by
+      intro h
+      have hcoord := congr_fun (hi.symm.trans (by simpa [h] using hj)) 1
+      simp [Matrix.vecHead, Matrix.vecTail] at hcoord
+      linarith
+    have hik : i ≠ k := by
+      intro h
+      have hcoord := congr_fun (hi.symm.trans (by simpa [h] using hk)) 0
+      simp [negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] at hcoord
+    have hjk : j ≠ k := by
+      intro h
+      have hcoord := congr_fun (hj.symm.trans (by simpa [h] using hk)) 0
+      simp [negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] at hcoord
+    obtain ⟨k0, _, _, hall⟩ := third_of_ne i j hij
+    have hk0 : k = k0 := by
+      rcases hall k with hki | hkj | hk0'
+      · exact absurd hki.symm hik
+      · exact absurd hkj.symm hjk
+      · exact hk0'
+    rcases hall r with hr | hr | hr
+    · have hd : dot (T.v r) (basisVec 2) = α := by
+        rw [hr, hi, dot_comm, basis_coord]
+        simp [Matrix.vecHead, Matrix.vecTail]
+      linarith
+    · have hd : dot (T.v r) (basisVec 2) = β := by
+        rw [hr, hj, dot_comm, basis_coord]
+        simp [Matrix.vecHead, Matrix.vecTail]
+      linarith
+    · have hr' : r = k := by rw [hr, hk0]
+      rw [hr', hk, dot_negBasis]
+      simp [basisVec]
+  · have hij : i ≠ j := by
+      intro h
+      have hcoord := congr_fun (hi.symm.trans (by simpa [h] using hj)) 1
+      simp [Matrix.vecHead, Matrix.vecTail] at hcoord
+      linarith
+    have hik : i ≠ k := by
+      intro h
+      have hcoord := congr_fun (hi.symm.trans (by simpa [h] using hk)) 0
+      simp [negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] at hcoord
+    have hjk : j ≠ k := by
+      intro h
+      have hcoord := congr_fun (hj.symm.trans (by simpa [h] using hk)) 0
+      simp [negBasis, basisVec, Matrix.vecHead, Matrix.vecTail] at hcoord
+    obtain ⟨k0, _, _, hall⟩ := third_of_ne i j hij
+    have hk0 : k = k0 := by
+      rcases hall k with hki | hkj | hk0'
+      · exact absurd hki.symm hik
+      · exact absurd hkj.symm hjk
+      · exact hk0'
+    rcases hall r with hr | hr | hr
+    · have hd : dot (T.v r) (basisVec 2) = α := by
+        rw [hr, hi, dot_comm, basis_coord]
+        simp [Matrix.vecHead, Matrix.vecTail]
+      linarith
+    · have hd : dot (T.v r) (basisVec 2) = β := by
+        rw [hr, hj, dot_comm, basis_coord]
+        simp [Matrix.vecHead, Matrix.vecTail]
+      linarith
+    · have hr' : r = k := by rw [hr, hk0]
+      rw [hr', hk, dot_negBasis]
+      simp [basisVec]
+
+lemma no_edge_apex0 (P : EightTrianglePacking 0) (a b c d j iE : Fin 8)
+    (ha : ∃ k, (P.triangles a).v k = negBasis 2)
+    (hb : ∃ k, (P.triangles b).v k = negBasis 2)
+    (hc : ∃ k, (P.triangles c).v k = negBasis 2)
+    (hd : ∃ k, (P.triangles d).v k = negBasis 2)
+    (hstd : HasVertices (P.triangles j) (basisVec 0) (basisVec 1) (basisVec 2))
+    (hja : j ≠ a) (hjb : j ≠ b) (hjc : j ≠ c) (hjd : j ≠ d)
+    (hab : a ≠ b) (hac : a ≠ c) (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d)
+    (hedge : OnOpenEdge (P.triangles iE) (basisVec 2))
+    (hapex : ∃ k, (P.triangles iE).v k = negBasis 0) : False := by
+  obtain ⟨α, β, hα, hβ, hsq, hlegs⟩ :=
+    edge_legs_negE0 (P.equilateral iE) hedge hapex
+  have hEj : iE ≠ j := by
+    intro h
+    have hE : OnOpenEdge (P.triangles j) (basisVec 2) := by simpa [h] using hedge
+    obtain ⟨k, hk⟩ := hstd.2.2.2
+    exact not_openEdge_of_vertex (P.equilateral j) k (by simpa [hk] using hE)
+  have memE2 : basisVec 2 ∈ closedCone (P.triangles iE) := e2_mem_edge0 (P.equilateral iE) hedge hapex
+  have hEa : iE ≠ a := by
+    intro h
+    have hz := closed_negE2_z (P.equilateral a) ha (by simpa [h] using memE2)
+    simp [basisVec] at hz
+    linarith
+  have hEb : iE ≠ b := by
+    intro h
+    have hz := closed_negE2_z (P.equilateral b) hb (by simpa [h] using memE2)
+    simp [basisVec] at hz
+    linarith
+  have hEc : iE ≠ c := by
+    intro h
+    have hz := closed_negE2_z (P.equilateral c) hc (by simpa [h] using memE2)
+    simp [basisVec] at hz
+    linarith
+  have hEd : iE ≠ d := by
+    intro h
+    have hz := closed_negE2_z (P.equilateral d) hd (by simpa [h] using memE2)
+    simp [basisVec] at hz
+    linarith
+  obtain ⟨iW, hiW⟩ := closedCone_cover P (gapW α β)
+  obtain ⟨iS, hiS⟩ := closedCone_cover P (gapSW α β)
+  obtain ⟨iE2, hiE2⟩ := closedCone_cover P gapSE
+  have hout (i : Fin 8) {x : Vec3} (hx : x ∈ closedCone (P.triangles i))
+      (hx1 : x 1 < 0 ∨ x 0 < 0) (hz : 0 < x 2)
+      (hnotE : x ∉ closedCone (P.triangles iE)) : 
+      i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ j ∧ i ≠ iE := by
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+    · intro h; exact lt_irrefl _ (lt_of_lt_of_le hz
+        (closed_negE2_z (P.equilateral a) ha (by simpa [h] using hx)))
+    · intro h; exact lt_irrefl _ (lt_of_lt_of_le hz
+        (closed_negE2_z (P.equilateral b) hb (by simpa [h] using hx)))
+    · intro h; exact lt_irrefl _ (lt_of_lt_of_le hz
+        (closed_negE2_z (P.equilateral c) hc (by simpa [h] using hx)))
+    · intro h; exact lt_irrefl _ (lt_of_lt_of_le hz
+        (closed_negE2_z (P.equilateral d) hd (by simpa [h] using hx)))
+    · intro h
+      rcases hx1 with hy | hxneg
+      · exact std_miss_y (P.equilateral j) hstd hy (by simpa [h] using hx)
+      · exact std_miss_x (P.equilateral j) hstd hxneg (by simpa [h] using hx)
+    · intro h; exact hnotE (by simpa [h] using hx)
+  have hWout := hout iW hiW
+      (Or.inr (by simp [gapW, Matrix.vecHead, Matrix.vecTail])) (gapW_z hα hβ)
+      (gapW_not_cone (P.equilateral iE) hα hβ hsq hlegs)
+  have hSout := hout iS hiS
+      (Or.inr (by simp [gapSW, Matrix.vecHead, Matrix.vecTail])) (gapSW_z hα hβ)
+      (gapSW_not_cone (P.equilateral iE) hα hβ hsq hlegs)
+  have hEout := hout iE2 hiE2
+      (Or.inl (by simp [gapSE, Matrix.vecHead, Matrix.vecTail])) gapSE_z
+      (by
+        intro hxe
+        have hx0 := edge_x_nonpos (P.equilateral iE) hapex hxe
+        simp [gapSE, Matrix.vecHead, Matrix.vecTail] at hx0
+        norm_num at hx0)
+  have hdots := gap_dots hα hβ hsq
+  have hWS : iW ≠ iS := by
+    intro h
+    have hdot := dot_nonneg_same_closed (P.equilateral iW) hiW (by simpa [h] using hiS)
+    linarith [hdots.1]
+  have hWE : iW ≠ iE2 := by
+    intro h
+    have hdot := dot_nonneg_same_closed (P.equilateral iW) hiW (by simpa [h] using hiE2)
+    linarith [hdots.2.1]
+  have hSE : iS ≠ iE2 := by
+    intro h
+    have hdot := dot_nonneg_same_closed (P.equilateral iS) hiS (by simpa [h] using hiE2)
+    linarith [hdots.2.2]
+  have hcard := card_compl6 hab hac had hja.symm hEa.symm
+      hbc hbd hjb.symm hEb.symm
+      hcd hjc.symm hEc.symm
+      hjd.symm hEd.symm hEj.symm
+  have hWmem : iW ∈ Finset.univ.filter (fun i : Fin 8 =>
+      i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ j ∧ i ≠ iE) := by
+    simp [hWout.1, hWout.2.1, hWout.2.2.1, hWout.2.2.2.1, hWout.2.2.2.2.1, hWout.2.2.2.2.2]
+  have hSmem : iS ∈ Finset.univ.filter (fun i : Fin 8 =>
+      i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ j ∧ i ≠ iE) := by
+    simp [hSout.1, hSout.2.1, hSout.2.2.1, hSout.2.2.2.1, hSout.2.2.2.2.1, hSout.2.2.2.2.2]
+  have hEmem : iE2 ∈ Finset.univ.filter (fun i : Fin 8 =>
+      i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ j ∧ i ≠ iE) := by
+    simp [hEout.1, hEout.2.1, hEout.2.2.1, hEout.2.2.2.1, hEout.2.2.2.2.1, hEout.2.2.2.2.2]
+  have hthree : ({iW, iS, iE2} : Finset (Fin 8)).card = 3 := by
+    have h1 : iW ∉ ({iS, iE2} : Finset _) := by simp [hWS, hWE]
+    have h2 : iS ∉ ({iE2} : Finset _) := by simp [hSE]
+    rw [Finset.card_insert_of_not_mem h1, Finset.card_insert_of_not_mem h2, Finset.card_singleton]
+  have hsub : ({iW, iS, iE2} : Finset (Fin 8)) ⊆
+      Finset.univ.filter (fun i : Fin 8 =>
+        i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ j ∧ i ≠ iE) := by
+    intro i hi
+    simp [Finset.mem_insert, Finset.mem_singleton] at hi
+    rcases hi with hi | hi | hi
+    · simpa [hi] using hWmem
+    · simpa [hi] using hSmem
+    · simpa [hi] using hEmem
+  have hle := Finset.card_le_card hsub
+  rw [hthree, hcard] at hle
+  linarith
+
 end N8
 
 end
