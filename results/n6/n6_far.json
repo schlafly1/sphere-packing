@@ -1,0 +1,1364 @@
+{
+ "99.0": {
+  "theta_deg": 99.0,
+  "collar_deg": 1.75,
+  "use_g3": true,
+  "complete": true,
+  "completed_frontier_pct": 100.0,
+  "n_frontier_at_bfs_end": 0,
+  "bfs_end_depth": 24,
+  "n_batches_done": 0,
+  "n_batches_total": 0,
+  "boxes_processed": 6773,
+  "extrapolated_total_boxes": 6773,
+  "extrapolated_se_boxes": 0.0,
+  "extrapolated_ci95_lo": 6773,
+  "extrapolated_ci95_hi": 6773,
+  "survivors": 0,
+  "collar_boxes": 0,
+  "max_bfs_active": 395,
+  "bfs_surviving_counts": [
+   1,
+   2,
+   4,
+   8,
+   15,
+   24,
+   37,
+   64,
+   102,
+   138,
+   156,
+   166,
+   189,
+   238,
+   288,
+   348,
+   395,
+   393,
+   338,
+   241,
+   165,
+   54,
+   17,
+   3,
+   0
+  ],
+  "depth_processed_hist": {
+   "0": 1,
+   "1": 2,
+   "2": 4,
+   "3": 8,
+   "4": 16,
+   "5": 30,
+   "6": 48,
+   "7": 74,
+   "8": 128,
+   "9": 204,
+   "10": 276,
+   "11": 312,
+   "12": 332,
+   "13": 378,
+   "14": 476,
+   "15": 576,
+   "16": 696,
+   "17": 790,
+   "18": 786,
+   "19": 676,
+   "20": 482,
+   "21": 330,
+   "22": 108,
+   "23": 34,
+   "24": 6
+  },
+  "extrapolated_depth_processed_hist": {
+   "0": 1,
+   "1": 2,
+   "2": 4,
+   "3": 8,
+   "4": 16,
+   "5": 30,
+   "6": 48,
+   "7": 74,
+   "8": 128,
+   "9": 204,
+   "10": 276,
+   "11": 312,
+   "12": 332,
+   "13": 378,
+   "14": 476,
+   "15": 576,
+   "16": 696,
+   "17": 790,
+   "18": 786,
+   "19": 676,
+   "20": 482,
+   "21": 330,
+   "22": 108,
+   "23": 34,
+   "24": 6
+  },
+  "grid_s": 48.57,
+  "search_s": 2.45,
+  "workers": 8,
+  "batch_size": 4,
+  "minsize_deg": 0.05,
+  "g2_thresh_deg": 7.5,
+  "g3_thresh_deg": 1.2,
+  "size_weights_t4_t5": [
+   0.5,
+   0.5
+  ],
+  "spingrids": [
+   [
+    120,
+    36
+   ],
+   [
+    200,
+    108
+   ],
+   [
+    300,
+    216
+   ]
+  ],
+  "max_bfs_boxes": 25000,
+  "bfs_switch_sec": 54.0,
+  "note": "run with collar 1.75 deg (subset of certified 2.00 deg collar, so still valid)"
+ },
+ "98.0": {
+  "theta_deg": 98.0,
+  "collar_deg": 1.75,
+  "use_g3": true,
+  "complete": true,
+  "completed_frontier_pct": 100.0,
+  "n_frontier_at_bfs_end": 0,
+  "bfs_end_depth": 31,
+  "n_batches_done": 0,
+  "n_batches_total": 0,
+  "boxes_processed": 19629,
+  "extrapolated_total_boxes": 19629,
+  "extrapolated_se_boxes": 0.0,
+  "extrapolated_ci95_lo": 19629,
+  "extrapolated_ci95_hi": 19629,
+  "survivors": 0,
+  "collar_boxes": 0,
+  "max_bfs_active": 954,
+  "bfs_surviving_counts": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   30,
+   54,
+   85,
+   99,
+   149,
+   220,
+   263,
+   342,
+   413,
+   482,
+   563,
+   642,
+   738,
+   875,
+   952,
+   954,
+   834,
+   645,
+   474,
+   395,
+   261,
+   161,
+   87,
+   47,
+   17,
+   1,
+   0
+  ],
+  "depth_processed_hist": {
+   "0": 1,
+   "1": 2,
+   "2": 4,
+   "3": 8,
+   "4": 16,
+   "5": 32,
+   "6": 60,
+   "7": 108,
+   "8": 170,
+   "9": 198,
+   "10": 298,
+   "11": 440,
+   "12": 526,
+   "13": 684,
+   "14": 826,
+   "15": 964,
+   "16": 1126,
+   "17": 1284,
+   "18": 1476,
+   "19": 1750,
+   "20": 1904,
+   "21": 1908,
+   "22": 1668,
+   "23": 1290,
+   "24": 948,
+   "25": 790,
+   "26": 522,
+   "27": 322,
+   "28": 174,
+   "29": 94,
+   "30": 34,
+   "31": 2
+  },
+  "extrapolated_depth_processed_hist": {
+   "0": 1,
+   "1": 2,
+   "2": 4,
+   "3": 8,
+   "4": 16,
+   "5": 32,
+   "6": 60,
+   "7": 108,
+   "8": 170,
+   "9": 198,
+   "10": 298,
+   "11": 440,
+   "12": 526,
+   "13": 684,
+   "14": 826,
+   "15": 964,
+   "16": 1126,
+   "17": 1284,
+   "18": 1476,
+   "19": 1750,
+   "20": 1904,
+   "21": 1908,
+   "22": 1668,
+   "23": 1290,
+   "24": 948,
+   "25": 790,
+   "26": 522,
+   "27": 322,
+   "28": 174,
+   "29": 94,
+   "30": 34,
+   "31": 2
+  },
+  "grid_s": 44.61,
+  "search_s": 6.51,
+  "workers": 8,
+  "batch_size": 4,
+  "minsize_deg": 0.05,
+  "g2_thresh_deg": 7.5,
+  "g3_thresh_deg": 1.2,
+  "size_weights_t4_t5": [
+   0.5,
+   0.5
+  ],
+  "spingrids": [
+   [
+    120,
+    36
+   ],
+   [
+    200,
+    108
+   ],
+   [
+    300,
+    216
+   ]
+  ],
+  "max_bfs_boxes": 25000,
+  "bfs_switch_sec": 54.0,
+  "note": "run with collar 1.75 deg (subset of certified 2.00 deg collar, so still valid)"
+ },
+ "97.0": {
+  "theta_deg": 97.0,
+  "collar_deg": 1.75,
+  "use_g3": true,
+  "complete": true,
+  "completed_frontier_pct": 100.0,
+  "n_frontier_at_bfs_end": 456,
+  "bfs_end_depth": 44,
+  "n_batches_done": 114,
+  "n_batches_total": 114,
+  "boxes_processed": 153419,
+  "extrapolated_total_boxes": 153419,
+  "extrapolated_se_boxes": 0.0,
+  "extrapolated_ci95_lo": 153419,
+  "extrapolated_ci95_hi": 153419,
+  "survivors": 0,
+  "collar_boxes": 0,
+  "max_bfs_active": 4159,
+  "bfs_surviving_counts": [
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   55,
+   86,
+   112,
+   137,
+   179,
+   266,
+   350,
+   447,
+   598,
+   820,
+   1072,
+   1351,
+   1637,
+   2048,
+   2452,
+   2804,
+   3119,
+   3321,
+   3555,
+   3640,
+   3875,
+   4136,
+   4159,
+   4012,
+   3815,
+   3628,
+   3566,
+   3590,
+   3575,
+   3287,
+   2783,
+   2268,
+   1809,
+   1253,
+   887,
+   672,
+   441,
+   298,
+   228
+  ],
+  "depth_processed_hist": {
+   "0": 1,
+   "1": 2,
+   "2": 4,
+   "3": 8,
+   "4": 16,
+   "5": 32,
+   "6": 64,
+   "7": 110,
+   "8": 172,
+   "9": 224,
+   "10": 274,
+   "11": 358,
+   "12": 532,
+   "13": 700,
+   "14": 894,
+   "15": 1196,
+   "16": 1640,
+   "17": 2144,
+   "18": 2702,
+   "19": 3274,
+   "20": 4096,
+   "21": 4904,
+   "22": 5608,
+   "23": 6238,
+   "24": 6642,
+   "25": 7110,
+   "26": 7280,
+   "27": 7750,
+   "28": 8272,
+   "29": 8318,
+   "30": 8024,
+   "31": 7630,
+   "32": 7256,
+   "33": 7132,
+   "34": 7180,
+   "35": 7150,
+   "36": 6574,
+   "37": 5566,
+   "38": 4536,
+   "39": 3618,
+   "40": 2506,
+   "41": 1774,
+   "42": 1344,
+   "43": 882,
+   "44": 596,
+   "45": 912,
+   "46": 126,
+   "47": 48
+  },
+  "extrapolated_depth_processed_hist": {
+   "0": 1,
+   "1": 2,
+   "2": 4,
+   "3": 8,
+   "4": 16,
+   "5": 32,
+   "6": 64,
+   "7": 110,
+   "8": 172,
+   "9": 224,
+   "10": 274,
+   "11": 358,
+   "12": 532,
+   "13": 700,
+   "14": 894,
+   "15": 1196,
+   "16": 1640,
+   "17": 2144,
+   "18": 2702,
+   "19": 3274,
+   "20": 4096,
+   "21": 4904,
+   "22": 5608,
+   "23": 6238,
+   "24": 6642,
+   "25": 7110,
+   "26": 7280,
+   "27": 7750,
+   "28": 8272,
+   "29": 8318,
+   "30": 8024,
+   "31": 7630,
+   "32": 7256,
+   "33": 7132,
+   "34": 7180,
+   "35": 7150,
+   "36": 6574,
+   "37": 5566,
+   "38": 4536,
+   "39": 3618,
+   "40": 2506,
+   "41": 1774,
+   "42": 1344,
+   "43": 882,
+   "44": 596,
+   "45": 912,
+   "46": 126,
+   "47": 48
+  },
+  "grid_s": 43.38,
+  "search_s": 47.69,
+  "workers": 8,
+  "batch_size": 4,
+  "minsize_deg": 0.05,
+  "g2_thresh_deg": 7.5,
+  "g3_thresh_deg": 1.2,
+  "size_weights_t4_t5": [
+   0.5,
+   0.5
+  ],
+  "spingrids": [
+   [
+    120,
+    36
+   ],
+   [
+    200,
+    108
+   ],
+   [
+    300,
+    216
+   ]
+  ],
+  "max_bfs_boxes": 25000,
+  "bfs_switch_sec": 81.0,
+  "note": "run with collar 1.75 deg (subset of certified 2.00 deg collar, so still valid)"
+ },
+ "96.5": {
+  "theta_deg": 96.5,
+  "collar_deg": 1.75,
+  "use_g3": true,
+  "complete": true,
+  "completed_frontier_pct": 100.0,
+  "n_frontier_at_bfs_end": 21287,
+  "bfs_end_depth": 34,
+  "n_batches_done": 5322,
+  "n_batches_total": 5322,
+  "boxes_processed": 893415,
+  "extrapolated_total_boxes": 893415,
+  "extrapolated_se_boxes": 0.0,
+  "extrapolated_ci95_lo": 893415,
+  "extrapolated_ci95_hi": 893415,
+  "survivors": 0,
+  "collar_boxes": 45,
+  "max_bfs_active": 21287,
+  "bfs_surviving_counts": [
+   1,
+   2,
+   4,
+   6,
+   9,
+   18,
+   36,
+   60,
+   89,
+   110,
+   144,
+   211,
+   310,
+   378,
+   474,
+   602,
+   811,
+   1109,
+   1460,
+   1909,
+   2352,
+   2891,
+   3606,
+   4505,
+   5640,
+   6912,
+   8297,
+   9738,
+   11242,
+   12796,
+   14526,
+   16447,
+   18019,
+   19596,
+   21287
+  ],
+  "depth_processed_hist": {
+   "0": 1,
+   "1": 2,
+   "2": 4,
+   "3": 8,
+   "4": 12,
+   "5": 18,
+   "6": 36,
+   "7": 72,
+   "8": 120,
+   "9": 178,
+   "10": 220,
+   "11": 288,
+   "12": 422,
+   "13": 620,
+   "14": 756,
+   "15": 948,
+   "16": 1204,
+   "17": 1622,
+   "18": 2218,
+   "19": 2920,
+   "20": 3818,
+   "21": 4704,
+   "22": 5782,
+   "23": 7212,
+   "24": 9010,
+   "25": 11280,
+   "26": 13824,
+   "27": 16594,
+   "28": 19476,
+   "29": 22484,
+   "30": 25592,
+   "31": 29052,
+   "32": 32894,
+   "33": 36038,
+   "34": 39192,
+   "35": 42574,
+   "36": 46474,
+   "37": 51106,
+   "38": 55026,
+   "39": 58456,
+   "40": 61050,
+   "41": 60126,
+   "42": 56462,
+   "43": 50040,
+   "44": 42424,
+   "45": 32130,
+   "46": 22006,
+   "47": 12504,
+   "48": 6894,
+   "49": 3432,
+   "50": 1676,
+   "51": 816,
+   "52": 630,
+   "53": 378,
+   "54": 208,
+   "55": 110,
+   "56": 90,
+   "57": 74,
+   "58": 56,
+   "59": 30,
+   "60": 22
+  },
+  "extrapolated_depth_processed_hist": {
+   "0": 1,
+   "1": 2,
+   "2": 4,
+   "3": 8,
+   "4": 12,
+   "5": 18,
+   "6": 36,
+   "7": 72,
+   "8": 120,
+   "9": 178,
+   "10": 220,
+   "11": 288,
+   "12": 422,
+   "13": 620,
+   "14": 756,
+   "15": 948,
+   "16": 1204,
+   "17": 1622,
+   "18": 2218,
+   "19": 2920,
+   "20": 3818,
+   "21": 4704,
+   "22": 5782,
+   "23": 7212,
+   "24": 9010,
+   "25": 11280,
+   "26": 13824,
+   "27": 16594,
+   "28": 19476,
+   "29": 22484,
+   "30": 25592,
+   "31": 29052,
+   "32": 32894,
+   "33": 36038,
+   "34": 39192,
+   "35": 42574,
+   "36": 46474,
+   "37": 51106,
+   "38": 55026,
+   "39": 58456,
+   "40": 61050,
+   "41": 60126,
+   "42": 56462,
+   "43": 50040,
+   "44": 42424,
+   "45": 32130,
+   "46": 22006,
+   "47": 12504,
+   "48": 6894,
+   "49": 3432,
+   "50": 1676,
+   "51": 816,
+   "52": 630,
+   "53": 378,
+   "54": 208,
+   "55": 110,
+   "56": 90,
+   "57": 74,
+   "58": 56,
+   "59": 30,
+   "60": 22
+  },
+  "grid_s": 43.26,
+  "search_s": 277.37,
+  "workers": 8,
+  "batch_size": 4,
+  "minsize_deg": 0.05,
+  "g2_thresh_deg": 7.5,
+  "g3_thresh_deg": 1.2,
+  "size_weights_t4_t5": [
+   0.5,
+   0.5
+  ],
+  "spingrids": [
+   [
+    120,
+    36
+   ],
+   [
+    200,
+    108
+   ],
+   [
+    300,
+    216
+   ]
+  ],
+  "max_bfs_boxes": 30000,
+  "bfs_switch_sec": 94.5,
+  "note": "run with collar 1.75 deg (subset of certified 2.00 deg collar, so still valid)"
+ },
+ "96.0002279457552": {
+  "theta_deg": 96.0002279457552,
+  "collar_deg": 2.0,
+  "n_batches_done": 766,
+  "n_batches_total": 10318,
+  "completed_pct": 7.424,
+  "boxes_processed": 926407,
+  "est_total": 8577335,
+  "est_ci95": 1632885,
+  "collar_boxes": 1171,
+  "survivors": 0,
+  "elapsed_s": 1713.3,
+  "complete": false,
+  "status": "INCOMPLETE: stopped; projected wall time ~14 h on 8 cores (> 8 h budget). Resumable from N6_BATCH_CKPT.",
+  "batch_size": 4,
+  "g3_thresh_deg": 1.2,
+  "size_weights_t4_t5": [
+   0.5,
+   0.5
+  ],
+  "minsize_deg": 0.05,
+  "workers": 8,
+  "local_certificate": "n6_local.json: collar 2.00 deg, aniso |a|,|b|<=2.00, |c|<=3.25 deg",
+  "collar_2.5_live_probe": {
+   "theta_deg": 96.0002279457552,
+   "collar_deg": 2.5,
+   "n_batches_done": 525,
+   "n_batches_total": 10318,
+   "completed_pct": 5.088,
+   "boxes_processed": 671411,
+   "est_total": 7359601,
+   "est_ci95": 1245675,
+   "collar_boxes": 401,
+   "survivors": 0,
+   "elapsed_s": 452.5,
+   "note": "short live run at collar 2.5 deg (interrupted at 452 s); same batch rate as 2.0 deg; projected ~14-19 h on 8 cores, not run to completion"
+  },
+  "sample_240_batches": {
+   "collar_2.0": {
+    "cpu_s_239_done": 517,
+    "unfinished": [
+     9876
+    ]
+   },
+   "collar_2.5": {
+    "cpu_s_238_done": 575,
+    "unfinished": [
+     9876,
+     "one more"
+    ],
+    "batch_9876_cpu_min_gt": 21
+   }
+  }
+ },
+ "g4_finer_spingrid_benchmark": {
+  "grid": "nd=400, M=432, dmin_mult=1.3; P float32 299 MB + P_win 299 MB (shared copy-on-write across forked workers); built chunked over beta, bit-identical to SpinGrid.__init__ (checked at nd=20,M=216); build ~5 min, load ~3 s",
+  "routing": "after G3 pass, boxes with max Dc123 < 0.6 deg; valid spins lifted from G3 by 2x repetition (nested bins); same prune_5tri/star formulas with G4's hd/hphi/wphi",
+  "result": "G4 prune_5tri pruned 0 of 15,918 boxes routed to it (batch 9876 box 3: 0/4105; frontier box 21: 0/2556; box 74: 0/9257). With and without G4, batch 9876 and boxes 21/74 all still unfinished after >30 min wall each at collar 2.5. Batch 9876 boxes 0-2 finish in <0.2 s; box 3 (near q*, T5 170-175 deg) is the whole cost, ~53% of its time in prune_exact_spin_n6 (already M=648 exact-midpoint, zero table slack). Speedup: none (~1.0x, slight overhead).",
+  "conclusion": "tail is limited by the genuine quadratic-only margin near q* (flat direction, kappa 0.080), not by spin discretisation; theta* projection unchanged at ~14-19 h on 8 cores > 8 h limit, so not run to completion. G4 disabled by default (N6_G4_M=432 enables)."
+ },
+ "theta_star_c2.5_overnight_status_2026-10-29T07:57-07:00": {
+  "batches_done": 953,
+  "of": 10318,
+  "boxes_processed_logged": 1111137,
+  "est_total_boxes": "9.10M +/- 2.34M",
+  "collar_boxes": 3605,
+  "survivors": 0,
+  "elapsed_s": 28964,
+  "state": "still running (checkpointing), heavy-tail rate ~171 batches / 7.7 h",
+  "slow_region_diagnosis": "heavy batch 9876 box 3 = [78.8-83.5, 50.8-55.4, 86.5-90.4, 149.3-152.6, 94.3-98.1, 227.5-230.8, 94.3-100.1, 317.9-325.7, 170-175, 0-120] deg: a 3-6 deg annulus around q* (c1) just outside the 2.5 deg collar; boxes 21/74 are depth-20 boxes containing the same annulus around c2/c1. Along the null direction theta drops only ~kappa*s^2/2 ~ 7.6e-5 rad at s=2.5 deg.",
+  "contact_graph_reduction": "not implemented yet (see report)"
+ },
+ "phaseA_null_stretched_collar": {
+  "method": "tube R={x=s d_null+e: |s|<=S, |e_j|<=w}; certificate of n6_local with |x_j|<=S|d_j|+w_j in cubic/quartic bounds, multiplier bound lam0-S|K0 d|-|K0|w, and K0 freedom K0+U3 B (U3 = 3-D cokernel complement of u_cok: J^T U3=0, U3^T h_null=0, so M2 and cubic cancellation unchanged); B by LP (max lam_min) or Powell (max margin)",
+  "Smax_deg_by_transverse_w": {
+   "2.5": 0.0,
+   "2.25": 1.25,
+   "2.0": 2.25,
+   "1.5": 4.75,
+   "1.0": 7.0
+  },
+  "obstruction": "M12 (s*e cross term from the uncancelled s^2*e cubic coupling, i.e. the near-tight curve bends quadratically off d_null) grows linearly in S; already M12=0.0314 vs sqrt(M11*M22)=0.0327 at S=0, w=2.5. Multiplier positivity is NOT the limit after the cokernel shift (lam_min 0.018 at S=6, w=2.5).",
+  "result": "target S>=6 deg at w=2.5 not achievable with this certificate form; Stage1+2 / n6_far collar not changed; no new theta* run",
+  "phaseB": "not started"
+ },
+ "phaseA2_curved_tube": {
+  "method": "x = s d_null + e, e = P_perp x. Exact split of the cubic of F = sum Lambda_m g_m: 2 s^2 w.e + s e^T A e + sum_j e_j e^T C_j e (s^3 term = 0 by the existing flex cancellation). |s|<=S turns 2 s^2 w.e into M12 += S|w| |s||e| and s e^T A e into M22 -= S||A||. This is equivalent to the curved coordinate x = s d + s^2 v + e with the optimal v = w/gamma (min over e absorbs any v), so no separate v is needed; the residual quartic s^4 |w|^2/gamma alone would allow S ~130 deg. Quartic Taylor remainders and (K0 x)*C_m cubic terms kept with the original sound L1 bounds using |x_j| <= S|d_j| + w_j. Free parameters: gamma_perp (K0 = J^+T RHS(gamma) + u_cok alpha) and the cokernel shift K0 += U3 B (J^T U3 = 0, U3^T h_null = 0), B = t * LP(max lam_min), t in {0, .25, .5}.",
+  "pareto_transverse_w_deg_vs_Smax_deg": {
+   "2.5": [
+    2.75,
+    0.115
+   ],
+   "2.25": [
+    4.0,
+    0.115
+   ],
+   "2.0": [
+    5.5,
+    0.13
+   ],
+   "1.75": [
+    6.75,
+    0.13
+   ],
+   "1.5": [
+    8.25,
+    0.145
+   ],
+   "1.0": [
+    10.75,
+    0.145
+   ]
+  },
+  "pareto_note": "[S_max, gamma_perp]; S step 0.25 deg; transverse box is on e = P_perp x coordinates",
+  "limiting_terms_at_w2.5": "quartic remainder c_rem ~0.045-0.07 and pure-e cubic c_e ~0.04 against gamma ~0.1-0.13; the s^2 e coupling is no longer the limit",
+  "target": "S>=6 at w=2.5 NOT met; Stage 1+2 and n6_far collar unchanged",
+  "rigor": "floating-point spectral/norm bounds with 1e-12 pad (same as existing n6_local), not interval arithmetic",
+  "INVALID": "Used K0 with wrong sign (n6_local sign bug, fixed 2026-10-29); superseded by step1_slice_tube"
+ },
+ "step1_slice_tube": {
+  "note": "Sign-corrected K0 (n6_local K0_base = -(J_pinv_T@RHS), verified exact -F/t^2 = gamma_perp transverse, kappa/2 along null). Region R={x=s d_null+e, |e_j|<=w, |s|<=S}. Inner |s|<=S_inner: exact cubic-split tube cert (n6_stretch/tube2.py). Outer: slices with exact 3rd-order rotation tensors at s0 d_null + 4th-order remainder (sin a/24) L1^4, per-slice cokernel LP shift of K (n6_stretch/slice.py, lpslice.py, cover.py; driver n6_tube.certify_tube).",
+  "rigor_caveat": "Slice bounds evaluated in float64 with explicit pads (not interval arithmetic).",
+  "pareto": [
+   {
+    "w_deg": 1.0,
+    "S_target_deg": 12,
+    "ok": true,
+    "S_inner_deg": 6.0,
+    "S_reached_deg": 12.0,
+    "n_slices": 12
+   },
+   {
+    "w_deg": 1.0,
+    "S_target_deg": 20,
+    "ok": true,
+    "S_inner_deg": 6.0,
+    "S_reached_deg": 20.0,
+    "n_slices": 28
+   },
+   {
+    "w_deg": 1.5,
+    "S_target_deg": 12,
+    "ok": true,
+    "S_inner_deg": 6.0,
+    "S_reached_deg": 12.0,
+    "n_slices": 12
+   },
+   {
+    "w_deg": 1.5,
+    "S_target_deg": 20,
+    "ok": true,
+    "S_inner_deg": 6.0,
+    "S_reached_deg": 20.0,
+    "n_slices": 28
+   },
+   {
+    "w_deg": 2.0,
+    "S_target_deg": 12,
+    "ok": true,
+    "S_inner_deg": 4.75,
+    "S_reached_deg": 12.0,
+    "n_slices": 16
+   },
+   {
+    "w_deg": 2.0,
+    "S_target_deg": 20,
+    "ok": true,
+    "S_inner_deg": 4.75,
+    "S_reached_deg": 20.0,
+    "n_slices": 32
+   },
+   {
+    "w_deg": 2.25,
+    "S_target_deg": 12,
+    "ok": true,
+    "S_inner_deg": 3.5,
+    "S_reached_deg": 12.0,
+    "n_slices": 18
+   },
+   {
+    "w_deg": 2.25,
+    "S_target_deg": 20,
+    "ok": true,
+    "S_inner_deg": 3.5,
+    "S_reached_deg": 20.0,
+    "n_slices": 48
+   },
+   {
+    "w_deg": 2.5,
+    "S_target_deg": 12,
+    "ok": true,
+    "S_inner_deg": 2.0,
+    "S_reached_deg": 12.0,
+    "n_slices": 21
+   },
+   {
+    "w_deg": 2.5,
+    "S_target_deg": 20,
+    "ok": false,
+    "S_inner_deg": 2.0,
+    "S_reached_deg": 14.15625,
+    "n_slices": 63
+   },
+   {
+    "w_deg": 2.6,
+    "S_target_deg": 12,
+    "ok": false,
+    "S_inner_deg": 1.0,
+    "S_reached_deg": 11.631367192165042,
+    "n_slices": 45
+   },
+   {
+    "w_deg": 2.6,
+    "S_target_deg": 20,
+    "ok": false,
+    "S_inner_deg": 1.0,
+    "S_reached_deg": 11.62890625,
+    "n_slices": 60
+   },
+   {
+    "w_deg": 2.75,
+    "S_target_deg": 12,
+    "ok": false,
+    "S_inner_deg": 0.0,
+    "S_reached_deg": null,
+    "n_slices": null
+   },
+   {
+    "w_deg": 2.75,
+    "S_target_deg": 20,
+    "ok": false,
+    "S_inner_deg": 0.0,
+    "S_reached_deg": null,
+    "n_slices": null
+   }
+  ],
+  "certified_w2p5_S12_slices_deg": [
+   [
+    2.5,
+    0.5,
+    0.0
+   ],
+   [
+    3.5,
+    0.5,
+    0.0
+   ],
+   [
+    4.5,
+    0.5,
+    0.0
+   ],
+   [
+    5.5,
+    0.5,
+    0.0
+   ],
+   [
+    6.5,
+    0.5,
+    0.0
+   ],
+   [
+    7.5,
+    0.5,
+    0.0
+   ],
+   [
+    8.5,
+    0.5,
+    0.0
+   ],
+   [
+    9.5,
+    0.5,
+    0.0
+   ],
+   [
+    10.5,
+    0.5,
+    0.0
+   ],
+   [
+    11.25,
+    0.25,
+    0.0
+   ],
+   [
+    11.75,
+    0.25,
+    0.0
+   ],
+   [
+    -2.5,
+    0.5,
+    0.25
+   ],
+   [
+    -3.5,
+    0.5,
+    0.25
+   ],
+   [
+    -4.5,
+    0.5,
+    0.25
+   ],
+   [
+    -5.5,
+    0.5,
+    0.25
+   ],
+   [
+    -6.5,
+    0.5,
+    0.25
+   ],
+   [
+    -7.5,
+    0.5,
+    0.25
+   ],
+   [
+    -8.5,
+    0.5,
+    0.25
+   ],
+   [
+    -9.5,
+    0.5,
+    0.5
+   ],
+   [
+    -10.5,
+    0.5,
+    0.5
+   ],
+   [
+    -11.5,
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "step2b_tube_spin_contraction_handoff": {
+  "code": "python/n6_tubespin.py (contract: generalised Stage-1 spin contraction at expansion point (a_m,b_m), per-coordinate centre radii, 48 spin bins, iterated window refinement, T0 + pairwise first-order Taylor with 1/2 sin(a*) L1^2 remainder, 3-clique path consistency; far_box_covered: symmetric images (psi->+-psi+r*120, greedy relabel), sound far->local enclosure incl. pole caps and exact-cosine radius, accept if contracted 15-D box lies in tube w=2.5 |s|<=12 or aniso 2.5 box, or contraction is empty (infeasible), else small Stage-2 B&B (<=1500 boxes, 10 s)); python/n6_tube.py; bench python/n6_stretch/handoff_bench.py",
+  "spin_contraction_on_tube_axis_deg": {
+   "note": "spin range relative to s0*d_null, centre half-width r",
+   "r=0.10": "about +-0.3..0.7 (in tube)",
+   "r=0.25": "about +-0.4..1.7 (in tube, s0<=8)",
+   "r=0.5": "about +-0.8..3.7 (not in tube; Stage-2 fallback closes it in ~90 boxes)",
+   "r=1.0": "about +-1.6..9 (Stage-2 closes in ~2900 boxes / 16-20 s)",
+   "s0=12,r=0.1": "empty (infeasible)"
+  },
+  "sample_slow_band_9876_box3": {
+   "local centre half-width percentiles 10/50/90 deg": [
+    0.29,
+    0.44,
+    0.67
+   ],
+   "covered": "50/50 sampled deep boxes (26 empty, 10 contraction-in-tube, 14 Stage-2 fallback), 0.175 s/box"
+  },
+  "bnb_runs_with_handoff_before_filter_about_45min_each_oversubscribed": {
+   "9876_box3": {
+    "tries": 20486,
+    "covered": 2202,
+    "wide": 18283,
+    "boxes": 7183,
+    "hook_sec": 757,
+    "finished": false
+   },
+   "21": {
+    "tries": 113234,
+    "covered": 1154,
+    "wide": 99725,
+    "boxes": 38292,
+    "hook_sec": 470,
+    "finished": false
+   },
+   "74": {
+    "tries": 16869,
+    "covered": 2260,
+    "wide": 13459,
+    "boxes": 6287,
+    "hook_sec": 810,
+    "finished": false
+   }
+  },
+  "conclusion": "Rigorous hand-off resolves almost all deep slow-band boxes (local centre half-width <= ~0.9 deg) but most boxes the far B&B handles are still wider; none of the three slow-band boxes finished in ~45 min (baseline: also unfinished after >30 min). No measurable speedup established, so no theta* projection under 8 h; theta* rerun not started. Per-box cost 0.04-0.4 s (not <1 ms). Overnight run left running."
+ },
+ "n5_local_K0_sign_check": "Checked numerically (n5 symbolic setup, then the quadratic part of (lam - s K0 x)^T g). With n5 convention s=+1: transverse eigenvalues all -gamma/2 = -4.5466, null -kappa/2 = -2.0667. Correct, no bug. With negated K0 the form is indefinite (eig up to +13.0). Note: n5 certify (like old n6) uses the assumed 1/2 kappa, 1/2 gamma and never evaluates F directly; this check confirms the assumption. (Corrects the earlier note.)",
+ "step2c_centre_subdivision_handoff": {
+  "method": "n6_tubespin.split_covered: bisect far (t_f, psi_f) of the triangle with largest local half-width (pieces tile the far box exactly) to local half-width <= 0.5 deg, cap 48 pieces, entry only if <= 2.0 deg; each piece -> far_box_covered (images, contraction, Stage-2 fallback 600 boxes/4 s); accept iff all pieces resolved, else normal far B&B.",
+  "runs_about_28min_each_sharing_cores": {
+   "9876_box3": {
+    "far_boxes": 1212,
+    "split_attempts": 2076,
+    "accepted": 224,
+    "pieces": 6640,
+    "piece_fail": 0,
+    "capped": 1307,
+    "too_wide": 545,
+    "hook_sec": 1309,
+    "finished": false
+   },
+   "21": {
+    "far_boxes": 15229,
+    "split_attempts": 29888,
+    "accepted": 184,
+    "pieces": 5536,
+    "piece_fail": 0,
+    "capped": 11672,
+    "too_wide": 18024,
+    "hook_sec": 1250,
+    "finished": false
+   },
+   "74": {
+    "far_boxes": 1751,
+    "split_attempts": 2552,
+    "accepted": 256,
+    "pieces": 8096,
+    "piece_fail": 0,
+    "capped": 944,
+    "too_wide": 1352,
+    "hook_sec": 1355,
+    "finished": false
+   }
+  },
+  "findings": "Every piece tried was resolved (0 failures; mostly proven infeasible by contraction). But pieces cost about 0.17-0.2 s each, about 30 pieces per accepted box, so the hand-off used about 90% of wall time and cut far-box throughput. No slow box finished; no speedup over baseline (unfinished after 30+ min). theta* projection stays > 8 h; not run.",
+  "next_idea": "Contraction is decisive at piece level, so a vectorised/batched contract (all pieces in one einsum) and caching across parent/child boxes are needed to bring cost down about 100x."
+ },
+ "step2d_batched_handoff": {
+  "code": "python/n6_tubefast.py: contract_batch (matmul-vectorised over pieces; checked identical to the scalar contract on a test piece), vectorised far->local map of pieces under one fixed symmetric image, vectorised bisection tiling (local half-width target, cap), iterated window refinement, accepted() in batch, optional Stage-2 fallback",
+  "per_piece_cost": "M=16 bins: 3.3 ms per piece per pass standalone (48-piece batch 0.16 s); M=32: 15 ms. In the B&B runs, about 10 ms per piece amortised (10 passes, 11 processes on 8 cores).",
+  "deep_sample_9876": {
+   "M16_it10_tg0.5": "100/100 covered, 0.037 s/box (was 0.22 s/box scalar), 2.5 pieces/box, 60 Stage-2 fallbacks",
+   "tg0.35": "95/100, 0.064 s/box",
+   "tg0.25": "66/100 (cap 64), 0.069 s/box"
+  },
+  "bnb_runs": {
+   "tg0.5_cap48_S2on_10min": {
+    "9876": {
+     "far_boxes": 2585,
+     "accepted": 882,
+     "pieces": 24288,
+     "s2": 7339,
+     "hook_sec": 450
+    },
+    "21": {
+     "far_boxes": 22334,
+     "accepted": 732,
+     "wide": 25066,
+     "capped": 18678,
+     "hook_sec": 255
+    },
+    "74": {
+     "far_boxes": 3110,
+     "accepted": 1462,
+     "pieces": 45504,
+     "hook_sec": 485
+    }
+   },
+   "tg0.35_cap64_S2off_12min": {
+    "9876": {
+     "far_boxes": 3243,
+     "accepted": 1361,
+     "pieces": 60806,
+     "piece_fail": 686,
+     "hook_sec": 584
+    },
+    "21": {
+     "far_boxes": 22116,
+     "accepted": 879,
+     "wide": 24327,
+     "capped": 18039,
+     "hook_sec": 403
+    },
+    "74": {
+     "far_boxes": 3690,
+     "accepted": 2092,
+     "pieces": 50216,
+     "hook_sec": 565
+    }
+   }
+  },
+  "conclusion": "About 6x cheaper per box, but in the full far B&B the hand-off still takes 60-95% of wall time (no caching across retries; many boxes are too wide or hit the cap and are retried at every level). Far-box throughput is not improved and none of 9876/3, 21, 74 finished within its budget. No speedup established; theta* projection stays > 8 h; not run."
+ },
+ "step2e_cached_handoff": {
+  "code": "n6_tubefast.handoff_cached + PieceCache (per image key, FIFO 4000 entries/key, max 64 keys). Reuse soundness: a cached resolved piece or spin window is a statement about all configurations with centres in that piece, so it holds for any sub-piece (set inclusion; the contraction itself need not be monotone). Entry gate on local centre half-width; tiling bisection; no Stage 2 (S2=0).",
+  "sample_6013_boxes_9876": "3554 accepted, 28 ms/box amortised; cache: 7873 resolved hits, 3712 window hits, 5019 misses",
+  "bnb_18min_gate1.0_tg0.5_cap64": {
+   "9876": {
+    "far_boxes": 6622,
+    "tries": 12906,
+    "accepted": 4567,
+    "pieces": 46267,
+    "contracted": 34940,
+    "hits_resolved": 11327,
+    "hits_window": 17196,
+    "miss": 17744,
+    "hook_sec": 806,
+    "finished": false
+   },
+   "21": {
+    "far_boxes": 29549,
+    "tries": 58820,
+    "gated": 53105,
+    "accepted": 2421,
+    "pieces": 56585,
+    "hook_sec": 609,
+    "finished": false
+   },
+   "74": {
+    "far_boxes": 8169,
+    "tries": 15312,
+    "accepted": 6034,
+    "pieces": 54656,
+    "hits_resolved": 13873,
+    "hits_window": 17273,
+    "miss": 23510,
+    "hook_sec": 831,
+    "finished": false
+   }
+  },
+  "conclusion": "Cache hit rate about 60% of pieces and about 1.5x more far boxes per wall-minute than the uncached batched hand-off, but contracted pieces still cost about 15-20 ms each under contention and the hand-off is about 75% of wall time. No slow box finished in 18 min; no speedup over baseline established; theta* projection > 8 h; not run."
+ },
+ "step2f_gate_directed_split": {
+  "script": "python/n6_stretch/tubehook6.py",
+  "rule": "order only: B.size wrapped; if box has admissible image with local |a|,|b|<=8deg and max local hw>0.5deg, split far t_f/psi_f (wider geodesically) of triangle with largest local hw, score=orig max*(1+1e-9); else size(). No pruning changed.",
+  "run": "18 min timeout each, cached handoff gate 1.0 target 0.5 cap 64; progress lines stopped after ~8 min",
+  "boxes": {
+   "9876_3": {
+    "far_boxes": 12872,
+    "accepted": 2523,
+    "redirected": 4904,
+    "handoff_s": 435,
+    "finished": false,
+    "baseline_far_boxes": 6622,
+    "baseline_accepted": 4567
+   },
+   "21": {
+    "far_boxes": 9112,
+    "accepted": 1492,
+    "redirected": 2647,
+    "handoff_s": 482,
+    "finished": false,
+    "baseline_far_boxes": 29549,
+    "baseline_accepted": 2421
+   },
+   "74": {
+    "far_boxes": 10824,
+    "accepted": 3274,
+    "redirected": 2586,
+    "handoff_s": 433,
+    "finished": false,
+    "baseline_far_boxes": 8169,
+    "baseline_accepted": 6034
+   }
+  },
+  "survivors": 0,
+  "conclusion": "no box finished; far-box throughput 1.9x/0.3x/1.3x vs baseline, fewer acceptances; theta* projection still >8h on 8 cores; Phase B not started"
+ },
+ "step2g_stall_profile_and_fix": {
+  "profile": "py-spy 20 Hz, 3 boxes ~15 min each, plus faulthandler stack dumps",
+  "finding": "No frozen call. Output stopped because progress lines print only from the collar-test hook, which deep slow-band subtrees rarely reach. Separately, faulthandler.dump_traceback_later crashed 2 of 3 processes with SIGSEGV in its watchdog thread (Python 3.13); that tool was removed. Time shares: handoff_cached 64-70% (contract_batch 60-64%, of which the pairwise gradient-radius sum, line 64, was 34% of all samples), filter_and_tighten 24-34% (prune_exact_spin_n6 15-27%).",
+  "fix": "commit 1e19312: pairwise sums sum_q |g|_q h_q done by batched matmul instead of broadcast-multiply-sum. Same terms, only floating-point order changes, well inside the 1e-12 tolerance; outputs bit-identical on 264 random test pieces (64 dead, 200 alive). contract_batch 2.1x faster (0.217 s -> 0.103 s, 64 pieces, M=16).",
+  "rebench_wall_s": {
+   "new": [
+    989,
+    980,
+    983
+   ],
+   "old": [
+    932,
+    933,
+    943
+   ]
+  },
+  "boxes": {
+   "9876_3": {
+    "far_boxes": 12584,
+    "accepted": 2394,
+    "handoff_s": 544,
+    "finished": false,
+    "prev": {
+     "far_boxes": 12740,
+     "handoff_s": 786
+    }
+   },
+   "21": {
+    "far_boxes": 8978,
+    "accepted": 1443,
+    "handoff_s": 566,
+    "finished": false,
+    "prev": {
+     "far_boxes": 8866,
+     "handoff_s": 670
+    }
+   },
+   "74": {
+    "far_boxes": 10108,
+    "accepted": 2921,
+    "handoff_s": 584,
+    "finished": false,
+    "prev": {
+     "far_boxes": 10668,
+     "handoff_s": 815
+    }
+   }
+  },
+  "note": "Hand-off seconds fell 15-30%, but far boxes per wall second did not improve: 11 processes share 8 cores with the overnight run, and the other ~30-45% of the time is unchanged. No box finished; theta* projection still >8 h on 8 cores; Phase B not started.",
+  "survivors": 0
+ },
+ "step2h_one_step_multisection": {
+  "script": "python/n6_stretch/tubehook7.py (commit 43a199f)",
+  "rule": "ORDER/GRANULARITY ONLY. _solve_subtree_batch re-exec with one change: after filter, collar test and minsize survivor test, a box that has an admissible symmetric image (local |a|,|b|<=8 deg) with max local centre half-width > GATE (1.0 deg) is tiled in one step by a uniform grid over far (t_f, psi_f). Counts are doubled greedily on the coordinate that dominates the estimated half-width of the worst triangle (hw estimate 0.5 dt + 0.5 dpsi sin t, calibrated to the measured local hw) until all are <= MGATE or the piece count reaches MCAP=64. Grid edges are shared and endpoints exact, so the children tile the parent. All other boxes are bisected by size() (gate-directed). Children re-enter the same proven filter, hand-off and collar tests.",
+  "runs": {
+   "MGATE=1.0 (~17 min)": {
+    "9876_3": {
+     "far_boxes": 26418,
+     "accepted": 90,
+     "multi": 875,
+     "children": 27884,
+     "capped": 205,
+     "finished": false
+    },
+    "21": {
+     "far_boxes": 15994,
+     "accepted": 728,
+     "multi": 307,
+     "children": 13154,
+     "finished": false
+    },
+    "74": {
+     "far_boxes": 25202,
+     "accepted": 376,
+     "multi": 875,
+     "children": 22434,
+     "finished": false
+    }
+   },
+   "MGATE=0.5 (~16 min)": {
+    "9876_3": {
+     "note": "no progress line in 16 min (all time in hand-off contraction)",
+     "finished": false
+    },
+    "21": {
+     "far_boxes": 15842,
+     "accepted": 1024,
+     "multi": 211,
+     "children": 13504,
+     "all_capped": true,
+     "finished": false
+    },
+    "74": {
+     "far_boxes": 2920,
+     "accepted": 512,
+     "multi": 65,
+     "children": 4160,
+     "all_capped": true,
+     "finished": false
+    }
+   }
+  },
+  "baseline_1e19312_16min": {
+   "9876_3": {
+    "far_boxes": 12584,
+    "accepted": 2394
+   },
+   "21": {
+    "far_boxes": 8978,
+    "accepted": 1443
+   },
+   "74": {
+    "far_boxes": 10108,
+    "accepted": 2921
+   }
+  },
+  "conclusion": "Far boxes per second up to 2x, but hand-off acceptances fell sharply. Gate-sized (1.0 deg) children mostly still exceed the 0.5 deg hand-off target and hit the 64-piece hand-off cap, so they are rejected cheaply and go back to the slow pruner. Targeting 0.5 deg instead hits MCAP every time and floods the contraction. No box finished. theta* projection >8 h on 8 cores; Phase B not started.",
+  "survivors": 0
+ }
+}

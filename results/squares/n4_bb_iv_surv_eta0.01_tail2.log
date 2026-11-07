@@ -1,0 +1,37 @@
+eta0.01 passtail2: 36 survivors from n4_bb_iv_surv_eta0.01_tail.json -> 288 boxes (288 todo), maxnodes=3000000
+115/288 nodes=8539 surv=0 why={'minpair': 153, 'pairref': 3065, 'overlap': 493, 'cap': 616} el=60s eta=91s
+135/288 nodes=26599 surv=0 why={'minpair': 400, 'pairref': 10348, 'overlap': 1614, 'cap': 1005, 'cg010203121323': 4} el=128s eta=145s
+142/288 nodes=35286 surv=0 why={'minpair': 531, 'pairref': 13829, 'overlap': 1994, 'cap': 1360, 'cg010203121323': 7} el=201s eta=207s
+145/288 nodes=41087 surv=0 why={'minpair': 721, 'pairref': 15812, 'overlap': 2061, 'cap': 2022, 'cg010203121323': 8} el=266s eta=262s
+152/288 nodes=58036 surv=0 why={'minpair': 1325, 'pairref': 21319, 'overlap': 2631, 'cap': 3819, 'cg010203121323': 13} el=336s eta=301s
+155/288 nodes=66323 surv=0 why={'minpair': 1471, 'pairref': 23516, 'overlap': 2971, 'cap': 5281, 'cg010203121323': 17} el=401s eta=344s
+202/288 nodes=80094 surv=0 why={'minpair': 1635, 'pairref': 28573, 'overlap': 3999, 'cap': 5941, 'cg010203121323': 23} el=461s eta=196s
+208/288 nodes=87990 surv=0 why={'minpair': 1700, 'pairref': 32125, 'overlap': 4262, 'cap': 6012, 'cg010203121323': 26} el=530s eta=204s
+238/288 nodes=106786 surv=0 why={'minpair': 2080, 'pairref': 40146, 'overlap': 4862, 'cap': 6424, 'cg010203121323': 31} el=609s eta=128s
+248/288 nodes=140318 surv=0 why={'minpair': 2672, 'pairref': 53213, 'overlap': 6661, 'cap': 7737, 'cg010203121323': 46} el=684s eta=110s
+251/288 nodes=142187 surv=0 why={'minpair': 2672, 'pairref': 54040, 'overlap': 6697, 'cap': 7810, 'cg010203121323': 47} el=755s eta=111s
+253/288 nodes=153147 surv=0 why={'minpair': 2967, 'pairref': 57916, 'overlap': 7047, 'cap': 8770, 'cg010203121323': 49} el=839s eta=116s
+255/288 nodes=168941 surv=0 why={'minpair': 3433, 'pairref': 63669, 'overlap': 7611, 'cap': 9885, 'cg010203121323': 54} el=945s eta=122s
+257/288 nodes=189765 surv=0 why={'minpair': 3762, 'pairref': 72257, 'overlap': 8756, 'cap': 10236, 'cg010203121323': 65} el=1138s eta=137s
+260/288 nodes=224332 surv=0 why={'minpair': 4660, 'pairref': 85185, 'overlap': 10027, 'cap': 12424, 'cg010203121323': 83} el=1245s eta=134s
+262/288 nodes=253238 surv=0 why={'minpair': 5261, 'pairref': 96976, 'overlap': 10768, 'cap': 13745, 'cg010203121323': 96} el=1551s eta=154s
+264/288 nodes=287390 surv=0 why={'minpair': 6749, 'pairref': 110083, 'overlap': 11946, 'cap': 15049, 'cg010203121323': 112} el=1634s eta=149s
+265/288 nodes=308603 surv=0 why={'minpair': 7483, 'pairref': 118833, 'overlap': 12924, 'cap': 15194, 'cg010203121323': 126} el=1784s eta=155s
+266/288 nodes=318910 surv=0 why={'minpair': 7487, 'pairref': 123415, 'overlap': 13459, 'cap': 15227, 'cg010203121323': 128} el=1926s eta=159s
+267/288 nodes=333241 surv=0 why={'minpair': 7508, 'pairref': 130203, 'overlap': 13717, 'cap': 15326, 'cg010203121323': 136} el=1996s eta=157s
+268/288 nodes=351044 surv=0 why={'minpair': 8008, 'pairref': 137687, 'overlap': 14031, 'cap': 15930, 'cg010203121323': 144} el=2233s eta=167s
+271/288 nodes=423877 surv=0 why={'minpair': 9703, 'pairref': 166778, 'overlap': 16762, 'cap': 18831, 'cg010203121323': 173} el=2482s eta=156s
+272/288 nodes=450384 surv=0 why={'minpair': 9722, 'pairref': 179268, 'overlap': 17468, 'cap': 18870, 'cg010203121323': 186} el=2703s eta=159s
+273/288 nodes=480871 surv=0 why={'minpair': 9785, 'pairref': 193306, 'overlap': 18504, 'cap': 18977, 'cg010203121323': 197} el=2803s eta=154s
+274/288 nodes=520398 surv=0 why={'minpair': 11212, 'pairref': 208199, 'overlap': 19923, 'cap': 21002, 'cg010203121323': 219} el=2910s eta=149s
+277/288 nodes=635981 surv=0 why={'minpair': 14158, 'pairref': 254650, 'overlap': 23825, 'cap': 25496, 'cg010203121323': 276} el=3025s eta=120s
+279/288 nodes=718701 surv=0 why={'minpair': 16073, 'pairref': 288141, 'overlap': 26627, 'cap': 28649, 'cg010203121323': 315} el=3473s eta=112s
+280/288 nodes=768218 surv=0 why={'minpair': 17846, 'pairref': 307957, 'overlap': 27980, 'cap': 30466, 'cg010203121323': 341} el=3752s eta=107s
+281/288 nodes=834183 surv=0 why={'minpair': 19454, 'pairref': 335028, 'overlap': 29865, 'cap': 32885, 'cg010203121323': 374} el=4551s eta=113s
+283/288 nodes=1026731 surv=0 why={'minpair': 25877, 'pairref': 410784, 'overlap': 35558, 'cap': 41288, 'cg010203121323': 466} el=7185s eta=127s
+284/288 nodes=1184888 surv=0 why={'minpair': 29957, 'pairref': 478668, 'overlap': 40487, 'cap': 43474, 'cg010203121323': 548} el=9048s eta=127s
+285/288 nodes=1366903 surv=0 why={'minpair': 33741, 'pairref': 556546, 'overlap': 48347, 'cap': 44960, 'cg010203121323': 639} el=10041s eta=106s
+286/288 nodes=1591752 surv=0 why={'minpair': 40707, 'pairref': 641282, 'overlap': 55652, 'cap': 58378, 'cg010203121323': 750} el=10897s eta=76s
+287/288 nodes=1886373 surv=0 why={'minpair': 45454, 'pairref': 767230, 'overlap': 68471, 'cap': 62175, 'cg010203121323': 902} el=15115s eta=53s
+288/288 nodes=2793246 surv=0 why={'minpair': 58990, 'pairref': 1153358, 'overlap': 111340, 'cap': 73079, 'cg010203121323': 1343} el=43045s eta=0s
+done pass tail2 survivors 0
