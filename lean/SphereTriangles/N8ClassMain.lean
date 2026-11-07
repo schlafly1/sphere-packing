@@ -673,6 +673,115 @@ lemma no_edge_apex0 (P : EightTrianglePacking 0) (a b c d j iE : Fin 8)
   rw [hthree, hcard] at hle
   linarith
 
+lemma onOpenEdge_pull (F : ONBFrame) {T : SphericalTriangle} {x : Vec3}
+    (h : OnOpenEdge T x) : OnOpenEdge (pullTri F T) (pullVertex F x) := by
+  obtain ⟨i, j, hij, α, β, hα, hβ, hsq, hcomb⟩ := h
+  refine ⟨i, j, hij, α, β, hα, hβ, hsq, ?_⟩
+  intro t
+  have hx : x = fun s => α * (T.v i) s + β * (T.v j) s := funext hcomb
+  have hdot := dot_comb2 (match t with | 0 => F.q0 | 1 => F.q1 | 2 => F.q2) (T.v i) (T.v j) α β
+  fin_cases t <;> simp [pullTri, pullVertex, hx, dot_comb2, Matrix.vecHead, Matrix.vecTail]
+
+lemma pull_keeps_negE2 {T : SphericalTriangle} (he : ∃ k, T.v k = negBasis 2) :
+    ∃ k, (pullTri frameWest T).v k = negBasis 2 := by
+  obtain ⟨k, hk⟩ := he
+  refine ⟨k, ?_⟩
+  have hpull : (pullTri frameWest T).v k = pullVertex frameWest (T.v k) := rfl
+  rw [hpull, hk]
+  ext i
+  fin_cases i <;>
+    simp [pullVertex, frameWest, negBasis, basisVec, dot, Matrix.vecHead, Matrix.vecTail]
+
+lemma pull_negBasis1_west : pullVertex frameWest (negBasis 1) = negBasis 0 := by
+  ext i
+  fin_cases i <;>
+    simp [pullVertex, frameWest, negBasis, basisVec, dot, Matrix.vecHead, Matrix.vecTail]
+
+lemma negBasis_coords :
+    negBasis 0 = ![-1, 0, 0] ∧ negBasis 1 = ![0, -1, 0] ∧ negBasis 2 = ![0, 0, -1] := by
+  refine ⟨?_, ?_, ?_⟩ <;> ext i <;> fin_cases i <;>
+    simp [negBasis, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma ref_std (c s : ℝ) :
+    refVertex c s true true true 0 = basisVec 0 ∧
+    refVertex c s true true true 1 = basisVec 1 ∧
+    refVertex c s true true true 2 = basisVec 2 := by
+  simp [refVertex, octV, sg, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma ref_west (c s : ℝ) :
+    refVertex c s true false true 0 = negBasis 0 ∧
+    refVertex c s true false true 1 = basisVec 2 ∧
+    refVertex c s true false true 2 = basisVec 1 := by
+  simp [refVertex, octV, sg, negBasis_coords, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma ref_sw (c s : ℝ) :
+    refVertex c s true false false 0 = negBasis 0 ∧
+    refVertex c s true false false 1 = negBasis 1 ∧
+    refVertex c s true false false 2 = basisVec 2 := by
+  simp [refVertex, octV, sg, negBasis_coords, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma ref_se (c s : ℝ) :
+    refVertex c s true true false 0 = basisVec 0 ∧
+    refVertex c s true true false 1 = basisVec 2 ∧
+    refVertex c s true true false 2 = negBasis 1 := by
+  simp [refVertex, octV, sg, negBasis_coords, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma ref_lower_tf (c s : ℝ) :
+    refVertex c s false true false 0 = ![c, s, 0] ∧
+    refVertex c s false true false 1 = ![s, -c, 0] ∧
+    refVertex c s false true false 2 = negBasis 2 := by
+  simp [refVertex, octV, sg, negBasis_coords, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma ref_lower_ff (c s : ℝ) :
+    refVertex c s false false false 0 = ![-c, -s, 0] ∧
+    refVertex c s false false false 1 = negBasis 2 ∧
+    refVertex c s false false false 2 = ![s, -c, 0] := by
+  simp [refVertex, octV, sg, negBasis_coords, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma ref_lower_ft (c s : ℝ) :
+    refVertex c s false false true 0 = ![-c, -s, 0] ∧
+    refVertex c s false false true 1 = ![-s, c, 0] ∧
+    refVertex c s false false true 2 = negBasis 2 := by
+  simp [refVertex, octV, sg, negBasis_coords, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma ref_lower_tt (c s : ℝ) :
+    refVertex c s false true true 0 = ![c, s, 0] ∧
+    refVertex c s false true true 1 = negBasis 2 ∧
+    refVertex c s false true true 2 = ![-s, c, 0] := by
+  simp [refVertex, octV, sg, negBasis_coords, basisVec, Matrix.vecHead, Matrix.vecTail]
+
+lemma pull_upper_negE2 (F : ONBFrame) (hF : F.q2 = negBasis 2) {T : SphericalTriangle}
+    (he : ∃ k, T.v k = basisVec 2) : ∃ k, (pullTri F T).v k = negBasis 2 := by
+  obtain ⟨k, hk⟩ := he
+  refine ⟨k, ?_⟩
+  have : (pullTri F T).v k = pullVertex F (T.v k) := rfl
+  rw [this, hk, pullVertex_e2_neg F hF]
+
+lemma hasVertices_ref_std (c s : ℝ) {T : SphericalTriangle}
+    (h : HasVertices T (basisVec 0) (basisVec 1) (basisVec 2)) :
+    HasVertices T (refVertex c s true true true 0) (refVertex c s true true true 1)
+      (refVertex c s true true true 2) := by
+  simpa [ref_std c s] using h
+
+lemma hasVertices_ref_west (c s : ℝ) {T : SphericalTriangle}
+    (h : HasVertices T (basisVec 2) (basisVec 1) (negBasis 0)) :
+    HasVertices T (refVertex c s true false true 0) (refVertex c s true false true 1)
+      (refVertex c s true false true 2) := by
+  simpa [ref_west c s] using hasVertices_cycle (hasVertices_cycle h)
+
+lemma hasVertices_ref_sw (c s : ℝ) {T : SphericalTriangle}
+    (h : HasVertices T (basisVec 2) (negBasis 0) (negBasis 1)) :
+    HasVertices T (refVertex c s true false false 0) (refVertex c s true false false 1)
+      (refVertex c s true false false 2) := by
+  simpa [ref_sw c s] using hasVertices_cycle h
+
+lemma hasVertices_ref_se (c s : ℝ) {T : SphericalTriangle}
+    (h : HasVertices T (basisVec 2) (negBasis 1) (basisVec 0)) :
+    HasVertices T (refVertex c s true true false 0) (refVertex c s true true false 1)
+      (refVertex c s true true false 2) := by
+  simpa [ref_se c s] using hasVertices_cycle (hasVertices_cycle h)
+
+
 end N8
 
 end

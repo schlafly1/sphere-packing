@@ -1,6 +1,6 @@
 # Classification of optimal packings of eight equilateral spherical triangles
 
-Every packing of eight congruent equilateral spherical triangles of side \(90^\circ\) (edge cosine \(0\)) is a twisted octahedron. The regular octahedron is the special case in which the twist is a multiple of \(90^\circ\), and it is exactly the corner-to-corner (edge-to-edge) case. This note is the argument. The Lean development is `N8Classification.lean`, `N8ClassProof.lean`, `N8Link.lean`, `N8Hemi.lean`, `N8Classify.lean`, and `N8Final.lean`; the two classification theorems are not yet declarations.
+Every packing of eight congruent equilateral spherical triangles of side \(90^\circ\) (edge cosine \(0\)) is a twisted octahedron. The regular octahedron is the special case in which the twist is a multiple of \(90^\circ\), and it is exactly the corner-to-corner (edge-to-edge) case. This note is the argument. The Lean development continues through `N8ClassMain.lean`; the two classification theorems are not yet declarations.
 
 ## Definitions
 
@@ -169,13 +169,15 @@ theorem n8_corner_to_corner_octahedron (P : EightTrianglePacking 0)
 | The same dichotomy at \(e_0\), and the next quadrant once the west octant is present | `N8.past_owner_at_e0`, `N8.past_owner_after_west`, `N8.past_owner_after_sw` |
 | Four upper octants, or one edge through \(e_2\) with apex \(-e_0\) or \(-e_1\) | `N8.upper_or_edge`, `N8.edge_apex_e0_meets`, `N8.edges_through_e2_meet` |
 | Every other open cone lies in \(z\le 0\), and \(-e_2\) lies in a lower cone | `N8.other_open_z_nonpos`, `N8.negE2_lower`, `N8.legs_equatorial` |
+| Some lower triangle has two equatorial vertices, and any such pair forces the third vertex to be \(-e_2\) by cycling onto the \(01\)-pair | `N8.exists_double_equatorial`, `N8.pair01_negE2`, `N8.any_pair_negE2` |
+| That octant orders as legs \((c,s,0)\), \((s,-c,0)\), \(-e_2\) | `N8.legs_form`, `N8.ordered_negE2` |
+| An open edge through \(e_2\) with apex \(-e_0\) has endpoints in the \(yz\)-plane, and cannot occur once four cones meet at \(-e_2\) and the standard octant is present | `N8.edge_legs_negE0`, `N8.no_edge_apex0` |
+| The four upper sign patterns are `refVertex` with `upper = true` | `N8.refVertex`, `N8.hasVertices_ref_std`, `N8.hasVertices_ref_west`, `N8.hasVertices_ref_sw`, `N8.hasVertices_ref_se` |
 
 ## What remains in Lean
 
-1. Close the link. `upper_or_edge` produces the four upper octants, or one edge through \(e_2\) with apex \(-e_0\) or \(-e_1\). `edge_apex_e0_meets` kills the apex-\(e_0\) branch, and `edges_through_e2_meet` says those two apices cannot both occur. Still open: the T-junction's second corner, and the proof that its partner is a pole.
-2. `tjunction_partner_is_pole`: the flip option at the outer vertex meets the edge-triangle, so the partner of a T-junction is a pole.
-3. Hemisphere tiling from a pole. `other_open_z_nonpos` puts every other open cone in \(\{z\le 0\}\) once the four upper octants are present, and `legs_equatorial` makes the other two vertices equatorial when \(-e_2\) is a vertex. The identification of those legs with one rotated frame is still open.
-4. Transport by `ONBFrame` / `preimage` to the standard twisted octahedron, giving `n8_classification`. The pullback lemmas `preimage_pull` and `hasVertices_of_pull` are proved; the hemisphere input is not.
-5. `n8_corner_to_corner_octahedron`: no open-edge incidence forces \(c=0\) or \(s=0\), hence a coordinate octahedron.
+1. Finish `class_of_four_upper`. The walk is `past_e1_owner`, then `past_owner_after_west`, then `past_owner_after_sw`. The apex-\(-e_0\) branch is `no_edge_apex0`. The apex-\(-e_1\) branch should be pulled by `frameWest` (the west octant becomes the standard octant and the apex becomes \(-e_0\)) and then `no_edge_apex0`. The four-quadrant branch rewrites each of the eight triangles by `hasVertices_ref_*` and `ref_lower_tf`, `ref_lower_ff`, `ref_lower_ft`, `ref_lower_tt`. What is not yet proved is that those eight indices exhaust `Fin 8`.
+2. The initial `upper_or_edge` edge branch, where the normalized \(e_2\) is a T-junction rather than a pole. Cycling the frame by `frame120` moves each vertex of the standard triangle to \(e_2\). One of those three calls returns four upper octants when the packing is a twisted octahedron. The branch in which every call returns an edge is not yet a contradiction.
+3. `n8_corner_to_corner_octahedron` is the same classification plus the observation that \(c\neq 0\) and \(s\neq 0\) put a lower vertex on an open upper edge.
 
-`n8_classification` and `n8_corner_to_corner_octahedron` are not Lean declarations. No `sorry` is used.
+`n8_classification` and `n8_corner_to_corner_octahedron` are not Lean declarations. `refVertex` and `CornerToCorner` are. No `sorry` is used.
