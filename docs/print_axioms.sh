@@ -19,6 +19,7 @@ import SphereTriangles.N8Classification
 import SphereTriangles.N8ClassProof
 import SphereTriangles.N8ClassMain
 import SphereTriangles.SquaresN3
+import SphereTriangles.SquaresN3Spin
 import SphereTriangles.GlobalCertificate
 
 #print axioms SphereTriangles.n5_existence_at_optimal_angle
@@ -48,6 +49,7 @@ import SphereTriangles.GlobalCertificate
 #print axioms SphereTriangles.SquaresN3.n3_squares_bound
 #print axioms SphereTriangles.SquaresN3.n3_squares_equality_centres
 #print axioms SphereTriangles.SquaresN3.n3_squares_attained
+#print axioms SphereTriangles.SquaresN3.n3_squares_forced_axis
 #print axioms SphereTriangles.example_ac3_certificate_verified
 #print axioms SphereTriangles.example_ac3_infeasible
 EOF

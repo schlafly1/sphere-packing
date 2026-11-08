@@ -6,7 +6,7 @@ November 2026
 
 ## Abstract
 
-Let \(R_{\mathrm{opt}}(N)\) be the largest circumradius of \(N\) congruent regular spherical squares on the unit sphere \(S^2\) with pairwise disjoint open interiors. For \(N=3\), Lean proves the sharp bound and its attainment: \(R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})\), realized by the radial projection of the lateral faces of a right triangular prism with square faces. At equality the three centres are pairwise at \(120^\circ\) and sum to zero. Uniqueness of the spins is not a Lean theorem. For \(N=4\), an explicit \(D_2\) packing attains
+Let \(R_{\mathrm{opt}}(N)\) be the largest circumradius of \(N\) congruent regular spherical squares on the unit sphere \(S^2\) with pairwise disjoint open interiors. For \(N=3\), Lean proves the sharp bound and its attainment: \(R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})\), realized by the radial projection of the lateral faces of a right triangular prism with square faces. At equality the three centres are pairwise at \(120^\circ\) and sum to zero, and the spin of each square about its centre is forced: the packing is that prism, up to an orthogonal transformation. For \(N=4\), an explicit \(D_2\) packing attains
 \[
 R^*=\arctan\sqrt{1+\sqrt{5}},\qquad \cos^2 R^*=\sqrt{5}-2.
 \]
@@ -28,11 +28,23 @@ The open cap of radius \(r\) about \(c\) lies in the open interior. Disjoint int
 
 **Theorem (Lean).** Let three regular spherical squares have inradius cosine \(t\) and pairwise disjoint open interiors. Then \(t^2\ge 1/4\), hence \(\cos^2 R\ge 1/7\), i.e. \(R\le\arccos(1/\sqrt{7})=\arctan\sqrt{6}\). Equality of the inradius bound forces the centres to satisfy \(c_i\cdot c_j=-1/2\) and \(c_0+c_1+c_2=0\). The bound is attained by the right-prism frame with \(s=\sqrt{3}/2\) and \(t=1/2\).
 
-The Lean declarations, all unconditional, are `SquaresN3.n3_squares_bound`, `SquaresN3.n3_squares_equality_centres`, and `SquaresN3.n3_squares_attained` in `lean/SphereTriangles/SquaresN3.lean`. The argument is the inscribed-cap comparison above together with \(|c_0+c_1+c_2|^2\ge 0\).
+The Lean declarations, all unconditional, are `SquaresN3.n3_squares_bound`, `SquaresN3.n3_squares_equality_centres`, and `SquaresN3.n3_squares_attained` in `lean/SphereTriangles/SquaresN3.lean`, and `SquaresN3.n3_squares_forced_axis` in `lean/SphereTriangles/SquaresN3Spin.lean`. The bound is the inscribed-cap comparison above together with \(|c_0+c_1+c_2|^2\ge 0\). Each of those four theorems depends only on `propext`, `Classical.choice`, and `Quot.sound`.
 
-A hand sketch in the development note `N3_PROOF.md` goes on to say that the points of tangency of the caps are edge midpoints and therefore fix every spin, so the prism is unique up to isometry. That spin step is not formalized. The audited Lean status lists it as open, and this paper does not claim it.
+**Theorem (spin, Lean).** At equality, for every ordered pair of squares, some signed frame axis of the first is the inward unit tangent of the two inscribed caps at their point of tangency. The centres are the prism centres up to an orthogonal map, because Lean already gives \(c_i\cdot c_j=-1/2\) and \(c_0+c_1+c_2=0\). With the axis forced, the second frame direction is the orthogonal line in the tangent plane, so the squares are the prism squares.
 
-The numerical checker `programs/squares/n3_proof.py` rechecks the closed forms at 50 decimal places and runs a Monte Carlo overlap test. Its printed status line says the configuration is unique. That line is the hand sketch, not an additional proof. Figure 1 shows the prism.
+The centres are already the equilateral triple \(c_i\cdot c_j=-1/2\), \(c_0+c_1+c_2=0\). The inscribed caps then have radius \(60^\circ\) and touch at the unit point \(P_{ij}=c_i+c_j\). The open cap about \(c_j\) lies in square \(j\) for every spin of square \(j\). An edge normal of square \(i\) is \(n=s c_i+t e\), where \(e\) is one of the four signed frame axes and, at equality, \(s=\sqrt{3}/2\), \(t=1/2\). A direct expansion gives
+\[
+n\cdot P_{ij}=\frac{\sqrt{3}}{4}+\frac12\, e\cdot\Bigl(c_j+\frac12 c_i\Bigr)\ge 0,
+\]
+because the part of \(c_j\) tangent to \(c_i\) has length \(\sqrt{3}/2\). Equality holds exactly when \(e\) is the inward unit tangent at \(P_{ij}\). `n3_squares_forced_axis` is this alternative: if no frame axis is that tangent, then \(P_{ij}\) lies in the open square, and for every sufficiently small \(\varepsilon>0\) the point \(P_{ij}+\varepsilon c_j\) lies in that open square and in the open cap about \(c_j\). The two open squares meet. The identity is strict for every spin that is not a symmetry of the square. A quarter-turn of the frame does not change the square, and it is the only remaining ambiguity: the two neighbours determine opposite tangents, since \(c_0+c_1+c_2=0\), and the line in the tangent plane orthogonal to that axis is unique. The resulting edge through \(P_{ij}\) is the common tangent great circle, which is the prism edge.
+
+A flat picture with Euclidean radius \(r\) estimates that a turn by an angle \(d\) pushes the edge across the common tangent by about \(r d^2/2\), while the neighbouring circle falls back by about \(r d^2/8\) over the segment where the edge is past the tangent. On the unit sphere the same turn, measured in the tangent plane at the centre, moves the binding normal to \(n(d)=s c-t R_d e\) and the contact point penetrates that half-space by the exact amount
+\[
+n(d)\cdot P=\sin r\cos r\,(1-\cos d)=\frac{\sqrt{3}}{4}(1-\cos d)=\frac{\sqrt{3}}{8}d^2+O(d^4).
+\]
+The spherical cap leaves its tangent geodesic at squared-arc rate \(\cot r/2=1/(2\sqrt{3})\). The coefficients \(r d^2/2\) and \(r d^2/8\) are the flat model, not these spherical ones. The intersection does not depend on which is larger: once \(P\) is an interior point of the square, every neighbourhood of \(P\) meets the open neighbouring cap.
+
+The numerical checker `programs/squares/n3_proof.py` rechecks the closed forms at 50 decimal places and runs a Monte Carlo overlap test. Its uniqueness status line is this theorem, not a separate numerical certificate. Figure 1 shows the prism.
 
 ![The \(N=3\) prism of regular spherical squares at \(R=\arccos(1/\sqrt{7})\).](../figures/fig_n3.png)
 
@@ -136,7 +148,7 @@ radians (\(\approx 0.9264^\circ\)), with \(Z=0.07606658935546874\) and minimum m
 
 ## 6. What is not proved
 
-Exact optimality \(R_{\mathrm{opt}}(4)=R^*\) is open. The gap is a packing with \(R^*<R<R_T\) whose pose lies outside the local neighbourhood. A far search at radius exactly \(R^*\), outside that neighbourhood, is estimated in the development notes at a scale that was not run. Contact-graph uniqueness at \(R^*\) is not available as a substitute. Spin uniqueness for \(N=3\) is open in Lean. No square theorem in this paper is a Lean theorem except the \(N=3\) bound, attainment, and centre equality.
+Exact optimality \(R_{\mathrm{opt}}(4)=R^*\) is open. The gap is a packing with \(R^*<R<R_T\) whose pose lies outside the local neighbourhood. A far search at radius exactly \(R^*\), outside that neighbourhood, is estimated in the development notes at a scale that was not run. Contact-graph uniqueness at \(R^*\) is not available as a substitute. For \(N=3\), the bound, attainment, centre equality, and the forcing of each spin are Lean theorems. No \(N=4\) statement in this paper is a Lean theorem.
 
 ## 7. How to rerun the checks
 

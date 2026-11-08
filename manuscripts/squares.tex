@@ -18,8 +18,8 @@
 \begin{document}
 \begin{abstract}
 Let $R_{\mathrm{opt}}(N)$ be the largest circumradius of $N$ congruent regular spherical squares on $S^2$ with pairwise disjoint open interiors.
-For $N=3$, Lean proves $R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})$, attained by a right triangular prism with square lateral faces, and proves that equality forces the centres to be pairwise at $120^\circ$ and to sum to zero.
-Spin uniqueness is not a Lean theorem.
+For $N=3$, Lean proves $R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})$, attained by a right triangular prism with square lateral faces.
+Equality forces the centres to be pairwise at $120^\circ$ and to sum to zero, and forces the spin of each square: the packing is that prism up to an orthogonal transformation.
 For $N=4$, an explicit $D_2$ packing attains $R^*=\arctan\sqrt{1+\sqrt{5}}$, so $\cos^2 R^*=\sqrt{5}-2$.
 An interval branch-and-bound gives $R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01$, where $\mathrm{fl}(R^*)$ is the IEEE-754 double value of that arctangent.
 Exact optimality is open.
@@ -40,11 +40,38 @@ If $t^2=1/4$, the centres satisfy $c_i\cdot c_j=-1/2$ and $c_0+c_1+c_2=0$.
 The bound is attained by the right-prism frame with $s=\sqrt{3}/2$ and $t=1/2$.
 \end{theorem}
 
-The declarations are \texttt{SquaresN3.n3\_squares\_bound}, \texttt{SquaresN3.n3\_squares\_equality\_centres}, and \texttt{SquaresN3.n3\_squares\_attained} in \texttt{lean/SphereTriangles/SquaresN3.lean}.
-They use the inscribed cap and $|c_0+c_1+c_2|^2\ge 0$.
-A hand sketch in the development notes continues from the cap-tangency points to a unique spin.
-That step is not formalized, and this paper does not claim it.
-The script \texttt{programs/squares/n3\_proof.py} rechecks the closed forms and prints a uniqueness status line; that line restates the sketch.
+The declarations are \texttt{SquaresN3.n3\_squares\_bound}, \texttt{SquaresN3.n3\_squares\_equality\_centres}, and \texttt{SquaresN3.n3\_squares\_attained} in \texttt{lean/SphereTriangles/SquaresN3.lean}, together with \texttt{SquaresN3.n3\_squares\_forced\_axis} in \texttt{lean/SphereTriangles/SquaresN3Spin.lean}.
+All four depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The bound is the inscribed cap together with $|c_0+c_1+c_2|^2\ge 0$.
+
+\begin{theorem}[Lean]\label{thm:spin}
+At equality, for every ordered pair of squares, some signed frame axis of the first is the inward unit tangent of the two inscribed caps at their point of tangency.
+\end{theorem}
+
+The centres satisfy $c_i\cdot c_j=-1/2$ and $c_0+c_1+c_2=0$, so the caps of radius $60^\circ$ touch at the unit point $P_{ij}=c_i+c_j$.
+The open cap about $c_j$ is contained in square $j$ for every spin of that square.
+An edge normal of square $i$ has the form $n=sc_i+te$ with $e\in\{\pm e_1,\pm e_2\}$, and at equality $s=\sqrt{3}/2$, $t=1/2$, so
+\[
+n\cdot P_{ij}=\frac{\sqrt{3}}{4}+\frac12 e\cdot\Bigl(c_j+\frac12 c_i\Bigr)\ge 0,
+\]
+with equality precisely when $e$ is the inward unit tangent of the cap at $P_{ij}$.
+If no frame axis is that tangent, $P_{ij}$ lies in the open square, and $P_{ij}+\varepsilon c_j$ lies in both open squares for every sufficiently small $\varepsilon>0$.
+\texttt{n3\_squares\_forced\_axis} is this statement for every ordered pair.
+It is not a small-angle expansion: the same strict inequality rules out every spin that is not a symmetry of the square.
+A quarter-turn of the frame leaves the square unchanged, and the two neighbouring tangents are opposite because the centres sum to zero, so the second frame axis is the orthogonal line in the tangent plane.
+The edge through $P_{ij}$ is then the common tangent great circle, which is the prism edge once the centres have been placed.
+
+A Euclidean model of radius $r$ suggests that a turn by an angle $d$ crosses the common tangent by about $r d^2/2$, while the neighbouring circle recedes by about $r d^2/8$.
+On the unit sphere the contact-point penetration of the turned edge is
+\[
+n(d)\cdot P=\sin r\cos r\,(1-\cos d)=\frac{\sqrt{3}}{4}(1-\cos d),
+\]
+whose leading term is $(\sqrt{3}/8)\,d^2$, and the cap leaves its tangent geodesic at rate $\cot r/2=1/(2\sqrt{3})$.
+The flat coefficients are not these.
+The intersection itself uses only that $P$ has become an interior point of the square, hence meets the open neighbouring cap.
+
+\texttt{programs/squares/n3\_proof.py} rechecks the closed forms.
+Its uniqueness line records this theorem.
 Figure~\ref{fig:n3} shows the prism.
 
 \begin{figure}[ht]
@@ -137,7 +164,7 @@ The shipped JSON matches the later value $1.617\times 10^{-2}$.
 
 \section{What is open}
 Exact optimality $R_{\mathrm{opt}}(4)=R^*$ is open: the remaining region is $R^*<R<R_T$ outside the local neighbourhood.
-Spin uniqueness for $N=3$ is open in Lean.
+For $N=3$, the bound, the attainment, the centres, and the forcing of each spin are Lean theorems.
 No $N=4$ statement in this paper has been formalized in Lean.
 
 The four-point Tammes bound used above is the regular tetrahedron, as cited in the companion triangle paper: K.~Sch\"utte and B.~L.~van der Waerden, Math.\ Ann.\ \textbf{123} (1951), 96--124, and L.~Fejes T\'oth, \emph{Lagerungen in der Ebene, auf der Kugel und im Raum}, Springer, 1953.

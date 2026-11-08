@@ -15,7 +15,7 @@ Every module in `SphereTriangles/` compiles cleanly under `lake build` with **ze
 With `elan` (`leanprover/lean4:v4.14.0`) on `PATH`:
 
 ```bash
-cd lean4
+cd lean
 lake update
 lake exe cache get
 lake build
