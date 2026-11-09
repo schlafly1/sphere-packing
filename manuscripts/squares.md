@@ -148,7 +148,7 @@ radians (\(\approx 0.9264^\circ\)), with \(Z=0.07606658935546874\) and minimum m
 
 ## 6. Six squares, and five
 
-`SquaresN6.n6_squares_bound` is the inequality \(t^2\ge 1/2\), hence \(\cos^2 R\ge 1/3\), for six congruent regular squares with disjoint open interiors. `SquaresN6.n6_squares_attained` is the cube, \(s=t=\sqrt{2}/2\), centers \(\pm e_i\), with \(\cos^2 R=1/3\). Both are unconditional Lean theorems. Uniqueness up to rotation is not proved, and neither is the statement that equality forces the centers to be an orthonormal frame up to sign.
+`SquaresN6.n6_squares_bound` is the inequality \(t^2\ge 1/2\), hence \(\cos^2 R\ge 1/3\). `SquaresN6.n6_squares_attained` is the cube, \(s=t=\sqrt{2}/2\), centers \(\pm e_i\). At equality, `n6_squares_cube` says every packing is that cube in some orthonormal frame, and `n6_squares_unique` says any two differ by the orthogonal change of frame `frameMap` and a relabelling. Replacing one target basis vector by its negative when the determinant is \(-1\) makes the map a rotation and leaves the set of cube faces unchanged. That sign flip is not a separate declaration. The four names are unconditional Lean theorems in `SquaresN6.lean` and `SquaresN6Unique.lean`. The steps are the center bound, `six_frame` (with `no_six_pairwise_neg` the strict form), `spin_forced` (the same push as `n3_squares_forced_axis`, applied to a perpendicular neighbor), and the identification of each open square with a cube face.
 
 Five squares remain a conjecture: the cube with one face removed, unique up to rotation, at the same circumradius. There is no saved numerical search. Five of the six cube faces are a packing at that radius because the six are. Optimality is not proved.
 
