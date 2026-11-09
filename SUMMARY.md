@@ -32,11 +32,13 @@ Not a separate manuscript. Lean proves `N8.n8_sharp_bound` (edge cosine at least
 
 The classification is `N8.n8_classification` in `N8ClassMain.lean`, with the argument written in `docs/N8_CLASSIFICATION.md`: every packing at edge cosine \(0\) is a twisted octahedron. After an orthogonal map, the vertex sets are the four upper coordinate octants and the four lower coordinate octants rotated about the \(z\)-axis by an angle with cosine \(c\) and sine \(s\), \(c^2+s^2=1\). Corner-to-corner packings are exactly the case \(c=0\) or \(s=0\), i.e. the regular octahedron, which is `N8.n8_corner_to_corner_octahedron`. The T-junction branch is closed by filling the quarter an edge leaves open (`N8.se_of_apex0`) and reading the partner's link. Axioms of both theorems: `propext`, `Classical.choice`, `Quot.sound`.
 
-### Regular squares, \(N=3\) and \(N=4\)
+### Regular squares, \(N=3\), \(N=4\), and \(N=6\)
 
 Manuscript: `manuscripts/squares.md` and `manuscripts/squares.tex`, written from `N3_PROOF.md`, `N4_THEOREM.md`, `N4_PROOF.md`, and the Lean file `SquaresN3.lean`.
 
 \(N=3\) bound, attainment, center equality, and the forcing of each spin are unconditional Lean theorems. `SquaresN3.n3_squares_forced_axis` says that at equality every frame has an axis along the inward tangent of each neighbouring cap. If it does not, the contact point lies in the open square and a push into the neighbouring cap lies in both open squares. A quarter-turn of the frame does not change the square, and the two neighbours determine the same axis, so the square is the prism square once the centers are placed. The centers are the equilateral triple already given by `n3_squares_equality_centres`, so the packing is the prism up to an orthogonal map. Axioms of the spin theorem: `propext`, `Classical.choice`, `Quot.sound`. The flat estimates \(r d^2/2\) and \(r d^2/8\) are not the spherical penetration; on the unit sphere the contact point crosses the turned edge by \((\sqrt{3}/4)(1-\cos d)\).
+
+\(N=6\): `n6_squares_bound` and `n6_squares_attained` give \(\cos^2 R\ge 1/3\), attained by the cube. `n6_squares_cube` and `n6_squares_unique` in `SquaresN6Unique.lean` classify every equality packing as that cube in an orthonormal frame and compare two such packings by the orthogonal map `frameMap`. Reversing one frame vector when the determinant is \(-1\) makes the map a rotation and does not change the cube. Axioms of those four theorems: `propext`, `Classical.choice`, `Quot.sound`.
 
 \(N=4\): \(R^*=\arctan\sqrt{1+\sqrt{5}}\), so \(\cos^2 R^*=\sqrt{5}-2\). The exact packing is checked by `n4_upper_exact.py`. The interval search finished. It is not still running. The three passes in `N4_THEOREM.md` are the files in `results/squares/`:
 
