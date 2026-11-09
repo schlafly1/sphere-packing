@@ -10,7 +10,7 @@ Manuscript: `manuscripts/n234-triangles.md` and `manuscripts/n234-triangles.tex`
 
 Lean proves the sharp bound and attainment for \(N=3\) and \(N=4\) with no extra hypothesis (`SeparationBound.lean`). The \(N=4\) bound restricts a four-triangle packing to three triangles and does not assume Girard's formula. The manuscript also gives a Girard proof of the same \(N=4\) bound. Both arguments are in the sources. Lean proves uniqueness for \(N=4\) (`n4_uniqueness`) and the classification of optimal \(N=3\) packings into two distinct classes (`n3_classification`, `classI_not_map_classII`).
 
-\(\theta^*(2)=180^\circ\), not attained, is the argument of Proposition 2 in that manuscript. It is not a Lean theorem. `girard_area_bound_n2` takes the area inequality as a hypothesis. The path-component statement for the two \(N=3\) classes is not a named Lean declaration. The saddle and anti-optimum algebraic identities listed in the manuscript's Lean section are Lean theorems in `N3Optimal.lean`.
+\(\theta^*(2)=180^\circ\) is the interior angle, attained by degenerate opposite hemispheres. That is Proposition 1.2 and the Lean file `TrianglesN2.lean`. `girard_area_bound_n2` still takes the area inequality as a hypothesis. A rotation of an arbitrary pole is not constructed. The path-component statement for the two \(N=3\) classes is not a named Lean declaration. The saddle and anti-optimum algebraic identities listed in the manuscript's Lean section are Lean theorems in `N3Optimal.lean`.
 
 ### Equilateral triangles, \(N=5\)
 

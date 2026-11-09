@@ -20,6 +20,8 @@ import SphereTriangles.N8ClassProof
 import SphereTriangles.N8ClassMain
 import SphereTriangles.SquaresN3
 import SphereTriangles.SquaresN3Spin
+import SphereTriangles.TrianglesN2
+import SphereTriangles.SquaresN2
 import SphereTriangles.GlobalCertificate
 
 #print axioms SphereTriangles.n5_existence_at_optimal_angle
@@ -50,6 +52,17 @@ import SphereTriangles.GlobalCertificate
 #print axioms SphereTriangles.SquaresN3.n3_squares_equality_centres
 #print axioms SphereTriangles.SquaresN3.n3_squares_attained
 #print axioms SphereTriangles.SquaresN3.n3_squares_forced_axis
+#print axioms SphereTriangles.equilateral_edge_cos_ge_neg_half
+#print axioms SphereTriangles.n2_nondegenerate_edge_cos_gt
+#print axioms SphereTriangles.n2_hemispheres_disjoint_iff
+#print axioms SphereTriangles.n2_triangles_hemispheres
+#print axioms SphereTriangles.n2_angle_cos_iff_edge
+#print axioms SphereTriangles.n2_circum_sq_at_angle_pi
+#print axioms SphereTriangles.SquaresN2.n2_squares_antipodal
+#print axioms SphereTriangles.SquaresN2.n2_squares_attained
+#print axioms SphereTriangles.SquaresN2.n2_hemisphere_interior
+#print axioms SphereTriangles.SquaresN2.n2_cos_sq_zero_iff
+#print axioms SphereTriangles.SquaresN2.n2_squares_hemispheres
 #print axioms SphereTriangles.example_ac3_certificate_verified
 #print axioms SphereTriangles.example_ac3_infeasible
 '@
