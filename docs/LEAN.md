@@ -96,7 +96,13 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 | Class I is not the image of Class II | `classI_not_map_classII` | `SphereTriangles/N3Distinct.lean` | unconditional |
 | \(N=3\) rigidity given separators and poles | `n3_rigidity` | `SphereTriangles/N3Rigidity.lean` | unconditional |
 | \(N=4\) uniqueness | `n4_uniqueness` | `SphereTriangles/N4Unique.lean` | unconditional |
-| \(N=2\), \(\theta^*=180^\circ\) not attained | — | — | not in Lean. `n2PackingAt120` in `N3Optimal.lean` is a packing at edge cosine \(-1/3\). `girard_area_bound_n2` assumes the area inequality |
+| \(N=2\) triangles, edge cosine \(\ge -1/2\) | `equilateral_edge_cos_ge_neg_half` | `SphereTriangles/TrianglesN2.lean` | unconditional |
+| \(N=2\) triangles, nondegenerate edge cosine \(> -1/2\) | `n2_nondegenerate_edge_cos_gt` | `SphereTriangles/TrianglesN2.lean` | unconditional |
+| \(N=2\) triangles, disjoint hemispheres iff opposite poles | `n2_hemispheres_disjoint_iff` | `SphereTriangles/TrianglesN2.lean` | unconditional. Does not construct a rotation of an arbitrary pole |
+| \(N=2\) triangles, angle cosine \(-1\) reading and coordinate attainment | `n2_triangles_hemispheres`, `n2_angle_cos_iff_edge`, `n2_circum_sq_at_angle_pi` | `SphereTriangles/TrianglesN2.lean` | unconditional. \(180^\circ\) is the angle, and \(\cos^2 R=0\) |
+| \(N=2\) squares, hemisphere interior and antipodal centres | `SquaresN2.n2_hemisphere_interior`, `n2_squares_antipodal`, `n2_squares_attained`, `n2_cos_sq_zero_iff` | `SphereTriangles/SquaresN2.lean` | unconditional. Does not construct a rotation of an arbitrary centre |
+| \(N=6\) squares, the cube | — | — | not yet in Lean. A draft did not build |
+| \(N=2\), older packing at edge cosine \(-1/3\) | `n2PackingAt120` | `SphereTriangles/N3Optimal.lean` | a packing at \(120^\circ\), not the hemisphere theorem. `girard_area_bound_n2` assumes the area inequality |
 | \(N=8\), edge cosine \(\ge 0\) | `N8.n8_packing_cos_edge_nonneg` | `SphereTriangles/N8Octahedron.lean` | unconditional |
 | \(N=8\) bound and attainment | `N8.n8_sharp_bound` | `SphereTriangles/N8Attain.lean` | unconditional |
 | \(N=8\) not unique | `N8.n8_not_unique` | `SphereTriangles/N8Twist.lean` | unconditional |
@@ -112,7 +118,9 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 | \(N=4\) squares, \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) | — | — | not in Lean. Interval search in `results/squares/` |
 | Toy AC-3 certificate | `example_ac3_certificate_verified` | `SphereTriangles/GlobalCertificate.lean` | proved by `native_decide`; axioms include `Lean.ofReduceBool` |
 
-Names are in the namespace `SphereTriangles` unless the table already shows `N8.` or `SquaresN3.`.
+Names are in the namespace `SphereTriangles` unless the table already shows `N8.`, `SquaresN3.`, or `SquaresN2.`.
+
+The new \(N=2\) theorems were checked with `#print axioms` after `lake build` of `SphereTriangles.TrianglesN2` and `SphereTriangles.SquaresN2`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list also imports older modules; in this environment `SphereTriangles.Theorem.olean` was not already built, so that full script was not re-run to completion. The new names are included in both axiom scripts.
 
 ## lean4checker and blueprint
 
