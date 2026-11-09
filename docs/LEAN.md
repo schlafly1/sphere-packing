@@ -102,7 +102,9 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 | \(N=2\) triangles, angle cosine \(-1\) reading and coordinate attainment | `n2_triangles_hemispheres`, `n2_angle_cos_iff_edge`, `n2_circum_sq_at_angle_pi` | `SphereTriangles/TrianglesN2.lean` | unconditional. \(180^\circ\) is the angle, and \(\cos^2 R=0\) |
 | \(N=2\) squares, hemisphere interior and antipodal centers | `SquaresN2.n2_hemisphere_interior`, `n2_squares_antipodal`, `n2_squares_attained`, `n2_cos_sq_zero_iff` | `SphereTriangles/SquaresN2.lean` | unconditional. Does not construct a rotation of an arbitrary center |
 | \(N=6\) squares, \(\cos^2 R\ge 1/3\) | `SquaresN6.n6_squares_bound` | `SphereTriangles/SquaresN6.lean` | unconditional. `lake build SphereTriangles.SquaresN6` |
-| \(N=6\) squares, the cube attains \(\cos^2 R=1/3\) | `SquaresN6.n6_squares_attained` | `SphereTriangles/SquaresN6.lean` | unconditional. Uniqueness up to rotation, and the equality-case orthonormal frame, are not proved |
+| \(N=6\) squares, the cube attains \(\cos^2 R=1/3\) | `SquaresN6.n6_squares_attained` | `SphereTriangles/SquaresN6.lean` | unconditional |
+| \(N=6\) squares, at \(\cos^2 R=1/3\) every packing is the cube in some orthonormal frame | `SquaresN6.n6_squares_cube` | `SphereTriangles/SquaresN6Unique.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| \(N=6\) squares, uniqueness: two optimal packings differ by an orthogonal map and a relabelling | `SquaresN6.n6_squares_unique` | `SphereTriangles/SquaresN6Unique.lean` | unconditional. The map is \(x\mapsto\sum_k (u_k\cdot x)\,v_k\). If its determinant is \(-1\), reversing one target basis vector makes it a rotation and leaves the cube unchanged. That sign flip is not a separate declaration |
 | \(N=2\), older packing at edge cosine \(-1/3\) | `n2PackingAt120` | `SphereTriangles/N3Optimal.lean` | a packing at \(120^\circ\), not the hemisphere theorem. `girard_area_bound_n2` assumes the area inequality |
 | \(N=8\), edge cosine \(\ge 0\) | `N8.n8_packing_cos_edge_nonneg` | `SphereTriangles/N8Octahedron.lean` | unconditional |
 | \(N=8\) bound and attainment | `N8.n8_sharp_bound` | `SphereTriangles/N8Attain.lean` | unconditional |
@@ -121,7 +123,7 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 
 Names are in the namespace `SphereTriangles` unless the table already shows `N8.`, `SquaresN3.`, `SquaresN2.`, or `SquaresN6.`.
 
-The \(N=2\) theorems and `SquaresN6.n6_squares_bound`, `SquaresN6.n6_squares_attained` were checked with `#print axioms` after `lake build`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list also imports older modules; in this environment `SphereTriangles.Theorem.olean` was not already built, so that full script was not re-run to completion. The new names are included in both axiom scripts.
+The \(N=2\) theorems, `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `six_frame`, `spin_forced`, `n6_squares_cube`, and `n6_squares_unique` were checked with `#print axioms` after `lake build SphereTriangles.SquaresN6Unique`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list also imports older modules; in this environment `SphereTriangles.Theorem.olean` was not already built, so that full script was not re-run to completion. The new names are included in both axiom scripts.
 
 ## lean4checker and blueprint
 

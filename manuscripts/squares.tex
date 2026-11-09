@@ -186,12 +186,67 @@ Five of the six faces in \code{SquaresN6.n6\_squares\_attained} are pairwise dis
 Optimality and uniqueness up to rotation are not proved.
 
 \section{Six squares}
-\code{SquaresN6.n6\_squares\_bound} states that six congruent regular squares with pairwise disjoint open interiors satisfy $t^2\ge 1/2$, hence $\cos^2 R=t^2/(1+s^2)\ge 1/3$.
-The argument is the center bound $c_i\cdot c_j\le 2t^2-1$: if $t^2<1/2$, the six centers would be pairwise at strictly negative inner product, which is impossible in $\mathbb{R}^3$.
-\code{SquaresN6.n6\_squares\_attained} is the cube, with $s=t=\sqrt{2}/2$ and centers $\pm e_i$.
-Each pair of faces has a cancelling edge normal, so the open faces are disjoint, and $\cos^2 R=1/3$, that is $R=\arccos(1/\sqrt{3})$.
-Both declarations build.
-Uniqueness up to rotation is not proved, and it is not proved that equality forces the centers to be an orthonormal frame up to sign.
+\begin{theorem}[Lean]
+Six congruent regular squares with pairwise disjoint open interiors satisfy $t^2\ge 1/2$, hence $\cos^2 R=t^2/(1+s^2)\ge 1/3$.
+The bound is attained by the cube, with $s=t=\sqrt{2}/2$ and centers $\pm e_i$.
+Every packing at $\cos^2 R=1/3$ is that cube in some orthonormal frame, and any two such packings differ by a rotation and a relabelling.
+\end{theorem}
+The bound is \code{n6\_squares\_bound} and the cube is \code{n6\_squares\_attained}.
+The classification is \code{n6\_squares\_cube} and the comparison of two packings is \code{n6\_squares\_unique}, both in \code{SquaresN6Unique.lean}.
+The proof does not begin by writing down a rotation from one tiling to the other.
+Every optimal packing is the cube written in an orthonormal frame, and the map between two such frames is the change of basis.
+
+A square is a center $c$ and an orthonormal tangent frame $(e_1,e_2)$, as in \code{SquaresN3.lean}.
+The open interior is the set of points $x$ with $|x\cdot e_i|<(s/t)\,(x\cdot c)$ for $i=1,2$.
+
+\paragraph{Step 0.}
+A tiling is the equality case.
+Six cube faces cover the sphere and meet on their boundaries, so each has area $4\pi/6=2\pi/3$.
+That is the cube value $\cos^2 R=1/3$.
+The bound already forces $\cos^2 R\ge 1/3$, so equality is $\cos^2 R=1/3$.
+\code{st\_eq} solves $t^2/(1+s^2)=1/3$ together with $s^2+t^2=1$, $s>0$, and $t\ge 0$, and obtains $s=t=\sqrt{2}/2$.
+The rest of the argument is a packing at this value.
+
+\paragraph{Step 1.}
+The six centers are $\pm u_1,\pm u_2,\pm u_3$ for an orthonormal basis.
+At $s=t=\sqrt{2}/2$ the center bound $c_i\cdot c_j\le 2t^2-1$ becomes $c_i\cdot c_j\le 0$.
+\code{no\_six\_pairwise\_neg} rules out six unit vectors with every pairwise inner product strictly negative.
+\code{six\_frame} is the equality case: if every pairwise inner product is at most $0$, the six vectors are $\{\pm u_1,\pm u_2,\pm u_3\}$, and two of the basis vectors occur among them.
+Project the other five onto the plane perpendicular to $c_1$, by $p_i=c_i-(c_i\cdot c_1)c_1$.
+Then $p_i\cdot p_j=c_i\cdot c_j-(c_i\cdot c_1)(c_j\cdot c_1)$.
+The two factors $c_i\cdot c_1$ and $c_j\cdot c_1$ are at most $0$, so their product is at least $0$ and $p_i\cdot p_j\le 0$.
+The projection $p_i$ vanishes only for $c_i=-c_1$, and at most one vector equals $-c_1$, since two copies would have inner product $1$.
+\code{planar\_five} says five nonzero vectors in a plane cannot be pairwise non-acute, and four occur only as a cross $\pm v,\pm w$ with $v$ perpendicular to $w$.
+Exactly one of the five is therefore $-c_1$, and the other four project to that cross.
+Each of those four has inner product at most $0$ with both $c_1$ and $-c_1$, so the inner product with $c_1$ is $0$.
+They lie in the plane and are the cross.
+
+\paragraph{Step 2.}
+The frame of each square is forced.
+Let $f=u_1$ be a neighboring center, perpendicular to $c$, and write $f=\cos\varphi\, e_1+\sin\varphi\, e_2$.
+The point $y=c+f$ has $y\cdot c=1$, $y\cdot e_1=\cos\varphi$, and $y\cdot e_2=\sin\varphi$.
+At $s=t$ it lies in the open square at $c$ if and only if $|\cos\varphi|<1$ and $|\sin\varphi|<1$, that is, if $\varphi$ is not a multiple of $\pi/2$.
+It lies in the closed square at $f$, because $y\cdot f=1$ and $|c\cdot e'|\le 1$ for each axis $e'$ of that square.
+If $\varphi$ is not a multiple of $\pi/2$, the point $c+\lambda f$ with $\lambda=(3-m)/2>1$ and $m=\max(|e_1\cdot f|,|e_2\cdot f|)$ lies in both open squares, contradicting disjointness.
+Thus one axis is orthogonal to $f$ and the other is $\pm f$.
+This is \code{spin\_forced}.
+The same push appears in \code{n3\_squares\_forced\_axis}: a contact point on the common edge is moved into the neighbor.
+Here the neighbor is perpendicular, rather than at angle $120^\circ$.
+
+\paragraph{Step 3.}
+The open square depends only on $c$ and the unordered set $\{\pm e_1,\pm e_2\}$.
+Exchanging the axes or changing a sign leaves the set fixed, so the square is the cube face with center $\varepsilon u_k$ in the frame $(u_1,u_2,u_3)$.
+That identification is \code{interior\_eq\_cubeFace}, and \code{n6\_squares\_cube} is the resulting classification.
+
+\paragraph{Step 4.}
+Let packing $A$ determine the frame $(a_1,a_2,a_3)$ and packing $B$ the frame $(b_1,b_2,b_3)$.
+Define $R$ by $R(a_k)=b_k$, which is \code{frameMap}: $x\mapsto\sum_k(a_k\cdot x)\,b_k$.
+$R$ is orthogonal because it sends one orthonormal basis to another.
+It carries the square centered at $\varepsilon a_k$ onto the square centered at $\varepsilon b_k$, and \code{n6\_squares\_unique} names the corresponding permutation of the six squares.
+If $\det R=-1$, replace $b_3$ by $-b_3$.
+The new map is a rotation, and the cube is unchanged, because its six centers are still $\{\pm b_1,\pm b_2,\pm b_3\}$.
+The sign flip is not a separate Lean declaration.
+\code{n6\_squares\_unique} is the orthogonal map and the relabelling.
 
 \section{What is open}
 Exact optimality $R_{\mathrm{opt}}(4)=R^*$ is open: the remaining region is $R^*<R<R_T$ outside the local neighbourhood.

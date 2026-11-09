@@ -40,8 +40,7 @@ A claim is either an unconditional Lean theorem, a Lean theorem conditional on a
 For congruent equilateral triangles on \(S^2\), Lean proves the sharp bound and the classification for \(N=3\) and \(N=4\), the existence of the \(N=5\) packing at \(\cos\theta=-1/7\), and the classification of every optimal packing of eight triangles as a twisted octahedron.
 The \(N=5\) upper bound and its uniqueness are Lean theorems assuming a global-search hypothesis.
 The \(N=6\) candidate has only a local certificate.
-For regular squares, Lean proves the hemisphere packing of two squares, that three squares have circumradius at most \(\arccos(1/\sqrt{7})\), attained only by the right prism up to an orthogonal transformation, and that six squares satisfy \(\cos^2 R\ge 1/3\), attained by the cube.
-Uniqueness of the cube up to rotation is not proved.
+For regular squares, Lean proves the hemisphere packing of two squares, that three squares have circumradius at most \(\arccos(1/\sqrt{7})\), attained only by the right prism up to an orthogonal transformation, and that six squares satisfy \(\cos^2 R\ge 1/3\), attained by the cube and unique up to rotation.
 Four squares satisfy \(R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01\), by an exact packing and an interval branch-and-bound.
 Exact optimality for four squares is open.
 \end{abstract}
@@ -54,8 +53,7 @@ Pieces may meet along their boundaries, but their open interiors must be pairwis
 Table~\ref{tab:summary} is the list.
 Nothing else in this note is claimed as a theorem of the repository.
 The \(N=2\) hemisphere statements below are Lean theorems.
-The six-square bound and the cube that attains it are Lean theorems.
-Uniqueness of that cube up to rotation is not proved.
+The six-square bound, the cube that attains it, and uniqueness up to rotation are Lean theorems.
 Seven triangles and five squares are not Lean theorems in this repository.
 
 \begin{table}[ht]
@@ -78,7 +76,7 @@ squares, \(N=2\) & \(\cos^2 R=0\), opposite hemispheres & Lean, unconditional \\
 squares, \(N=3\) & \(R=\arccos(1/\sqrt{7})\), the right prism, spin included & Lean, unconditional \\
 squares, \(N=4\) & \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) & exact script plus interval search. Not Lean. Equality \(R_{\mathrm{opt}}=R^*\) is open \\
 squares, \(N=5\) & conjectured cube minus one square & conjecture. Not Lean. No saved \(N=5\) square search \\
-squares, \(N=6\) & cube, \(\cos^2 R=1/3\) & bound and cube attainment: Lean, unconditional. Uniqueness up to rotation is not proved \\
+squares, \(N=6\) & cube, \(\cos^2 R=1/3\), unique up to rotation & Lean, unconditional: \code{n6\_squares\_bound}, \code{n6\_squares\_attained}, \code{n6\_squares\_cube}, \code{n6\_squares\_unique} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -345,22 +343,78 @@ Figure~\ref{fig:sqn4} is the exact \(D_2\) packing at \(R^*\).
 \begin{theorem}[\(N=6\) squares, Lean]
 Six congruent regular squares with inradius cosine \(t\) and pairwise disjoint open interiors satisfy \(t^2\ge 1/2\), hence \(\cos^2 R\ge 1/3\), that is \(R\le\arccos(1/\sqrt{3})\).
 The bound is attained by the six faces of the cube, with \(s=t=\sqrt{2}/2\) and centers \(\pm e_i\).
+Every packing at \(\cos^2 R=1/3\) is that cube written in some orthonormal frame, and any two such packings differ by a rotation and a relabelling of the six squares.
 \end{theorem}
 
-The names are \code{SquaresN6.n6\_squares\_bound} and \code{n6\_squares\_attained}.
-Disjoint squares satisfy \(c_i\cdot c_j\le 2t^2-1\).
-If \(t^2<1/2\), those inner products are strictly negative, and six unit vectors in \(\mathbb{R}^3\) cannot be pairwise strictly negative.
-Each pair of cube faces has a cancelling edge normal when \(s=t\), so the open faces are disjoint, and the circumradius formula gives \(\cos^2 R=1/3\).
-Uniqueness up to rotation is not proved.
-It is not proved that equality forces the centers to be an orthonormal frame up to sign.
 Figure~\ref{fig:sqn6} is the cube.
+The argument does not build a rotation between two tilings at the outset.
+It shows that every optimal packing is the cube in some orthonormal frame, and that the map between any two such frames is the change of basis.
+All lengths are on the unit sphere.
+A square is a center \(c\) and an orthonormal tangent frame \(e_1,e_2\), as in \code{SquaresN3.lean}.
+Its open interior is the set of \(x\) with \(|x\cdot e_i|<(s/t)\,(x\cdot c)\) for \(i=1,2\).
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.58\textwidth]{fig_sq_n6.pdf}
-\caption{The six faces of the cube, \(\cos^2 R=1/3\). The bound and this packing are Lean theorems. Uniqueness up to rotation is not proved.}
+\caption{The six faces of the cube, \(\cos^2 R=1/3\). The bound, the packing, and uniqueness up to rotation are Lean theorems.}
 \label{fig:sqn6}
 \end{figure}
+
+\paragraph{Step 0.}
+A tiling is the equality case.
+The six faces of the spherical cube meet along their boundaries and cover the sphere, so each has area \(4\pi/6=2\pi/3\).
+That area is the cube value \(\cos^2 R=1/3\).
+\code{n6\_squares\_bound} already gives \(\cos^2 R\ge 1/3\), so an optimal packing has \(\cos^2 R=1/3\).
+Solving \(t^2/(1+s^2)=1/3\) together with \(s^2+t^2=1\) and \(s>0\), \(t\ge 0\) gives \(s=t=\sqrt{2}/2\).
+That algebraic step is \code{SquaresN6.st\_eq}.
+From here the hypothesis is a packing with \(\cos^2 R=1/3\).
+
+\paragraph{Step 1.}
+The six centers are \(\pm u_1,\pm u_2,\pm u_3\) for an orthonormal basis.
+Disjoint squares satisfy \(c_i\cdot c_j\le 2t^2-1\).
+At \(s=t=\sqrt{2}/2\) this is \(c_i\cdot c_j\le 0\).
+\code{no\_six\_pairwise\_neg} in \code{SquaresN6.lean} is the strict form: six unit vectors cannot be pairwise at a negative inner product.
+The equality form is \code{six\_frame}: six unit vectors in \(\mathbb{R}^3\) with all pairwise inner products at most \(0\) are \(\{\pm u_1,\pm u_2,\pm u_3\}\) for some orthonormal basis, and two of the basis vectors occur among the six.
+The proof projects the other five vectors onto the plane perpendicular to \(c_1\), by \(p_i=c_i-(c_i\cdot c_1)c_1\).
+Then \(p_i\cdot p_j=c_i\cdot c_j-(c_i\cdot c_1)(c_j\cdot c_1)\).
+Both factors \(c_i\cdot c_1\) and \(c_j\cdot c_1\) are at most \(0\), so their product is at least \(0\), and \(p_i\cdot p_j\le 0\).
+A projection vanishes only when \(c_i=-c_1\).
+At most one of the five equals \(-c_1\), because two copies would have inner product \(1\).
+Five nonzero vectors in a plane cannot be pairwise non-acute (\code{planar\_five}), and four occur only as a cross \(\pm v,\pm w\) with \(v\) perpendicular to \(w\).
+So exactly one of the five is \(-c_1\), and the other four project to that cross.
+Each of those four has inner product at most \(0\) with both \(c_1\) and \(-c_1\), hence inner product \(0\) with \(c_1\).
+They lie in the plane and are the cross itself.
+
+\paragraph{Step 2.}
+Each square's frame is forced.
+Take a neighboring center \(f=u_1\), perpendicular to \(c\).
+Write \(f=\cos\varphi\, e_1+\sin\varphi\, e_2\) in the frame at \(c\), and set \(y=c+f\).
+Then \(y\cdot c=1\) and \(y\cdot e_1=\cos\varphi\), \(y\cdot e_2=\sin\varphi\).
+At \(s=t\), \(y\) lies in the open square at \(c\) precisely when \(|\cos\varphi|<1\) and \(|\sin\varphi|<1\), that is, when \(\varphi\) is not a multiple of \(\pi/2\).
+The same point satisfies \(y\cdot f=1\), and \(|c\cdot e'|\le 1\) for each axis \(e'\) of the square at \(f\), so \(y\) lies in the closed square at \(f\).
+If \(\varphi\) is not a multiple of \(\pi/2\), the point \(c+\lambda f\) with \(\lambda=(3-m)/2>1\), where \(m=\max(|e_1\cdot f|,|e_2\cdot f|)\), lies in both open squares.
+That contradicts disjointness.
+So one frame axis is orthogonal to \(f\), and the other is \(\pm f\).
+This is \code{spin\_forced}.
+It is the same comparison as \code{n3\_squares\_forced\_axis} in \code{SquaresN3Spin.lean}: the contact point lies on the shared edge, and a push moves it into the neighbor.
+Here the neighbor is perpendicular rather than at angle \(120\dg\).
+
+\paragraph{Step 3.}
+The open square depends only on \(c\) and the set \(\{\pm e_1,\pm e_2\}\).
+Swapping the two axes, or flipping a sign, does not change that set.
+\code{interior\_eq\_cubeFace} identifies the open square with the cube face of center \(\varepsilon u_k\) in the frame \((u_1,u_2,u_3)\).
+\code{n6\_squares\_cube} packages the three steps: every packing at \(\cos^2 R=1/3\) is the cube in some orthonormal frame.
+
+\paragraph{Step 4.}
+Suppose packing \(A\) determines the frame \((a_1,a_2,a_3)\) and packing \(B\) determines \((b_1,b_2,b_3)\).
+\code{frameMap} is the linear map \(R\) with \(R(a_k)=b_k\), that is \(x\mapsto\sum_k (a_k\cdot x)\,b_k\).
+It preserves inner products because it sends one orthonormal basis to another, so it is an orthogonal transformation of \(\mathbb{R}^3\).
+It sends the square centered at \(\varepsilon a_k\) to the square centered at \(\varepsilon b_k\), and \code{n6\_squares\_unique} records that pairing as a permutation of the six squares.
+If \(\det R=-1\), replace \(b_3\) by \(-b_3\).
+The new map is a rotation, because one basis vector has changed sign.
+The set of cube faces is unchanged: the six centers are still \(\{\pm b_1,\pm b_2,\pm b_3\}\).
+That sign flip is not a separate Lean declaration.
+The named uniqueness theorem is the orthogonal map together with the relabelling.
 
 Five squares are a conjecture, not a Lean theorem.
 The conjectured optimum is the cube with one face removed, unique up to rotation, at the cube's circumradius \(\cos^2 R=1/3\).
