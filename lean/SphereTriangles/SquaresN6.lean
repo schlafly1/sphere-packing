@@ -1,7 +1,7 @@
 /-
   Six congruent regular spherical squares.
 
-  Disjoint squares of inradius cosine `t` have centres at most `2t² - 1` in inner
+  Disjoint squares of inradius cosine `t` have centers at most `2t² - 1` in inner
   product. Six unit vectors in `ℝ³` cannot be pairwise at strictly negative inner
   product, so `t² ≥ 1/2` and `cos² R = t²/(1+s²) ≥ 1/3`.
 -/
@@ -297,6 +297,222 @@ theorem n6_squares_bound {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t) (hst : s ^ 2 + 
     rw [le_div_iff₀ hden]
     nlinarith [hst]
   exact ⟨ht2, hcos⟩
+
+/-! ### The bound is attained by the faces of the cube. -/
+
+noncomputable def h2 : ℝ := Real.sqrt 2 / 2
+
+lemma h2_sq : h2 ^ 2 = 1 / 2 := by
+  unfold h2
+  rw [div_pow, Real.sq_sqrt (by norm_num)]
+  norm_num
+
+lemma h2_pos : 0 < h2 := by
+  unfold h2
+  exact div_pos (Real.sqrt_pos.2 (by norm_num)) (by norm_num)
+
+def cubeSquare : Fin 6 → RegSquare
+  | 0 => ⟨![1, 0, 0], ![0, 1, 0], ![0, 0, 1], by simp [dot], by simp [dot], by simp [dot],
+      by simp [dot], by simp [dot], by simp [dot]⟩
+  | 1 => ⟨![-1, 0, 0], ![0, 1, 0], ![0, 0, 1], by simp [dot], by simp [dot], by simp [dot],
+      by simp [dot], by simp [dot], by simp [dot]⟩
+  | 2 => ⟨![0, 1, 0], ![0, 0, 1], ![1, 0, 0], by simp [dot], by simp [dot], by simp [dot],
+      by simp [dot], by simp [dot], by simp [dot]⟩
+  | 3 => ⟨![0, -1, 0], ![0, 0, 1], ![1, 0, 0], by simp [dot], by simp [dot], by simp [dot],
+      by simp [dot], by simp [dot], by simp [dot]⟩
+  | 4 => ⟨![0, 0, 1], ![1, 0, 0], ![0, 1, 0], by simp [dot], by simp [dot], by simp [dot],
+      by simp [dot], by simp [dot], by simp [dot]⟩
+  | 5 => ⟨![0, 0, -1], ![1, 0, 0], ![0, 1, 0], by simp [dot], by simp [dot], by simp [dot],
+      by simp [dot], by simp [dot], by simp [dot]⟩
+
+lemma disj_comm {s t : ℝ} {A B : RegSquare}
+    (h : ∀ x, x ∈ A.interior s t → x ∉ B.interior s t) :
+    ∀ x, x ∈ B.interior s t → x ∉ A.interior s t := by
+  intro x hB hA
+  exact h x hA hB
+
+lemma d01_normal : ∀ a, (cubeSquare 0).normal h2 h2 0 a =
+    -((cubeSquare 1).normal h2 h2 1 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d01 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
+    x ∉ (cubeSquare 1).interior h2 h2 :=
+  disj_of_opp 0 1 d01_normal
+
+lemma d02_normal : ∀ a, (cubeSquare 0).normal h2 h2 1 a =
+    -((cubeSquare 2).normal h2 h2 3 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d02 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
+    x ∉ (cubeSquare 2).interior h2 h2 :=
+  disj_of_opp 1 3 d02_normal
+
+lemma d03_normal : ∀ a, (cubeSquare 0).normal h2 h2 0 a =
+    -((cubeSquare 3).normal h2 h2 3 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d03 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
+    x ∉ (cubeSquare 3).interior h2 h2 :=
+  disj_of_opp 0 3 d03_normal
+
+lemma d04_normal : ∀ a, (cubeSquare 0).normal h2 h2 3 a =
+    -((cubeSquare 4).normal h2 h2 1 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d04 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
+    x ∉ (cubeSquare 4).interior h2 h2 :=
+  disj_of_opp 3 1 d04_normal
+
+lemma d05_normal : ∀ a, (cubeSquare 0).normal h2 h2 2 a =
+    -((cubeSquare 5).normal h2 h2 1 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d05 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
+    x ∉ (cubeSquare 5).interior h2 h2 :=
+  disj_of_opp 2 1 d05_normal
+
+lemma d12_normal : ∀ a, (cubeSquare 1).normal h2 h2 1 a =
+    -((cubeSquare 2).normal h2 h2 2 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d12 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
+    x ∉ (cubeSquare 2).interior h2 h2 :=
+  disj_of_opp 1 2 d12_normal
+
+lemma d13_normal : ∀ a, (cubeSquare 1).normal h2 h2 0 a =
+    -((cubeSquare 3).normal h2 h2 2 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d13 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
+    x ∉ (cubeSquare 3).interior h2 h2 :=
+  disj_of_opp 0 2 d13_normal
+
+lemma d14_normal : ∀ a, (cubeSquare 1).normal h2 h2 3 a =
+    -((cubeSquare 4).normal h2 h2 0 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d14 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
+    x ∉ (cubeSquare 4).interior h2 h2 :=
+  disj_of_opp 3 0 d14_normal
+
+lemma d15_normal : ∀ a, (cubeSquare 1).normal h2 h2 2 a =
+    -((cubeSquare 5).normal h2 h2 0 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d15 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
+    x ∉ (cubeSquare 5).interior h2 h2 :=
+  disj_of_opp 2 0 d15_normal
+
+lemma d23_normal : ∀ a, (cubeSquare 2).normal h2 h2 0 a =
+    -((cubeSquare 3).normal h2 h2 1 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d23 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
+    x ∉ (cubeSquare 3).interior h2 h2 :=
+  disj_of_opp 0 1 d23_normal
+
+lemma d24_normal : ∀ a, (cubeSquare 2).normal h2 h2 1 a =
+    -((cubeSquare 4).normal h2 h2 3 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d24 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
+    x ∉ (cubeSquare 4).interior h2 h2 :=
+  disj_of_opp 1 3 d24_normal
+
+lemma d25_normal : ∀ a, (cubeSquare 2).normal h2 h2 0 a =
+    -((cubeSquare 5).normal h2 h2 3 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d25 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
+    x ∉ (cubeSquare 5).interior h2 h2 :=
+  disj_of_opp 0 3 d25_normal
+
+lemma d34_normal : ∀ a, (cubeSquare 3).normal h2 h2 1 a =
+    -((cubeSquare 4).normal h2 h2 2 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d34 : ∀ x, x ∈ (cubeSquare 3).interior h2 h2 →
+    x ∉ (cubeSquare 4).interior h2 h2 :=
+  disj_of_opp 1 2 d34_normal
+
+lemma d35_normal : ∀ a, (cubeSquare 3).normal h2 h2 0 a =
+    -((cubeSquare 5).normal h2 h2 2 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d35 : ∀ x, x ∈ (cubeSquare 3).interior h2 h2 →
+    x ∉ (cubeSquare 5).interior h2 h2 :=
+  disj_of_opp 0 2 d35_normal
+
+lemma d45_normal : ∀ a, (cubeSquare 4).normal h2 h2 0 a =
+    -((cubeSquare 5).normal h2 h2 1 a) := by
+  intro a
+  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+
+lemma d45 : ∀ x, x ∈ (cubeSquare 4).interior h2 h2 →
+    x ∉ (cubeSquare 5).interior h2 h2 :=
+  disj_of_opp 0 1 d45_normal
+
+/-- **N = 6 squares, attainment.** The six faces of the cube, with `s = t = √2/2`,
+    are pairwise disjoint and give `cos² R = 1/3`. -/
+theorem n6_squares_attained :
+    0 < h2 ∧ 0 ≤ h2 ∧ h2 ^ 2 + h2 ^ 2 = 1 ∧ h2 ^ 2 / (1 + h2 ^ 2) = 1 / 3 ∧
+    ∀ i j, i ≠ j → ∀ x, x ∈ (cubeSquare i).interior h2 h2 →
+      x ∉ (cubeSquare j).interior h2 h2 := by
+  refine ⟨h2_pos, h2_pos.le, ?_, ?_, ?_⟩
+  · rw [h2_sq]; norm_num
+  · rw [h2_sq]; norm_num
+  intro i j hij x hi hj
+  match i, j with
+| 0, 0 => exact hij rfl
+| 0, 1 => exact d01 x hi hj
+| 0, 2 => exact d02 x hi hj
+| 0, 3 => exact d03 x hi hj
+| 0, 4 => exact d04 x hi hj
+| 0, 5 => exact d05 x hi hj
+| 1, 0 => exact disj_comm d01 x hi hj
+| 1, 1 => exact hij rfl
+| 1, 2 => exact d12 x hi hj
+| 1, 3 => exact d13 x hi hj
+| 1, 4 => exact d14 x hi hj
+| 1, 5 => exact d15 x hi hj
+| 2, 0 => exact disj_comm d02 x hi hj
+| 2, 1 => exact disj_comm d12 x hi hj
+| 2, 2 => exact hij rfl
+| 2, 3 => exact d23 x hi hj
+| 2, 4 => exact d24 x hi hj
+| 2, 5 => exact d25 x hi hj
+| 3, 0 => exact disj_comm d03 x hi hj
+| 3, 1 => exact disj_comm d13 x hi hj
+| 3, 2 => exact disj_comm d23 x hi hj
+| 3, 3 => exact hij rfl
+| 3, 4 => exact d34 x hi hj
+| 3, 5 => exact d35 x hi hj
+| 4, 0 => exact disj_comm d04 x hi hj
+| 4, 1 => exact disj_comm d14 x hi hj
+| 4, 2 => exact disj_comm d24 x hi hj
+| 4, 3 => exact disj_comm d34 x hi hj
+| 4, 4 => exact hij rfl
+| 4, 5 => exact d45 x hi hj
+| 5, 0 => exact disj_comm d05 x hi hj
+| 5, 1 => exact disj_comm d15 x hi hj
+| 5, 2 => exact disj_comm d25 x hi hj
+| 5, 3 => exact disj_comm d35 x hi hj
+| 5, 4 => exact disj_comm d45 x hi hj
+| 5, 5 => exact hij rfl
 
 end SquaresN6
 end SphereTriangles
