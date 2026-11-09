@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{microtype}
@@ -39,7 +40,8 @@ A claim is either an unconditional Lean theorem, a Lean theorem conditional on a
 For congruent equilateral triangles on \(S^2\), Lean proves the sharp bound and the classification for \(N=3\) and \(N=4\), the existence of the \(N=5\) packing at \(\cos\theta=-1/7\), and the classification of every optimal packing of eight triangles as a twisted octahedron.
 The \(N=5\) upper bound and its uniqueness are Lean theorems assuming a global-search hypothesis.
 The \(N=6\) candidate has only a local certificate.
-For regular squares, Lean proves that three squares have circumradius at most \(\arccos(1/\sqrt{7})\), attained only by the right prism up to an orthogonal transformation.
+For regular squares, Lean proves the hemisphere packing of two squares, that three squares have circumradius at most \(\arccos(1/\sqrt{7})\), attained only by the right prism up to an orthogonal transformation, and that six squares satisfy \(\cos^2 R\ge 1/3\), attained by the cube.
+Uniqueness of the cube up to rotation is not proved.
 Four squares satisfy \(R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01\), by an exact packing and an interval branch-and-bound.
 Exact optimality for four squares is open.
 \end{abstract}
@@ -52,7 +54,9 @@ Pieces may meet along their boundaries, but their open interiors must be pairwis
 Table~\ref{tab:summary} is the list.
 Nothing else in this note is claimed as a theorem of the repository.
 The \(N=2\) hemisphere statements below are Lean theorems.
-Seven triangles, five squares, and six squares are not Lean theorems in this repository.
+The six-square bound and the cube that attains it are Lean theorems.
+Uniqueness of that cube up to rotation is not proved.
+Seven triangles and five squares are not Lean theorems in this repository.
 
 \begin{table}[ht]
 \centering
@@ -74,10 +78,17 @@ squares, \(N=2\) & \(\cos^2 R=0\), opposite hemispheres & Lean, unconditional \\
 squares, \(N=3\) & \(R=\arccos(1/\sqrt{7})\), the right prism, spin included & Lean, unconditional \\
 squares, \(N=4\) & \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) & exact script plus interval search. Not Lean. Equality \(R_{\mathrm{opt}}=R^*\) is open \\
 squares, \(N=5\) & conjectured cube minus one square & conjecture. Not Lean. No saved \(N=5\) square search \\
-squares, \(N=6\) & intended cube, \(\cos^2 R=1/3\) & not yet in Lean \\
+squares, \(N=6\) & cube, \(\cos^2 R=1/3\) & bound and cube attainment: Lean, unconditional. Uniqueness up to rotation is not proved \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+The same four letters are used for an equilateral triangle and for a regular square.
+The side length \(a\) is the spherical length of an edge.
+The interior angle is \(\theta\).
+The circumradius \(R\) is the spherical distance from the center of the tile to a vertex, and the inradius \(r\) is the spherical distance from the center to an edge.
+Each letter means that quantity for the tile under discussion.
+The relations are different for the two shapes.
 
 For an equilateral triangle,
 \[
@@ -85,12 +96,20 @@ For an equilateral triangle,
 \cos^2 R=\frac{1+\cos\theta}{3(1-\cos\theta)},\qquad
 \tan r=\tfrac12\tan R.
 \]
+Here \(a\), \(R\), and \(r\) are the side, the circumradius, and the inradius of the triangle.
 Girard's formula gives area \(3\theta-\pi\).
 Lean's proofs of the \(N=3\), \(N=4\), and \(N=8\) bounds do not take Girard as a hypothesis.
-A regular square of inradius \(r\), with \(s=\sin r\) and \(t=\cos r\), has inward edge normals \(s\,c\pm t\,e_i\) and satisfies \(\cos^2 R=t^2/(1+s^2)\), i.e.\ \(\tan R=\sqrt{2}\,\tan r\).
-Its open in-cap lies in the open square, so disjoint squares have centres at least \(2r\) apart.
 
-\begin{figure}[ht]
+For a regular square, write \(s=\sin r\) and \(t=\cos r\), and let \(c\) be the center with an orthonormal tangent frame \(e_1,e_2\).
+The inward edge normals are \(s\,c\pm t\,e_i\), and
+\[
+\cos^2 R=\frac{t^2}{1+s^2},
+\]
+that is \(\tan R=\sqrt{2}\,\tan r\).
+Here \(R\) and \(r\) are the circumradius and the inradius of the square, not of a triangle.
+The open in-cap lies in the open square, so disjoint squares have centers at least \(2r\) apart.
+
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.78\textwidth]{fig_bounds.pdf}
 \caption{Area and inscribed-circle upper bounds on the triangular angle, together with the angles named in Table~\ref{tab:summary}.
@@ -115,7 +134,7 @@ The Lean names are \code{equilateral\_edge\_cos\_ge\_neg\_half}, \code{n2\_nonde
 \code{n2PackingAt120} is still only a packing at edge cosine \(-1/3\).
 \code{girard\_area\_bound\_n2} assumes the area inequality.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_n2_n4.pdf}
 \caption{Left: two antipodal triangles short of \(180\dg\).
@@ -141,14 +160,14 @@ Figure~\ref{fig:n3} shows the two optima.
 Figure~\ref{fig:saddles} shows the four symmetric critical configurations from the manuscript.
 Their angles are about \(118.2606\dg\), \(114.9315\dg\), \(114.6950\dg\), and \(104.4775\dg\).
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{fig_n3_optima.pdf}
 \caption{Class~I and Class~II at \(\theta=120\dg\).}
 \label{fig:n3}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.92\textwidth]{fig_n3_lunes.pdf}
 \caption{The same two packings in longitude and height.
@@ -156,7 +175,7 @@ Each triangle spans the width of its \(120\dg\) lune.}
 \label{fig:lunes}
 \end{figure}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_n3_saddles.pdf}
 \caption{The two saddles and two anti-optima for three triangles described in the \(N=2,3,4\) manuscript.}
@@ -186,7 +205,7 @@ The fields \code{far\_boxes\_verified} and \code{peel\_boxes\_verified} on the L
 \code{\#print axioms} does not display \code{hRed}, but the hypothesis is still an assumption.
 Two further numerical local maxima, near \(97.6284\dg\) and \(97.6247\dg\), are not certified.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.86\textwidth]{fig_n5.pdf}
 \caption{The \(N=5\) packing, and the two numerical local maxima.
@@ -208,7 +227,7 @@ The object at the candidate angle has \code{"complete": false}.
 A survivor count of \(0\) on an unfinished run is not a theorem.
 Global optimality of six triangles is open.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_n6.pdf}
 \caption{The \(D_3\) candidate for six triangles.
@@ -240,7 +259,7 @@ The conjecture is that this packing is optimal, and that it is unique up to a ro
 That uniqueness is not proved, and it is not a Lean theorem.
 The right-hand picture in Figure~\ref{fig:n8} is this configuration.
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\textwidth]{fig_n7_n8.pdf}
 \caption{Left: the regular octahedron, the corner-to-corner case of the \(N=8\) classification.
@@ -255,18 +274,26 @@ The manuscript is \code{manuscripts/squares}.
 
 For \(N=2\), the parameter is the circumradius, not an angle of \(180\dg\).
 In the model \(t=\cos r\ge 0\), one has \(\cos^2 R=t^2/(1+s^2)\), which is \(0\) exactly at \(t=0\).
-At that endpoint every edge normal equals the centre, so the open square is the open hemisphere, and the tangent frame does not appear in the normals.
-Two such squares have disjoint interiors if and only if the centres are antipodal, and the coordinate pair attains the bound.
+Figure~\ref{fig:sqn2} is this pair.
+At that endpoint every edge normal equals the center, so the open square is the open hemisphere, and the tangent frame does not appear in the normals.
+Two such squares have disjoint interiors if and only if the centers are antipodal, and the coordinate pair attains the bound.
 The Lean names are \code{SquaresN2.n2\_squares\_antipodal}, \code{n2\_squares\_attained}, \code{n2\_hemisphere\_interior}, and \code{n2\_cos\_sq\_zero\_iff}.
-The proof identifies the centres as an antipodal pair.
-It does not construct a rotation taking an arbitrary centre to the north pole.
+The proof identifies the centers as an antipodal pair.
+It does not construct a rotation taking an arbitrary center to the north pole.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{fig_sq_n2.pdf}
+\caption{Two squares at inradius cosine \(t=0\). Each open square is an open hemisphere.}
+\label{fig:sqn2}
+\end{figure}
 
 \begin{theorem}[\(N=3\) squares, Lean]
 Three congruent regular squares with inradius cosine \(t\) and pairwise disjoint open interiors satisfy \(t^2\ge 1/4\), hence \(\cos^2 R\ge 1/7\), i.e.\ \(R\le\arccos(1/\sqrt{7})=\arctan\sqrt{6}\).
 Equality forces \(c_i\cdot c_j=-1/2\) and \(c_0+c_1+c_2=0\).
 The bound is attained by the right prism with \(s=\sqrt{3}/2\) and \(t=1/2\).
 At equality, for every ordered pair, a signed frame axis of the first square is the inward unit tangent of the two caps at their point of tangency.
-That axis, together with the centre Gram matrix, determines the right-prism configuration: the second frame direction is the orthogonal line in the tangent plane.
+That axis, together with the center Gram matrix, determines the right-prism configuration: the second frame direction is the orthogonal line in the tangent plane.
 \end{theorem}
 
 The names are \code{SquaresN3.n3\_squares\_bound}, \code{n3\_squares\_equality\_centres}, \code{n3\_squares\_attained}, and \code{n3\_squares\_forced\_axis}.
@@ -275,7 +302,7 @@ The caps of radius \(60\dg\) touch at \(P_{ij}=c_i+c_j\).
 Every edge normal \(n=sc_i+te\) satisfies \(n\cdot P_{ij}\ge 0\), with equality exactly for the inward tangent.
 If the frame misses that tangent, \(P_{ij}\) lies in the open square, and a short push \(P_{ij}+\varepsilon c_j\) lies in both open squares, because the push lands in the open cap and the cap sits in the neighbouring square for every spin of the neighbour.
 A quarter-turn of the labels does not change the square.
-The two neighbours give opposite tangents, since the centres sum to zero, and the orthogonal line in the tangent plane is then the other axis.
+The two neighbours give opposite tangents, since the centers sum to zero, and the orthogonal line in the tangent plane is then the other axis.
 This argument applies to every frame rotation angle, not only to a small turn.
 On the sphere, a turn by an angle \(d\) from the aligned frame penetrates the common tangent at \(P\) by
 \[
@@ -285,6 +312,14 @@ The leading term is \((\sqrt{3}/8)\,d^2\).
 A flat model with Euclidean radius \(r\) gives the different quantities \(r d^2/2\) and \(r d^2/8\).
 Those are not the spherical coefficients.
 The intersection uses the strict inequality at \(P\), not a comparison of those two quadratics.
+Figure~\ref{fig:sqn3} is the prism.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{fig_sq_n3.pdf}
+\caption{The right prism, three squares at \(\cos^2 R=1/7\).}
+\label{fig:sqn3}
+\end{figure}
 
 For four squares, \(R^*=\arctan\sqrt{1+\sqrt{5}}\) and \(\cos^2 R^*=\sqrt{5}-2\).
 \code{programs/squares/n4\_upper\_exact.py} checks an explicit \(D_2\) packing in \(\mathbb{Q}(\sqrt{2},\sqrt{\tau})\) and prints \code{PACKING AT R* VERIFIED (exact)}.
@@ -298,16 +333,48 @@ The \code{ivsmax} rounding gap, the missing per-leaf witnesses, and the paper le
 Exact optimality is open.
 A separate local collar in \code{results/squares/n4\_local\_iv.json} has weighted radius \(\rho_w=0.016169038107441098\).
 The \(0.01\) theorem does not use it.
+Figure~\ref{fig:sqn4} is the exact \(D_2\) packing at \(R^*\).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{fig_sq_n4.pdf}
+\caption{Four squares at \(R^*=\arctan\sqrt{1+\sqrt{5}}\). Exact optimality above this radius is open.}
+\label{fig:sqn4}
+\end{figure}
+
+\begin{theorem}[\(N=6\) squares, Lean]
+Six congruent regular squares with inradius cosine \(t\) and pairwise disjoint open interiors satisfy \(t^2\ge 1/2\), hence \(\cos^2 R\ge 1/3\), that is \(R\le\arccos(1/\sqrt{3})\).
+The bound is attained by the six faces of the cube, with \(s=t=\sqrt{2}/2\) and centers \(\pm e_i\).
+\end{theorem}
+
+The names are \code{SquaresN6.n6\_squares\_bound} and \code{n6\_squares\_attained}.
+Disjoint squares satisfy \(c_i\cdot c_j\le 2t^2-1\).
+If \(t^2<1/2\), those inner products are strictly negative, and six unit vectors in \(\mathbb{R}^3\) cannot be pairwise strictly negative.
+Each pair of cube faces has a cancelling edge normal when \(s=t\), so the open faces are disjoint, and the circumradius formula gives \(\cos^2 R=1/3\).
+Uniqueness up to rotation is not proved.
+It is not proved that equality forces the centers to be an orthonormal frame up to sign.
+Figure~\ref{fig:sqn6} is the cube.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{fig_sq_n6.pdf}
+\caption{The six faces of the cube, \(\cos^2 R=1/3\). The bound and this packing are Lean theorems. Uniqueness up to rotation is not proved.}
+\label{fig:sqn6}
+\end{figure}
 
 Five squares are a conjecture, not a Lean theorem.
 The conjectured optimum is the cube with one face removed, unique up to rotation, at the cube's circumradius \(\cos^2 R=1/3\).
 This repository has no saved numerical search for five squares.
-Existence at that radius is the cube with one square deleted, and the cube itself is not yet a Lean theorem, so that existence is not claimed here.
+Five of the six faces in \code{n6\_squares\_attained} are pairwise disjoint at that radius.
+Optimality of five squares, and uniqueness up to rotation, are not proved.
+Figure~\ref{fig:sqn5} is that configuration.
 
-Six squares are not yet in Lean.
-The intended statement is that the cube is optimal and unique up to rotation, with \(\cos^2 R=1/3\), that is \(R=\arccos(1/\sqrt{3})\).
-A draft of the argument did not build.
-The missing pieces are a finished proof that six centres of disjoint squares satisfy \(t^2\ge 1/2\), an explicit cube packing at that value, and a uniqueness argument up to rotation.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\textwidth]{fig_sq_n5.pdf}
+\caption{Five faces of the cube. The picture is the conjectured packing of five squares. Optimality is not proved.}
+\label{fig:sqn5}
+\end{figure}
 
 \section{Where the proofs are}
 

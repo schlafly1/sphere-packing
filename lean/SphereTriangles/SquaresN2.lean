@@ -2,7 +2,7 @@
   N = 2 regular spherical squares, including the degenerate inradius π/2.
 
   `RegSquare` allows `t = cos r = 0` and `s = sin r = 1`.  In that case every
-  edge normal equals the centre, so the open square is the open cone
+  edge normal equals the center, so the open square is the open cone
   `{x | c · x > 0}`, i.e. the open hemisphere about `c`.  The circumradius
   formula `cos² R = t²/(1+s²)` is then 0, so `R = π/2`.  This is the square
   analogue of the angle-π triangular hemisphere.  The square parameter is the
@@ -28,7 +28,7 @@ lemma vec_eq_zero_of_dot (x : Vec3) (h : dot x x = 0) : x = fun _ => 0 := by
   have h2 : x 2 = 0 := by unfold dot at h; nlinarith [sq_nonneg (x 0), sq_nonneg (x 1), sq_nonneg (x 2)]
   funext j; fin_cases j <;> assumption
 
-/-- At `t = 0`, `s = 1` every edge normal equals the centre. -/
+/-- At `t = 0`, `s = 1` every edge normal equals the center. -/
 theorem n2_hemisphere_interior (Q : RegSquare) :
     Q.interior 1 0 = {x | 0 < dot Q.c x} := by
   ext x
@@ -60,7 +60,7 @@ theorem n2_cos_sq_zero_iff {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t) (hst : s ^ 2 
   · intro h
     simp [h]
 
-/-- Two open hemispheres are disjoint if and only if the centres are antipodal. -/
+/-- Two open hemispheres are disjoint if and only if the centers are antipodal. -/
 theorem n2_squares_antipodal (A B : RegSquare)
     (hdisj : ∀ x, x ∈ A.interior 1 0 → x ∉ B.interior 1 0) :
     B.c = negVec A.c := by
@@ -143,7 +143,7 @@ theorem n2_squares_attained :
 
 /-- **N = 2 squares.** In the model `0 ≤ t = cos r`, `cos² R = t²/(1+s²)` vanishes
     exactly at `t = 0`, where each square is a hemisphere.  Two such squares pack
-    if and only if the centres are antipodal, and the coordinate pair attains it.
+    if and only if the centers are antipodal, and the coordinate pair attains it.
     The frames are not determined. -/
 theorem n2_squares_hemispheres {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t)
     (hst : s ^ 2 + t ^ 2 = 1) (A B : RegSquare)

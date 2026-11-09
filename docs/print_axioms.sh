@@ -22,6 +22,7 @@ import SphereTriangles.SquaresN3
 import SphereTriangles.SquaresN3Spin
 import SphereTriangles.TrianglesN2
 import SphereTriangles.SquaresN2
+import SphereTriangles.SquaresN6
 import SphereTriangles.GlobalCertificate
 
 #print axioms SphereTriangles.n5_existence_at_optimal_angle
@@ -63,6 +64,8 @@ import SphereTriangles.GlobalCertificate
 #print axioms SphereTriangles.SquaresN2.n2_hemisphere_interior
 #print axioms SphereTriangles.SquaresN2.n2_cos_sq_zero_iff
 #print axioms SphereTriangles.SquaresN2.n2_squares_hemispheres
+#print axioms SphereTriangles.SquaresN6.n6_squares_bound
+#print axioms SphereTriangles.SquaresN6.n6_squares_attained
 #print axioms SphereTriangles.example_ac3_certificate_verified
 #print axioms SphereTriangles.example_ac3_infeasible
 EOF
