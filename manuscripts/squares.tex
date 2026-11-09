@@ -5,6 +5,13 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
+\emergencystretch=3em
+\makeatletter
+\DeclareRobustCommand{\code}[1]{%
+  \begingroup\ttfamily
+  \def\_{\textunderscore\allowbreak}%
+  #1\endgroup}
+\makeatother
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -19,7 +26,7 @@
 \begin{abstract}
 Let $R_{\mathrm{opt}}(N)$ be the largest circumradius of $N$ congruent regular spherical squares on $S^2$ with pairwise disjoint open interiors.
 For $N=3$, Lean proves $R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})$, attained by a right triangular prism with square lateral faces.
-Equality forces the centres to be pairwise at $120^\circ$ and to sum to zero, and forces the spin of each square: the packing is that prism up to an orthogonal transformation.
+Equality forces the centers to be pairwise at $120^\circ$ and to sum to zero, and forces the spin of each square: the packing is that prism up to an orthogonal transformation.
 For $N=4$, an explicit $D_2$ packing attains $R^*=\arctan\sqrt{1+\sqrt{5}}$, so $\cos^2 R^*=\sqrt{5}-2$.
 An interval branch-and-bound gives $R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01$, where $\mathrm{fl}(R^*)$ is the IEEE-754 double value of that arctangent.
 Exact optimality is open.
@@ -27,28 +34,29 @@ Exact optimality is open.
 \maketitle
 
 \section{Regular spherical squares}
-A regular spherical square of circumradius $R\in(0,\pi/2)$ is given by a centre $c\in S^2$ and an orthonormal tangent frame $(e_1,e_2)$.
+A regular spherical square of circumradius $R\in(0,\pi/2)$ is given by a center $c\in S^2$ and an orthonormal tangent frame $(e_1,e_2)$.
 Write $s=\sin r$ and $t=\cos r$ for the inradius $r$, so $s^2+t^2=1$ and $\tan r=\tan R/\sqrt{2}$.
 The inward edge normals are $s\,c\pm t\,e_i$, and the open interior is the set where all four normals are positive.
-The open cap of radius $r$ about $c$ lies in that interior, so disjoint interiors force centre separations at least $2r$.
+The open cap of radius $r$ about $c$ lies in that interior, so disjoint interiors force center separations at least $2r$.
 The vertices are the normalizations of $t\,c+s(\pm e_1\pm e_2)$, and $\cos^2 R=t^2/(1+s^2)$.
 
 \section{Three squares}
 \begin{theorem}[Lean]\label{thm:n3}
 Three regular spherical squares with inradius cosine $t$ and pairwise disjoint open interiors satisfy $t^2\ge 1/4$, hence $\cos^2 R\ge 1/7$, i.e.\ $R\le\arccos(1/\sqrt{7})=\arctan\sqrt{6}$.
-If $t^2=1/4$, the centres satisfy $c_i\cdot c_j=-1/2$ and $c_0+c_1+c_2=0$.
+If $t^2=1/4$, the centers satisfy $c_i\cdot c_j=-1/2$ and $c_0+c_1+c_2=0$.
 The bound is attained by the right-prism frame with $s=\sqrt{3}/2$ and $t=1/2$.
 \end{theorem}
 
-The declarations are \texttt{SquaresN3.n3\_squares\_bound}, \texttt{SquaresN3.n3\_squares\_equality\_centres}, and \texttt{SquaresN3.n3\_squares\_attained} in \texttt{lean/SphereTriangles/SquaresN3.lean}, together with \texttt{SquaresN3.n3\_squares\_forced\_axis} in \texttt{lean/SphereTriangles/SquaresN3Spin.lean}.
-All four depend only on \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+The declarations in \code{SquaresN3.lean} are \code{n3\_squares\_bound}, \code{n3\_squares\_equality\_centres}, and \code{n3\_squares\_attained}.
+The spin declaration is \code{n3\_squares\_forced\_axis} in \code{SquaresN3Spin.lean}.
+All four depend only on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
 The bound is the inscribed cap together with $|c_0+c_1+c_2|^2\ge 0$.
 
 \begin{theorem}[Lean]\label{thm:spin}
 At equality, for every ordered pair of squares, some signed frame axis of the first is the inward unit tangent of the two inscribed caps at their point of tangency.
 \end{theorem}
 
-The centres satisfy $c_i\cdot c_j=-1/2$ and $c_0+c_1+c_2=0$, so the caps of radius $60^\circ$ touch at the unit point $P_{ij}=c_i+c_j$.
+The centers satisfy $c_i\cdot c_j=-1/2$ and $c_0+c_1+c_2=0$, so the caps of radius $60^\circ$ touch at the unit point $P_{ij}=c_i+c_j$.
 The open cap about $c_j$ is contained in square $j$ for every spin of that square.
 An edge normal of square $i$ has the form $n=sc_i+te$ with $e\in\{\pm e_1,\pm e_2\}$, and at equality $s=\sqrt{3}/2$, $t=1/2$, so
 \[
@@ -56,10 +64,10 @@ n\cdot P_{ij}=\frac{\sqrt{3}}{4}+\frac12 e\cdot\Bigl(c_j+\frac12 c_i\Bigr)\ge 0,
 \]
 with equality precisely when $e$ is the inward unit tangent of the cap at $P_{ij}$.
 If no frame axis is that tangent, $P_{ij}$ lies in the open square, and $P_{ij}+\varepsilon c_j$ lies in both open squares for every sufficiently small $\varepsilon>0$.
-\texttt{n3\_squares\_forced\_axis} is this statement for every ordered pair.
+\code{n3\_squares\_forced\_axis} is this statement for every ordered pair.
 It is not a small-angle expansion: the same strict inequality rules out every spin that is not a symmetry of the square.
-A quarter-turn of the frame leaves the square unchanged, and the two neighbouring tangents are opposite because the centres sum to zero, so the second frame axis is the orthogonal line in the tangent plane.
-The edge through $P_{ij}$ is then the common tangent great circle, which is the prism edge once the centres have been placed.
+A quarter-turn of the frame leaves the square unchanged, and the two neighbouring tangents are opposite because the centers sum to zero, so the second frame axis is the orthogonal line in the tangent plane.
+The edge through $P_{ij}$ is then the common tangent great circle, which is the prism edge once the centers have been placed.
 
 A Euclidean model of radius $r$ suggests that a turn by an angle $d$ crosses the common tangent by about $r d^2/2$, while the neighbouring circle recedes by about $r d^2/8$.
 On the unit sphere the contact-point penetration of the turned edge is
@@ -70,7 +78,7 @@ whose leading term is $(\sqrt{3}/8)\,d^2$, and the cap leaves its tangent geodes
 The flat coefficients are not these.
 The intersection itself uses only that $P$ has become an interior point of the square, hence meets the open neighbouring cap.
 
-\texttt{programs/squares/n3\_proof.py} rechecks the closed forms.
+\code{programs/squares/n3\_proof.py} rechecks the closed forms.
 Its uniqueness line records this theorem.
 Figure~\ref{fig:n3} shows the prism.
 
@@ -87,7 +95,7 @@ R^*=\arctan\sqrt{1+\sqrt{5}},\qquad \cos^2 R^*=\sqrt{5}-2.
 \]
 Numerically $R^*\approx 1.0634400235777521$ radians $\approx 60.9306251163^\circ$.
 The vertices lie in $\mathbb{Q}(\sqrt{2},\sqrt{\tau})$.
-In \texttt{programs/squares/n4\_exact.py}, square~0 has vertices $(a,b,-a)$, $(-d,-e,-c)$, $(-c,-e,-d)$, and $(-a,b,a)$ with $a=\tau/\sqrt{2}$ and $b=\sqrt{\tau}$, and squares $1,2,3$ are its images under $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$, and $\mathrm{diag}(-1,-1,1)$.
+In \code{programs/squares/n4\_exact.py}, square~0 has vertices $(a,b,-a)$, $(-d,-e,-c)$, $(-c,-e,-d)$, and $(-a,b,a)$ with $a=\tau/\sqrt{2}$ and $b=\sqrt{\tau}$, and squares $1,2,3$ are its images under $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$, and $\mathrm{diag}(-1,-1,1)$.
 The symmetry group is the Klein four-group.
 Every pair meets edge to edge, with $24$ active vertex-on-plane contacts.
 
@@ -96,8 +104,8 @@ These four squares are regular of circumradius $R^*$ and have pairwise disjoint 
 Hence $R^*\le R_{\mathrm{opt}}(4)$.
 \end{proposition}
 
-\texttt{programs/squares/n4\_upper\_exact.py} checks the proposition in $\mathbb{Q}(\sqrt{2},\sqrt{\tau})$, deciding nonzero vertex signs by a $200$-bit enclosure.
-A rerun printed \texttt{PACKING AT R* VERIFIED (exact)}.
+\code{programs/squares/n4\_upper\_exact.py} checks the proposition in $\mathbb{Q}(\sqrt{2},\sqrt{\tau})$, deciding nonzero vertex signs by a $200$-bit enclosure.
+A rerun printed \code{PACKING AT R* VERIFIED (exact)}.
 
 \section{The $0.01$ radian upper bound}
 Let $\mathrm{fl}(R^*)$ be the IEEE-754 double value of $\arctan\sqrt{1+\sqrt{5}}$ and set
@@ -111,16 +119,16 @@ $R^*\le R_{\mathrm{opt}}(4)<R_T$.
 \end{theorem}
 
 The lower bound is Proposition~\ref{prop:lower}.
-The upper bound is the nonexistence of a packing at circumradius $R_T$, plus two paper lemmas: shrinking a square about its centre preserves a packing, and the set of packings is closed, so the optimum is attained and the inequality is strict.
+The upper bound is the nonexistence of a packing at circumradius $R_T$, plus two paper lemmas: shrinking a square about its center preserves a packing, and the set of packings is closed, so the optimum is attained and the inequality is strict.
 Neither lemma is machine-checked.
 
 The search coordinates are $(\theta_1,\psi_0,\psi_1,\theta_2,\phi_2,\psi_2,\theta_3,\phi_3,\psi_3)$, with square~0 at the north pole and square~1 on $\phi=0$.
 The closest-pair labelling, the mirror $\phi_2\in[0,\pi]$, spins modulo $\pi/2$, the cap bound $d_{ij}\ge 2r$, and the Tammes bound $d_{\min}\le\arccos(-1/3)$ for four points are paper lemmas.
-The domain is widened by $10^{-12}$, and \texttt{n4\_verify\_chain.py} checks at $200$ bits that the float box contains the true domain.
+The domain is widened by $10^{-12}$, and \code{n4\_verify\_chain.py} checks at $200$ bits that the float box contains the true domain.
 
-Kills in \texttt{n4\_bb\_iv.py} are accepted only after an \texttt{mpmath.iv} test at precision $60$: a centre distance below $2r$; a centre distance below the lower end of $\theta_1$; a witness point interior to two squares beyond the motion budget on all eight edge normals; or a pair bisection whose leaves are of those types.
+Kills in \code{n4\_bb\_iv.py} are accepted only after an \code{mpmath.iv} test at precision $60$: a center distance below $2r$; a center distance below the lower end of $\theta_1$; a witness point interior to two squares beyond the motion budget on all eight edge normals; or a pair bisection whose leaves are of those types.
 A box with every pair free would be reported as feasible.
-On the main pass the log field \texttt{iv\_reject} is $0$.
+On the main pass the log field \code{iv\_reject} is $0$.
 
 \begin{center}
 \begin{tabular}{lrrrrr}
@@ -136,9 +144,9 @@ tail2 & $288$ & $2{,}793{,}246$ & $0$ & $43{,}045$ & 2026-11-04 \\
 
 No pass reported a feasible box.
 Main-pass kill counts include cap $1{,}010{,}024$, pair-reference $18{,}934{,}067$, overlap $1{,}927{,}829$, and minimum-pair $329{,}618$.
-\texttt{n4\_verify\_chain.py} checks the partition and the survivor nesting.
+\code{n4\_verify\_chain.py} checks the partition and the survivor nesting.
 It does not replay kills.
-On NumPy $2.4.1$ it prints \texttt{CHAIN OK}, and the SHA-256 values of the three JSON files are
+On NumPy $2.4.1$ it prints \code{CHAIN OK}, and the SHA-256 values of the three JSON files are
 \begin{verbatim}
 34cb13bf4046aa01a44718b0a4375d4edb1b01b6943b35dda9430aee2dfc68ae
 0c796ab0f5536f5ba4ba82b1208efa05c5bbaf71f4766ac1c05eda135c5b65c2
@@ -147,45 +155,47 @@ a0fc1a0cd8d872e639deb529c9c8cba498cbdf1b2a10119b352e3279bb677796
 NumPy $1.26$ rebuilds one domain endpoint one unit in the last place away from the stored edges, and the inclusion test then fails.
 
 \begin{remark}
-\texttt{ivsmax} subtracts $R_T$ in floating point before the interval sine.
+\code{ivsmax} subtracts $R_T$ in floating point before the interval sine.
 The development note estimates a possible budget error of size about one unit in the last place times the half-width, and records that a fully formal claim would rerun after widening that argument.
 The verifier does not replay leaves.
 There is no per-leaf kill certificate in this repository.
 The motion lemma, the cap inequality, Tammes' theorem for four points, the gauge reductions, monotonicity, and compactness are paper lemmas.
-The interval library \texttt{mpmath.iv} is trusted.
+The interval library \code{mpmath.iv} is trusted.
 \end{remark}
 
 \section{Local collar}
-\texttt{results/squares/n4\_local\_iv.json} reports $\rho_w=0.016169038107441098$ at $\beta=0.45$ and $Z=0.07606658935546874$.
+\code{results/squares/n4\_local\_iv.json} reports $\rho_w=0.016169038107441098$ at $\beta=0.45$ and $Z=0.07606658935546874$.
 The development history describes this as an interval certificate that no packing with $R>R^*$ lies in the corresponding neighbourhood.
 Theorem~\ref{thm:n4} does not use the collar.
-The file \texttt{N4\_THEOREM.md} in the development tree quotes an earlier collar $9.733\times 10^{-3}$.
+The file \code{N4\_THEOREM.md} in the development tree quotes an earlier collar $9.733\times 10^{-3}$.
 The shipped JSON matches the later value $1.617\times 10^{-2}$.
 
 \section{Two squares}
-At inradius cosine $t=0$ and $s=1$, every edge normal equals the centre, so the open square is the open hemisphere about that centre.
+At inradius cosine $t=0$ and $s=1$, every edge normal equals the center, so the open square is the open hemisphere about that center.
 The circumradius formula gives $\cos^2 R=0$.
-\texttt{SquaresN2.n2\_squares\_antipodal} says two such squares have disjoint interiors if and only if the centres are antipodal, and \texttt{n2\_squares\_attained} is the coordinate pair.
+\code{SquaresN2.n2\_squares\_antipodal} says two such squares have disjoint interiors if and only if the centers are antipodal, and \code{n2\_squares\_attained} is the coordinate pair.
 The tangent frame does not change the open square.
-These are unconditional Lean theorems in \texttt{SquaresN2.lean}.
+These are unconditional Lean theorems in \code{SquaresN2.lean}.
 The parameter is the circumradius, which is $\pi/2$ at this endpoint.
-The file does not construct a rotation taking an arbitrary centre to the north pole.
+The file does not construct a rotation taking an arbitrary center to the north pole.
 
 \section{Five squares}
 Five squares are not a Lean theorem, and this repository has no saved numerical search for them.
 The conjecture is that the cube with one face removed is optimal and unique up to rotation, at the same circumradius as the cube, $\cos^2 R=1/3$.
-Existence at that radius would be the cube with one square deleted.
-The cube itself is not yet a Lean theorem, so that existence is not claimed here.
+Five of the six faces in \code{SquaresN6.n6\_squares\_attained} are pairwise disjoint at that radius.
+Optimality and uniqueness up to rotation are not proved.
 
 \section{Six squares}
-Six squares are not yet in Lean.
-The intended statement is that the cube is optimal and unique up to rotation, with $\cos^2 R=1/3$, that is $R=\arccos(1/\sqrt{3})$.
-A draft argument did not build.
-The missing pieces are a finished proof that six centres of disjoint squares satisfy $t^2\ge 1/2$, an explicit cube at that value, and uniqueness up to rotation.
+\code{SquaresN6.n6\_squares\_bound} states that six congruent regular squares with pairwise disjoint open interiors satisfy $t^2\ge 1/2$, hence $\cos^2 R=t^2/(1+s^2)\ge 1/3$.
+The argument is the center bound $c_i\cdot c_j\le 2t^2-1$: if $t^2<1/2$, the six centers would be pairwise at strictly negative inner product, which is impossible in $\mathbb{R}^3$.
+\code{SquaresN6.n6\_squares\_attained} is the cube, with $s=t=\sqrt{2}/2$ and centers $\pm e_i$.
+Each pair of faces has a cancelling edge normal, so the open faces are disjoint, and $\cos^2 R=1/3$, that is $R=\arccos(1/\sqrt{3})$.
+Both declarations build.
+Uniqueness up to rotation is not proved, and it is not proved that equality forces the centers to be an orthonormal frame up to sign.
 
 \section{What is open}
 Exact optimality $R_{\mathrm{opt}}(4)=R^*$ is open: the remaining region is $R^*<R<R_T$ outside the local neighbourhood.
-For $N=3$, the bound, the attainment, the centres, and the forcing of each spin are Lean theorems.
+For $N=3$, the bound, the attainment, the centers, and the forcing of each spin are Lean theorems.
 No $N=4$ statement in this paper has been formalized in Lean.
 
 The four-point Tammes bound used above is the regular tetrahedron, as cited in the companion triangle paper: K.~Sch\"utte and B.~L.~van der Waerden, Math.\ Ann.\ \textbf{123} (1951), 96--124, and L.~Fejes T\'oth, \emph{Lagerungen in der Ebene, auf der Kugel und im Raum}, Springer, 1953.

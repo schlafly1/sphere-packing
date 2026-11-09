@@ -6,7 +6,7 @@ November 2026
 
 ## Abstract
 
-Let \(R_{\mathrm{opt}}(N)\) be the largest circumradius of \(N\) congruent regular spherical squares on the unit sphere \(S^2\) with pairwise disjoint open interiors. For \(N=3\), Lean proves the sharp bound and its attainment: \(R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})\), realized by the radial projection of the lateral faces of a right triangular prism with square faces. At equality the three centres are pairwise at \(120^\circ\) and sum to zero, and the spin of each square about its centre is forced: the packing is that prism, up to an orthogonal transformation. For \(N=4\), an explicit \(D_2\) packing attains
+Let \(R_{\mathrm{opt}}(N)\) be the largest circumradius of \(N\) congruent regular spherical squares on the unit sphere \(S^2\) with pairwise disjoint open interiors. For \(N=3\), Lean proves the sharp bound and its attainment: \(R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})\), realized by the radial projection of the lateral faces of a right triangular prism with square faces. At equality the three centers are pairwise at \(120^\circ\) and sum to zero, and the spin of each square about its center is forced: the packing is that prism, up to an orthogonal transformation. For \(N=4\), an explicit \(D_2\) packing attains
 \[
 R^*=\arctan\sqrt{1+\sqrt{5}},\qquad \cos^2 R^*=\sqrt{5}-2.
 \]
@@ -18,27 +18,27 @@ where \(\mathrm{fl}(R^*)\) is the IEEE-754 double value of that arctangent. Exac
 
 ## 1. Regular spherical squares
 
-A regular spherical square of circumradius \(R\in(0,\pi/2)\) is determined by a centre \(c\in S^2\) and an orthonormal tangent frame \((e_1,e_2)\). Write \(s=\sin r\) and \(t=\cos r\) for the inradius \(r\), so \(s^2+t^2=1\) and \(\tan r=\tan R/\sqrt{2}\). The four inward edge normals are \(s\,c\pm t\,e_i\), and the open interior is the set of points at which all four normals are positive. The vertices are the normalizations of \(t\,c+s(\pm e_1\pm e_2)\), and
+A regular spherical square of circumradius \(R\in(0,\pi/2)\) is determined by a center \(c\in S^2\) and an orthonormal tangent frame \((e_1,e_2)\). Write \(s=\sin r\) and \(t=\cos r\) for the inradius \(r\), so \(s^2+t^2=1\) and \(\tan r=\tan R/\sqrt{2}\). The four inward edge normals are \(s\,c\pm t\,e_i\), and the open interior is the set of points at which all four normals are positive. The vertices are the normalizations of \(t\,c+s(\pm e_1\pm e_2)\), and
 \[
 \cos^2 R=\frac{t^2}{1+s^2}.
 \]
-The open cap of radius \(r\) about \(c\) lies in the open interior. Disjoint interiors therefore force the centres to be at least \(2r\) apart.
+The open cap of radius \(r\) about \(c\) lies in the open interior. Disjoint interiors therefore force the centers to be at least \(2r\) apart.
 
 ## 2. Three squares
 
-**Theorem (Lean).** Let three regular spherical squares have inradius cosine \(t\) and pairwise disjoint open interiors. Then \(t^2\ge 1/4\), hence \(\cos^2 R\ge 1/7\), i.e. \(R\le\arccos(1/\sqrt{7})=\arctan\sqrt{6}\). Equality of the inradius bound forces the centres to satisfy \(c_i\cdot c_j=-1/2\) and \(c_0+c_1+c_2=0\). The bound is attained by the right-prism frame with \(s=\sqrt{3}/2\) and \(t=1/2\).
+**Theorem (Lean).** Let three regular spherical squares have inradius cosine \(t\) and pairwise disjoint open interiors. Then \(t^2\ge 1/4\), hence \(\cos^2 R\ge 1/7\), i.e. \(R\le\arccos(1/\sqrt{7})=\arctan\sqrt{6}\). Equality of the inradius bound forces the centers to satisfy \(c_i\cdot c_j=-1/2\) and \(c_0+c_1+c_2=0\). The bound is attained by the right-prism frame with \(s=\sqrt{3}/2\) and \(t=1/2\).
 
 The Lean declarations, all unconditional, are `SquaresN3.n3_squares_bound`, `SquaresN3.n3_squares_equality_centres`, and `SquaresN3.n3_squares_attained` in `lean/SphereTriangles/SquaresN3.lean`, and `SquaresN3.n3_squares_forced_axis` in `lean/SphereTriangles/SquaresN3Spin.lean`. The bound is the inscribed-cap comparison above together with \(|c_0+c_1+c_2|^2\ge 0\). Each of those four theorems depends only on `propext`, `Classical.choice`, and `Quot.sound`.
 
-**Theorem (spin, Lean).** At equality, for every ordered pair of squares, some signed frame axis of the first is the inward unit tangent of the two inscribed caps at their point of tangency. The centres are the prism centres up to an orthogonal map, because Lean already gives \(c_i\cdot c_j=-1/2\) and \(c_0+c_1+c_2=0\). With the axis forced, the second frame direction is the orthogonal line in the tangent plane, so the squares are the prism squares.
+**Theorem (spin, Lean).** At equality, for every ordered pair of squares, some signed frame axis of the first is the inward unit tangent of the two inscribed caps at their point of tangency. The centers are the prism centers up to an orthogonal map, because Lean already gives \(c_i\cdot c_j=-1/2\) and \(c_0+c_1+c_2=0\). With the axis forced, the second frame direction is the orthogonal line in the tangent plane, so the squares are the prism squares.
 
-The centres are already the equilateral triple \(c_i\cdot c_j=-1/2\), \(c_0+c_1+c_2=0\). The inscribed caps then have radius \(60^\circ\) and touch at the unit point \(P_{ij}=c_i+c_j\). The open cap about \(c_j\) lies in square \(j\) for every spin of square \(j\). An edge normal of square \(i\) is \(n=s c_i+t e\), where \(e\) is one of the four signed frame axes and, at equality, \(s=\sqrt{3}/2\), \(t=1/2\). A direct expansion gives
+The centers are already the equilateral triple \(c_i\cdot c_j=-1/2\), \(c_0+c_1+c_2=0\). The inscribed caps then have radius \(60^\circ\) and touch at the unit point \(P_{ij}=c_i+c_j\). The open cap about \(c_j\) lies in square \(j\) for every spin of square \(j\). An edge normal of square \(i\) is \(n=s c_i+t e\), where \(e\) is one of the four signed frame axes and, at equality, \(s=\sqrt{3}/2\), \(t=1/2\). A direct expansion gives
 \[
 n\cdot P_{ij}=\frac{\sqrt{3}}{4}+\frac12\, e\cdot\Bigl(c_j+\frac12 c_i\Bigr)\ge 0,
 \]
 because the part of \(c_j\) tangent to \(c_i\) has length \(\sqrt{3}/2\). Equality holds exactly when \(e\) is the inward unit tangent at \(P_{ij}\). `n3_squares_forced_axis` is this alternative: if no frame axis is that tangent, then \(P_{ij}\) lies in the open square, and for every sufficiently small \(\varepsilon>0\) the point \(P_{ij}+\varepsilon c_j\) lies in that open square and in the open cap about \(c_j\). The two open squares meet. The identity is strict for every spin that is not a symmetry of the square. A quarter-turn of the frame does not change the square, and it is the only remaining ambiguity: the two neighbours determine opposite tangents, since \(c_0+c_1+c_2=0\), and the line in the tangent plane orthogonal to that axis is unique. The resulting edge through \(P_{ij}\) is the common tangent great circle, which is the prism edge.
 
-A flat picture with Euclidean radius \(r\) estimates that a turn by an angle \(d\) pushes the edge across the common tangent by about \(r d^2/2\), while the neighbouring circle falls back by about \(r d^2/8\) over the segment where the edge is past the tangent. On the unit sphere the same turn, measured in the tangent plane at the centre, moves the binding normal to \(n(d)=s c-t R_d e\) and the contact point penetrates that half-space by the exact amount
+A flat picture with Euclidean radius \(r\) estimates that a turn by an angle \(d\) pushes the edge across the common tangent by about \(r d^2/2\), while the neighbouring circle falls back by about \(r d^2/8\) over the segment where the edge is past the tangent. On the unit sphere the same turn, measured in the tangent plane at the center, moves the binding normal to \(n(d)=s c-t R_d e\) and the contact point penetrates that half-space by the exact amount
 \[
 n(d)\cdot P=\sin r\cos r\,(1-\cos d)=\frac{\sqrt{3}}{4}(1-\cos d)=\frac{\sqrt{3}}{8}d^2+O(d^4).
 \]
@@ -76,7 +76,7 @@ Thus \(R_T<R^*+0.01+10^{-15}\).
 
 **Theorem (interval branch-and-bound).** \(R^*\le R_{\mathrm{opt}}(4)<R_T\).
 
-The lower bound is the proposition in Section 3. The upper bound is the statement that no packing of circumradius \(R_T\) exists, together with two analytic facts: shrinking a square about its centre preserves a packing, so a packing at any \(R\ge R_T\) yields one at \(R_T\); and the set of packings is closed, so the optimum is attained and the inequality is strict. Those two facts are paper arguments. They are not machine-checked.
+The lower bound is the proposition in Section 3. The upper bound is the statement that no packing of circumradius \(R_T\) exists, together with two analytic facts: shrinking a square about its center preserves a packing, so a packing at any \(R\ge R_T\) yields one at \(R_T\); and the set of packings is closed, so the optimum is attained and the inequality is strict. Those two facts are paper arguments. They are not machine-checked.
 
 ### 4.1. Domain
 
@@ -84,14 +84,14 @@ The search variables are
 \[
 v=(\theta_1,\psi_0,\psi_1,\theta_2,\phi_2,\psi_2,\theta_3,\phi_3,\psi_3).
 \]
-Square 0 is centred at the north pole. Square 1 lies on the meridian \(\phi=0\). Squares 2 and 3 use frames \(R_z(\phi)R_y(\theta)R_z(\psi)\). The following reductions are used as paper lemmas, not as Lean theorems and not as checks inside the verifier:
+Square 0 is centerd at the north pole. Square 1 lies on the meridian \(\phi=0\). Squares 2 and 3 use frames \(R_z(\phi)R_y(\theta)R_z(\psi)\). The following reductions are used as paper lemmas, not as Lean theorems and not as checks inside the verifier:
 
-1. Label so that centres 0 and 1 realize the minimum distance.
+1. Label so that centers 0 and 1 realize the minimum distance.
 2. Rotate square 0 to the north pole and square 1 onto \(\phi=0\). The spin \(\psi_0\) stays free.
 3. Reflect \(y\mapsto -y\), which forces \(\phi_2\in[0,\pi]\).
 4. Spins are taken modulo \(\pi/2\).
-5. Inscribed caps give every centre separation at least \(2r\), with \(\tan r=\tan R_T/\sqrt{2}\).
-6. The classical Tammes theorem for four points gives minimum centre distance at most \(\arccos(-1/3)\).
+5. Inscribed caps give every center separation at least \(2r\), with \(\tan r=\tan R_T/\sqrt{2}\).
+6. The classical Tammes theorem for four points gives minimum center distance at most \(\arccos(-1/3)\).
 
 The resulting domain is
 \[
@@ -103,7 +103,7 @@ widened by \(10^{-12}\) at each positive endpoint. `n4_verify_chain.py` checks a
 
 ### 4.2. What the interval search kills
 
-Each kill in `programs/squares/n4_bb_iv.py` is accepted only after an `mpmath.iv` test at precision 60. The tests are: a centre distance below \(2r\) throughout the box; a centre distance below the lower endpoint of \(\theta_1\), contradicting the closest-pair labelling; a witness point interior to two squares by more than the motion budget on all eight edge normals; and a pair-local bisection whose leaves are of those types. A box on which every pair is free would be reported as feasible. Boxes that hit the node cap are kept as explicit survivors. Splits use the float midpoint and set the adjacent endpoints equal, so they partition the box.
+Each kill in `programs/squares/n4_bb_iv.py` is accepted only after an `mpmath.iv` test at precision 60. The tests are: a center distance below \(2r\) throughout the box; a center distance below the lower endpoint of \(\theta_1\), contradicting the closest-pair labelling; a witness point interior to two squares by more than the motion budget on all eight edge normals; and a pair-local bisection whose leaves are of those types. A box on which every pair is free would be reported as feasible. Boxes that hit the node cap are kept as explicit survivors. Splits use the float midpoint and set the adjacent endpoints equal, so they partition the box.
 
 Decisions that never discard a box — a pair being certainly free, and the choice of split coordinate — are not interval-hardened. Witness points are found in floating point and accepted only if the interval test succeeds. The log field `iv_reject` is 0 on the main pass: every float-proposed kill that was submitted was confirmed in interval arithmetic.
 
@@ -146,11 +146,17 @@ radians (\(\approx 0.9264^\circ\)), with \(Z=0.07606658935546874\) and minimum m
 
 `N4_THEOREM.md` still quotes an earlier collar \(\rho_w=9.733\times 10^{-3}\). The shipped JSON and the later entry in the development history both give \(1.617\times 10^{-2}\). This paper quotes the JSON.
 
-## 6. What is not proved
+## 6. Six squares, and five
 
-Exact optimality \(R_{\mathrm{opt}}(4)=R^*\) is open. The gap is a packing with \(R^*<R<R_T\) whose pose lies outside the local neighbourhood. A far search at radius exactly \(R^*\), outside that neighbourhood, is estimated in the development notes at a scale that was not run. Contact-graph uniqueness at \(R^*\) is not available as a substitute. For \(N=3\), the bound, attainment, centre equality, and the forcing of each spin are Lean theorems. No \(N=4\) statement in this paper is a Lean theorem.
+`SquaresN6.n6_squares_bound` is the inequality \(t^2\ge 1/2\), hence \(\cos^2 R\ge 1/3\), for six congruent regular squares with disjoint open interiors. `SquaresN6.n6_squares_attained` is the cube, \(s=t=\sqrt{2}/2\), centers \(\pm e_i\), with \(\cos^2 R=1/3\). Both are unconditional Lean theorems. Uniqueness up to rotation is not proved, and neither is the statement that equality forces the centers to be an orthonormal frame up to sign.
 
-## 7. How to rerun the checks
+Five squares remain a conjecture: the cube with one face removed, unique up to rotation, at the same circumradius. There is no saved numerical search. Five of the six cube faces are a packing at that radius because the six are. Optimality is not proved.
+
+## 7. What is not proved
+
+Exact optimality \(R_{\mathrm{opt}}(4)=R^*\) is open. The gap is a packing with \(R^*<R<R_T\) whose pose lies outside the local neighbourhood. A far search at radius exactly \(R^*\), outside that neighbourhood, is estimated in the development notes at a scale that was not run. Contact-graph uniqueness at \(R^*\) is not available as a substitute. For \(N=3\), the bound, attainment, center equality, and the forcing of each spin are Lean theorems. No \(N=4\) statement in this paper is a Lean theorem.
+
+## 8. How to rerun the checks
 
 From `programs/squares/`, with NumPy 2.4.1, mpmath, and the files in `results/squares/`:
 
