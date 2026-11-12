@@ -5,7 +5,13 @@
   |a − (a' + 2πk)| ≤ π ε / s₀ (`azimuth_angle`). Applied to the relative rotation's image of e₂
   (`rel_e2`, `rel_close`) this bounds the frame β = −a against the reference.
 -/
-import SphereTriangles.FarBoxAssembly
+module
+
+public import SphereTriangles.FarBoxAssembly
+public meta import SphereTriangles.FarBoxAssembly
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 open SphereTriangles
@@ -18,11 +24,11 @@ lemma chord_real (s s' a a' s₀ : ℝ) (hs0 : 0 < s₀) (hs : s₀ ≤ s) (hs' 
     (Complex.norm_exp_ofReal_mul_I a) (Complex.norm_exp_ofReal_mul_I a') (by linarith) hs'
   have n1 : ‖Complex.exp (a * Complex.I) - Complex.exp (a' * Complex.I)‖ =
       Real.sqrt ((Real.cos a - Real.cos a') ^ 2 + (Real.sin a - Real.sin a') ^ 2) := by
-    rw [Complex.norm_eq_abs, Complex.abs_apply, Complex.normSq_apply]
+    rw [Complex.norm_def, Complex.normSq_apply]
     simp [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]; ring_nf
   have n2 : ‖(s : ℂ) * Complex.exp (a * Complex.I) - (s' : ℂ) * Complex.exp (a' * Complex.I)‖ =
       Real.sqrt ((s * Real.cos a - s' * Real.cos a') ^ 2 + (s * Real.sin a - s' * Real.sin a') ^ 2) := by
-    rw [Complex.norm_eq_abs, Complex.abs_apply, Complex.normSq_apply]
+    rw [Complex.norm_def, Complex.normSq_apply]
     simp [Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]; ring_nf
   rw [n1, n2] at hp
   rw [le_div_iff₀ hs0]
@@ -64,7 +70,7 @@ lemma inv_e2 (Q Qi : Rot) (a d b : ℝ) (hQ : ∀ x, Q.app x = (rotZ a).app ((ro
     Qi.app (ev 2) = ![Real.sin d * Real.cos (Real.pi - b), Real.sin d * Real.sin (Real.pi - b),
       Real.cos d] := by
   have e : ev 2 = Q.app ((rotZ (-b)).app ((rotY (-d)).app ((rotZ (-a)).app (ev 2)))) := by
-    rw [hQ, euler.rotZ_inv' b, euler.rotY_inv' d, euler.rotZ_inv' a]
+    rw [hQ, euler_rotZ_inv' b, euler_rotY_inv' d, euler_rotZ_inv' a]
   rw [e, hl]
   funext i; fin_cases i <;> simp [rotZ, rotY, ev, Real.cos_pi_sub, Real.sin_pi_sub] <;> ring
 

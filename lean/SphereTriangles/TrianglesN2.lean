@@ -13,7 +13,13 @@
   forces `cos² R = 0`.  The angle is π; the circumradius is π/2.  Those are
   different numbers.
 -/
-import SphereTriangles.Basic
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -109,7 +115,7 @@ end HemiTriangle
 /-- Manuscript formulas.  `c` is the interior-angle cosine, not the edge cosine. -/
 noncomputable def angleCosToEdge (c : ℝ) : ℝ := c / (1 - c)
 
-noncomputable def angleCosToCircumSq (c : ℝ) : ℝ := (1 + c) / (3 * (1 - c))
+noncomputable def angleCosToCircumSq (c : ℝ) : ℝ := (1 + c) / ((Nat.cast 3 : ℝ) * (1 - c))
 
 /-- Edge cosine `-1/2` is angle cosine `-1`.  At that angle, `cos² R = 0`. -/
 theorem n2_angle_cos_iff_edge (c : ℝ) (hc : c < 1) :
@@ -308,5 +314,14 @@ theorem n2_triangles_hemispheres :
   refine ⟨?_, n2_circum_sq_at_angle_pi, n2HemiPacking.disjoint, ?_⟩
   · unfold angleCosToEdge; norm_num
   · funext j; fin_cases j <;> simp [hemiNorth, hemiSouth, northPole, southPole, negVec]
+
+/-- Opposite degenerate hemispheres attain angle cosine `-1`, where the edge cosine is `-1/2`
+and `cos² R = 0`. -/
+theorem n2_hemisphere_pair :
+    angleCosToEdge (-1) = -1 / 2 ∧
+    angleCosToCircumSq (-1) = 0 ∧
+    ∃ H K : HemiTriangle, Disjoint H.openInterior K.openInterior ∧ K.pole = negVec H.pole := by
+  refine ⟨n2_triangles_hemispheres.1, n2_triangles_hemispheres.2.1, hemiNorth, hemiSouth,
+    n2_triangles_hemispheres.2.2.1, n2_triangles_hemispheres.2.2.2⟩
 
 end SphereTriangles

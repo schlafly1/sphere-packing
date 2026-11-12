@@ -1,7 +1,13 @@
 /-
 Once the four upper coordinate octants are present, every other open cone lies in `z ≤ 0`.
 -/
-import SphereTriangles.N8Pole
+module
+
+public import SphereTriangles.N8Pole
+public meta import SphereTriangles.N8Pole
+
+
+@[expose] public section
 
 namespace SphereTriangles
 

@@ -8,14 +8,19 @@ bipyramid configuration of 5 congruent equilateral spherical triangles on S² at
 All 15 vertex coordinates lie in the quadratic field ℚ(√3).
 -/
 
-import SphereTriangles.Basic
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+
+@[expose] public section
 
 namespace SphereTriangles
 
 noncomputable section
 
 /-- The quadratic field element √3. -/
-def sq3 : ℝ := Real.sqrt 3
+def sq3 : ℝ := Real.sqrt (Nat.cast 3)
 
 theorem sq3_sq : sq3 ^ 2 = 3 := by
   unfold sq3
@@ -27,9 +32,9 @@ theorem sq3_pos : 0 < sq3 := by
 
 /-- At the optimal angle θ* = arccos(-1/7), the negative cosine is 1/7
     and the spherical edge cosine is cos(a*) = cos(θ*) / (1 - cos(θ*)) = -1/8. -/
-def optimalNegCosTheta : ℝ := 1 / 7
-def optimalCosTheta : ℝ := -1 / 7
-def optimalCosEdge : ℝ := -1 / 8
+def optimalNegCosTheta : ℝ := (1 : ℝ) / (Nat.cast 7 : ℝ)
+def optimalCosTheta : ℝ := -(1 : ℝ) / (Nat.cast 7 : ℝ)
+def optimalCosEdge : ℝ := -(1 : ℝ) / (Nat.cast 8 : ℝ)
 
 /-- North polar triangle T_N (centred at (0, 0, 1), colatitude R = 60°). -/
 def v_TN : Fin 3 → Vec3
@@ -229,7 +234,9 @@ theorem disjoint_TN_E0 : DisjointInteriors T_N E_0 := by
   apply disjoint_of_edge_separates T_N E_0 1
   intro j
   fin_cases j <;> {
-    unfold T_N E_0 v_TN v_E0 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold T_N E_0 v_TN v_E0 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     try linarith [sq3_pos]
   }
@@ -238,7 +245,9 @@ theorem disjoint_TN_E1 : DisjointInteriors T_N E_1 := by
   apply disjoint_of_edge_separates T_N E_1 2
   intro j
   fin_cases j <;> {
-    unfold T_N E_1 v_TN v_E1 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold T_N E_1 v_TN v_E1 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     try linarith [sq3_pos]
   }
@@ -247,7 +256,9 @@ theorem disjoint_TN_E2 : DisjointInteriors T_N E_2 := by
   apply disjoint_of_edge_separates T_N E_2 0
   intro j
   fin_cases j <;> {
-    unfold T_N E_2 v_TN v_E2 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold T_N E_2 v_TN v_E2 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     try linarith [sq3_pos]
   }
@@ -256,7 +267,9 @@ theorem disjoint_TS_E0 : DisjointInteriors T_S E_0 := by
   apply disjoint_of_edge_separates T_S E_0 2
   intro j
   fin_cases j <;> {
-    unfold T_S E_0 v_TS v_E0 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold T_S E_0 v_TS v_E0 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     try linarith [sq3_pos]
   }
@@ -265,7 +278,9 @@ theorem disjoint_TS_E1 : DisjointInteriors T_S E_1 := by
   apply disjoint_of_edge_separates T_S E_1 1
   intro j
   fin_cases j <;> {
-    unfold T_S E_1 v_TS v_E1 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold T_S E_1 v_TS v_E1 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     try linarith [sq3_pos]
   }
@@ -274,7 +289,9 @@ theorem disjoint_TS_E2 : DisjointInteriors T_S E_2 := by
   apply disjoint_of_edge_separates T_S E_2 0
   intro j
   fin_cases j <;> {
-    unfold T_S E_2 v_TS v_E2 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold T_S E_2 v_TS v_E2 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     try linarith [sq3_pos]
   }
@@ -284,7 +301,9 @@ theorem disjoint_E0_E1 : DisjointInteriors E_0 E_1 := by
   apply disjoint_of_edge_separates E_1 E_0 0
   intro j
   fin_cases j <;> {
-    unfold E_1 E_0 v_E1 v_E0 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold E_1 E_0 v_E1 v_E0 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     linarith [sq3_pos]
   }
@@ -293,7 +312,9 @@ theorem disjoint_E0_E2 : DisjointInteriors E_0 E_2 := by
   apply disjoint_of_edge_separates E_0 E_2 0
   intro j
   fin_cases j <;> {
-    unfold E_0 E_2 v_E0 v_E2 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold E_0 E_2 v_E0 v_E2 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     linarith [sq3_pos]
   }
@@ -303,7 +324,9 @@ theorem disjoint_E1_E2 : DisjointInteriors E_1 E_2 := by
   apply disjoint_of_edge_separates E_2 E_1 0
   intro j
   fin_cases j <;> {
-    unfold E_2 E_1 v_E2 v_E1 SphericalTriangle.edgeNormal dot cross
+    simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one,
+      SphericalTriangle.edgeNormal_two]
+    unfold E_2 E_1 v_E2 v_E1 dot cross
     simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
     linarith [sq3_pos]
   }

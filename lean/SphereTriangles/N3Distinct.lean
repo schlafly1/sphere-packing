@@ -6,7 +6,13 @@
   triangle `i + r`. Invariant: all three Class I triangles share the vertex V₀, but the
   Class II triangles F₀⁺ and F₂⁻ have no common vertex.
 -/
-import SphereTriangles.N3Classify
+module
+
+public import SphereTriangles.N3Classify
+public meta import SphereTriangles.N3Classify
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -49,5 +55,21 @@ theorem classII_classifies_as_II :
         (∃ k', Q ((n3TetrahedralPacking.triangles i).v k) =
           (n3FlippedLunePacking.triangles (i + r)).v k') :=
   fun Q r h => classI_not_map_classII ⟨Q, r, fun i k => (h i k).2⟩
+
+/-- Class I and Class II vertex sets are not images of each other under any map of `ℝ³`
+and any cyclic relabeling of the faces. -/
+theorem classI_vertices_not_classII :
+    ¬ ∃ (Q : Vec3 → Vec3) (r : Fin 3), ∀ i k, ∃ k',
+      Q (classIVerts i k) = classIIVerts (i + r) k' := by
+  intro h
+  obtain ⟨Q, r, hQ⟩ := h
+  apply classI_not_map_classII
+  refine ⟨Q, r, ?_⟩
+  intro i k
+  have hI : (n3TetrahedralPacking.triangles i).v = classIVerts i := by
+    fin_cases i <;> rfl
+  have hII : ∀ j, (n3FlippedLunePacking.triangles j).v = classIIVerts j := by
+    intro j; fin_cases j <;> rfl
+  simpa [hI, hII (i + r)] using hQ i k
 
 end SphereTriangles

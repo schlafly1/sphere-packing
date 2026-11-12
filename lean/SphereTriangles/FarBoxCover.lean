@@ -3,7 +3,13 @@
   distance of the two centres (`Poses.d_eq`), so moving the centres by at most Dᵢ, Dⱼ from their
   reference positions moves d by at most Dᵢ + Dⱼ (`sdist_pert`, `d_pert`).
 -/
-import SphereTriangles.PairFrameInst
+module
+
+public import SphereTriangles.PairFrameInst
+public meta import SphereTriangles.PairFrameInst
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 open SphereTriangles

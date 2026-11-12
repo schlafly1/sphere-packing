@@ -11,7 +11,13 @@
   · `peeled a b`: x ∈ a \ b, removed by the collar peel (local certificate).
   · `collar b`, `small b`: leaves handed to the collar certificate, or (for V) a failure.
 -/
-import Mathlib
+module
+
+public import Mathlib
+public meta import Mathlib
+
+
+@[expose] public section
 
 namespace SphereTriangles.Leaf
 

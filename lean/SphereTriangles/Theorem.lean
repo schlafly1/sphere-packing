@@ -16,11 +16,21 @@ spherical triangle packing theorem:
               `verifiedGlobalCertificate`).
 -/
 
-import SphereTriangles.Basic
-import SphereTriangles.OptimalConfig
-import SphereTriangles.LocalCertificate
-import SphereTriangles.GlobalCertificate
-import SphereTriangles.N3Optimal
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import SphereTriangles.OptimalConfig
+public meta import SphereTriangles.OptimalConfig
+public import SphereTriangles.LocalCertificate
+public meta import SphereTriangles.LocalCertificate
+public import SphereTriangles.GlobalCertificate
+public meta import SphereTriangles.GlobalCertificate
+public import SphereTriangles.N3Optimal
+public meta import SphereTriangles.N3Optimal
+
+
+@[expose] public section
 
 namespace SphereTriangles
 

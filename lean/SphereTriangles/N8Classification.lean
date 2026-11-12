@@ -7,7 +7,13 @@ octants rotated about the `z`-axis by an angle with cosine `c` and sine `s`. A m
 `90°` (`c = 0` or `s = 0`) is the regular octahedron, and that is exactly the corner-to-corner
 case.
 -/
-import SphereTriangles.N8Cover
+module
+
+public import SphereTriangles.N8Cover
+public meta import SphereTriangles.N8Cover
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -57,7 +63,7 @@ lemma onb_sum_coords (q0 q1 q2 : Vec3)
     fin_cases i <;> fin_cases j <;>
       simp [Q, frameMatrix, Matrix.mul_apply, Matrix.transpose, Fin.sum_univ_three,
         Matrix.one_apply, Matrix.of_apply] <;> linarith
-  have hTQ : Q.transpose * Q = 1 := (Matrix.mul_eq_one_comm).1 hQT
+  have hTQ : Q.transpose * Q = 1 := mul_eq_one_comm.mp hQT
   have h := congr_fun (congr_fun hTQ a) b
   simpa [Q, frameMatrix, Matrix.mul_apply, Matrix.transpose, Fin.sum_univ_three, Matrix.one_apply,
     Matrix.of_apply] using h

@@ -1,6 +1,14 @@
-import SphereTriangles.Certs.TT3R.R0
-import SphereTriangles.Certs.TT3R.R1
-import SphereTriangles.Certs.TT3R.R2
+module
+
+public import SphereTriangles.Certs.TT3R.R0
+public meta import SphereTriangles.Certs.TT3R.R0
+public import SphereTriangles.Certs.TT3R.R1
+public meta import SphereTriangles.Certs.TT3R.R1
+public import SphereTriangles.Certs.TT3R.R2
+public meta import SphereTriangles.Certs.TT3R.R2
+
+@[expose] public section
+
 open SphereTriangles.AtomGlue SphereTriangles.IV
 namespace SphereTriangles.Certs.TT3R
 def rows : List (ℚ × (ℚ → ℚ → CT)) := [(R0.d0, R0.f), (R1.d0, R1.f), (R2.d0, R2.f)]

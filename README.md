@@ -42,7 +42,7 @@ bash ../docs/print_axioms.sh
 # Windows:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
-The pinned toolchain is `leanprover/lean4:v4.14.0`. Mathlib is `v4.14.0` at revision `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84`. Details, the declaration table, and the axiom listing are in [`docs/LEAN.md`](docs/LEAN.md).
+The pinned toolchain is `leanprover/lean4:v4.35.0-rc2`. Mathlib is the tag `v4.35.0-rc2` at revision `065356127b1dc0016f66b7283ce0ce2c4055aa55`, whose `lean-toolchain` matches the project. Details, the declaration table, and the axiom listing are in [`docs/LEAN.md`](docs/LEAN.md).
 
 Python checks that finish in seconds, from a environment with NumPy 2.4.1, mpmath, sympy, and python-flint:
 
@@ -76,6 +76,6 @@ Pictures of the packings are in [`docs/viewer/index.html`](docs/viewer/index.htm
 
 A Lean proof of `hRed`, a finished global search for six triangles, and exact optimality for four squares. The eight-triangle classification is `N8.n8_classification`. The three-square spin is `SquaresN3.n3_squares_forced_axis`.
 
-## Open choices
+## License
 
-No license file is included. Some Lean headers say “Released under Apache 2.0 license,” and the source archive contained no `LICENSE` file. Adding one is the author's choice. A journal has not been chosen.
+The repository is under the Apache License 2.0. See [`LICENSE`](LICENSE). A journal has not been chosen.

@@ -6,8 +6,15 @@
   120° symmetry to a pose in a residual leaf.
   Convention: Lean β = −β_table, so the β axis covers [−2π/3, 0].
 -/
-import SphereTriangles.CellTree
-import SphereTriangles.Symmetry
+module
+
+public import SphereTriangles.CellTree
+public meta import SphereTriangles.CellTree
+public import SphereTriangles.Symmetry
+public meta import SphereTriangles.Symmetry
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 open IV

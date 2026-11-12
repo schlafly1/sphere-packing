@@ -1,4 +1,10 @@
-import SphereTriangles.FarEtaWire
+module
+
+public import SphereTriangles.FarEtaWire
+public meta import SphereTriangles.FarEtaWire
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 

@@ -9,8 +9,15 @@
   has `(a_{k+1} × a_{k+2})·p > ε(2+ε)`, the worst-case perturbation of that number (Euclidean
   vertex errors ≤ ε; Cauchy–Schwarz).
 -/
-import SphereTriangles.Basic
-import SphereTriangles.AtomCore
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import SphereTriangles.AtomCore
+public meta import SphereTriangles.AtomCore
+
+
+@[expose] public section
 
 namespace SphereTriangles
 open SphericalTriangle
@@ -82,7 +89,6 @@ lemma cross_dot_scl (u w P : ZV) (D Dp : Int) (hD : (D : ℝ) ≠ 0) (hDp : (Dp 
   simp only [dot, cross, scl, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
   field_simp
-  ring_nf; simp
 
 lemma tri_interiorZ {T : SphericalTriangle} {A : Fin 3 → ZV} {P : ZV} {D Dp E : Int}
     (hD : 0 < D) (hDp : 0 < Dp) (hE : 0 ≤ E)
@@ -102,7 +108,7 @@ lemma tri_interiorZ {T : SphericalTriangle} {A : Fin 3 → ZV} {P : ZV} {D Dp E 
     have hq' : (E : ℝ) * (2 * D + E) * Dp < (dotZ (crossZ u w) P : ℝ) := by exact_mod_cast hq
     rw [lt_div_iff₀ (by positivity)]
     have : (E : ℝ) / D * (2 + (E : ℝ) / D) * (D ^ 2 * Dp) = (E : ℝ) * (2 * D + E) * Dp := by
-      field_simp; ring
+      field_simp
     rw [this]; exact hq'
   have fin : ∀ (i j : Fin 3), E * (2 * D + E) * Dp < dotZ (crossZ (A i) (A j)) P →
       dot (cross (T.v i) (T.v j)) (scl P Dp) > 0 := by

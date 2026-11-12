@@ -1,18 +1,18 @@
 # Lean 4 Formalization (`SphereTriangles`)
 
-> Status note for this publication repository. The bound and uniqueness theorems `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`, and `n5_equilateral_spherical_triangles_sharp_bound` take the hypothesis `hRed : GlobalToLocalReduction`. Existence `n5_existence_at_optimal_angle` does not. Lean does not check the search boxes. The declaration table and the `#print axioms` output are in `../docs/LEAN.md`. `lake build` completes with linter warnings; see that file. The prose below is the development README and is more compressed than that table.
+This directory is a Lean 4 formalization (`leanprover/lean4:v4.35.0-rc2`, Mathlib tag `v4.35.0-rc2`) of packing congruent equilateral spherical triangles and congruent regular spherical squares on the unit sphere $S^2$. The proof files have no `sorry` and no custom `axiom`. `lake build` may still print linter warnings.
 
+For five triangles, Lean proves existence of the $C_{3h}/K_{2,3}$ packing at edge cosine $-1/8$ (`n5_existence_at_optimal_angle`) and a local Positivstellensatz certificate (`local_uniqueness_from_positivstellensatz`). It does **not** prove the sharp global bound or global uniqueness. The statements `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`, and `n5_equilateral_spherical_triangles_sharp_bound` assume `hRed : GlobalToLocalReduction`, and that hypothesis is not proved in Lean. The manuscript value
 
+$$\arccos\!\left(-\frac{1}{7}\right) = 2\arctan\!\left(\frac{2}{\sqrt{3}}\right)$$
 
-This directory contains the Lean 4 (`v4.14.0` + `mathlib4`) formalization and kernel-checked proofs for the main theorem on packing five congruent equilateral spherical triangles on the unit sphere $S^2$:
+is the angle of the existing packing. It is not an unconditional Lean upper bound.
 
-$$\theta^*(5) = \arccos\!\left(-\frac{1}{7}\right) = 2\arctan\!\left(\frac{2}{\sqrt{3}}\right) \approx 98.2132107017^\circ.$$
-
-Every module in `SphereTriangles/` compiles cleanly under `lake build` with **zero `sorry`s and zero custom `axiom`s**.
+Unconditional Lean results also include triangles for $N=2$, $N=3$ (bound, classification, and Class I distinct from Class II), $N=4$ (bound, tetrahedron, uniqueness), and $N=8$ (bound and twisted-octahedron classification, including the corner-to-corner octahedron), and squares for $N=2$, $N=3$ (bound, attainment, centers, and forced axis, not a final congruence), and $N=6$ (the cube, up to an orthogonal map). The declaration table is in `../docs/LEAN.md`.
 
 ## Building & Verifying
 
-With `elan` (`leanprover/lean4:v4.14.0`) on `PATH`:
+With `elan` (`leanprover/lean4:v4.35.0-rc2`) on `PATH`:
 
 ```bash
 cd lean
@@ -81,7 +81,7 @@ LEAN
 
 ## Project Layout & Verification Status
 
-- `lean-toolchain` & `lakefile.lean`: Standard Lake configuration targeting Lean `v4.14.0` and `mathlib4`.
+- `lean-toolchain` & `lakefile.lean`: Lake configuration targeting Lean `v4.35.0-rc2` and Mathlib tag `v4.35.0-rc2`.
 - `SphereTriangles/Basic.lean` (**Complete — 0 `sorry`, 0 custom `axiom`**):
   - Defines `Vec3`, inner product `dot`, cross product `cross`, scalar triple product `det3`, and `UnitSphere`.
   - Defines `SphericalTriangle` as an ordered triple of positively oriented unit vertices (`det3 > 0`) together with its three inward edge normals $n_k = v_{k+1} \times v_{k+2}$, closed half-space intersection `closedRegion`, and open half-space intersection `openInterior`.
@@ -115,4 +115,4 @@ LEAN
 - `SphereTriangles/Theorem.lean` (**Complete — 0 `sorry`, 0 custom `axiom`**):
   - Proves **Layer 1 Existence (`n5_existence_at_optimal_angle`)**: `Nonempty (FiveTrianglePacking optimalCosEdge)` unconditionally from `⟨optimalK23Packing⟩`.
   - Constructs **Layer 2 Verified Local Certificate (`verifiedLocalCertificate : LocalPositivstellensatzCertificate`)** and **Layer 3 Verified Global Foundations (`verifiedGlobalCertificate : GlobalBranchAndBoundCertificate`)**.
-  - Proves **Sharp Upper Bound (`n5_sharp_upper_bound`)**, **Uniqueness at Equality (`n5_uniqueness_at_optimal_angle`)**, and the full 3-part main theorem **`n5_equilateral_spherical_triangles_sharp_bound`** from `GlobalToLocalReduction` and `local_uniqueness_from_positivstellensatz` with zero `sorry`s.
+  - Proves **existence** (`n5_existence_at_optimal_angle`) with no extra hypothesis. The statements **`n5_sharp_upper_bound`**, **`n5_uniqueness_at_optimal_angle`**, and **`n5_equilateral_spherical_triangles_sharp_bound`** are proved only from the undischarged hypothesis `GlobalToLocalReduction`, together with `local_uniqueness_from_positivstellensatz`. They are not unconditional theorems.

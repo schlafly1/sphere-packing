@@ -11,8 +11,15 @@ Unconditional upper bounds for N = 3 and N = 4 congruent equilateral spherical t
 * `n4_packing_cos_edge_ge`: every `FourTrianglePacking c` has `c ≥ -1/3` (restrict to three
   triangles). This replaces the Girard-area hypothesis for the N = 4 upper bound.
 -/
-import SphereTriangles.N3Optimal
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+module
+
+public import SphereTriangles.N3Optimal
+public meta import SphereTriangles.N3Optimal
+public import Mathlib.Analysis.LocallyConvex.Separation
+public meta import Mathlib.Analysis.LocallyConvex.Separation
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -80,6 +87,7 @@ lemma openCone_normalize (T : SphericalTriangle) {x : Vec3} (hx : x ∈ openCone
   · show dot _ _ = 1
     rw [dot_smul_left', dot_smul_right']
     field_simp
+    exact hsq.symm
   · intro k
     rw [dot_smul_right']
     exact mul_pos (inv_pos.2 hr) (hx k)
@@ -214,17 +222,6 @@ theorem exists_separating_unit_normal {T₁ T₂ : SphericalTriangle}
     have := hV2 k
     have : 0 < r⁻¹ := inv_pos.2 hr
     nlinarith
-
-/-- Gram identity: `det3(a,b,c)²` equals the Gram determinant. -/
-lemma det3_sq_gram (a b c : Vec3) :
-    det3 a b c ^ 2 =
-      dot a a * (dot b b * dot c c - dot b c ^ 2)
-        - dot a b * (dot a b * dot c c - dot b c * dot a c)
-        + dot a c * (dot a b * dot b c - dot b b * dot a c) := by
-  unfold det3 dot cross
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.cons_val_two, Matrix.tail_cons]
-  ring
 
 /-- A positively oriented equilateral triangle has edge cosine `c > -1/2`. -/
 theorem equilateral_cos_gt_neg_half {T : SphericalTriangle} {c : ℝ}

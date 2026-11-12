@@ -6,9 +6,17 @@
   linear (`rot_lin`), so closeness follows from the column differences (`close_of_cols`).
   Mirror for the generator: python/n5_eta_cert.py.
 -/
-import SphereTriangles.FarRelClose
-import SphereTriangles.FarPoseClose
-import SphereTriangles.IntervalArith
+module
+
+public import SphereTriangles.FarRelClose
+public meta import SphereTriangles.FarRelClose
+public import SphereTriangles.FarPoseClose
+public meta import SphereTriangles.FarPoseClose
+public import SphereTriangles.IntervalArith
+public meta import SphereTriangles.IntervalArith
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.IV SphereTriangles.IntervalTrig

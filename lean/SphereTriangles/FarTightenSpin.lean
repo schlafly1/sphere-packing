@@ -5,7 +5,13 @@
   d ∈ [1.3·r, D] for a β-range: a disjoint pair with β there has d > D. `psi_min` is the same
   with the roles of d and β swapped.
 -/
-import SphereTriangles.FarBinSound
+module
+
+public import SphereTriangles.FarBinSound
+public meta import SphereTriangles.FarBinSound
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 

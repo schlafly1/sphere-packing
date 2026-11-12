@@ -1,4 +1,10 @@
-import SphereTriangles.FarGenCert
+module
+
+public import SphereTriangles.FarGenCert
+public meta import SphereTriangles.FarGenCert
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue

@@ -1,7 +1,13 @@
 /-
 Once four upper octants are present, the opposite hemisphere is a twist about the same pole.
 -/
-import SphereTriangles.N8Link
+module
+
+public import SphereTriangles.N8Link
+public meta import SphereTriangles.N8Link
+
+
+@[expose] public section
 
 namespace SphereTriangles
 

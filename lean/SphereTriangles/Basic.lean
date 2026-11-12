@@ -7,10 +7,19 @@ as intersections of three linear half-spaces in ℝ³, together with the separat
 lemmas for interior disjointness.
 -/
 
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public meta import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.Real.Basic
+public meta import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Real.Sqrt
+public meta import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -46,10 +55,8 @@ namespace SphericalTriangle
 
 /-- The three unnormalized inward-pointing edge normals n_k = v_{k+1} × v_{k+2}. -/
 def edgeNormal (T : SphericalTriangle) (k : Fin 3) : Vec3 :=
-  match k with
-  | ⟨0, _⟩ => cross (T.v 1) (T.v 2)
-  | ⟨1, _⟩ => cross (T.v 2) (T.v 0)
-  | ⟨2, _⟩ => cross (T.v 0) (T.v 1)
+  Fin.cases (cross (T.v 1) (T.v 2))
+    (Fin.cases (cross (T.v 2) (T.v 0)) (fun _ => cross (T.v 0) (T.v 1))) k
 
 @[simp] theorem edgeNormal_zero (T : SphericalTriangle) :
     T.edgeNormal 0 = cross (T.v 1) (T.v 2) := rfl

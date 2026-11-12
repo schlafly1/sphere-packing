@@ -1,0 +1,184 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Packing congruent equilateral spherical triangles and regular spherical squares"
+  description: >-
+    Machine-checked Lean 4 results on packing congruent equilateral spherical
+    triangles and congruent regular spherical squares on the unit sphere S^2.
+    For triangles, the development proves the sharp edge-cosine bounds and
+    attainment for N=2 (degenerate hemispheres at angle cosine -1), N=3
+    (edge cosine at least -1/3, with two incongruent optimal classes), N=4
+    (the same bound, attained by the regular tetrahedron and unique up to an
+    orthogonal map), and N=8 (edge cosine at least 0, attained by the octants,
+    with every optimal packing a twisted octahedron and the corner-to-corner
+    ones the regular octahedron). For N=5 it proves existence of the
+    C_{3h}/K_{2,3} packing at edge cosine -1/8 and a local Positivstellensatz
+    uniqueness certificate on a coordinate cube; it does not prove the sharp
+    global bound or global uniqueness, both of which still assume an
+    unproved global-to-local reduction. For squares it proves the N=2
+    hemisphere theorem, the N=3 bound cos^2 R at least 1/7 together with
+    attainment, equality of centers, and the forced spin axis, and the N=6
+    cube theorem (bound, attainment, and uniqueness up to an orthogonal map
+    and relabeling). Global optimality for six triangles, seven triangles,
+    five squares, and exact optimality for four squares are not claimed.
+  authors:
+    - "R. Schlafly"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "R. Schlafly"
+
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C17", "52A55"]
+
+sources:
+  - title: "Problem formulation and elementary cases for equilateral spherical triangles (N = 2, 3, 4)"
+    authors:
+      - "R. Schlafly"
+    type: "other"
+    location: "manuscripts/n234-triangles.md in this repository"
+    relationship: "formalizes"
+    note: >-
+      Unpublished working manuscript in this repository. The Lean development
+      formalizes the unconditional triangle theorems for N=2, N=3, and N=4
+      stated there. Path-connectedness of an optimal class, where argued only
+      in the manuscript, is not a Lean theorem.
+    author_endorsement: "participated"
+  - title: "A sharp bound for packing five congruent equilateral spherical triangles"
+    authors:
+      - "R. Schlafly"
+    type: "other"
+    location: "manuscripts/n5-triangles.md in this repository"
+    relationship: "adapts"
+    note: >-
+      Unpublished working manuscript. It states a sharp global bound and
+      uniqueness theorem for N=5. Lean proves existence at edge cosine -1/8
+      and a local Positivstellensatz certificate. The manuscript's sharp
+      global bound and uniqueness are formalized only under the hypothesis
+      GlobalToLocalReduction, which is not proved in Lean, and those
+      conditional theorems are not part of the Palomar comparison.
+    author_endorsement: "participated"
+  - title: "Congruent regular spherical squares"
+    authors:
+      - "R. Schlafly"
+    type: "other"
+    location: "manuscripts/squares.md in this repository"
+    relationship: "adapts"
+    note: >-
+      Unpublished working manuscript. Lean proves the N=2 hemisphere theorem,
+      the N=3 bound, attainment, equality centers, and forced axis, and the
+      N=6 cube theorem up to an orthogonal map. The manuscript's final
+      congruence of the N=3 prism, exact optimality for N=4, and the N=5
+      conjecture are not Lean theorems. For N=6, reversing one frame vector
+      when the determinant is -1 produces a rotation and leaves the cube
+      unchanged; that sign flip is not a separate Lean declaration.
+    author_endorsement: "participated"
+  - title: "On the origin of number and arrangement of the places of exit on the surface of pollen-grains"
+    authors:
+      - "P. M. L. Tammes"
+    type: "paper"
+    id: "Recueil des travaux botaniques néerlandais 27 (1930), 1–84"
+    relationship: "background"
+    note: >-
+      Classical Tammes problem of packing equal spherical caps. The theorems
+      here pack congruent spherical polygons rather than caps. Recorded as
+      background, not as the result being formalized.
+
+status:
+  scope: >-
+    Unconditional Lean theorems: triangles N=2, N=3 (bound, classification,
+    and Class I distinct from Class II), N=4 (bound, attainment, uniqueness),
+    N=5 existence and the local Positivstellensatz certificate, and N=8
+    (bound, attainment, twisted-octahedron classification, and the
+    corner-to-corner octahedron). Squares N=2, N=3 (bound, attainment,
+    equality centers, forced axis), and N=6 (bound, attainment, cube
+    classification, uniqueness up to an orthogonal map). Not formalized as
+    unconditional theorems: N=5 sharp global bound and uniqueness (they
+    assume GlobalToLocalReduction), N=6 triangle global optimality, N=7
+    triangles, N=5 squares, N=4 squares exact optimality, N=3 square
+    uniqueness up to congruence, and N=3 triangle saddles.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Lean 4"
+      tool_setup: >-
+        Agent-assisted formalization in Lean 4 with Mathlib. The original
+        development and this packaging for the Palomar layout were both
+        agent-assisted. Specific model names and prompt logs were not
+        reconstructed.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "not tracked"
+  spend_usd: "not tracked"
+  notes: >-
+    Human author is R. Schlafly. Automated assistance was used to produce
+    and port the Lean development. No AI system is an author.
+
+fidelity:
+  divergences: >-
+    The N=5 manuscript claims a sharp global bound and uniqueness. Lean
+    proves existence and a local certificate only; the global statements
+    remain conditional on GlobalToLocalReduction. The squares manuscript
+    describes the N=3 packing as the prism up to an orthogonal
+    transformation; Lean proves the bound, attainment, centers, and forced
+    axis, not that final congruence. N=6 square uniqueness is up to an
+    orthogonal map, not a separately formalized rotation. N=2 triangle and
+    square theorems do not construct a rotation carrying an arbitrary pole
+    to a coordinate axis.
+
+review:
+  status: "unchecked"
+  notes: >-
+    docs/LEAN.md records an author build and #print axioms on the packing
+    theorems, which depended only on propext, Classical.choice, and
+    Quot.sound. That is an author build check, not a separate review. No
+    peer review and no Palomar review are claimed.
+
+alignment:
+  namespace: "SphereTriangles"
+  statements:
+    - source: "Triangles N=2, angle cosine -1"
+      lean: "SphereTriangles.n2_hemisphere_pair"
+      module: "SphereTriangles.TrianglesN2"
+      status: "proved"
+      note: "Existence of opposite hemispheres at angle cosine -1. No rotation of an arbitrary pole is constructed."
+    - source: "Triangles N=5 local uniqueness on the 3-degree cube"
+      lean: "SphereTriangles.local_uniqueness_from_positivstellensatz"
+      module: "SphereTriangles.LocalCertificate"
+      status: "proved"
+      note: "Local certificate only. The sharp global bound is not unconditional."
+    - source: "Triangles N=3 and N=4, edge cosine at least -1/3"
+      lean: "SphereTriangles.n3_n4_sharp_bound"
+      module: "SphereTriangles.SeparationBound"
+      status: "proved"
+      note: "Bound and attainment. The N=4 bound does not use a Girard hypothesis."
+    - source: "Triangles N=5 existence at edge cosine -1/8"
+      lean: "SphereTriangles.n5_existence_at_optimal_angle"
+      module: "SphereTriangles.Theorem"
+      status: "proved"
+      note: "Existence only. The sharp global bound is not unconditional."
+    - source: "Triangles N=8, edge cosine at least 0 and twisted octahedra"
+      lean: "SphereTriangles.N8.n8_classification"
+      module: "SphereTriangles.N8ClassMain"
+      status: "proved"
+      note: "Includes the corner-to-corner case as a separate theorem."
+    - source: "Squares N=3, cos^2 R at least 1/7"
+      lean: "SphereTriangles.SquaresN3.n3_squares_bound"
+      module: "SphereTriangles.SquaresN3"
+      status: "proved"
+      note: "Forced axis is a separate theorem. Final congruence is not claimed."
+    - source: "Squares N=6, the cube"
+      lean: "SphereTriangles.SquaresN6.n6_squares_unique"
+      module: "SphereTriangles.SquaresN6Unique"
+      status: "proved"
+      note: "Uniqueness up to an orthogonal map and relabeling."
+
+acknowledgements: "Mathlib and the Lean theorem prover. The manuscript texts in this repository are the mathematical sources for the statements."

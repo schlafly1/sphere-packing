@@ -11,7 +11,13 @@
   proves the combinatorial step; the geometric link (true config ⇒ `Admissible`, via
   `Table.sound`) is still an obligation.
 -/
-import SphereTriangles.TableCert
+module
+
+public import SphereTriangles.TableCert
+public meta import SphereTriangles.TableCert
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 

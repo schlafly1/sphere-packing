@@ -2,6 +2,11 @@
    the Lean runtime. Soundness: `SphereTriangles.OverlapCert.not_disjoint_of_atomCheckZ`.
    Data: vertices `A k i / D`, `B k i / D`, witness `P i / Dp` (exact unit vector: P·P = Dp²),
    radius `E / D`. -/
+module
+
+
+@[expose] public section
+
 namespace AtomCore
 
 abbrev ZV := Fin 3 → Int

@@ -2,12 +2,18 @@
    `LT.check` (see `LT.sound`), then lists the remaining obligations by kind and reason.
    Untrusted runner (compiled); a theorem version would go through native_decide as in Certs/.
    Usage: lake env lean --run CheckLeaf.lean ROOTS LEAF... -/
-import SphereTriangles.LeafTree
+module
+
+public import SphereTriangles.LeafTree
+public meta import SphereTriangles.LeafTree
+
+@[expose] public section
+
 open SphereTriangles.Leaf
 
 /-- Exact rational value of a Python float repr ("1.25", "1e-05", "-3.5e+20", "0.0"). -/
 def parseF (s : String) : Option ℚ := do
-  let s := ((s.trim.replace "np.float64(" "").replace ")" "")
+  let s := ((s.trimAscii.copy.replace "np.float64(" "").replace ")" "")
   let (neg, s) := if s.startsWith "-" then (true, s.drop 1) else (false, s)
   let (man, ex) := match s.splitOn "e" with
     | [m] => (m, (0 : Int))
@@ -66,7 +72,7 @@ def main (args : List String) : IO UInt32 := do
   let mut t : Tbl := {}
   for f in args do
     for l in (← IO.FS.readFile f).splitOn "\n" do
-      let ws := (l.trim.splitOn " ").filter (· ≠ "")
+      let ws := (l.trimAscii.copy.splitOn " ").filter (· ≠ "")
       match ws with
       | _ :: p :: _ => if !l.startsWith "#" then t := t.insert p (t.getD p [] ++ [ws])
       | _ => pure ()

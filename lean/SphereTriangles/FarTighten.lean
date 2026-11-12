@@ -5,7 +5,13 @@
   followed by the kill when some lo > hi. Not yet covered: the 2π − … perimeter rule, the
   `_root_up/_root_dn` colatitude roots, `psi_min_at`, and the `d_min_tab` bound on t₁.
 -/
-import SphereTriangles.FarCoords
+module
+
+public import SphereTriangles.FarCoords
+public meta import SphereTriangles.FarCoords
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 

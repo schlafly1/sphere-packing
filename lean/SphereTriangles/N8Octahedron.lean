@@ -17,8 +17,15 @@
   * The 8 cones are pairwise disjoint, so `8 vol(Oct ∩ B) + Σ vol Eᵢ ≤ vol B ≤ 8 vol(Oct ∩ B)`,
     contradiction.
 -/
-import SphereTriangles.SeparationBound
-import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+module
+
+public import SphereTriangles.SeparationBound
+public meta import SphereTriangles.SeparationBound
+public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+public meta import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -57,7 +64,7 @@ lemma ball_finite : volume Ball < ⊤ := by
 
 lemma toLin_apply (M : Matrix (Fin 3) (Fin 3) ℝ) (x : Vec3) (i : Fin 3) :
     Matrix.toLin' M x i = M i 0 * x 0 + M i 1 * x 1 + M i 2 * x 2 := by
-  simp [Matrix.toLin'_apply, Matrix.mulVec, Matrix.dotProduct, Fin.sum_univ_three]
+  rw [Matrix.toLin'_apply, Matrix.mulVec_apply_eq_sum, Fin.sum_univ_three]
 
 lemma vol_image (M : Matrix (Fin 3) (Fin 3) ℝ) (hM : |M.det| = 1) (s : Set Vec3) :
     volume ((Matrix.toLin' M) '' s) = volume s := by
@@ -119,14 +126,41 @@ lemma ball_le_eight : volume Ball ≤ 8 * volume (Oct ∩ Ball) := by
 
 /-! ### Geometry of a single obtuse-sided equilateral triangle -/
 
+lemma cross_coords (u v : Vec3) :
+    cross u v 0 = u 1 * v 2 - u 2 * v 1 ∧
+    cross u v 1 = u 2 * v 0 - u 0 * v 2 ∧
+    cross u v 2 = u 0 * v 1 - u 1 * v 0 := by
+  unfold cross
+  simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
+    Matrix.head_cons, Matrix.vecHead, Matrix.vecTail, Function.comp_apply]
+
+lemma dot_cross_eq (u v w : Vec3) :
+    dot (cross u v) w = u 1 * v 2 * w 0 - u 2 * v 1 * w 0 +
+      (u 2 * v 0 * w 1 - u 0 * v 2 * w 1) + (u 0 * v 1 * w 2 - u 1 * v 0 * w 2) := by
+  unfold dot
+  obtain ⟨h0, h1, h2⟩ := cross_coords u v
+  rw [h0, h1, h2]
+  ring
+
 lemma cross_dot_facts (a b c : Vec3) :
     dot (cross b c) a = det3 a b c ∧ dot (cross b c) b = 0 ∧ dot (cross b c) c = 0 ∧
     dot (cross c a) b = det3 a b c ∧ dot (cross c a) c = 0 ∧ dot (cross c a) a = 0 ∧
     dot (cross a b) c = det3 a b c ∧ dot (cross a b) a = 0 ∧ dot (cross a b) b = 0 := by
-  unfold det3 dot cross
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
-    Matrix.cons_val_two, Matrix.tail_cons]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> ring
+  have hdet : det3 a b c = a 0 * (b 1 * c 2 - b 2 * c 1) + a 1 * (b 2 * c 0 - b 0 * c 2) +
+      a 2 * (b 0 * c 1 - b 1 * c 0) := by
+    unfold det3
+    rw [dot_cross_eq]
+    ring
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [dot_cross_eq, hdet]; ring
+  · rw [dot_cross_eq]; ring
+  · rw [dot_cross_eq]; ring
+  · rw [dot_cross_eq, hdet]; ring
+  · rw [dot_cross_eq]; ring
+  · rw [dot_cross_eq]; ring
+  · unfold det3; rw [dot_cross_eq]
+  · rw [dot_cross_eq]; ring
+  · rw [dot_cross_eq]; ring
 
 lemma dot_comb3 (n a b c : Vec3) (x y z : ℝ) :
     dot n (fun i => x * a i + y * b i + z * c i) = x * dot n a + y * dot n b + z * dot n c := by
@@ -157,7 +191,7 @@ theorem cone_volume_gt {T : SphericalTriangle} {c : ℝ} (hT : T.IsEquilateralWi
   obtain ⟨τ, hτ0, hτ⟩ : ∃ τ : ℝ, 0 < τ ∧ (1 + 2 * c) * (3 * τ ^ 2 + 2 * τ) = -c := by
     obtain ⟨κ, hκd⟩ : ∃ κ, κ = -c / (1 + 2 * c) := ⟨_, rfl⟩
     have hκ : 0 < κ := by rw [hκd]; exact div_pos (by linarith) h12c
-    have hκe : (1 + 2 * c) * κ = -c := by rw [hκd]; field_simp; ring
+    have hκe : (1 + 2 * c) * κ = -c := by rw [hκd]; field_simp
     refine ⟨(Real.sqrt (1 + 3 * κ) - 1) / 3, ?_, ?_⟩
     · have : 1 < Real.sqrt (1 + 3 * κ) := by
         rw [Real.lt_sqrt (by norm_num)]; linarith
@@ -335,14 +369,14 @@ theorem n8_packing_cos_edge_nonneg {c : ℝ} (P : EightTrianglePacking c) : 0 �
   choose E hEo hEne hE using fun i => cone_volume_gt (P.equilateral i) hc
   set V := volume (Oct ∩ Ball)
   set C : Fin 8 → Set Vec3 := fun i => openCone (P.triangles i) ∩ Ball
-  have hdisj : Pairwise (Disjoint on C) := by
+  have hdisj : Pairwise (fun i j => Disjoint (C i) (C j)) := by
     intro i j hij
     exact ((openCone_disjoint (P.pairwise_disjoint i j hij)).mono Set.inter_subset_left
       Set.inter_subset_left)
   have hmeas : ∀ i, MeasurableSet (C i) := fun i =>
     ((openCone_isOpen _).inter ball_isOpen).measurableSet
   have hsum : ∑ i, volume (C i) ≤ volume Ball := by
-    rw [← tsum_fintype, ← measure_iUnion hdisj hmeas]
+    rw [← tsum_fintype (L := .unconditional _), ← measure_iUnion hdisj hmeas]
     exact measure_mono (Set.iUnion_subset fun i => Set.inter_subset_right)
   have hlow : ∑ i : Fin 8, (V + volume (E i)) ≤ ∑ i, volume (C i) :=
     Finset.sum_le_sum fun i _ => hE i
@@ -356,7 +390,7 @@ theorem n8_packing_cos_edge_nonneg {c : ℝ} (P : EightTrianglePacking c) : 0 �
     apply ne_of_gt
     calc (0 : ENNReal) < volume (E 0) := (hEo 0).measure_pos volume (hEne 0)
       _ ≤ ∑ i, volume (E i) :=
-          Finset.single_le_sum (f := fun i => volume (E i)) (fun i _ => zero_le _)
+          Finset.single_le_sum (f := fun i => volume (E i)) (fun i _ => zero_le)
             (Finset.mem_univ 0)
   have h1 := ENNReal.lt_add_right hV hpos
   have h2 := ball_le_eight

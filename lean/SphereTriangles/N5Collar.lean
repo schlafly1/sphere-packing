@@ -4,7 +4,13 @@
   bounded by δ. This is the only purely analytic step of the collar → local reduction; the rest
   of `GlobalToLocalReduction` is interval branch-and-bound computation (see LEAN_STATUS.md).
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+
+
+@[expose] public section
 
 namespace SphereTriangles
 

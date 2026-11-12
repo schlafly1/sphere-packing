@@ -3,7 +3,13 @@
   N = 3·10⁶ (so t·2π/3 with π ∈ [3.141592, 3.141593] is exact: t·2·3141592 / N). The check is
   pure `Int` comparison, so `decide` reduces it; `cover9_of_checkI` is proved once.
 -/
-import SphereTriangles.FarCover9Check
+module
+
+public import SphereTriangles.FarCover9Check
+public meta import SphereTriangles.FarCover9Check
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue
@@ -48,7 +54,8 @@ lemma boxOK_of_I {B : IBox} {qb qd qs eb ed es tb ts : ℤ}
     boxOK B.toQ (qb / Nsc) (qd / Nsc) (qs / Nsc) (eb / Nsc) (ed / Nsc) (es / Nsc) tb ts = true := by
   simp only [boxOKI, Bool.and_eq_true, decide_eq_true_eq] at h
   obtain ⟨⟨⟨⟨⟨o1, o2⟩, o3⟩, o4⟩, o5⟩, o6⟩ := h
-  simp only [boxOK, Bool.and_eq_true, decide_eq_true_eq, IBox.toQ, shLo_eq, shHi_eq]
+  simp only [boxOK, Bool.and_eq_true, decide_eq_true_eq]
+  simp only [IBox.toQ, shLo_eq, shHi_eq]
   have e1 : ∀ a b c : ℤ, (a : ℚ) / Nsc + b / Nsc - c / Nsc = ((a + b - c : ℤ) : ℚ) / Nsc := by
     intros; push_cast; ring
   have e2 : ∀ a b c : ℤ, (a : ℚ) / Nsc + b / Nsc + c / Nsc = ((a + b + c : ℤ) : ℚ) / Nsc := by
@@ -72,7 +79,7 @@ theorem cover9_of_checkI {Bs : List IBox} {qb qd qs eb ed es : ℤ}
   have h2 := h tb htb; rw [List.all_eq_true] at h2 ⊢
   intro ts hts
   obtain ⟨B, hB, hok⟩ := List.any_eq_true.1 (h2 ts hts)
-  exact List.any_eq_true.2 ⟨B.toQ, List.mem_map_of_mem _ hB, boxOK_of_I hok⟩
+  exact List.any_eq_true.2 ⟨B.toQ, List.mem_map_of_mem hB, boxOK_of_I hok⟩
 
 /-- Smoke test: closed by `decide` on integers. -/
 example : Cover9 ([⟨-15000000, 9000000, 3000000, 6000000, -9000000, 15000000⟩].map IBox.toQ)

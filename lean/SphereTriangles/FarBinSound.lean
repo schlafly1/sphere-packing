@@ -8,7 +8,13 @@
   The same `hits = false` certificate gives the forbidden-region facts behind `psi_min_at` and
   `d_min_tab` (`forbid_of_not_hits`).
 -/
-import SphereTriangles.FarG1Link
+module
+
+public import SphereTriangles.FarG1Link
+public meta import SphereTriangles.FarG1Link
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 

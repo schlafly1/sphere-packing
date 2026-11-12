@@ -6,7 +6,13 @@
   (`filter_and_tighten`, n5_far.py ~1200/1767). Reference centres are exact reals here.
   Not covered: the `hypot(wt, max_sin·wp)` branch taken when g_min < 0.
 -/
-import SphereTriangles.FarCoords
+module
+
+public import SphereTriangles.FarCoords
+public meta import SphereTriangles.FarCoords
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 

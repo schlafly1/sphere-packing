@@ -1,5 +1,11 @@
 /- N = 8: the octahedral (octant) packing attains the bound of `N8Octahedron.lean`. -/
-import SphereTriangles.N8Octahedron
+module
+
+public import SphereTriangles.N8Octahedron
+public meta import SphereTriangles.N8Octahedron
+
+@[expose] public section
+
 namespace SphereTriangles
 open SphericalTriangle
 namespace N8
@@ -24,7 +30,7 @@ lemma octTri_interior (b0 b1 b2 : Bool) {x : Vec3} (hx : x ∈ (octTri b0 b1 b2)
     0 < sg b0 * x 0 ∧ 0 < sg b1 * x 1 ∧ 0 < sg b2 * x 2 := by
   have h0 := hx.2 0; have h1 := hx.2 1; have h2 := hx.2 2
   cases b0 <;> cases b1 <;> cases b2 <;>
-    simp [octTri, octV, sg, edgeNormal, cross, dot, Matrix.vecHead, Matrix.vecTail] at h0 h1 h2 ⊢ <;>
+    simp [octTri, octV, sg, edgeNormal_zero, edgeNormal_one, edgeNormal_two, cross, dot, Matrix.vecHead, Matrix.vecTail] at h0 h1 h2 ⊢ <;>
     refine ⟨?_, ?_, ?_⟩ <;> linarith
 
 lemma sg_ne {b b' : Bool} (h : b ≠ b') : sg b' = -sg b := by

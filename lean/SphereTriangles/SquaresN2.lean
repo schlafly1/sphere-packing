@@ -11,7 +11,13 @@
   The tangent frame does not appear in the normals when `t = 0`, so it does
   not affect the open square.
 -/
-import SphereTriangles.SquaresN3
+module
+
+public import SphereTriangles.SquaresN3
+public meta import SphereTriangles.SquaresN3
+
+
+@[expose] public section
 
 namespace SphereTriangles
 namespace SquaresN2
@@ -35,13 +41,13 @@ theorem n2_hemisphere_interior (Q : RegSquare) :
   constructor
   · intro hx
     have h0 := hx 0
-    simp only [RegSquare.normal, RegSquare.interior] at h0
+    simp only [normal_0, normal_1, normal_2, normal_3, RegSquare.interior] at h0
     have : dot (fun j => (1 : ℝ) * Q.c j + (0 : ℝ) * Q.e₁ j) x = dot Q.c x := by
       unfold dot; ring_nf
     rw [this] at h0
     exact h0
   · intro hx k
-    fin_cases k <;> simp [RegSquare.normal, dot] <;> exact hx
+    fin_cases k <;> simp [normal_0, normal_1, normal_2, normal_3, dot] <;> exact hx
 
 /-- The open square ignores the tangent frame when `t = 0`. -/
 theorem n2_frame_irrelevant (A B : RegSquare) (hc : A.c = B.c) :
@@ -153,6 +159,13 @@ theorem n2_squares_hemispheres {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t)
   have hswap : A.interior s t = A.interior 1 0 := by rw [ht0, hs1]
   have hswapB : B.interior s t = B.interior 1 0 := by rw [ht0, hs1]
   exact n2_squares_antipodal A B (by simpa [hswap, hswapB] using hdisj)
+
+/-- Opposite open hemispheres, with antipodal centers, pack at inradius cosine `0`. -/
+theorem n2_squares_hemisphere_packing :
+    ∃ A B : RegSquare,
+      (∀ x, x ∈ A.interior 1 0 → x ∉ B.interior 1 0) ∧ B.c = negVec A.c := by
+  refine ⟨northSquare, southSquare, n2_squares_attained.2.2, ?_⟩
+  exact n2_squares_antipodal northSquare southSquare n2_squares_attained.2.2
 
 end SquaresN2
 end SphereTriangles

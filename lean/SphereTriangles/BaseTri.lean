@@ -3,8 +3,15 @@
   its horizontal-radius bound `hT` (x₀²+x₁² = 3/4), and 1-D rational coverage of the d-range
   with certified rational endpoints (r = arcsin √(3/7) lower bound, 2π/3 upper bound).
 -/
-import SphereTriangles.AtomGlue
-import Mathlib.Data.Real.Pi.Bounds
+module
+
+public import SphereTriangles.AtomGlue
+public meta import SphereTriangles.AtomGlue
+public import Mathlib.Analysis.Real.Pi.Bounds
+public meta import Mathlib.Analysis.Real.Pi.Bounds
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 open IV

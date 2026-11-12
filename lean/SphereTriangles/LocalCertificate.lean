@@ -10,10 +10,19 @@ All exact algebraic matrices (J, L_xx, K₀, D³_{d,d}) and vectors (λ, d_flex,
 over ℚ(√3) are formalized and verified by the Lean 4 kernel with zero `sorry`s and zero axioms.
 -/
 
-import SphereTriangles.Basic
-import SphereTriangles.OptimalConfig
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import SphereTriangles.OptimalConfig
+public meta import SphereTriangles.OptimalConfig
+public import Mathlib.Tactic.LinearCombination
+public meta import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public meta import Mathlib.Tactic.Positivity
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -223,26 +232,26 @@ def lam : Vec12 := ⟨
   1,
   1,
   1,
-  6,
-  6,
-  6,
-  6,
-  6,
-  6⟩
+  (Nat.cast 6 : ℝ),
+  (Nat.cast 6 : ℝ),
+  (Nat.cast 6 : ℝ),
+  (Nat.cast 6 : ℝ),
+  (Nat.cast 6 : ℝ),
+  (Nat.cast 6 : ℝ)⟩
 
-/-- Right nullvector (1-D C_{3h} flex direction) d ∈ ker(J) with ‖d‖₂² = 11. -/
+/-- Right nullvector (1-D C_{3h} flex direction) d ∈ ker(J) with ‖d‖₂² = (Nat.cast 11 : ℝ). -/
 def d_flex : Vec12 := ⟨
-  2,
+  (Nat.cast 2 : ℝ),
   0,
   0,
   1,
-  1 * sq3 / 3,
+  1 * sq3 / (Nat.cast 3 : ℝ),
   -1,
   1,
-  1 * sq3 / 3,
+  1 * sq3 / (Nat.cast 3 : ℝ),
   -1,
   1,
-  1 * sq3 / 3,
+  1 * sq3 / (Nat.cast 3 : ℝ),
   -1⟩
 
 /-- First-order shape derivative ∂g/∂ρ|_{x=0, ρ=π/3} = (-15/8, ..., -15/8)ᵀ. -/
@@ -307,18 +316,18 @@ def L_xx : Mat12 := ⟨
 
 /-- Exact 12 × 12 Positivstellensatz multiplier matrix K₀ over ℚ(√3). -/
 def K₀ : Mat12 := ⟨
-  ⟨-26237 * sq3 / 16940, -41/40, 151 * sq3 / 120, -3853 * sq3 / 4235, 17729/4235, -37556 * sq3 / 12705, -1879 * sq3 / 12705, -69/242, 419 * sq3 / 3630, 2171 * sq3 / 25410, -103/1210, -307 * sq3 / 3630⟩,
-  ⟨-26237 * sq3 / 16940, 12/5, -7 * sq3 / 60, 2171 * sq3 / 25410, -103/1210, -307 * sq3 / 3630, -3853 * sq3 / 4235, 17729/4235, -37556 * sq3 / 12705, -1879 * sq3 / 12705, -69/242, 419 * sq3 / 3630⟩,
-  ⟨-26237 * sq3 / 16940, -11/8, -137 * sq3 / 120, -1879 * sq3 / 12705, -69/242, 419 * sq3 / 3630, 2171 * sq3 / 25410, -103/1210, -307 * sq3 / 3630, -3853 * sq3 / 4235, 17729/4235, -37556 * sq3 / 12705⟩,
-  ⟨-49 * sq3 / 484, 181/280, 157 * sq3 / 840, -2446 * sq3 / 4235, -2962/847, 7577 * sq3 / 2541, 2342 * sq3 / 12705, 211/1210, -65 * sq3 / 726, 10613 * sq3 / 25410, 453/1210, -1051 * sq3 / 3630⟩,
-  ⟨-49 * sq3 / 484, -3/70, -5 * sq3 / 12, 10613 * sq3 / 25410, 453/1210, -1051 * sq3 / 3630, -2446 * sq3 / 4235, -2962/847, 7577 * sq3 / 2541, 2342 * sq3 / 12705, 211/1210, -65 * sq3 / 726⟩,
-  ⟨-49 * sq3 / 484, -169/280, 193 * sq3 / 840, 2342 * sq3 / 12705, 211/1210, -65 * sq3 / 726, 10613 * sq3 / 25410, 453/1210, -1051 * sq3 / 3630, -2446 * sq3 / 4235, -2962/847, 7577 * sq3 / 2541⟩,
-  ⟨28957 * sq3 / 25410, 87/20, 11 * sq3 / 20, 12511 * sq3 / 12705, 5653/8470, 74363 * sq3 / 25410, -5639 * sq3 / 12705, -281/242, 1289 * sq3 / 3630, 12148 * sq3 / 12705, 47/1210, -3067 * sq3 / 3630⟩,
-  ⟨-65 * sq3 / 726, 473/140, 157 * sq3 / 140, 8927 * sq3 / 12705, 2445/1694, -10261 * sq3 / 5082, -9223 * sq3 / 12705, -1849/1210, 401 * sq3 / 726, 8564 * sq3 / 12705, -397/1210, -2351 * sq3 / 3630⟩,
-  ⟨28957 * sq3 / 25410, -27/20, -49 * sq3 / 20, 12148 * sq3 / 12705, 47/1210, -3067 * sq3 / 3630, 12511 * sq3 / 12705, 5653/8470, 74363 * sq3 / 25410, -5639 * sq3 / 12705, -281/242, 1289 * sq3 / 3630⟩,
-  ⟨-65 * sq3 / 726, -1/140, -9 * sq3 / 4, 8564 * sq3 / 12705, -397/1210, -2351 * sq3 / 3630, 8927 * sq3 / 12705, 2445/1694, -10261 * sq3 / 5082, -9223 * sq3 / 12705, -1849/1210, 401 * sq3 / 726⟩,
-  ⟨28957 * sq3 / 25410, -3, 19 * sq3 / 10, -5639 * sq3 / 12705, -281/242, 1289 * sq3 / 3630, 12148 * sq3 / 12705, 47/1210, -3067 * sq3 / 3630, 12511 * sq3 / 12705, 5653/8470, 74363 * sq3 / 25410⟩,
-  ⟨-65 * sq3 / 726, -118/35, 79 * sq3 / 70, -9223 * sq3 / 12705, -1849/1210, 401 * sq3 / 726, 8564 * sq3 / 12705, -397/1210, -2351 * sq3 / 3630, 8927 * sq3 / 12705, 2445/1694, -10261 * sq3 / 5082⟩⟩
+  ⟨-(Nat.cast 26237 : ℝ) * sq3 / (Nat.cast 16940 : ℝ), -(Nat.cast 41 : ℝ)/(Nat.cast 40 : ℝ), (Nat.cast 151 : ℝ) * sq3 / (Nat.cast 120 : ℝ), -(Nat.cast 3853 : ℝ) * sq3 / (Nat.cast 4235 : ℝ), (Nat.cast 17729 : ℝ)/(Nat.cast 4235 : ℝ), -(Nat.cast 37556 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 1879 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 69 : ℝ)/(Nat.cast 242 : ℝ), (Nat.cast 419 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), (Nat.cast 2171 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), -(Nat.cast 103 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 307 : ℝ) * sq3 / (Nat.cast 3630 : ℝ)⟩,
+  ⟨-(Nat.cast 26237 : ℝ) * sq3 / (Nat.cast 16940 : ℝ), (Nat.cast 12 : ℝ)/(Nat.cast 5 : ℝ), -(Nat.cast 7 : ℝ) * sq3 / (Nat.cast 60 : ℝ), (Nat.cast 2171 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), -(Nat.cast 103 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 307 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), -(Nat.cast 3853 : ℝ) * sq3 / (Nat.cast 4235 : ℝ), (Nat.cast 17729 : ℝ)/(Nat.cast 4235 : ℝ), -(Nat.cast 37556 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 1879 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 69 : ℝ)/(Nat.cast 242 : ℝ), (Nat.cast 419 : ℝ) * sq3 / (Nat.cast 3630 : ℝ)⟩,
+  ⟨-(Nat.cast 26237 : ℝ) * sq3 / (Nat.cast 16940 : ℝ), -(Nat.cast 11 : ℝ)/(Nat.cast 8 : ℝ), -(Nat.cast 137 : ℝ) * sq3 / (Nat.cast 120 : ℝ), -(Nat.cast 1879 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 69 : ℝ)/(Nat.cast 242 : ℝ), (Nat.cast 419 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), (Nat.cast 2171 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), -(Nat.cast 103 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 307 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), -(Nat.cast 3853 : ℝ) * sq3 / (Nat.cast 4235 : ℝ), (Nat.cast 17729 : ℝ)/(Nat.cast 4235 : ℝ), -(Nat.cast 37556 : ℝ) * sq3 / (Nat.cast 12705 : ℝ)⟩,
+  ⟨-(Nat.cast 49 : ℝ) * sq3 / (Nat.cast 484 : ℝ), (Nat.cast 181 : ℝ)/(Nat.cast 280 : ℝ), (Nat.cast 157 : ℝ) * sq3 / (Nat.cast 840 : ℝ), -(Nat.cast 2446 : ℝ) * sq3 / (Nat.cast 4235 : ℝ), -(Nat.cast 2962 : ℝ)/(Nat.cast 847 : ℝ), (Nat.cast 7577 : ℝ) * sq3 / (Nat.cast 2541 : ℝ), (Nat.cast 2342 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 211 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 65 : ℝ) * sq3 / (Nat.cast 726 : ℝ), (Nat.cast 10613 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), (Nat.cast 453 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 1051 : ℝ) * sq3 / (Nat.cast 3630 : ℝ)⟩,
+  ⟨-(Nat.cast 49 : ℝ) * sq3 / (Nat.cast 484 : ℝ), -(Nat.cast 3 : ℝ)/(Nat.cast 70 : ℝ), -(Nat.cast 5 : ℝ) * sq3 / (Nat.cast 12 : ℝ), (Nat.cast 10613 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), (Nat.cast 453 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 1051 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), -(Nat.cast 2446 : ℝ) * sq3 / (Nat.cast 4235 : ℝ), -(Nat.cast 2962 : ℝ)/(Nat.cast 847 : ℝ), (Nat.cast 7577 : ℝ) * sq3 / (Nat.cast 2541 : ℝ), (Nat.cast 2342 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 211 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 65 : ℝ) * sq3 / (Nat.cast 726 : ℝ)⟩,
+  ⟨-(Nat.cast 49 : ℝ) * sq3 / (Nat.cast 484 : ℝ), -(Nat.cast 169 : ℝ)/(Nat.cast 280 : ℝ), (Nat.cast 193 : ℝ) * sq3 / (Nat.cast 840 : ℝ), (Nat.cast 2342 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 211 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 65 : ℝ) * sq3 / (Nat.cast 726 : ℝ), (Nat.cast 10613 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), (Nat.cast 453 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 1051 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), -(Nat.cast 2446 : ℝ) * sq3 / (Nat.cast 4235 : ℝ), -(Nat.cast 2962 : ℝ)/(Nat.cast 847 : ℝ), (Nat.cast 7577 : ℝ) * sq3 / (Nat.cast 2541 : ℝ)⟩,
+  ⟨(Nat.cast 28957 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), (Nat.cast 87 : ℝ)/(Nat.cast 20 : ℝ), (Nat.cast 11 : ℝ) * sq3 / (Nat.cast 20 : ℝ), (Nat.cast 12511 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 5653 : ℝ)/(Nat.cast 8470 : ℝ), (Nat.cast 74363 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), -(Nat.cast 5639 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 281 : ℝ)/(Nat.cast 242 : ℝ), (Nat.cast 1289 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), (Nat.cast 12148 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 47 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 3067 : ℝ) * sq3 / (Nat.cast 3630 : ℝ)⟩,
+  ⟨-(Nat.cast 65 : ℝ) * sq3 / (Nat.cast 726 : ℝ), (Nat.cast 473 : ℝ)/(Nat.cast 140 : ℝ), (Nat.cast 157 : ℝ) * sq3 / (Nat.cast 140 : ℝ), (Nat.cast 8927 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 2445 : ℝ)/(Nat.cast 1694 : ℝ), -(Nat.cast 10261 : ℝ) * sq3 / (Nat.cast 5082 : ℝ), -(Nat.cast 9223 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 1849 : ℝ)/(Nat.cast 1210 : ℝ), (Nat.cast 401 : ℝ) * sq3 / (Nat.cast 726 : ℝ), (Nat.cast 8564 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 397 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 2351 : ℝ) * sq3 / (Nat.cast 3630 : ℝ)⟩,
+  ⟨(Nat.cast 28957 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), -(Nat.cast 27 : ℝ)/(Nat.cast 20 : ℝ), -(Nat.cast 49 : ℝ) * sq3 / (Nat.cast 20 : ℝ), (Nat.cast 12148 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 47 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 3067 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), (Nat.cast 12511 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 5653 : ℝ)/(Nat.cast 8470 : ℝ), (Nat.cast 74363 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), -(Nat.cast 5639 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 281 : ℝ)/(Nat.cast 242 : ℝ), (Nat.cast 1289 : ℝ) * sq3 / (Nat.cast 3630 : ℝ)⟩,
+  ⟨-(Nat.cast 65 : ℝ) * sq3 / (Nat.cast 726 : ℝ), -1/(Nat.cast 140 : ℝ), -(Nat.cast 9 : ℝ) * sq3 / (Nat.cast 4 : ℝ), (Nat.cast 8564 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 397 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 2351 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), (Nat.cast 8927 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 2445 : ℝ)/(Nat.cast 1694 : ℝ), -(Nat.cast 10261 : ℝ) * sq3 / (Nat.cast 5082 : ℝ), -(Nat.cast 9223 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 1849 : ℝ)/(Nat.cast 1210 : ℝ), (Nat.cast 401 : ℝ) * sq3 / (Nat.cast 726 : ℝ)⟩,
+  ⟨(Nat.cast 28957 : ℝ) * sq3 / (Nat.cast 25410 : ℝ), -(Nat.cast 3 : ℝ), (Nat.cast 19 : ℝ) * sq3 / (Nat.cast 10 : ℝ), -(Nat.cast 5639 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 281 : ℝ)/(Nat.cast 242 : ℝ), (Nat.cast 1289 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), (Nat.cast 12148 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 47 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 3067 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), (Nat.cast 12511 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 5653 : ℝ)/(Nat.cast 8470 : ℝ), (Nat.cast 74363 : ℝ) * sq3 / (Nat.cast 25410 : ℝ)⟩,
+  ⟨-(Nat.cast 65 : ℝ) * sq3 / (Nat.cast 726 : ℝ), -(Nat.cast 118 : ℝ)/(Nat.cast 35 : ℝ), (Nat.cast 79 : ℝ) * sq3 / (Nat.cast 70 : ℝ), -(Nat.cast 9223 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 1849 : ℝ)/(Nat.cast 1210 : ℝ), (Nat.cast 401 : ℝ) * sq3 / (Nat.cast 726 : ℝ), (Nat.cast 8564 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), -(Nat.cast 397 : ℝ)/(Nat.cast 1210 : ℝ), -(Nat.cast 2351 : ℝ) * sq3 / (Nat.cast 3630 : ℝ), (Nat.cast 8927 : ℝ) * sq3 / (Nat.cast 12705 : ℝ), (Nat.cast 2445 : ℝ)/(Nat.cast 1694 : ℝ), -(Nat.cast 10261 : ℝ) * sq3 / (Nat.cast 5082 : ℝ)⟩⟩
 
 /-- Transpose K₀ᵀ of the Positivstellensatz multiplier matrix. -/
 def K₀_T : Mat12 := ⟨
@@ -437,11 +446,11 @@ def e_perp (x : Vec12) : Vec12 :=
 
 /-- Squared norm of the orthogonal component ‖e_⊥(x)‖₂² = ‖x‖₂² - ⟨d, x⟩² / 11. -/
 def normSq_perp (x : Vec12) : ℝ :=
-  normSq12 x - (dot12 d_flex x) ^ 2 / 11
+  normSq12 x - (dot12 d_flex x) ^ 2 / (Nat.cast 11 : ℝ)
 
 /-- Squared coordinate along the unit flex direction s_x² = ⟨d, x⟩² / 11. -/
 def s_flex_sq (x : Vec12) : ℝ :=
-  (dot12 d_flex x) ^ 2 / 11
+  (dot12 d_flex x) ^ 2 / (Nat.cast 11 : ℝ)
 
 theorem dot12_d_flex_e_perp (x : Vec12) :
     dot12 d_flex (e_perp x) = 0 := by
@@ -586,7 +595,7 @@ theorem mulVec12_K0_le_row_l1 (x : Vec12) (r : ℝ) (hx : Vec12.InCube x r) :
   · linarith [hs0.1, h1.1, hs2.2, hs3.1, h4.1, hs5.2, hs6.2, h7.1, hs8.1, hs9.2, h10.2, hs11.1]
 
 /-- Upper bound 0.05235988 rad > 3.00° × (π / 180) ≈ 0.05235987756 rad. -/
-def rad_3deg_ub : ℝ := 5235988 / 100000000
+def rad_3deg_ub : ℝ := (Nat.cast 5235988 : ℝ) / (Nat.cast 100000000 : ℝ)
 
 /-- Upper bound 0.04625123 rad > 2.65° × (π / 180) ≈ 0.04625122518 rad. -/
 def rad_2p65deg_ub : ℝ := 4625123 / 100000000
@@ -680,9 +689,9 @@ theorem dot12_nonneg_of_nonneg (u v : Vec12)
 /-! ### Positive Definiteness of the 2 × 2 Positivstellensatz Comparison Matrix M -/
 
 /-- Entries of the certified 2 × 2 Positivstellensatz matrix M on [-3.00°, 3.00°]¹². -/
-def M11_3deg : ℝ := 1756958 / 1000000
-def M22_3deg : ℝ := 1145710 / 1000000
-def M12_3deg : ℝ := 1317937 / 1000000
+def M11_3deg : ℝ := (Nat.cast 1756958 : ℝ) / (Nat.cast 1000000 : ℝ)
+def M22_3deg : ℝ := (Nat.cast 1145710 : ℝ) / (Nat.cast 1000000 : ℝ)
+def M12_3deg : ℝ := (Nat.cast 1317937 : ℝ) / (Nat.cast 1000000 : ℝ)
 
 /-- Entries of the certified 2 × 2 Positivstellensatz matrix M on [-2.65°, 2.65°]¹². -/
 def M11_2p65deg : ℝ := 1829890 / 1000000

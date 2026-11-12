@@ -5,8 +5,15 @@
   (first two coordinates) of a unit vector moves by at most the spherical distance (`horiz_le`),
   which feeds `azimuth_chord`.
 -/
-import SphereTriangles.RotEuler
-import SphereTriangles.FarCoords
+module
+
+public import SphereTriangles.RotEuler
+public meta import SphereTriangles.RotEuler
+public import SphereTriangles.FarCoords
+public meta import SphereTriangles.FarCoords
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 open SphereTriangles

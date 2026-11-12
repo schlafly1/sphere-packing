@@ -12,7 +12,13 @@
   Theorem (`n3_squares_attained`): the prism configuration with `t = 1/2` is a valid packing.
   Proof: inscribed cap ⊂ square, disjoint caps ⇒ c_i·c_j ≤ 2t² − 1, and |Σ cᵢ|² ≥ 0.
 -/
-import SphereTriangles.Basic
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+
+
+@[expose] public section
 
 namespace SphereTriangles
 namespace SquaresN3
@@ -48,7 +54,7 @@ lemma cap_pos {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t) (hst : s ^ 2 + t ^ 2 = 1)
   obtain ⟨ha, hq⟩ := hx
   have hb := bessel c e x hc he hce
   set a := dot c x; set b := dot e x
-  rcases le_or_lt 0 b with h | h
+  rcases le_or_gt 0 b with h | h
   · positivity
   · -- t² b² ≤ t²(q − a²) < a² − t² a² = s² a²
     have h1 : t ^ 2 * b ^ 2 < s ^ 2 * a ^ 2 := by nlinarith [sq_nonneg t]
@@ -70,11 +76,21 @@ structure RegSquare where
   hc₂ : dot c e₂ = 0
   h₁₂ : dot e₁ e₂ = 0
 
-def RegSquare.normal (s t : ℝ) (Q : RegSquare) : Fin 4 → Vec3
-  | 0 => fun j => s * Q.c j + t * Q.e₁ j
-  | 1 => fun j => s * Q.c j + (-t) * Q.e₁ j
-  | 2 => fun j => s * Q.c j + t * Q.e₂ j
-  | 3 => fun j => s * Q.c j + (-t) * Q.e₂ j
+def RegSquare.normal (s t : ℝ) (Q : RegSquare) : Fin 4 → Vec3 :=
+  fun k =>
+    Fin.cases (fun j => s * Q.c j + t * Q.e₁ j)
+      (Fin.cases (fun j => s * Q.c j + (-t) * Q.e₁ j)
+        (Fin.cases (fun j => s * Q.c j + t * Q.e₂ j)
+          (fun _ => fun j => s * Q.c j + (-t) * Q.e₂ j))) k
+
+@[simp] lemma normal_0 (s t : ℝ) (Q : RegSquare) :
+    Q.normal s t 0 = fun j => s * Q.c j + t * Q.e₁ j := by unfold RegSquare.normal; rfl
+@[simp] lemma normal_1 (s t : ℝ) (Q : RegSquare) :
+    Q.normal s t 1 = fun j => s * Q.c j + (-t) * Q.e₁ j := by unfold RegSquare.normal; rfl
+@[simp] lemma normal_2 (s t : ℝ) (Q : RegSquare) :
+    Q.normal s t 2 = fun j => s * Q.c j + t * Q.e₂ j := by unfold RegSquare.normal; rfl
+@[simp] lemma normal_3 (s t : ℝ) (Q : RegSquare) :
+    Q.normal s t 3 = fun j => s * Q.c j + (-t) * Q.e₂ j := by unfold RegSquare.normal; rfl
 
 def RegSquare.interior (s t : ℝ) (Q : RegSquare) : Set Vec3 :=
   {x | ∀ k, 0 < dot (Q.normal s t k) x}
@@ -91,7 +107,7 @@ lemma vertex_on_edges (s t : ℝ) (Q : RegSquare) :
   have a6 := Q.h₁₂
   have e1 := dot_comm' Q.e₁ Q.c; have e2 := dot_comm' Q.e₂ Q.c
   have e3 := dot_comm' Q.e₂ Q.e₁
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> unfold RegSquare.vertex <;> simp only [RegSquare.normal] <;>
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> unfold RegSquare.vertex <;> simp only [normal_0, normal_1, normal_2, normal_3] <;>
   · have : ∀ (a b : ℝ) (u : Vec3), dot (fun j => a * Q.c j + b * u j)
         (fun j => t * Q.c j + s * (Q.e₁ j + Q.e₂ j)) =
         a * t * dot Q.c Q.c + a * s * (dot Q.c Q.e₁ + dot Q.c Q.e₂)
@@ -121,13 +137,13 @@ lemma cap_sub_interior {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t) (hst : s ^ 2 + t 
     have := cap_pos hs ht hst Q.c (fun j => -Q.e₁ j) x Q.hc
       (by have h := Q.h₁; unfold dot at h ⊢; simp only [neg_mul_neg]; linarith)
       (by have h := Q.hc₁; unfold dot at h ⊢; simp only [mul_neg]; linarith) hx
-    simp only [RegSquare.normal]; convert this using 3; ring
+    simp only [normal_0, normal_1, normal_2, normal_3]; convert this using 3; ring
   | 2 => exact cap_pos hs ht hst _ _ x Q.hc Q.h₂ Q.hc₂ hx
   | 3 =>
     have := cap_pos hs ht hst Q.c (fun j => -Q.e₂ j) x Q.hc
       (by have h := Q.h₂; unfold dot at h ⊢; simp only [neg_mul_neg]; linarith)
       (by have h := Q.hc₂; unfold dot at h ⊢; simp only [mul_neg]; linarith) hx
-    simp only [RegSquare.normal]; convert this using 3; ring
+    simp only [normal_0, normal_1, normal_2, normal_3]; convert this using 3; ring
 
 /-- Disjoint caps of radius r force `c₁·c₂ ≤ cos 2r = 2t² − 1`. -/
 lemma centre_bound {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t) (hst : s ^ 2 + t ^ 2 = 1)
@@ -213,7 +229,7 @@ theorem n3_squares_equality_centres {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t)
 
 /-! ### The bound is attained: the right-prism configuration (t = 1/2, s = √3/2). -/
 
-noncomputable def r3 : ℝ := Real.sqrt 3
+noncomputable def r3 : ℝ := Real.sqrt (Nat.cast 3)
 lemma r3_sq : r3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
 lemma r3_pos : 0 < r3 := Real.sqrt_pos.2 (by norm_num)
 
@@ -247,23 +263,23 @@ theorem n3_squares_attained :
       x ∉ (prismSquare 1).interior (r3 / 2) (1 / 2) :=
     disj_of_opp 1 0 (fun j => by
       match j with
-      | 0 => simp [RegSquare.normal, prismSquare]; nlinarith [r3_sq]
-      | 1 => simp [RegSquare.normal, prismSquare]; nlinarith [r3_sq]
-      | 2 => simp [RegSquare.normal, prismSquare])
+      | 0 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare]; nlinarith [r3_sq]
+      | 1 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare]; nlinarith [r3_sq]
+      | 2 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare])
   have d12 : ∀ x, x ∈ (prismSquare 1).interior (r3 / 2) (1 / 2) →
       x ∉ (prismSquare 2).interior (r3 / 2) (1 / 2) :=
     disj_of_opp 1 0 (fun j => by
       match j with
-      | 0 => simp [RegSquare.normal, prismSquare]; nlinarith [r3_sq]
-      | 1 => simp [RegSquare.normal, prismSquare]; nlinarith [r3_sq]
-      | 2 => simp [RegSquare.normal, prismSquare])
+      | 0 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare]; nlinarith [r3_sq]
+      | 1 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare]; nlinarith [r3_sq]
+      | 2 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare])
   have d20 : ∀ x, x ∈ (prismSquare 2).interior (r3 / 2) (1 / 2) →
       x ∉ (prismSquare 0).interior (r3 / 2) (1 / 2) :=
     disj_of_opp 1 0 (fun j => by
       match j with
-      | 0 => simp [RegSquare.normal, prismSquare]; nlinarith [r3_sq]
-      | 1 => simp [RegSquare.normal, prismSquare]; nlinarith [r3_sq]
-      | 2 => simp [RegSquare.normal, prismSquare])
+      | 0 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare]; nlinarith [r3_sq]
+      | 1 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare]; nlinarith [r3_sq]
+      | 2 => simp [normal_0, normal_1, normal_2, normal_3, prismSquare])
   intro i j hij x hi hj
   match i, j with
   | 0, 0 => exact hij rfl
@@ -275,6 +291,14 @@ theorem n3_squares_attained :
   | 2, 1 => exact d12 x hj hi
   | 2, 0 => exact d20 x hi hj
   | 0, 2 => exact d20 x hj hi
+
+/-- The right prism attains `cos² R = 1/7`. -/
+theorem n3_squares_prism_exists :
+    ∃ s t : ℝ, 0 < s ∧ 0 ≤ t ∧ s ^ 2 + t ^ 2 = 1 ∧ t ^ 2 / (1 + s ^ 2) = 1 / 7 ∧
+      ∃ Q : Fin 3 → RegSquare,
+        ∀ i j, i ≠ j → ∀ x, x ∈ (Q i).interior s t → x ∉ (Q j).interior s t := by
+  refine ⟨r3 / 2, 1 / 2, div_pos r3_pos (by norm_num), by norm_num, n3_squares_attained.1,
+    n3_squares_attained.2.1, prismSquare, n3_squares_attained.2.2⟩
 
 end SquaresN3
 end SphereTriangles

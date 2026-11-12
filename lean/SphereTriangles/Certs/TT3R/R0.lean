@@ -1,4 +1,10 @@
-import SphereTriangles.Certs.TT3R.Common
+module
+
+public import SphereTriangles.Certs.TT3R.Common
+public meta import SphereTriangles.Certs.TT3R.Common
+
+@[expose] public section
+
 open SphereTriangles.AtomGlue SphereTriangles.IV AtomCore
 namespace SphereTriangles.Certs.TT3R.R0
 open SphereTriangles.Certs.TT3R

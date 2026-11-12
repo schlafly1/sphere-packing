@@ -19,9 +19,17 @@ global 8-D centre-space branch-and-bound and AC-3 spin-domain elimination (`n5_f
      and collar inclusion (`2.62° < 2.65° < 3.00°`, `inCube_mono`).
 -/
 
-import SphereTriangles.Basic
-import SphereTriangles.OptimalConfig
-import SphereTriangles.LocalCertificate
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import SphereTriangles.OptimalConfig
+public meta import SphereTriangles.OptimalConfig
+public import SphereTriangles.LocalCertificate
+public meta import SphereTriangles.LocalCertificate
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -284,7 +292,7 @@ theorem ac3PruneSchedule_sound {S : Type*} (R : Fin 5 → Fin 5 → S → S → 
     exact hdom
   | cons hd tl ih =>
     intro D s hcompat hdom
-    have hhd : hd.1 ≠ hd.2 := harcs hd (List.mem_cons_self hd tl)
+    have hhd : hd.1 ≠ hd.2 := harcs hd List.mem_cons_self
     have htl : ∀ p ∈ tl, p.1 ≠ p.2 := fun p hp => harcs p (List.mem_cons_of_mem hd hp)
     have hdom' : InSpinDomains (ac3PruneArc R D hd.1 hd.2) s :=
       ac3PruneArc_sound R D hd.1 hd.2 hhd s hcompat hdom
@@ -355,7 +363,7 @@ theorem ac3BoolPruneSchedule_sound {M : Nat}
     exact hdom k
   | cons hd tl ih =>
     intro D s hcompat hdom k
-    have hhd : hd.1 ≠ hd.2 := harcs hd (List.mem_cons_self hd tl)
+    have hhd : hd.1 ≠ hd.2 := harcs hd List.mem_cons_self
     have htl : ∀ p ∈ tl, p.1 ≠ p.2 := fun p hp => harcs p (List.mem_cons_of_mem hd hp)
     have hdom' : ∀ k : Fin 5, ac3BoolPruneArc R D hd.1 hd.2 k (s k) = true :=
       ac3BoolPruneArc_sound R D hd.1 hd.2 hhd s hcompat hdom

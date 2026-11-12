@@ -1,7 +1,13 @@
 /- Compiled checker for exported overlap atoms. One atom per line, 24 integers:
    `D Dp E A00 A01 A02 A10 .. A22 B00 .. B22 P0 P1 P2`. Runs exactly `AtomCore.atomCheckZ`, whose
    soundness is `SphereTriangles.OverlapCert.not_disjoint_of_atomCheckZ`. Imports no Mathlib. -/
-import SphereTriangles.AtomCore
+module
+
+public import SphereTriangles.AtomCore
+public meta import SphereTriangles.AtomCore
+
+@[expose] public section
+
 open AtomCore
 
 def v3 (l : Array Int) (o : Nat) : ZV := mk3 l[o]! l[o+1]! l[o+2]!
@@ -12,8 +18,8 @@ def main (args : List String) : IO UInt32 := do
   for path in args do
     let txt ← IO.FS.readFile path
     for line in txt.splitOn "\n" do
-      if line.trim.isEmpty then continue
-      match ((line.trim.splitOn " ").mapM String.toInt?) with
+      if line.trimAscii.copy.isEmpty then continue
+      match ((line.trimAscii.copy.splitOn " ").mapM String.toInt?) with
       | some xs =>
         let l := xs.toArray
         if l.size != 24 then

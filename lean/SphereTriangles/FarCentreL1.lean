@@ -5,8 +5,15 @@
   L¹ bound Dc = wt + S·wp (meridian leg plus latitude-circle leg). hypot ≤ L¹, so a certificate
   must recheck this branch's kills with wt + S·wp.
 -/
-import SphereTriangles.FarCentre
-import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+module
+
+public import SphereTriangles.FarCentre
+public meta import SphereTriangles.FarCentre
+public import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+public meta import Mathlib.Analysis.Convex.SpecificFunctions.Deriv
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 

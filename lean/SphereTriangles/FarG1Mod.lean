@@ -4,8 +4,15 @@
   `Table.sound_mod`; a list of boxes per bin pair handles the wrap (a bound around the reference
   that crosses the fundamental-domain edge is split into its shifted pieces).
 -/
-import SphereTriangles.TableSoundMod
-import SphereTriangles.FarBinSound
+module
+
+public import SphereTriangles.TableSoundMod
+public meta import SphereTriangles.TableSoundMod
+public import SphereTriangles.FarBinSound
+public meta import SphereTriangles.FarBinSound
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.AtomGlue

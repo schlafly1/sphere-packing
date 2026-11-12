@@ -4,9 +4,17 @@
   minimum pairwise distance satisfies d_min = t₁ ≤ 90°. (Pairwise obtuse families in ℝ³ have at
   most 4 members.)
 -/
-import SphereTriangles.Basic
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public meta import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public meta import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+
+
+@[expose] public section
 
 namespace SphereTriangles
 

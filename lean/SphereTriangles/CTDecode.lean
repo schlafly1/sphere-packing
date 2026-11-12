@@ -6,7 +6,13 @@
   Format: per column `bn bd m`, then m cells `sn sd tree`; tree = `0 cell(10) ZV×7(21) D Dp E`
   | `1 cell(10)` | `2 cell(10) child×8` (children in (i,j,k) lexicographic order, false < true).
 -/
-import SphereTriangles.TableRows
+module
+
+public import SphereTriangles.TableRows
+public meta import SphereTriangles.TableRows
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 open AtomCore

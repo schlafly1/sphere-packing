@@ -5,8 +5,15 @@
   azimuth chord is at most 2|p − p'| / sin d₀. Applied to Q e₂ this bounds the Euler angle a
   (hence β = −a); applied to Qᵀ e₂ it bounds b (hence σ).
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.Complex.Basic
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Complex.Basic
+public meta import Mathlib.Analysis.Complex.Basic
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 

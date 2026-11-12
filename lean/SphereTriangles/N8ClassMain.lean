@@ -1,7 +1,13 @@
 /-
 Classification of an optimal eight-triangle packing as a twisted octahedron.
 -/
-import SphereTriangles.N8Done
+module
+
+public import SphereTriangles.N8Done
+public meta import SphereTriangles.N8Done
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -15,9 +21,10 @@ namespace N8
 def refVertex (c s : ℝ) (upper : Bool) (b0 b1 : Bool) : Fin 3 → Vec3 :=
   if upper then octV b0 b1 true
   else fun k =>
-    ![c * (octV b0 b1 false k) 0 - s * (octV b0 b1 false k) 1,
-      s * (octV b0 b1 false k) 0 + c * (octV b0 b1 false k) 1,
-      (octV b0 b1 false k) 2]
+    let v := octV b0 b1 false k
+    ![c * v fin3_0 - s * v fin3_1,
+      s * v fin3_0 + c * v fin3_1,
+      v fin3_2]
 
 /-- No vertex of the packing lies in an open edge of any triangle. -/
 def CornerToCorner (P : EightTrianglePacking 0) : Prop :=
@@ -473,17 +480,19 @@ lemma card_compl6 {a b c d e f : Fin 8}
     have hc : c ∉ ({d, e, f} : Finset _) := by simp [hcd, hce, hcf]
     have hd : d ∉ ({e, f} : Finset _) := by simp [hde, hdf]
     have he : e ∉ ({f} : Finset _) := by simp [hef]
-    rw [Finset.card_insert_of_not_mem ha, Finset.card_insert_of_not_mem hb,
-      Finset.card_insert_of_not_mem hc, Finset.card_insert_of_not_mem hd,
-      Finset.card_insert_of_not_mem he, Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem ha, Finset.card_insert_of_notMem hb,
+      Finset.card_insert_of_notMem hc, Finset.card_insert_of_notMem hd,
+      Finset.card_insert_of_notMem he, Finset.card_singleton]
   have hfil : Finset.univ.filter (fun i : Fin 8 =>
         i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ e ∧ i ≠ f) =
       Finset.univ \ ({a, b, c, d, e, f} : Finset (Fin 8)) := by
     ext i
     simp [Finset.mem_sdiff]
-  have hdiff : (Finset.univ \ ({a, b, c, d, e, f} : Finset (Fin 8))).card =
-      Finset.univ.card - ({a, b, c, d, e, f} : Finset (Fin 8)).card :=
-    Finset.card_sdiff (Finset.subset_univ _)
+  have hdiff : ((Finset.univ : Finset (Fin 8)) \ ({a, b, c, d, e, f} : Finset (Fin 8))).card =
+      (Finset.univ : Finset (Fin 8)).card - ({a, b, c, d, e, f} : Finset (Fin 8)).card := by
+    simpa [Finset.inter_univ] using
+      Finset.card_sdiff (t := (Finset.univ : Finset (Fin 8)))
+        (s := ({a, b, c, d, e, f} : Finset (Fin 8)))
   rw [hfil, hdiff, hS]
   simp
 
@@ -659,7 +668,7 @@ lemma no_edge_apex0 (P : EightTrianglePacking 0) (a b c d j iE : Fin 8)
   have hthree : ({iW, iS, iE2} : Finset (Fin 8)).card = 3 := by
     have h1 : iW ∉ ({iS, iE2} : Finset _) := by simp [hWS, hWE]
     have h2 : iS ∉ ({iE2} : Finset _) := by simp [hSE]
-    rw [Finset.card_insert_of_not_mem h1, Finset.card_insert_of_not_mem h2, Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem h1, Finset.card_insert_of_notMem h2, Finset.card_singleton]
   have hsub : ({iW, iS, iE2} : Finset (Fin 8)) ⊆
       Finset.univ.filter (fun i : Fin 8 =>
         i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d ∧ i ≠ j ∧ i ≠ iE) := by
@@ -852,7 +861,9 @@ lemma preimage_neg (F : ONBFrame) (v : Vec3) :
 
 lemma preimage_negBasis1 (F : ONBFrame) :
     preimage F (negBasis 1) = fun t => -F.q1 t := by
-  simpa [negBasis, preimage_basis F] using preimage_neg F (basisVec 1)
+  have hneg : negBasis 1 = fun t => -(basisVec 1) t := by
+    funext t; rfl
+  rw [hneg, preimage_neg, (preimage_basis F).2.1]
 
 /-- Eight pairwise distinct indices fill `Fin 8`. -/
 lemma eight_eq_univ {a b c d e f g h : Fin 8}
@@ -873,10 +884,10 @@ lemma eight_eq_univ {a b c d e f g h : Fin 8}
     have he : e ∉ ({f, g, h} : Finset _) := by simp [hef, heg, heh]
     have hf : f ∉ ({g, h} : Finset _) := by simp [hfg, hfh]
     have hg : g ∉ ({h} : Finset _) := by simp [hgh]
-    rw [Finset.card_insert_of_not_mem ha, Finset.card_insert_of_not_mem hb,
-      Finset.card_insert_of_not_mem hc, Finset.card_insert_of_not_mem hd,
-      Finset.card_insert_of_not_mem he, Finset.card_insert_of_not_mem hf,
-      Finset.card_insert_of_not_mem hg, Finset.card_singleton]
+    rw [Finset.card_insert_of_notMem ha, Finset.card_insert_of_notMem hb,
+      Finset.card_insert_of_notMem hc, Finset.card_insert_of_notMem hd,
+      Finset.card_insert_of_notMem he, Finset.card_insert_of_notMem hf,
+      Finset.card_insert_of_notMem hg, Finset.card_singleton]
   have hs : s ⊆ (Finset.univ : Finset (Fin 8)) := fun _ _ => Finset.mem_univ _
   have hle : (Finset.univ : Finset (Fin 8)).card ≤ s.card := by
     rw [Finset.card_univ, hcard]
@@ -1684,7 +1695,6 @@ lemma se_vertex (P : EightTrianglePacking 0) (i0 i : Fin 8)
             -p 1 + (1 / ((n : ℝ) + 1)) * (-p 0) := by
           rw [hdot]
           field_simp
-          ring
         linarith)
     linarith
   have hp0eq : p 0 = 0 := le_antisymm hp0le hp0
@@ -1939,7 +1949,9 @@ theorem four_of_apex1 (P : EightTrianglePacking 0) (i0 iW iE : Fin 8)
       have h1 : preimage frame120 (basisVec 1) = basisVec 2 := by
         simpa [frame120] using (preimage_basis frame120).2.1
       have h0 : preimage frame120 (negBasis 0) = negBasis 1 := by
-        simpa [frame120, negBasis, basisVec] using preimage_negBasis0 frame120
+        rw [preimage_negBasis0]
+        funext t
+        simp [frame120, negBasis, basisVec]
       rw [h2, h1, h0] at hback
       have hse := hasVertices_cycle hback
       have hne : i ≠ iE := by

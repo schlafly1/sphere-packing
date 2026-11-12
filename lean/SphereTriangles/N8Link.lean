@@ -2,7 +2,13 @@
 Link of a vertex in an optimal eight-triangle packing, and the passage from a pole to a
 twisted octahedron.
 -/
-import SphereTriangles.N8ClassProof
+module
+
+public import SphereTriangles.N8ClassProof
+public meta import SphereTriangles.N8ClassProof
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -182,7 +188,7 @@ lemma nonneg_of_arbitrarily_small (a b : ℝ)
     unfold δ
     apply one_div_le_one_div_of_le
     · positivity
-    · exact_mod_cast (add_le_add_right hnN 1)
+    · exact_mod_cast (Nat.succ_le_succ hnN)
   have hδlt : δ < ε0 := lt_of_le_of_lt hδle hN
   have hup : δ * b ≤ δ * |b| := by nlinarith [le_abs_self b, hδpos]
   have hcap : δ * |b| < -a / 2 := by

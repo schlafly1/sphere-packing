@@ -5,7 +5,13 @@
   vertex z-coordinate (`sinBound_of_z`); `ρ` (rounding of the mid-pose vertices to the integer
   data) is an explicit hypothesis discharged by interval trig (`IntervalTrig.lean`).
 -/
-import SphereTriangles.PoseCellB
+module
+
+public import SphereTriangles.PoseCellB
+public meta import SphereTriangles.PoseCellB
+
+
+@[expose] public section
 
 namespace SphereTriangles
 open OverlapCert

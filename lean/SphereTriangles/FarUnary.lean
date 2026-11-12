@@ -3,7 +3,13 @@
   by its tree keys d₀ ∈ ds, b₀ ∈ bs, s₀ ∈ ss) supplies the unary half of `BoxCoverMod` whenever
   every unary list contains a box around r's centre — e.g. the point box `QBox.pt r`.
 -/
-import SphereTriangles.FarKnownRef
+module
+
+public import SphereTriangles.FarKnownRef
+public meta import SphereTriangles.FarKnownRef
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue

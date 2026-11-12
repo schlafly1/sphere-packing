@@ -10,7 +10,13 @@ two of its edges on the two great circles bounding its lune (`pairsum = 0` facts
 This is the structural core of the Class I / Class II classification; turning it into explicit
 congruence with `n3TetrahedralPacking` / `n3FlippedLunePacking` is NOT yet formalized.
 -/
-import SphereTriangles.SeparationBound
+module
+
+public import SphereTriangles.SeparationBound
+public meta import SphereTriangles.SeparationBound
+
+
+@[expose] public section
 
 namespace SphereTriangles
 

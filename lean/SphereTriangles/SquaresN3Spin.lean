@@ -15,7 +15,13 @@
   opposite tangents, because the centres sum to zero, so one axis fixes the square.
   `n3_squares_equality_centres` already places the centres on the prism's great circle.
 -/
-import SphereTriangles.SquaresN3
+module
+
+public import SphereTriangles.SquaresN3
+public meta import SphereTriangles.SquaresN3
+
+
+@[expose] public section
 
 namespace SphereTriangles
 namespace SquaresN3
@@ -85,24 +91,33 @@ lemma abs_dot_of_unit {n u : Vec3} (hn : dot n n = 1) (hu : dot u u = 1) : |dot 
   exact abs_le_of_sq_le_sq hsq (by norm_num)
 
 /-- The four signed frame axes.  Rotating them by a right angle does not change the square. -/
-def frameDir (Q : RegSquare) : Fin 4 → Vec3
-  | 0 => Q.e₁
-  | 1 => fun j => -Q.e₁ j
-  | 2 => Q.e₂
-  | 3 => fun j => -Q.e₂ j
+def frameDir (Q : RegSquare) : Fin 4 → Vec3 :=
+  fun k =>
+    Fin.cases Q.e₁
+      (Fin.cases (fun j => -Q.e₁ j)
+        (Fin.cases Q.e₂ (fun _ => fun j => -Q.e₂ j))) k
+
+@[simp] lemma frameDir_0 (Q : RegSquare) : frameDir Q 0 = Q.e₁ := by unfold frameDir; rfl
+@[simp] lemma frameDir_1 (Q : RegSquare) : frameDir Q 1 = fun j => -Q.e₁ j := by unfold frameDir; rfl
+@[simp] lemma frameDir_2 (Q : RegSquare) : frameDir Q 2 = Q.e₂ := by unfold frameDir; rfl
+@[simp] lemma frameDir_3 (Q : RegSquare) : frameDir Q 3 = fun j => -Q.e₂ j := by unfold frameDir; rfl
 
 lemma frameDir_unit (Q : RegSquare) (k : Fin 4) : dot (frameDir Q k) (frameDir Q k) = 1 := by
-  fin_cases k <;> simp only [frameDir, Q.h₁, Q.h₂, neg_vec_self]
+  fin_cases k <;> simp only [Fin.reduceFinMk, Fin.mk_one, Fin.zero_eta, frameDir_0, frameDir_1,
+    frameDir_2, frameDir_3]
+  · exact Q.h₁
+  · unfold dot; simp only [neg_mul_neg]; have h := Q.h₁; unfold dot at h; exact h
+  · exact Q.h₂
+  · unfold dot; simp only [neg_mul_neg]; have h := Q.h₂; unfold dot at h; exact h
 
 lemma frameDir_orth_c (Q : RegSquare) (k : Fin 4) : dot Q.c (frameDir Q k) = 0 := by
-  fin_cases k
-  · simpa [frameDir] using Q.hc₁
-  · simp only [frameDir]
-    have : dot Q.c (fun j => -Q.e₁ j) = -(dot Q.c Q.e₁) := by unfold dot; ring
+  fin_cases k <;> simp only [id, Fin.reduceFinMk, Fin.mk_one, Fin.zero_eta, Fin.succ_one_eq_two,
+    frameDir_0, frameDir_1, frameDir_2, frameDir_3]
+  · exact Q.hc₁
+  · have : dot Q.c (fun j => -Q.e₁ j) = -(dot Q.c Q.e₁) := by unfold dot; ring
     rw [this, Q.hc₁]; ring
-  · simpa [frameDir] using Q.hc₂
-  · simp only [frameDir]
-    have : dot Q.c (fun j => -Q.e₂ j) = -(dot Q.c Q.e₂) := by unfold dot; ring
+  · exact Q.hc₂
+  · have : dot Q.c (fun j => -Q.e₂ j) = -(dot Q.c Q.e₂) := by unfold dot; ring
     rw [this, Q.hc₂]; ring
 
 lemma frameDir_orth_swap (Q : RegSquare) :
@@ -120,7 +135,9 @@ lemma frameDir_orth_swap (Q : RegSquare) :
 
 lemma normal_of_frame (s t : ℝ) (Q : RegSquare) (k : Fin 4) :
     Q.normal s t k = fun j => s * Q.c j + t * frameDir Q k j := by
-  fin_cases k <;> funext j <;> simp only [RegSquare.normal, frameDir] <;> ring
+  fin_cases k <;> funext j <;> simp only [id, Fin.reduceFinMk, Fin.mk_one, Fin.zero_eta,
+    Fin.succ_one_eq_two, normal_0, normal_1, normal_2, normal_3, frameDir_0, frameDir_1,
+    frameDir_2, frameDir_3] <;> ring
 
 lemma normal_unit {s t : ℝ} (hst : s ^ 2 + t ^ 2 = 1) (Q : RegSquare) (k : Fin 4) :
     dot (Q.normal s t k) (Q.normal s t k) = 1 := by
@@ -140,10 +157,12 @@ lemma normal_unit {s t : ℝ} (hst : s ^ 2 + t ^ 2 = 1) (Q : RegSquare) (k : Fin
 def contact (A B : RegSquare) : Vec3 := fun j => A.c j + B.c j
 
 /-- Tangential component of `B.c` at `A.c`, when `A.c · B.c = -1/2`. -/
-noncomputable def tang (A B : RegSquare) : Vec3 := fun j => B.c j + (1 / 2) * A.c j
+noncomputable def tang (A B : RegSquare) : Vec3 :=
+  fun j => B.c j + ((1 : ℝ) / (Nat.cast 2 : ℝ)) * A.c j
 
 /-- Unit vector at `A.c` pointing toward `B.c`. -/
-noncomputable def axisToward (A B : RegSquare) : Vec3 := fun j => (2 / r3) * tang A B j
+noncomputable def axisToward (A B : RegSquare) : Vec3 :=
+  fun j => ((Nat.cast 2 : ℝ) / r3) * tang A B j
 
 lemma contact_dot (A B : RegSquare) (hp : dot A.c B.c = -1 / 2) :
     dot (contact A B) (contact A B) = 1 ∧ dot A.c (contact A B) = 1 / 2 ∧

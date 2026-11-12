@@ -3,7 +3,13 @@ N = 4 uniqueness at the optimum `cos a = -1/3`: every optimal 4-packing is the i
 regular-tetrahedron packing `n4TetrahedralPacking` under an orthogonal map of ℝ³ (an isometry
 of S²), triangle by triangle, as vertex sets.  No relabelling is needed.
 -/
-import SphereTriangles.N3Classify
+module
+
+public import SphereTriangles.N3Classify
+public meta import SphereTriangles.N3Classify
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -368,6 +374,18 @@ theorem n4_uniqueness (P : FourTrianglePacking n3OptimalCosEdge) :
       (nQ _ _ QS23)
     exact ⟨r.1 k, r.2 k⟩
 
+/-- Every optimal 4-packing is the orthogonal image of the regular tetrahedron, as vertex sets. -/
+theorem n4_uniqueness_vertices (P : FourTrianglePacking n3OptimalCosEdge) :
+    ∃ Q : Vec3 → Vec3, (∀ x y, dot (Q x) (Q y) = dot x y) ∧
+      ∀ i k,
+        (∃ k', (P.triangles i).v k = Q (n4FaceVerts i k')) ∧
+        (∃ k', Q (n4FaceVerts i k) = (P.triangles i).v k') := by
+  obtain ⟨Q, hQ, hV⟩ := n4_uniqueness P
+  refine ⟨Q, hQ, fun i k => ?_⟩
+  have hv : (n4TetrahedralPacking.triangles i).v = n4FaceVerts i := by
+    fin_cases i <;> rfl
+  obtain ⟨⟨k1, hk1⟩, ⟨k2, hk2⟩⟩ := hV i k
+  exact ⟨⟨k1, by simpa [hv] using hk1⟩, ⟨k2, by simpa [hv] using hk2⟩⟩
 
 end
 

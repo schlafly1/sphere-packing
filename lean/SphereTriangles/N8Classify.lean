@@ -6,7 +6,13 @@ quadrant is owned either by the adjacent octant or by an edge-triangle with apex
 Iterating that dichotomy produces a pole, the opposite hemisphere is a twist about that
 pole, and a corner-to-corner packing forces the twist to be a multiple of a right angle.
 -/
-import SphereTriangles.N8Hemi
+module
+
+public import SphereTriangles.N8Hemi
+public meta import SphereTriangles.N8Hemi
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -41,7 +47,7 @@ lemma nonneg_quad (a b c : ℝ)
     rw [hδ]
     apply one_div_le_one_div_of_le
     · positivity
-    · exact_mod_cast (add_le_add_right hnN 1)
+    · exact_mod_cast (Nat.succ_le_succ hnN)
   have hδlt : δ < min ε 1 := lt_of_le_of_lt hδle hN
   have hδltε : δ < ε := lt_of_lt_of_le hδlt (min_le_left _ _)
   have hδlt1 : δ < 1 := lt_of_lt_of_le hδlt (min_le_right _ _)
@@ -136,7 +142,7 @@ lemma witness_quadrants (p0 p1 : ℝ) (hp0 : 0 < p0) :
         field_simp
       rw [hfrac]
       exact div_pos hnum hp0
-    have : -p1 + (p1 / p0 + 1) * p0 = p0 := by field_simp
+    have : -p1 + (p1 / p0 + 1) * p0 = p0 := by field_simp; ring
     linarith
 
 /-- A direction in the open first quadrant and in an open half-plane that meets it. -/
@@ -150,7 +156,7 @@ lemma witness_halfplane (r0 r1 : ℝ) (h : 0 < r0 ∨ 0 < r1) :
       · have hr0n : 0 < -r0 := by linarith
         have : 0 < (-r0) / r1 := div_pos hr0n h1
         linarith
-      · have : r0 + ((-r0) / r1 + 1) * r1 = r1 := by field_simp
+      · have : r0 + ((-r0) / r1 + 1) * r1 = r1 := by field_simp; ring
         linarith
   · have hr0 : 0 < r0 := by
       cases h with
@@ -545,14 +551,14 @@ lemma preimage_pull (F : ONBFrame) (v : Vec3) : preimage F (pullVertex F v) = v 
   have h0 : (pullVertex F v) 0 = dot F.q0 v := by simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
   have h1 : (pullVertex F v) 1 = dot F.q1 v := by simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
   have h2 : (pullVertex F v) 2 = dot F.q2 v := by simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
-  simp only [preimage, h0, h1, h2]
+  simp only [preimage, h0, h1, h2, preimage_idx0, preimage_idx1, preimage_idx2]
   linarith
 
 lemma preimage_lin (F : ONBFrame) (α β : ℝ) (u v : Vec3) :
     preimage F (fun s => α * u s + β * v s) =
       fun t => α * preimage F u t + β * preimage F v t := by
   funext t
-  simp only [preimage]
+  simp only [preimage, preimage_idx0, preimage_idx1, preimage_idx2]
   ring
 
 lemma hasVertices_of_pull (F : ONBFrame) {T : SphericalTriangle} {a b c : Vec3}

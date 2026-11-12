@@ -5,7 +5,13 @@
   relative rotation Ri i u ∘ R j v is η-close to zyz A D B. Then the actual relative rotation is
   (ε i u + ε j v + η)-close to zyz A D B (`rel_close_pair`), which is `boxCoverMod_rel`'s hypothesis.
 -/
-import SphereTriangles.FarRelRef
+module
+
+public import SphereTriangles.FarRelRef
+public meta import SphereTriangles.FarRelRef
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue

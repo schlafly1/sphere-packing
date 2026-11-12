@@ -2,7 +2,13 @@
 The edge branches of the upper link are T-junctions. Their second corner is forced,
 and the two edges through one vertex cannot carry opposite apices.
 -/
-import SphereTriangles.N8Final
+module
+
+public import SphereTriangles.N8Final
+public meta import SphereTriangles.N8Final
+
+
+@[expose] public section
 
 namespace SphereTriangles
 

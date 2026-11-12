@@ -5,7 +5,13 @@
     so rational references enter with δ = 0.
   * `unary_witness`: the unary half of `BoxCoverMod` from one residual cell centre per bin.
 -/
-import SphereTriangles.FarS0Bound
+module
+
+public import SphereTriangles.FarS0Bound
+public meta import SphereTriangles.FarS0Bound
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue

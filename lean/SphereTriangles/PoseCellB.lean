@@ -3,8 +3,15 @@
   including rounding of the rational mid-pose data. This is exactly the cell radius
   ε = hd/2 + sinR·w (+ rounding) used by `python/n5_export_atoms.py`.
 -/
-import SphereTriangles.PoseCell
-import SphereTriangles.OverlapCert
+module
+
+public import SphereTriangles.PoseCell
+public meta import SphereTriangles.PoseCell
+public import SphereTriangles.OverlapCert
+public meta import SphereTriangles.OverlapCert
+
+
+@[expose] public section
 
 namespace SphereTriangles
 open OverlapCert

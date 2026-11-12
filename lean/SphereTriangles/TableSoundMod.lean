@@ -3,7 +3,13 @@
   residual leaf is congruent to (β, σ) modulo 2π/3. This is what lets a perturbation bound on
   (β, σ) be transported to the table's coordinates (`BoxCover` through the wrap).
 -/
-import SphereTriangles.TableCert
+module
+
+public import SphereTriangles.TableCert
+public meta import SphereTriangles.TableCert
+
+
+@[expose] public section
 
 namespace SphereTriangles.Symmetry
 open AtomGlue
@@ -23,7 +29,6 @@ theorem disjoint_reduce_mod (β d σ : ℝ) : ∃ (n m : ℤ),
   refine ⟨n, m, hn0, hn1, hm0, hm1, ?_⟩
   have eA := pA.sub_int_mul_eq (x := β) n
   have eB := pB.sub_int_mul_eq (x := σ) m
-  simp only at eA eB
   unfold DisjointInteriors; rw [eA, eB]
 
 end SphereTriangles.Symmetry

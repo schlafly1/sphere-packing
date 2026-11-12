@@ -4,8 +4,15 @@
   vertex enclosures `X`). Includes the √3 enclosure and the θ* base-triangle vertex enclosures
   (R = 60°: vertices (√3/2,0,1/2), (−√3/4,±3/4,1/2)).
 -/
-import SphereTriangles.TrigK
-import SphereTriangles.CellGlue
+module
+
+public import SphereTriangles.TrigK
+public meta import SphereTriangles.TrigK
+public import SphereTriangles.CellGlue
+public meta import SphereTriangles.CellGlue
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 open OverlapCert IV

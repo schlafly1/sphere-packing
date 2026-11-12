@@ -8,7 +8,13 @@
   the twisted packing's vertices (octahedral vertex dots lie in {-1,0,1}; the twisted packing has
   vertices (1,0,0) and (3/5,4/5,0) with dot 3/5).
 -/
-import SphereTriangles.N8Attain
+module
+
+public import SphereTriangles.N8Attain
+public meta import SphereTriangles.N8Attain
+
+@[expose] public section
+
 namespace SphereTriangles
 open SphericalTriangle
 namespace N8
@@ -35,7 +41,7 @@ lemma rotTri_interior (b0 b1 : Bool) {x : Vec3} (hx : x ∈ (rotTri b0 b1).openI
     0 < sg b0 * (3 * x 0 + 4 * x 1) ∧ 0 < sg b1 * (-4 * x 0 + 3 * x 1) ∧ x 2 < 0 := by
   have h0 := hx.2 0; have h1 := hx.2 1; have h2 := hx.2 2
   cases b0 <;> cases b1 <;>
-    simp [rotTri, rotZ, octV, sg, edgeNormal, cross, dot, Matrix.vecHead, Matrix.vecTail] at h0 h1 h2 ⊢ <;>
+    simp [rotTri, rotZ, octV, sg, edgeNormal_zero, edgeNormal_one, edgeNormal_two, cross, dot, Matrix.vecHead, Matrix.vecTail] at h0 h1 h2 ⊢ <;>
     refine ⟨?_, ?_, ?_⟩ <;> nlinarith
 
 /-- Upper octants (bit 2 set) and rotated lower octants. -/

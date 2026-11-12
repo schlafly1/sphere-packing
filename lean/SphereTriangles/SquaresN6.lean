@@ -5,7 +5,13 @@
   product. Six unit vectors in `ℝ³` cannot be pairwise at strictly negative inner
   product, so `t² ≥ 1/2` and `cos² R = t²/(1+s²) ≥ 1/3`.
 -/
-import SphereTriangles.SquaresN3
+module
+
+public import SphereTriangles.SquaresN3
+public meta import SphereTriangles.SquaresN3
+
+
+@[expose] public section
 
 namespace SphereTriangles
 namespace SquaresN6
@@ -334,7 +340,7 @@ lemma disj_comm {s t : ℝ} {A B : RegSquare}
 lemma d01_normal : ∀ a, (cubeSquare 0).normal h2 h2 0 a =
     -((cubeSquare 1).normal h2 h2 1 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d01 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
     x ∉ (cubeSquare 1).interior h2 h2 :=
@@ -343,7 +349,7 @@ lemma d01 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
 lemma d02_normal : ∀ a, (cubeSquare 0).normal h2 h2 1 a =
     -((cubeSquare 2).normal h2 h2 3 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d02 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
     x ∉ (cubeSquare 2).interior h2 h2 :=
@@ -352,7 +358,7 @@ lemma d02 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
 lemma d03_normal : ∀ a, (cubeSquare 0).normal h2 h2 0 a =
     -((cubeSquare 3).normal h2 h2 3 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d03 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
     x ∉ (cubeSquare 3).interior h2 h2 :=
@@ -361,7 +367,7 @@ lemma d03 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
 lemma d04_normal : ∀ a, (cubeSquare 0).normal h2 h2 3 a =
     -((cubeSquare 4).normal h2 h2 1 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d04 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
     x ∉ (cubeSquare 4).interior h2 h2 :=
@@ -370,7 +376,7 @@ lemma d04 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
 lemma d05_normal : ∀ a, (cubeSquare 0).normal h2 h2 2 a =
     -((cubeSquare 5).normal h2 h2 1 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d05 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
     x ∉ (cubeSquare 5).interior h2 h2 :=
@@ -379,7 +385,7 @@ lemma d05 : ∀ x, x ∈ (cubeSquare 0).interior h2 h2 →
 lemma d12_normal : ∀ a, (cubeSquare 1).normal h2 h2 1 a =
     -((cubeSquare 2).normal h2 h2 2 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d12 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
     x ∉ (cubeSquare 2).interior h2 h2 :=
@@ -388,7 +394,7 @@ lemma d12 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
 lemma d13_normal : ∀ a, (cubeSquare 1).normal h2 h2 0 a =
     -((cubeSquare 3).normal h2 h2 2 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d13 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
     x ∉ (cubeSquare 3).interior h2 h2 :=
@@ -397,7 +403,7 @@ lemma d13 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
 lemma d14_normal : ∀ a, (cubeSquare 1).normal h2 h2 3 a =
     -((cubeSquare 4).normal h2 h2 0 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d14 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
     x ∉ (cubeSquare 4).interior h2 h2 :=
@@ -406,7 +412,7 @@ lemma d14 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
 lemma d15_normal : ∀ a, (cubeSquare 1).normal h2 h2 2 a =
     -((cubeSquare 5).normal h2 h2 0 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d15 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
     x ∉ (cubeSquare 5).interior h2 h2 :=
@@ -415,7 +421,7 @@ lemma d15 : ∀ x, x ∈ (cubeSquare 1).interior h2 h2 →
 lemma d23_normal : ∀ a, (cubeSquare 2).normal h2 h2 0 a =
     -((cubeSquare 3).normal h2 h2 1 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d23 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
     x ∉ (cubeSquare 3).interior h2 h2 :=
@@ -424,7 +430,7 @@ lemma d23 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
 lemma d24_normal : ∀ a, (cubeSquare 2).normal h2 h2 1 a =
     -((cubeSquare 4).normal h2 h2 3 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d24 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
     x ∉ (cubeSquare 4).interior h2 h2 :=
@@ -433,7 +439,7 @@ lemma d24 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
 lemma d25_normal : ∀ a, (cubeSquare 2).normal h2 h2 0 a =
     -((cubeSquare 5).normal h2 h2 3 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d25 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
     x ∉ (cubeSquare 5).interior h2 h2 :=
@@ -442,7 +448,7 @@ lemma d25 : ∀ x, x ∈ (cubeSquare 2).interior h2 h2 →
 lemma d34_normal : ∀ a, (cubeSquare 3).normal h2 h2 1 a =
     -((cubeSquare 4).normal h2 h2 2 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d34 : ∀ x, x ∈ (cubeSquare 3).interior h2 h2 →
     x ∉ (cubeSquare 4).interior h2 h2 :=
@@ -451,7 +457,7 @@ lemma d34 : ∀ x, x ∈ (cubeSquare 3).interior h2 h2 →
 lemma d35_normal : ∀ a, (cubeSquare 3).normal h2 h2 0 a =
     -((cubeSquare 5).normal h2 h2 2 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d35 : ∀ x, x ∈ (cubeSquare 3).interior h2 h2 →
     x ∉ (cubeSquare 5).interior h2 h2 :=
@@ -460,7 +466,7 @@ lemma d35 : ∀ x, x ∈ (cubeSquare 3).interior h2 h2 →
 lemma d45_normal : ∀ a, (cubeSquare 4).normal h2 h2 0 a =
     -((cubeSquare 5).normal h2 h2 1 a) := by
   intro a
-  fin_cases a <;> simp [RegSquare.normal, cubeSquare, h2]
+  fin_cases a <;> simp [normal_0, normal_1, normal_2, normal_3, cubeSquare, h2]
 
 lemma d45 : ∀ x, x ∈ (cubeSquare 4).interior h2 h2 →
     x ∉ (cubeSquare 5).interior h2 h2 :=
@@ -513,6 +519,14 @@ theorem n6_squares_attained :
 | 5, 3 => exact disj_comm d35 x hi hj
 | 5, 4 => exact disj_comm d45 x hi hj
 | 5, 5 => exact hij rfl
+
+/-- The cube attains `cos² R = 1/3`. -/
+theorem n6_squares_cube_exists :
+    ∃ s t : ℝ, 0 < s ∧ 0 ≤ t ∧ s ^ 2 + t ^ 2 = 1 ∧ t ^ 2 / (1 + s ^ 2) = 1 / 3 ∧
+      ∃ Q : Fin 6 → RegSquare,
+        ∀ i j, i ≠ j → ∀ x, x ∈ (Q i).interior s t → x ∉ (Q j).interior s t := by
+  refine ⟨h2, h2, n6_squares_attained.1, n6_squares_attained.2.1, n6_squares_attained.2.2.1,
+    n6_squares_attained.2.2.2.1, cubeSquare, n6_squares_attained.2.2.2.2⟩
 
 end SquaresN6
 end SphereTriangles

@@ -3,7 +3,13 @@
   cell-tree function `f b s`) is OK once the head checks (inradius, three axis covers) and every
   row's `rowOK` check pass. Each `rowOK` is proved in its own module by native_decide.
 -/
-import SphereTriangles.TableCert
+module
+
+public import SphereTriangles.TableCert
+public meta import SphereTriangles.TableCert
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 open IV
@@ -29,8 +35,8 @@ theorem Table.ofRows_ok (k : ℕ) (q hd w : ℚ) (bs ss : List ℚ) (rows : List
     (hh : headOK k q hd w (rows.map Prod.fst) bs ss = true)
     (hr : ∀ r ∈ rows, rowOK hd w bs ss r.1 r.2 = true) :
     (Table.ofRows k q hd w bs ss rows).ok = true := by
-  simp only [Table.ok, Table.ofRows, Bool.and_eq_true, List.all_eq_true]
-  refine ⟨by simpa only [headOK, Bool.and_eq_true] using hh, ?_⟩
+  simp only [Table.ok, Table.ofRows, headOK, Bool.and_eq_true, List.all_eq_true] at hh ⊢
+  refine ⟨hh, ?_⟩
   intro d₀ hd₀ b₀ hb₀ s₀ hs₀
   obtain ⟨r, hr0, rfl⟩ := List.mem_map.1 hd₀
   obtain ⟨r', hr'⟩ : ∃ r', rows.find? (fun x => decide (x.1 = r.1)) = some r' := by
@@ -80,7 +86,7 @@ theorem rowOK_of_cells (hd w d₀ : ℚ) (bs ss : List ℚ) (cells : List (ℚ �
   obtain ⟨r, hr, hrm, rfl⟩ := find_key (hk.1 ▸ hb)
   obtain ⟨e, he, hem, rfl⟩ := find_key ((hk.2 r hrm) ▸ hs)
   have := hc r hrm e hem
-  simp only [cellsF, hr, he, Option.some_bind, Option.map_some', Option.getD_some]
+  simp only [cellsF, hr, he, Option.bind_some, Option.map_some, Option.getD_some]
   exact this
 
 end SphereTriangles.AtomGlue

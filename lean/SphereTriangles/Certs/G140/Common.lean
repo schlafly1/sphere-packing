@@ -1,4 +1,10 @@
-import SphereTriangles.TableRows
+module
+
+public import SphereTriangles.TableRows
+public meta import SphereTriangles.TableRows
+
+@[expose] public section
+
 open SphereTriangles.AtomGlue SphereTriangles.IV AtomCore
 
 namespace SphereTriangles.Certs.G140

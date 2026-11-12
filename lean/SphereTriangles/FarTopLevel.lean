@@ -5,8 +5,15 @@
   Then β, σ, d are within eb ≥ π(wᵢ+wⱼ)/(2/3), es ≥ same, ed ≥ wᵢ+wⱼ of (−A, D, B), and a
   `Cover9` of each pair list closes `BoxCoverMod T (S.toFrame hdr) ub cb bin`.
 -/
-import SphereTriangles.FarKnownRef
-import SphereTriangles.FarBoxCover
+module
+
+public import SphereTriangles.FarKnownRef
+public meta import SphereTriangles.FarKnownRef
+public import SphereTriangles.FarBoxCover
+public meta import SphereTriangles.FarBoxCover
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue

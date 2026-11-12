@@ -8,9 +8,17 @@
   Together with `horiz_le` and `azimuth_chord`: |β − β₀| ≤ π(εᵢ + εⱼ)/sin d₀ (mod 2π), with
   sin d₀ = sin(1.3 r) on the frame range.
 -/
-import SphereTriangles.FarRotPert
-import SphereTriangles.FarAnglePert
-import SphereTriangles.PairFrameInst
+module
+
+public import SphereTriangles.FarRotPert
+public meta import SphereTriangles.FarRotPert
+public import SphereTriangles.FarAnglePert
+public meta import SphereTriangles.FarAnglePert
+public import SphereTriangles.PairFrameInst
+public meta import SphereTriangles.PairFrameInst
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 open SphereTriangles
@@ -51,14 +59,14 @@ theorem angle_of_chord (a a₀ : ℝ) (h : |a - a₀| ≤ Real.pi) :
     · have e : x = (a - a₀) / 2 := by simp only [x]; rw [abs_of_nonneg hn]
       rw [e, abs_of_nonneg (Real.sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith [abs_le.1 h]))]
     · have e : x = -((a - a₀) / 2) := by simp only [x]; rw [abs_of_nonpos hn]; ring
-      rw [e, Real.sin_neg, abs_of_nonpos (Real.sin_nonpos_of_nonnpos_of_neg_pi_le (by linarith)
+      rw [e, Real.sin_neg, abs_of_nonpos (Real.sin_nonpos_of_nonpos_of_neg_pi_le (by linarith)
         (by linarith [abs_le.1 h]))]
   have j := Real.mul_le_sin hx0 hx1
   rw [hs]
   have hp := Real.pi_pos
   have : |a - a₀| = 2 * x := by simp only [x]; ring
   rw [this]
-  calc 2 * x = Real.pi / 2 * (2 * (2 / Real.pi * x)) := by field_simp; ring
+  calc 2 * x = Real.pi / 2 * (2 * (2 / Real.pi * x)) := by field_simp
     _ ≤ Real.pi / 2 * (2 * Real.sin x) := by gcongr
 
 end SphereTriangles.Far

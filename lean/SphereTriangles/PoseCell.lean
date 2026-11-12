@@ -7,8 +7,15 @@
   * `rotZ`, `rotY`: concrete rotations; `rotZ_dist_sq`: moving the angle by `δ` moves a point by
     Euclidean distance² ≤ δ²·(x₀²+x₁²) (the `sinR·w` term of the exporter's cell radius).
 -/
-import SphereTriangles.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+
+@[expose] public section
 
 namespace SphereTriangles
 open SphericalTriangle
@@ -31,7 +38,7 @@ def tri (Q : Rot) (T : SphericalTriangle) : SphericalTriangle where
 
 lemma edgeNormal_tri (Q : Rot) (T : SphericalTriangle) (k : Fin 3) :
     (Q.tri T).edgeNormal k = Q.app (T.edgeNormal k) := by
-  fin_cases k <;> simp [edgeNormal, tri, Q.cross_app]
+  fin_cases k <;> simp [edgeNormal_zero, edgeNormal_one, edgeNormal_two, tri, Q.cross_app]
 
 lemma mem_openInterior (Q : Rot) {T : SphericalTriangle} {x : Vec3} (hx : x ∈ T.openInterior) :
     Q.app x ∈ (Q.tri T).openInterior := by

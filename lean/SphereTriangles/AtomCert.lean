@@ -2,7 +2,13 @@
   Full per-atom certificate for the θ* base triangle: `fullOK` (decidable) ⇒ every pose
   (β, d, σ) in the rational cell [β₀ ± w] × [d₀ ± hd] × [σ₀ ± w] has overlapping interiors.
 -/
-import SphereTriangles.BaseTri
+module
+
+public import SphereTriangles.BaseTri
+public meta import SphereTriangles.BaseTri
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 open IV

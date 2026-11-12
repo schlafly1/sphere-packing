@@ -3,7 +3,13 @@
   residual cells, and whose internal nodes split a cell 2×2×2 with rationally rounded children.
   `CT.check t` ⇒ every pose in `t.cell` overlaps or lies in a residual leaf.
 -/
-import SphereTriangles.AtomCert
+module
+
+public import SphereTriangles.AtomCert
+public meta import SphereTriangles.AtomCert
+
+
+@[expose] public section
 
 namespace SphereTriangles.AtomGlue
 

@@ -1,14 +1,30 @@
-import SphereTriangles.Certs.G140.R10C0
-import SphereTriangles.Certs.G140.R10C1
-import SphereTriangles.Certs.G140.R10C2
-import SphereTriangles.Certs.G140.R10C3
-import SphereTriangles.Certs.G140.R10C4
-import SphereTriangles.Certs.G140.R10C5
-import SphereTriangles.Certs.G140.R10C6
-import SphereTriangles.Certs.G140.R10C7
-import SphereTriangles.Certs.G140.R10C8
-import SphereTriangles.Certs.G140.R10C9
-import SphereTriangles.Certs.G140.R10C10
+module
+
+public import SphereTriangles.Certs.G140.R10C0
+public meta import SphereTriangles.Certs.G140.R10C0
+public import SphereTriangles.Certs.G140.R10C1
+public meta import SphereTriangles.Certs.G140.R10C1
+public import SphereTriangles.Certs.G140.R10C2
+public meta import SphereTriangles.Certs.G140.R10C2
+public import SphereTriangles.Certs.G140.R10C3
+public meta import SphereTriangles.Certs.G140.R10C3
+public import SphereTriangles.Certs.G140.R10C4
+public meta import SphereTriangles.Certs.G140.R10C4
+public import SphereTriangles.Certs.G140.R10C5
+public meta import SphereTriangles.Certs.G140.R10C5
+public import SphereTriangles.Certs.G140.R10C6
+public meta import SphereTriangles.Certs.G140.R10C6
+public import SphereTriangles.Certs.G140.R10C7
+public meta import SphereTriangles.Certs.G140.R10C7
+public import SphereTriangles.Certs.G140.R10C8
+public meta import SphereTriangles.Certs.G140.R10C8
+public import SphereTriangles.Certs.G140.R10C9
+public meta import SphereTriangles.Certs.G140.R10C9
+public import SphereTriangles.Certs.G140.R10C10
+public meta import SphereTriangles.Certs.G140.R10C10
+
+@[expose] public section
+
 open SphereTriangles.AtomGlue SphereTriangles.IV AtomCore
 namespace SphereTriangles.Certs.G140.R10
 open SphereTriangles.Certs.G140

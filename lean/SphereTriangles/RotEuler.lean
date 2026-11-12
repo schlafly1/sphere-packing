@@ -2,9 +2,17 @@
   PairFrame, part 1: rotations are linear, disjointness is rotation-invariant in both directions,
   and every rotation is rotZ a ∘ rotY d ∘ rotZ b with cos d = ⟨Q e₂, e₂⟩ (ZYZ Euler angles).
 -/
-import SphereTriangles.PoseCell
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+module
+
+public import SphereTriangles.PoseCell
+public meta import SphereTriangles.PoseCell
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public meta import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import Mathlib.Analysis.Complex.Norm
+public meta import Mathlib.Analysis.Complex.Norm
+
+
+@[expose] public section
 
 namespace SphereTriangles
 open SphericalTriangle
@@ -19,29 +27,68 @@ lemma dot_ev_ev (k l : Fin 3) : dot (ev k) (ev l) = if k = l then 1 else 0 := by
 
 namespace Rot
 
-/-- Rotations are linear: Q x = Σ x_k Q e_k. -/
+/-- Rotations are linear: Q x = Σ x_k Q e_k.
+
+    The images `b k = Q e_k` are an orthonormal basis, and `⟨b k, Q x⟩ = x k`, so
+    `Q x` is the reconstruction `Σ x_k b k`. The residual of that reconstruction has
+    squared length zero, hence is the zero vector. -/
 theorem app_eq (Q : Rot) (x : Vec3) (i : Fin 3) :
     Q.app x i = x 0 * Q.app (ev 0) i + x 1 * Q.app (ev 1) i + x 2 * Q.app (ev 2) i := by
-  let F : Matrix (Fin 3) (Fin 3) ℝ := fun k j => Q.app (ev k) j
-  have h1 : F * F.transpose = 1 := by
-    ext k l
-    have := Q.dot_app (ev k) (ev l)
-    rw [dot_ev_ev] at this
-    simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply, F]
-    rw [← this]; simp [dot]
-  have h2 : F.transpose * F = 1 := Matrix.mul_eq_one_comm.1 h1
-  have hy : ∀ k, dot (Q.app (ev k)) (Q.app x) = x k := by
-    intro k; rw [Q.dot_app, dot_comm_basic, dot_ev]
-  have := congrFun (congrFun h2 i)
-  have key : Q.app x i = ∑ j, (F.transpose * F) i j * Q.app x j := by
-    rw [h2]; simp [Matrix.one_apply]
-  rw [key]
-  simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, F]
-  have e0 := hy 0; have e1 := hy 1; have e2 := hy 2
-  simp only [dot] at e0 e1 e2
-  linear_combination Q.app (ev 0) i * e0 + Q.app (ev 1) i * e1 + Q.app (ev 2) i * e2
-where
-  dot_comm_basic : ∀ u v : Vec3, dot u v = dot v u := fun u v => by unfold dot; ring
+  have dot_comm_basic : ∀ u v : Vec3, dot u v = dot v u := fun u v => by unfold dot; ring
+  let b : Fin 3 → Vec3 := fun k => Q.app (ev k)
+  have hb : ∀ k l, dot (b k) (b l) = if k = l then 1 else 0 := by
+    intro k l
+    simp only [b, Q.dot_app, dot_ev_ev]
+  have hy : ∀ k, dot (b k) (Q.app x) = x k := by
+    intro k
+    simp only [b]
+    rw [Q.dot_app, dot_comm_basic, dot_ev]
+  have hyy : dot (Q.app x) (Q.app x) = x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 := by
+    rw [Q.dot_app]
+    simp only [dot]
+    ring
+  let s : Vec3 := fun j => x 0 * b 0 j + x 1 * b 1 j + x 2 * b 2 j
+  have hsx : dot (Q.app x) s = x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 := by
+    have hlin : dot (Q.app x) s =
+        x 0 * dot (Q.app x) (b 0) + x 1 * dot (Q.app x) (b 1) + x 2 * dot (Q.app x) (b 2) := by
+      simp only [s, dot]; ring
+    have h0 : dot (Q.app x) (b 0) = x 0 := by rw [dot_comm_basic]; exact hy 0
+    have h1 : dot (Q.app x) (b 1) = x 1 := by rw [dot_comm_basic]; exact hy 1
+    have h2 : dot (Q.app x) (b 2) = x 2 := by rw [dot_comm_basic]; exact hy 2
+    rw [hlin, h0, h1, h2]
+    ring
+  have hss : dot s s = x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 := by
+    have hexp : dot s s =
+        x 0 * x 0 * dot (b 0) (b 0) + x 1 * x 1 * dot (b 1) (b 1) + x 2 * x 2 * dot (b 2) (b 2) +
+        (x 0 * x 1 + x 1 * x 0) * dot (b 0) (b 1) +
+        (x 0 * x 2 + x 2 * x 0) * dot (b 0) (b 2) +
+        (x 1 * x 2 + x 2 * x 1) * dot (b 1) (b 2) := by
+      simp only [s, dot]; ring
+    rw [hexp, hb 0 0, hb 1 1, hb 2 2, hb 0 1, hb 0 2, hb 1 2]
+    norm_num
+    ring
+  let r : Vec3 := fun j => Q.app x j - s j
+  have hrr : dot r r = 0 := by
+    have hexp : dot r r = dot (Q.app x) (Q.app x) - 2 * dot (Q.app x) s + dot s s := by
+      simp only [r, dot]; ring
+    rw [hexp, hyy, hsx, hss]
+    ring
+  have hsq : r 0 ^ 2 + r 1 ^ 2 + r 2 ^ 2 = 0 := by
+    rw [dot] at hrr
+    simpa [pow_two] using hrr
+  -- Abstract the components so `nlinarith` does not unfold the rotation.
+  set r0 : ℝ := r 0
+  set r1 : ℝ := r 1
+  set r2 : ℝ := r 2
+  have hzero : r0 = 0 ∧ r1 = 0 ∧ r2 = 0 := by
+    have h0 : r0 ^ 2 = 0 := by nlinarith [sq_nonneg r1, sq_nonneg r2, hsq]
+    have h1 : r1 ^ 2 = 0 := by nlinarith [sq_nonneg r0, sq_nonneg r2, hsq]
+    have h2 : r2 ^ 2 = 0 := by nlinarith [sq_nonneg r0, sq_nonneg r1, hsq]
+    exact ⟨sq_eq_zero_iff.mp h0, sq_eq_zero_iff.mp h1, sq_eq_zero_iff.mp h2⟩
+  fin_cases i
+  · exact sub_eq_zero.mp (by simpa [r, s, b] using hzero.1)
+  · exact sub_eq_zero.mp (by simpa [r, s, b] using hzero.2.1)
+  · exact sub_eq_zero.mp (by simpa [r, s, b] using hzero.2.2)
 
 lemma tri_tri_inv (Q Q' : Rot) (h : ∀ x, Q'.app (Q.app x) = x) (T : SphericalTriangle) :
     Q'.tri (Q.tri T) = T := by
@@ -74,21 +121,29 @@ lemma polar (u : Vec3) (hu : dot u u = 1) : ∃ a d : ℝ, 0 ≤ d ∧ d ≤ Rea
   simp only [dot] at hu
   have h2 : -1 ≤ u 2 ∧ u 2 ≤ 1 := by constructor <;> nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
   let z : ℂ := ⟨u 0, u 1⟩
-  have hz : Complex.abs z = Real.sin (Real.arccos (u 2)) := by
-    rw [Real.sin_arccos, Complex.abs_apply, Complex.normSq_mk]
+  have hz : ‖z‖ = Real.sin (Real.arccos (u 2)) := by
+    rw [Real.sin_arccos, Complex.norm_def, Complex.normSq_mk]
     congr 1; nlinarith
   refine ⟨Complex.arg z, Real.arccos (u 2), Real.arccos_nonneg _, Real.arccos_le_pi _, ?_, ?_,
     (Real.cos_arccos h2.1 h2.2).symm⟩
-  · rw [← hz, Complex.abs_mul_cos_arg]
-  · rw [← hz, Complex.abs_mul_sin_arg]
+  · rw [← hz, Complex.norm_mul_cos_arg]
+  · rw [← hz, Complex.norm_mul_sin_arg]
 
 lemma unit_circle (g0 g1 : ℝ) (h : g0 ^ 2 + g1 ^ 2 = 1) : ∃ b, g0 = Real.cos b ∧ g1 = Real.sin b := by
   let z : ℂ := ⟨g0, g1⟩
-  have hz : Complex.abs z = 1 := by
-    rw [Complex.abs_apply, Complex.normSq_mk]; rw [show g0 * g0 + g1 * g1 = 1 by nlinarith]; simp
+  have hz : ‖z‖ = 1 := by
+    rw [Complex.norm_def, Complex.normSq_mk]
+    rw [show g0 * g0 + g1 * g1 = 1 by nlinarith]
+    simp
   refine ⟨Complex.arg z, ?_, ?_⟩
-  · have := Complex.abs_mul_cos_arg z; rw [hz, one_mul] at this; exact this.symm
-  · have := Complex.abs_mul_sin_arg z; rw [hz, one_mul] at this; exact this.symm
+  · have := Complex.norm_mul_cos_arg z; rw [hz, one_mul] at this; exact this.symm
+  · have := Complex.norm_mul_sin_arg z; rw [hz, one_mul] at this; exact this.symm
+
+lemma euler_rotZ_inv' (a : ℝ) (y : Vec3) : (rotZ a).app ((rotZ (-a)).app y) = y := by
+  have := rotZ_inv (-a) y; rwa [neg_neg] at this
+
+lemma euler_rotY_inv' (d : ℝ) (y : Vec3) : (rotY d).app ((rotY (-d)).app y) = y := by
+  have := rotY_inv (-d) y; rwa [neg_neg] at this
 
 /-- ZYZ Euler decomposition of a rotation. -/
 theorem euler (Q : Rot) : ∃ a d b : ℝ, 0 ≤ d ∧ d ≤ Real.pi ∧ Real.cos d = Q.app (ev 2) 2 ∧
@@ -117,11 +172,6 @@ theorem euler (Q : Rot) : ∃ a d b : ℝ, 0 ≤ d ∧ d ≤ Real.pi ∧ Real.co
   refine ⟨a, d, b, d0, d1, u2.symm, fun x => ?_⟩
   have := hPx x
   rw [hPa] at this
-  rw [← this, rotY_inv' d, rotZ_inv' a]
-where
-  rotY_inv' (d : ℝ) (y : Vec3) : (rotY d).app ((rotY (-d)).app y) = y := by
-    have := rotY_inv (-d) y; rwa [neg_neg] at this
-  rotZ_inv' (a : ℝ) (y : Vec3) : (rotZ a).app ((rotZ (-a)).app y) = y := by
-    have := rotZ_inv (-a) y; rwa [neg_neg] at this
+  rw [← this, euler_rotY_inv' d, euler_rotZ_inv' a]
 
 end SphereTriangles

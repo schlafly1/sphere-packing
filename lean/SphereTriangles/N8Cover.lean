@@ -2,7 +2,13 @@
   N = 8, equality case of the volume argument: at `c = 0` the eight closed triangle cones
   cover all of ℝ³ (equivalently, the eight closed octant triangles cover S²).
 -/
-import SphereTriangles.N8Attain
+module
+
+public import SphereTriangles.N8Attain
+public meta import SphereTriangles.N8Attain
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -93,7 +99,7 @@ theorem n8_cover (P : EightTrianglePacking 0) (x : Vec3) :
       rw [this]; exact mul_neg_of_pos_of_neg hδ (hkk i)
   set V := volume (Oct ∩ Ball)
   set C : Fin 8 → Set Vec3 := fun i => openCone (P.triangles i) ∩ Ball
-  have hdisj : Pairwise (Disjoint on C) := by
+  have hdisj : Pairwise (fun i j => Disjoint (C i) (C j)) := by
     intro i j hij
     exact ((openCone_disjoint (P.pairwise_disjoint i j hij)).mono Set.inter_subset_left
       Set.inter_subset_left)
@@ -105,7 +111,8 @@ theorem n8_cover (P : EightTrianglePacking 0) (x : Vec3) :
     rw [hUd] at hU
     have := hy.1 (kk i); have := hU.2 i; linarith
   have hsum : (∑ i, volume (C i)) + volume U ≤ volume Ball := by
-    rw [← tsum_fintype, ← measure_iUnion hdisj hmeas, ← measure_union hUC hUo.measurableSet]
+    rw [← tsum_fintype (L := .unconditional _), ← measure_iUnion hdisj hmeas,
+      ← measure_union hUC hUo.measurableSet]
     apply measure_mono
     apply Set.union_subset (Set.iUnion_subset fun i => Set.inter_subset_right)
     rw [hUd]; exact Set.inter_subset_left
@@ -119,8 +126,12 @@ theorem n8_cover (P : EightTrianglePacking 0) (x : Vec3) :
   have hpos : volume U ≠ 0 := (hUo.measure_pos volume hUne).ne'
   have h1 := ENNReal.lt_add_right hV hpos
   push_cast at hlow
-  exact absurd (lt_of_lt_of_le h1 ((add_le_add_right hlow _).trans (hsum.trans ball_le_eight)))
-    (lt_irrefl _)
+  have hchain : 8 * V + volume U ≤ 8 * V := by
+    calc
+      8 * V + volume U ≤ (∑ i, volume (C i)) + volume U := by gcongr
+      _ ≤ volume Ball := hsum
+      _ ≤ 8 * V := ball_le_eight
+  exact absurd (lt_of_lt_of_le h1 hchain) (lt_irrefl _)
 
 end N8
 

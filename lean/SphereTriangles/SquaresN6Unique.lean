@@ -8,7 +8,13 @@
   lies in both open squares. So every square is a face of the cube in the frame `u`, and any
   two optimal packings differ by the orthogonal map taking one frame to the other.
 -/
-import SphereTriangles.SquaresN6
+module
+
+public import SphereTriangles.SquaresN6
+public meta import SphereTriangles.SquaresN6
+
+
+@[expose] public section
 
 namespace SphereTriangles
 namespace SquaresN6
@@ -31,7 +37,7 @@ theorem parseval {u : Fin 3 → Vec3} (hu : Orthonormal3 u) (x y : Vec3) :
     simp only [M, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.one_apply,
       Fin.sum_univ_three]
     exact h
-  have h2' : M.transpose * M = 1 := Matrix.mul_eq_one_comm.mp h1
+  have h2' : M.transpose * M = 1 := mul_eq_one_comm.mp h1
   have e : ∀ j j', u 0 j * u 0 j' + u 1 j * u 1 j' + u 2 j * u 2 j' =
       if j = j' then 1 else 0 := by
     intro j j'
@@ -307,13 +313,13 @@ lemma pos_of_h2_mul {A : ℝ} (h : 0 < h2 * A) : 0 < A := by
 lemma mem_interior_h2 (Q : RegSquare) (x : Vec3) :
     x ∈ Q.interior h2 h2 ↔ |dot Q.e₁ x| < dot Q.c x ∧ |dot Q.e₂ x| < dot Q.c x := by
   have d0 : dot (Q.normal h2 h2 0) x = h2 * (dot Q.c x + dot Q.e₁ x) := by
-    simp only [RegSquare.normal, dot]; ring
+    simp only [normal_0, normal_1, normal_2, normal_3, dot]; ring
   have d1 : dot (Q.normal h2 h2 1) x = h2 * (dot Q.c x - dot Q.e₁ x) := by
-    simp only [RegSquare.normal, dot]; ring
+    simp only [normal_0, normal_1, normal_2, normal_3, dot]; ring
   have d2 : dot (Q.normal h2 h2 2) x = h2 * (dot Q.c x + dot Q.e₂ x) := by
-    simp only [RegSquare.normal, dot]; ring
+    simp only [normal_0, normal_1, normal_2, normal_3, dot]; ring
   have d3 : dot (Q.normal h2 h2 3) x = h2 * (dot Q.c x - dot Q.e₂ x) := by
-    simp only [RegSquare.normal, dot]; ring
+    simp only [normal_0, normal_1, normal_2, normal_3, dot]; ring
   simp only [RegSquare.interior, Set.mem_setOf_eq]
   constructor
   · intro h

@@ -1,5 +1,12 @@
-import SphereTriangles.Certs.G140.Common
-import SphereTriangles.CTDecode
+module
+
+public import SphereTriangles.Certs.G140.Common
+public meta import SphereTriangles.Certs.G140.Common
+public import SphereTriangles.CTDecode
+public meta import SphereTriangles.CTDecode
+
+@[expose] public section
+
 open SphereTriangles.AtomGlue SphereTriangles.IV AtomCore
 namespace SphereTriangles.Certs.G140.R10C6
 open SphereTriangles.Certs.G140

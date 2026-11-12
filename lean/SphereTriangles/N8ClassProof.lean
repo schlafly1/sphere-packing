@@ -1,7 +1,13 @@
 /-
 Orthogonal pullback of an octant triangle along a positive orthonormal frame.
 -/
-import SphereTriangles.N8Classification
+module
+
+public import SphereTriangles.N8Classification
+public meta import SphereTriangles.N8Classification
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -76,15 +82,23 @@ lemma pull_det (F : ONBFrame) (a b c : Vec3) :
   rw [Matrix.det_mul, frameMatrix_det, det_vertexColumns, det_vertexColumns] at h
   exact h
 
+def fin3_0 : Fin 3 := Fin.mk 0 (Nat.zero_lt_succ 2)
+def fin3_1 : Fin 3 := Fin.mk 1 (Nat.succ_lt_succ (Nat.zero_lt_succ 1))
+def fin3_2 : Fin 3 := Fin.mk 2 (Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0)))
+
 def preimage (F : ONBFrame) (x : Vec3) : Vec3 :=
-  fun j => x 0 * F.q0 j + x 1 * F.q1 j + x 2 * F.q2 j
+  fun j => x fin3_0 * F.q0 j + x fin3_1 * F.q1 j + x fin3_2 * F.q2 j
+
+@[simp] lemma preimage_idx0 : fin3_0 = 0 := by decide
+@[simp] lemma preimage_idx1 : fin3_1 = 1 := by decide
+@[simp] lemma preimage_idx2 : fin3_2 = 2 := by decide
 
 lemma dot_preimage (F : ONBFrame) (v x : Vec3) :
     dot v (preimage F x) = dot (pullVertex F v) x := by
   have h0 : (pullVertex F v) 0 = dot F.q0 v := by simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
   have h1 : (pullVertex F v) 1 = dot F.q1 v := by simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
   have h2 : (pullVertex F v) 2 = dot F.q2 v := by simp [pullVertex, Matrix.vecHead, Matrix.vecTail]
-  simp only [preimage, dot, h0, h1, h2]
+  simp only [preimage, dot, h0, h1, h2, preimage_idx0, preimage_idx1, preimage_idx2]
   ring
 
 lemma dot_combo_q (F : ONBFrame) (k : Fin 3) (x : Vec3) :
@@ -95,13 +109,13 @@ lemma dot_combo_q (F : ONBFrame) (k : Fin 3) (x : Vec3) :
   rcases k with ⟨v, hv⟩
   interval_cases v
   · have hk : (⟨0, hv⟩ : Fin 3) = 0 := Fin.ext (by simp)
-    simp only [hk, preimage, dot]
+    simp only [hk, preimage, dot, preimage_idx0, preimage_idx1, preimage_idx2]
     linear_combination x 0 * h00 + x 1 * h01 + x 2 * h02
   · have hk : (⟨1, hv⟩ : Fin 3) = 1 := Fin.ext (by simp)
-    simp only [hk, preimage, dot]
+    simp only [hk, preimage, dot, preimage_idx0, preimage_idx1, preimage_idx2]
     linear_combination x 0 * h01 + x 1 * h11 + x 2 * h12
   · have hk : (⟨2, hv⟩ : Fin 3) = 2 := Fin.ext (by simp)
-    simp only [hk, preimage, dot]
+    simp only [hk, preimage, dot, preimage_idx0, preimage_idx1, preimage_idx2]
     linear_combination x 0 * h02 + x 1 * h12 + x 2 * h22
 
 lemma pull_preimage (F : ONBFrame) (x : Vec3) : pullVertex F (preimage F x) = x := by

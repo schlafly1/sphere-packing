@@ -3,7 +3,13 @@
   |α − α'|-close (same for rotY) when |α − α'| ≤ π; so a ZYZ pose rotZ ψ ∘ rotY t ∘ rotZ φ is
   (|Δψ| + |Δt| + |Δφ|)-close to its reference (`zyz_close`).
 -/
-import SphereTriangles.FarRotPert
+module
+
+public import SphereTriangles.FarRotPert
+public meta import SphereTriangles.FarRotPert
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 open SphereTriangles

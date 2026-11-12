@@ -3,8 +3,15 @@
   double-angle range reduction, and the rounding check `roundOK` that discharges the
   ρ-hypothesis of `cell_not_disjoint` for the mid-pose vertex `Ry(d₀)Rz(σ₀)x`.
 -/
-import SphereTriangles.IntervalTrig
-import SphereTriangles.PoseCell
+module
+
+public import SphereTriangles.IntervalTrig
+public meta import SphereTriangles.IntervalTrig
+public import SphereTriangles.PoseCell
+public meta import SphereTriangles.PoseCell
+
+
+@[expose] public section
 
 namespace SphereTriangles.IV
 open IntervalTrig

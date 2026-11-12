@@ -1,7 +1,13 @@
 /-
 From the probe dichotomy, walk around a pole and read the opposite hemisphere.
 -/
-import SphereTriangles.N8Classify
+module
+
+public import SphereTriangles.N8Classify
+public meta import SphereTriangles.N8Classify
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -107,7 +113,9 @@ theorem past_owner_after_west (P : EightTrianglePacking 0) (i0 : Fin 8)
     have h1 : preimage frameWest (basisVec 1) = negBasis 0 := by
       simpa [frameWest] using (preimage_basis frameWest).2.1
     have h0 : preimage frameWest (negBasis 0) = negBasis 1 := by
-      simpa [frameWest, negBasis, basisVec] using preimage_negBasis0 frameWest
+      rw [preimage_negBasis0]
+      funext t
+      simp [frameWest, negBasis, basisVec]
     rw [h2, h1, h0] at hback
     exact hback
   · right
@@ -115,12 +123,15 @@ theorem past_owner_after_west (P : EightTrianglePacking 0) (i0 : Fin 8)
     have h2 : preimage frameWest (basisVec 2) = basisVec 2 := by
       simpa [frameWest] using (preimage_basis frameWest).2.2
     have h0 : preimage frameWest (negBasis 0) = negBasis 1 := by
-      simpa [frameWest, negBasis, basisVec] using preimage_negBasis0 frameWest
+      rw [preimage_negBasis0]
+      funext t
+      simp [frameWest, negBasis, basisVec]
     refine ⟨?_, k, ?_⟩
     · simpa [h2] using onOpenEdge_of_pull frameWest hedge
     · have : (P.triangles i).v k = preimage frameWest (negBasis 0) := by
         rw [← preimage_pull frameWest ((P.triangles i).v k)]
-        simpa [pullTri] using congrArg (preimage frameWest) hk
+        apply congrArg (preimage frameWest)
+        simpa [pullPack, pullTri] using hk
       rw [h0] at this
       exact this
 
@@ -168,8 +179,9 @@ theorem past_owner_after_sw (P : EightTrianglePacking 0) (i0 : Fin 8)
     have h1 : preimage frameSW (basisVec 1) = negBasis 1 := by
       simpa [frameSW] using (preimage_basis frameSW).2.1
     have h0 : preimage frameSW (negBasis 0) = basisVec 0 := by
-      have hn := preimage_negBasis0 frameSW
-      simpa [frameSW, negBasis, basisVec] using hn
+      rw [preimage_negBasis0]
+      funext t
+      simp [frameSW, negBasis, basisVec]
     rw [h2, h1, h0] at hback
     exact hback
   · right
@@ -177,12 +189,15 @@ theorem past_owner_after_sw (P : EightTrianglePacking 0) (i0 : Fin 8)
     have h2 : preimage frameSW (basisVec 2) = basisVec 2 := by
       simpa [frameSW] using (preimage_basis frameSW).2.2
     have h0 : preimage frameSW (negBasis 0) = basisVec 0 := by
-      simpa [frameSW, negBasis, basisVec] using preimage_negBasis0 frameSW
+      rw [preimage_negBasis0]
+      funext t
+      simp [frameSW, negBasis, basisVec]
     refine ⟨?_, k, ?_⟩
     · simpa [h2] using onOpenEdge_of_pull frameSW hedge
     · have : (P.triangles i).v k = preimage frameSW (negBasis 0) := by
         rw [← preimage_pull frameSW ((P.triangles i).v k)]
-        simpa [pullTri] using congrArg (preimage frameSW) hk
+        apply congrArg (preimage frameSW)
+        simpa [pullPack, pullTri] using hk
       rw [h0] at this
       exact this
 
@@ -416,7 +431,9 @@ theorem past_owner_at_e0 (P : EightTrianglePacking 0) (i0 : Fin 8)
     have h1 : preimage frame120 (basisVec 1) = basisVec 2 := by
       simpa [frame120] using (preimage_basis frame120).2.1
     have h0 : preimage frame120 (negBasis 0) = negBasis 1 := by
-      simpa [frame120, negBasis, basisVec] using preimage_negBasis0 frame120
+      rw [preimage_negBasis0]
+      funext t
+      simp [frame120, negBasis, basisVec]
     rw [h2, h1, h0] at hback
     exact hback
   · right
@@ -424,12 +441,15 @@ theorem past_owner_at_e0 (P : EightTrianglePacking 0) (i0 : Fin 8)
     have h2 : preimage frame120 (basisVec 2) = basisVec 0 := by
       simpa [frame120] using (preimage_basis frame120).2.2
     have h0 : preimage frame120 (negBasis 0) = negBasis 1 := by
-      simpa [frame120, negBasis, basisVec] using preimage_negBasis0 frame120
+      rw [preimage_negBasis0]
+      funext t
+      simp [frame120, negBasis, basisVec]
     refine ⟨?_, k, ?_⟩
     · simpa [h2] using onOpenEdge_of_pull frame120 hedge
     · have : (P.triangles i).v k = preimage frame120 (negBasis 0) := by
         rw [← preimage_pull frame120 ((P.triangles i).v k)]
-        simpa [pullTri] using congrArg (preimage frame120) hk
+        apply congrArg (preimage frame120)
+        simpa [pullPack, pullTri] using hk
       rw [h0] at this
       exact this
 

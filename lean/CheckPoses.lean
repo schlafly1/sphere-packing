@@ -1,6 +1,12 @@
 /- Runs `fullOK` (sound by `AtomGlue.fullOK_sound`) on an atoms file and its aligned poses file.
    Usage: lake env lean --run CheckPoses.lean ATOMS POSES -/
-import SphereTriangles.AtomCert
+module
+
+public import SphereTriangles.AtomCert
+public meta import SphereTriangles.AtomCert
+
+@[expose] public section
+
 open AtomCore SphereTriangles.AtomGlue
 
 def v3 (l : Array Int) (o : Nat) : ZV := mk3 l[o]! l[o+1]! l[o+2]!
@@ -12,14 +18,14 @@ def parseQ (s : String) : Option ℚ :=
   | _ => none
 
 def main (args : List String) : IO UInt32 := do
-  let atoms := ((← IO.FS.readFile args[0]!).splitOn "\n").filter (fun l => !l.trim.isEmpty)
-  let poses := ((← IO.FS.readFile args[1]!).splitOn "\n").filter (fun l => !l.trim.isEmpty)
+  let atoms := ((← IO.FS.readFile args[0]!).splitOn "\n").filter (fun l => !l.trimAscii.copy.isEmpty)
+  let poses := ((← IO.FS.readFile args[1]!).splitOn "\n").filter (fun l => !l.trimAscii.copy.isEmpty)
   if atoms.length != poses.length then
     IO.println s!"length mismatch {atoms.length} {poses.length}"; return 1
   let mut ok := 0
   let mut bad := 0
   for (a, p) in atoms.zip poses do
-    match (a.trim.splitOn " ").mapM String.toInt?, (p.trim.splitOn " ").mapM parseQ with
+    match (a.trimAscii.copy.splitOn " ").mapM String.toInt?, (p.trimAscii.copy.splitOn " ").mapM parseQ with
     | some xs, some [β₀, d₀, σ₀, hd, w] =>
       let l := xs.toArray
       let A : Fin 3 → ZV := fun k => v3 l (3 + 3 * k.val)

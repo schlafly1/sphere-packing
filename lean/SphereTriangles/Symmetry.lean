@@ -3,7 +3,13 @@
   θ* base triangle is invariant under the 120° rotation (vertices cycle k ↦ k+1). These give
   the reduction β ↦ β mod 2π/3 (and likewise σ) used by the spin tables.
 -/
-import SphereTriangles.BaseTri
+module
+
+public import SphereTriangles.BaseTri
+public meta import SphereTriangles.BaseTri
+
+
+@[expose] public section
 
 namespace SphereTriangles.Symmetry
 open AtomGlue
@@ -133,7 +139,6 @@ theorem disjoint_reduce (β d σ : ℝ) : ∃ β' σ' : ℝ,
   refine ⟨_, _, hn0, hn1, hm0, hm1, ?_⟩
   have eA := pA.sub_int_mul_eq (x := β) n
   have eB := pB.sub_int_mul_eq (x := σ) m
-  simp only at eA eB
   unfold DisjointInteriors; rw [eA, eB]
 
 end SphereTriangles.Symmetry

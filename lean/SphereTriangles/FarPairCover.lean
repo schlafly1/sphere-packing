@@ -5,8 +5,15 @@
   a box of Bs, provided Bs covers the nine shifted reference windows (`Cover9`).
   `boxCoverMod_of` turns per-pair data of this kind into `BoxCoverMod`.
 -/
-import SphereTriangles.FarG1Mod
-import SphereTriangles.FarWrapSplit
+module
+
+public import SphereTriangles.FarG1Mod
+public meta import SphereTriangles.FarG1Mod
+public import SphereTriangles.FarWrapSplit
+public meta import SphereTriangles.FarWrapSplit
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue

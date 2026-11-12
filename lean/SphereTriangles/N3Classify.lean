@@ -3,7 +3,13 @@ N = 3 classification at the optimum `cos a = -1/3`: every optimal 3-packing is, 
 orthogonal map of ℝ³ (isometry of S²) and a cyclic relabelling of the triangles, exactly
 Class I (`n3TetrahedralPacking`) or Class II (`n3FlippedLunePacking`), as vertex sets.
 -/
-import SphereTriangles.N3Rigidity
+module
+
+public import SphereTriangles.N3Rigidity
+public meta import SphereTriangles.N3Rigidity
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -407,6 +413,34 @@ theorem n3_classification (P : ThreeTrianglePacking n3OptimalCosEdge) :
       e1 e2 (Or.inr (by rw [neg_neg]; rfl))
     exact ⟨Q, 1, R, hR, hQ, H⟩
 
+/-- Every optimal 3-packing is, after a cyclic relabeling, the orthogonal image of
+Class I or Class II, as vertex sets of the explicit tetrahedron and flipped-lune faces. -/
+theorem n3_classification_vertices (P : ThreeTrianglePacking n3OptimalCosEdge) :
+    ∃ (Q : Vec3 → Vec3) (r : Fin 3),
+      (∀ x y, dot (Q x) (Q y) = dot x y) ∧
+      ((∀ i k,
+          (∃ k', (P.triangles (i + r)).v k = Q (classIVerts i k')) ∧
+          (∃ k', Q (classIVerts i k) = (P.triangles (i + r)).v k')) ∨
+       (∀ i k,
+          (∃ k', (P.triangles (i + r)).v k = Q (classIIVerts i k')) ∧
+          (∃ k', Q (classIIVerts i k) = (P.triangles (i + r)).v k'))) := by
+  obtain ⟨Q, r, R, hR, hQ, hV⟩ := n3_classification P
+  refine ⟨Q, r, hQ, ?_⟩
+  rcases hR with hR | hR
+  · left
+    intro i k
+    have hv : (R.triangles i).v = classIVerts i := by
+      subst hR
+      fin_cases i <;> rfl
+    obtain ⟨⟨k1, hk1⟩, ⟨k2, hk2⟩⟩ := hV i k
+    exact ⟨⟨k1, by simpa [hv] using hk1⟩, ⟨k2, by simpa [hv] using hk2⟩⟩
+  · right
+    intro i k
+    have hv : (R.triangles i).v = classIIVerts i := by
+      subst hR
+      fin_cases i <;> rfl
+    obtain ⟨⟨k1, hk1⟩, ⟨k2, hk2⟩⟩ := hV i k
+    exact ⟨⟨k1, by simpa [hv] using hk1⟩, ⟨k2, by simpa [hv] using hk2⟩⟩
 
 end
 

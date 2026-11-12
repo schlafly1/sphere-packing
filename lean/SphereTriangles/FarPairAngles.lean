@@ -4,7 +4,13 @@
   β: |a − (a₀ + 2πk)| ≤ π(εᵢ + εⱼ)/s₀ for some k (`beta_bound`, β = −a);
   σ: the same for π − b via the inverse relative rotation (`sigma_bound`).
 -/
-import SphereTriangles.FarBetaBound
+module
+
+public import SphereTriangles.FarBetaBound
+public meta import SphereTriangles.FarBetaBound
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far

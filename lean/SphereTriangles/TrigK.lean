@@ -3,7 +3,13 @@
   dyadic rounding (2^-P) after each step to keep denominators bounded.
   `csK_mem : |q| ≤ 2^K → sin q ∈ (csK K q).1 ∧ cos q ∈ (csK K q).2`.
 -/
-import SphereTriangles.IntervalArith
+module
+
+public import SphereTriangles.IntervalArith
+public meta import SphereTriangles.IntervalArith
+
+
+@[expose] public section
 
 namespace SphereTriangles.IV
 open IntervalTrig

@@ -2,7 +2,13 @@
   BoxCover, part 11 (item 4): a Bool check for `Cover9` with rational reference data, using
   π ∈ [3.141592, 3.141593]. `cover9_of_check` makes generated box lists checkable by `norm_num` (kernel `decide` gets stuck on ℚ).
 -/
-import SphereTriangles.FarPairCover
+module
+
+public import SphereTriangles.FarPairCover
+public meta import SphereTriangles.FarPairCover
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue

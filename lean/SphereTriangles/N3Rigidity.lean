@@ -13,7 +13,13 @@ N = 3 rigidity at the optimum `cos a = -1/3` (θ = 120°).
   Together with `n3_optimal_lune_structure` and `pole_pm`, an optimal packing is determined by
   its lune system and 3 pole signs.
 -/
-import SphereTriangles.N3Equality
+module
+
+public import SphereTriangles.N3Equality
+public meta import SphereTriangles.N3Equality
+
+
+@[expose] public section
 
 namespace SphereTriangles
 

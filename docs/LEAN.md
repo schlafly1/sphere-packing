@@ -6,10 +6,10 @@ The project in `lean/` is the Lean 4 tree from the authors' development reposito
 
 | Piece | Pin |
 |---|---|
-| Toolchain file `lean/lean-toolchain` | `leanprover/lean4:v4.14.0` |
-| Lean | `4.14.0`, commit `410fab728470` (the toolchain reported this commit when the build below was run) |
-| Mathlib | git tag `v4.14.0`, revision `4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84` in `lean/lake-manifest.json` |
-| Lake | `5.0.0-410fab7`, shipped with that toolchain |
+| Toolchain file `lean/lean-toolchain` | `leanprover/lean4:v4.35.0-rc2` |
+| Lean | `4.35.0-rc2` |
+| Mathlib | git tag `v4.35.0-rc2`, revision `065356127b1dc0016f66b7283ce0ce2c4055aa55` in `lean/lake-manifest.json` |
+| Lake | shipped with that toolchain |
 
 ## Build
 

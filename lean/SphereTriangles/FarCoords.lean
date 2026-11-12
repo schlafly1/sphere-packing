@@ -8,7 +8,13 @@
   · t₁ ≤ t₂, t₃ ≤ t₄, ψ₂ ≤ ψ₃;
   · every centre is within t₄ of both N and c₁ (T₄ maximises max(d(c₀,c_k), d(c₁,c_k))).
 -/
-import SphereTriangles.Basic
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 

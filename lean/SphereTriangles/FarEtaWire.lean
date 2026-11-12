@@ -4,7 +4,13 @@
   with exact inverses zyzInv; per bin pair, a rational target (A, D, B) and η with
   `etaOK (LRel ..) (LZ ..) η = true`. `etaAll` bundles all pair checks as one Bool.
 -/
-import SphereTriangles.FarEtaCert
+module
+
+public import SphereTriangles.FarEtaCert
+public meta import SphereTriangles.FarEtaCert
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue

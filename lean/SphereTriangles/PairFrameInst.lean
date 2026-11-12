@@ -5,9 +5,17 @@
   (`euler`); then β = -a, σ = b, and cos d = ⟨P_i e₂, P_j e₂⟩. Disjointness transfers both ways
   (`Rot.disjoint_iff`). The distance range is the only remaining hypothesis.
 -/
-import SphereTriangles.RotEuler
-import SphereTriangles.FarG1Link
-import SphereTriangles.FarCoords
+module
+
+public import SphereTriangles.RotEuler
+public meta import SphereTriangles.RotEuler
+public import SphereTriangles.FarG1Link
+public meta import SphereTriangles.FarG1Link
+public import SphereTriangles.FarCoords
+public meta import SphereTriangles.FarCoords
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.AtomGlue

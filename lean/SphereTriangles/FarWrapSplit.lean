@@ -4,7 +4,13 @@
   in [x₀' − e, x₀' + e] ∪ [x₀' + p − e, x₀' + p + e] ∪ [x₀' − p − e, x₀' − p + e] (clipped to
   the fundamental interval), i.e. at most three QBox pieces per coordinate.
 -/
-import Mathlib
+module
+
+public import Mathlib
+public meta import Mathlib
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 

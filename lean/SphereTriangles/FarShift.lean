@@ -5,8 +5,15 @@
   Integer checks: `cover9CheckIS` (windows shifted by mA, mB) and `rangeOKI` (the range side
   conditions, using π ∈ [3.141592, 3.141593]).
 -/
-import SphereTriangles.FarRelClose
-import SphereTriangles.FarCover9Int
+module
+
+public import SphereTriangles.FarRelClose
+public meta import SphereTriangles.FarRelClose
+public import SphereTriangles.FarCover9Int
+public meta import SphereTriangles.FarCover9Int
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue
@@ -104,7 +111,7 @@ theorem cover9_of_checkIS {Bs : List IBox} {qb qd qs eb ed es m m' : ℤ}
   have h2 := h tb htb; rw [List.all_eq_true] at h2 ⊢
   intro ts hts
   obtain ⟨B, hB, hok⟩ := List.any_eq_true.1 (h2 ts hts)
-  exact List.any_eq_true.2 ⟨B.toQ, List.mem_map_of_mem _ hB, boxOK_of_I hok⟩
+  exact List.any_eq_true.2 ⟨B.toQ, List.mem_map_of_mem hB, boxOK_of_I hok⟩
 
 /-- Range side conditions of `boxCoverMod_relS` for β₀ = qb/N + m·2π/3, σ₀ = qs/N + m'·2π/3. -/
 def rangeOKI (qb m qs m' eb es : ℤ) : Bool :=
@@ -113,7 +120,7 @@ def rangeOKI (qb m qs m' eb es : ℤ) : Bool :=
   decide (eb < 2 * 3141592) && decide (es < 2 * 3141592)
 
 lemma pi_lo' : (((2 * 3141592 : ℤ) / Nsc : ℚ) : ℝ) ≤ 2 * Real.pi / 3 := by
-  have := Real.pi_gt_3141592; unfold Nsc; push_cast; linarith
+  have := Real.pi_gt_d6; unfold Nsc; push_cast; linarith
 
 theorem range_of_OKI {qb m qs m' eb es : ℤ} (h : rangeOKI qb m qs m' eb es = true) :
     -(2 * Real.pi / 3) ≤ ((qb / Nsc : ℚ) : ℝ) + m * (2 * Real.pi / 3) ∧

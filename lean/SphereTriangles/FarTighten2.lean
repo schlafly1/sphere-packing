@@ -6,7 +6,13 @@
   Not covered yet: `psi_min_at` azimuth windows and the `d_min_tab` lower bound on t₁, which both
   depend on the G2 spin table.
 -/
-import SphereTriangles.FarCentre
+module
+
+public import SphereTriangles.FarCentre
+public meta import SphereTriangles.FarCentre
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 

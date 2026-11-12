@@ -8,8 +8,15 @@
   Given these, `Table.sound` and `G1.kill_sound` show that a box emptied by G1 holds no
   configuration with pairwise disjoint interiors.
 -/
-import SphereTriangles.TableCert
-import SphereTriangles.FarG1
+module
+
+public import SphereTriangles.TableCert
+public meta import SphereTriangles.TableCert
+public import SphereTriangles.FarG1
+public meta import SphereTriangles.FarG1
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.AtomGlue

@@ -1,7 +1,13 @@
 /-
 Lower equatorial quarters, once the four upper octants are present.
 -/
-import SphereTriangles.N8ClassThm
+module
+
+public import SphereTriangles.N8ClassThm
+public meta import SphereTriangles.N8ClassThm
+
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -96,11 +102,12 @@ lemma card_compl4 {a b c d : Fin 8} (hab : a ≠ b) (hac : a ≠ c) (had : a ≠
       simp [Finset.mem_insert, Finset.mem_singleton, hbc, hbd]
     have hc : c ∉ ({d} : Finset _) := by
       simp [Finset.mem_singleton, hcd]
-    rw [Finset.card_insert_of_not_mem ha, Finset.card_insert_of_not_mem hb,
-      Finset.card_insert_of_not_mem hc, Finset.card_singleton]
-  have hdiff : (Finset.univ \ ({a, b, c, d} : Finset (Fin 8))).card =
-      Finset.univ.card - ({a, b, c, d} : Finset (Fin 8)).card :=
-    Finset.card_sdiff (Finset.subset_univ _)
+    rw [Finset.card_insert_of_notMem ha, Finset.card_insert_of_notMem hb,
+      Finset.card_insert_of_notMem hc, Finset.card_singleton]
+  have hdiff : ((Finset.univ : Finset (Fin 8)) \ ({a, b, c, d} : Finset (Fin 8))).card =
+      (Finset.univ : Finset (Fin 8)).card - ({a, b, c, d} : Finset (Fin 8)).card := by
+    simpa [Finset.inter_univ] using
+      Finset.card_sdiff (t := (Finset.univ : Finset (Fin 8))) (s := ({a, b, c, d} : Finset (Fin 8)))
   have hfil : Finset.univ.filter (fun i : Fin 8 => i ≠ a ∧ i ≠ b ∧ i ≠ c ∧ i ≠ d) =
       Finset.univ \ ({a, b, c, d} : Finset (Fin 8)) := by
     ext i

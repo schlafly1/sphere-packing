@@ -1,4 +1,10 @@
-import SphereTriangles.FarCover9Check
+module
+
+public import SphereTriangles.FarCover9Check
+public meta import SphereTriangles.FarCover9Check
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1.Cover9Test
 open SphereTriangles.Far.G1 SphereTriangles.AtomGlue

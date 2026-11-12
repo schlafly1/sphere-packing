@@ -5,7 +5,13 @@
   (It follows from per-item closeness via `rel_close`; the generator bounds it per bin pair.)
   Then β, σ, d are within π·w/(2/3), π·w/(2/3), w of (−A, B, D), and `Cover9` closes BoxCoverMod.
 -/
-import SphereTriangles.FarTopLevel
+module
+
+public import SphereTriangles.FarTopLevel
+public meta import SphereTriangles.FarTopLevel
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue
@@ -25,7 +31,7 @@ lemma zyz_left (A D B : ℝ) (x : Vec3) : (zyzInv A D B).app ((zyz A D B).app x)
   rw [zyz_app, zyzInv_app, rotZ_inv, rotY_inv, rotZ_inv]
 
 lemma zyz_right (A D B : ℝ) (x : Vec3) : (zyz A D B).app ((zyzInv A D B).app x) = x := by
-  rw [zyzInv_app, zyz_app, euler.rotZ_inv', euler.rotY_inv', euler.rotZ_inv']
+  rw [zyzInv_app, zyz_app, euler_rotZ_inv', euler_rotY_inv', euler_rotZ_inv']
 
 lemma sdist_e2_zyz (a d b : ℝ) (h0 : 0 ≤ d) (h1 : d ≤ Real.pi) :
     sdist (ev 2) ((rotZ a).app ((rotY d).app ((rotZ b).app (ev 2)))) = d := by

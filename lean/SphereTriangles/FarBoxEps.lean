@@ -3,8 +3,15 @@
   If both poses are ZYZ with coordinates within half-widths (wψ, wt, wφ) of the reference poses,
   then β = −a and π − b move by at most π(εi+εj)/s₀ modulo (2π/3)ℤ.
 -/
-import SphereTriangles.FarPairAngles
-import SphereTriangles.FarPoseClose
+module
+
+public import SphereTriangles.FarPairAngles
+public meta import SphereTriangles.FarPairAngles
+public import SphereTriangles.FarPoseClose
+public meta import SphereTriangles.FarPoseClose
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far
 open SphereTriangles SphereTriangles.Far.G1

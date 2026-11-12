@@ -4,8 +4,15 @@
   `pair_data`: box-near poses plus rational approximants of the reference angles give the
   β/σ hypotheses of `boxCoverMod_of`, with errors π(wᵢ+wⱼ)/s₀ + δ.
 -/
-import SphereTriangles.FarBoxEps
-import SphereTriangles.FarPairCover
+module
+
+public import SphereTriangles.FarBoxEps
+public meta import SphereTriangles.FarBoxEps
+public import SphereTriangles.FarPairCover
+public meta import SphereTriangles.FarPairCover
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far
@@ -25,7 +32,9 @@ theorem sin_d_lower {d : ℝ} (hd1 : 1.3 * Real.arcsin (Real.sqrt (3 / 7)) ≤ d
   have hd : (0.85 : ℝ) ≤ d := by linarith
   have pi3 := Real.pi_gt_three; have pi4 := Real.pi_lt_d2
   have s85 : (2 / 3 : ℝ) ≤ Real.sin 0.85 := by
-    have := Real.sin_gt_sub_cube (x := 0.85) (by norm_num) (by norm_num); norm_num at this ⊢; linarith
+    have := Real.sin_gt_sub_cube (x := 0.85) (by norm_num)
+    norm_num at this ⊢
+    linarith
   have mono := Real.strictMonoOn_sin.monotoneOn
   by_cases h : d ≤ Real.pi / 2
   · have := mono ⟨by linarith, by linarith⟩ ⟨by linarith, h⟩ hd

@@ -1,4 +1,10 @@
-import SphereTriangles.TableCert
+module
+
+public import SphereTriangles.TableCert
+public meta import SphereTriangles.TableCert
+
+@[expose] public section
+
 namespace SphereTriangles.Certs.D140
 open SphereTriangles.AtomGlue SphereTriangles.IV AtomCore
 

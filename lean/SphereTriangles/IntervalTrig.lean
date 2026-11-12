@@ -3,9 +3,17 @@
   `Real.cos_bound`, `Real.sin_bound` (valid for |x| ≤ 1). All bounds are rational expressions,
   so a box-replay checker can evaluate them exactly (or by `decide` on ℚ).
 -/
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
-import Mathlib.Data.Real.Pi.Bounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Analysis.Real.Pi.Bounds
+public meta import Mathlib.Analysis.Real.Pi.Bounds
+
+
+@[expose] public section
 
 namespace SphereTriangles.IntervalTrig
 
@@ -28,10 +36,21 @@ theorem sin_mem (q : ℚ) (hq : |q| ≤ 1) :
     (sinLo q : ℝ) ≤ Real.sin q ∧ Real.sin q ≤ (sinHi q : ℝ) := by
   have hq' : |(q : ℝ)| ≤ 1 := by exact_mod_cast hq
   have h := Real.sin_bound hq'
-  have e : |(q : ℝ)| ^ 4 = (q : ℝ) ^ 4 := by
+  -- Mathlib's bound is `|sin x - (x - x³/6)| ≤ |x|⁵/100`. For `|x| ≤ 1` this is at most
+  -- `|x|⁴ · 5/96`, which is the rational enclosure used by `sinLo`/`sinHi`.
+  have h4 : |(q : ℝ)| ^ 4 = (q : ℝ) ^ 4 := by
     rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, sq_abs, ← pow_mul]
-  rw [e] at h
-  constructor <;> simp only [sinLo, sinHi] <;> push_cast <;> linarith [(abs_le.1 h).1, (abs_le.1 h).2]
+  have hloose : |(q : ℝ)| ^ 5 / 100 ≤ (q : ℝ) ^ 4 * (5 / 96) := by
+    rw [show |(q : ℝ)| ^ 5 = |(q : ℝ)| ^ 4 * |(q : ℝ)| by ring, h4]
+    have hnonneg : (0 : ℝ) ≤ (q : ℝ) ^ 4 := by positivity
+    have hcoeff : |(q : ℝ)| / 100 ≤ 5 / 96 := by linarith [hq']
+    calc
+      (q : ℝ) ^ 4 * |(q : ℝ)| / 100 = (q : ℝ) ^ 4 * (|(q : ℝ)| / 100) := by ring
+      _ ≤ (q : ℝ) ^ 4 * (5 / 96) := mul_le_mul_of_nonneg_left hcoeff hnonneg
+  have herr : |Real.sin (q : ℝ) - ((q : ℝ) - (q : ℝ) ^ 3 / 6)| ≤ (q : ℝ) ^ 4 * (5 / 96) :=
+    h.trans hloose
+  constructor <;> simp only [sinLo, sinHi] <;> push_cast <;>
+    linarith [(abs_le.mp herr).1, (abs_le.mp herr).2]
 
 /-- Interval cos on `[a, b] ⊆ [0, 1]`: cos is antitone on `[0, π]`. -/
 theorem cos_interval {a b : ℚ} {x : ℝ} (ha : 0 ≤ a) (hb : b ≤ 1) (hax : (a : ℝ) ≤ x)

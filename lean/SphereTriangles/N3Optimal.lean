@@ -24,8 +24,16 @@ Complete formalization of the sharp N = 3 equilateral spherical triangle packing
          `0 ≤ (1 + c) ‖u₀₁ + u₁₂ + u₂₀‖² ≤ 3(1 + 3c)`, proving `c ≥ -1/3` (`cos θ ≥ -1/2`, `θ ≤ 120°`).
 -/
 
-import SphereTriangles.Basic
-import SphereTriangles.OptimalConfig
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import SphereTriangles.OptimalConfig
+public meta import SphereTriangles.OptimalConfig
+public import SphereTriangles.TrianglesN2
+public meta import SphereTriangles.TrianglesN2
+
+@[expose] public section
 
 namespace SphereTriangles
 
@@ -33,8 +41,8 @@ noncomputable section
 
 /-- Optimal interior angle cosine `cos(θ*(3)) = -1/2` (`θ*(3) = 120° = 2π/3`)
     and optimal spherical edge cosine `cos(a*(3)) = cos(θ*) / (1 - cos(θ*)) = -1/3`. -/
-def n3OptimalCosTheta : ℝ := -1 / 2
-def n3OptimalCosEdge  : ℝ := -1 / 3
+def n3OptimalCosTheta : ℝ := -(1 : ℝ) / (Nat.cast 2 : ℝ)
+def n3OptimalCosEdge  : ℝ := -(1 : ℝ) / (Nat.cast 3 : ℝ)
 
 /-! ### Part 1: Exact ℚ(√3) Construction of Global Maximum Class I and Class II at `cos(a*) = -1/3` -/
 
@@ -76,6 +84,18 @@ def v_F2_minus : Fin 3 → Vec3
   | ⟨0, _⟩ => v_W0
   | ⟨1, _⟩ => v_W1
   | ⟨2, _⟩ => v_W2
+
+/-- Class I reference faces, as vertex maps: three faces of the regular tetrahedron. -/
+def classIVerts : Fin 3 → Fin 3 → Vec3
+  | 0 => v_F0_plus
+  | 1 => v_F1_plus
+  | 2 => v_F2_plus
+
+/-- Class II reference faces. The third face is the flipped lune `F₂⁻`. -/
+def classIIVerts : Fin 3 → Fin 3 → Vec3
+  | 0 => v_F0_plus
+  | 1 => v_F1_plus
+  | 2 => v_F2_minus
 
 theorem sq3_cubed : sq3 ^ 3 = 3 * sq3 := by
   calc sq3 ^ 3 = sq3 ^ 2 * sq3 := by ring
@@ -183,17 +203,20 @@ theorem disjoint_F0p_F1p : DisjointInteriors F0_plus F1_plus := by
   fin_cases j
   · change dot (F0_plus.edgeNormal 1) (F1_plus.v 0) ≤ 0
     have h : dot (F0_plus.edgeNormal 1) (F1_plus.v 0) = 0 := by
-      unfold F0_plus F1_plus v_F0_plus v_F1_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F1_plus v_F0_plus v_F1_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F0_plus.edgeNormal 1) (F1_plus.v 1) ≤ 0
     have h : dot (F0_plus.edgeNormal 1) (F1_plus.v 1) = 0 := by
-      unfold F0_plus F1_plus v_F0_plus v_F1_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F1_plus v_F0_plus v_F1_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F0_plus.edgeNormal 1) (F1_plus.v 2) ≤ 0
     have h : dot (F0_plus.edgeNormal 1) (F1_plus.v 2) = -4 * sq3 / 9 := by
-      unfold F0_plus F1_plus v_F0_plus v_F1_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F1_plus v_F0_plus v_F1_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-4 / 27) * sq3_cubed
     linarith [sq3_pos]
@@ -204,17 +227,20 @@ theorem disjoint_F1p_F2p : DisjointInteriors F1_plus F2_plus := by
   fin_cases j
   · change dot (F1_plus.edgeNormal 1) (F2_plus.v 0) ≤ 0
     have h : dot (F1_plus.edgeNormal 1) (F2_plus.v 0) = 0 := by
-      unfold F1_plus F2_plus v_F1_plus v_F2_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F2_plus v_F1_plus v_F2_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F1_plus.edgeNormal 1) (F2_plus.v 1) ≤ 0
     have h : dot (F1_plus.edgeNormal 1) (F2_plus.v 1) = 0 := by
-      unfold F1_plus F2_plus v_F1_plus v_F2_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F2_plus v_F1_plus v_F2_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F1_plus.edgeNormal 1) (F2_plus.v 2) ≤ 0
     have h : dot (F1_plus.edgeNormal 1) (F2_plus.v 2) = -4 * sq3 / 9 := by
-      unfold F1_plus F2_plus v_F1_plus v_F2_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F2_plus v_F1_plus v_F2_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-4 / 27) * sq3_cubed
     linarith [sq3_pos]
@@ -225,17 +251,20 @@ theorem disjoint_F2p_F0p : DisjointInteriors F2_plus F0_plus := by
   fin_cases j
   · change dot (F2_plus.edgeNormal 1) (F0_plus.v 0) ≤ 0
     have h : dot (F2_plus.edgeNormal 1) (F0_plus.v 0) = 0 := by
-      unfold F2_plus F0_plus v_F2_plus v_F0_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F2_plus F0_plus v_F2_plus v_F0_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F2_plus.edgeNormal 1) (F0_plus.v 1) ≤ 0
     have h : dot (F2_plus.edgeNormal 1) (F0_plus.v 1) = 0 := by
-      unfold F2_plus F0_plus v_F2_plus v_F0_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F2_plus F0_plus v_F2_plus v_F0_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F2_plus.edgeNormal 1) (F0_plus.v 2) ≤ 0
     have h : dot (F2_plus.edgeNormal 1) (F0_plus.v 2) = -4 * sq3 / 9 := by
-      unfold F2_plus F0_plus v_F2_plus v_F0_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F2_plus F0_plus v_F2_plus v_F0_plus v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-4 / 27) * sq3_cubed
     linarith [sq3_pos]
@@ -246,18 +275,21 @@ theorem disjoint_F1p_F2m : DisjointInteriors F1_plus F2_minus := by
   fin_cases j
   · change dot (F1_plus.edgeNormal 1) (F2_minus.v 0) ≤ 0
     have h : dot (F1_plus.edgeNormal 1) (F2_minus.v 0) = 0 := by
-      unfold F1_plus F2_minus v_F1_plus v_F2_minus v_Tet0 v_Tet2 v_Tet3 v_W0 v_W1 v_W2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F2_minus v_F1_plus v_F2_minus v_Tet0 v_Tet2 v_Tet3 v_W0 v_W1 v_W2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F1_plus.edgeNormal 1) (F2_minus.v 1) ≤ 0
     have h : dot (F1_plus.edgeNormal 1) (F2_minus.v 1) = -4 * sq3 / 9 := by
-      unfold F1_plus F2_minus v_F1_plus v_F2_minus v_Tet0 v_Tet2 v_Tet3 v_W0 v_W1 v_W2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F2_minus v_F1_plus v_F2_minus v_Tet0 v_Tet2 v_Tet3 v_W0 v_W1 v_W2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-4 / 27) * sq3_cubed
     linarith [sq3_pos]
   · change dot (F1_plus.edgeNormal 1) (F2_minus.v 2) ≤ 0
     have h : dot (F1_plus.edgeNormal 1) (F2_minus.v 2) = 0 := by
-      unfold F1_plus F2_minus v_F1_plus v_F2_minus v_Tet0 v_Tet2 v_Tet3 v_W0 v_W1 v_W2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F2_minus v_F1_plus v_F2_minus v_Tet0 v_Tet2 v_Tet3 v_W0 v_W1 v_W2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
 
@@ -268,17 +300,20 @@ theorem disjoint_F0p_F2m : DisjointInteriors F0_plus F2_minus := by
   fin_cases j
   · change dot (F2_minus.edgeNormal 2) (F0_plus.v 0) ≤ 0
     have h : dot (F2_minus.edgeNormal 2) (F0_plus.v 0) = 0 := by
-      unfold F0_plus F2_minus v_F0_plus v_F2_minus v_Tet0 v_Tet1 v_Tet2 v_W0 v_W1 v_W2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F2_minus v_F0_plus v_F2_minus v_Tet0 v_Tet1 v_Tet2 v_W0 v_W1 v_W2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F2_minus.edgeNormal 2) (F0_plus.v 1) ≤ 0
     have h : dot (F2_minus.edgeNormal 2) (F0_plus.v 1) = 0 := by
-      unfold F0_plus F2_minus v_F0_plus v_F2_minus v_Tet0 v_Tet1 v_Tet2 v_W0 v_W1 v_W2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F2_minus v_F0_plus v_F2_minus v_Tet0 v_Tet1 v_Tet2 v_W0 v_W1 v_W2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F2_minus.edgeNormal 2) (F0_plus.v 2) ≤ 0
     have h : dot (F2_minus.edgeNormal 2) (F0_plus.v 2) = -4 * sq3 / 9 := by
-      unfold F0_plus F2_minus v_F0_plus v_F2_minus v_Tet0 v_Tet1 v_Tet2 v_W0 v_W1 v_W2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F2_minus v_F0_plus v_F2_minus v_Tet0 v_Tet1 v_Tet2 v_W0 v_W1 v_W2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-4 / 27) * sq3_cubed
     linarith [sq3_pos]
@@ -369,10 +404,6 @@ theorem lagrange_dot_cross (a b c d : Vec3) :
   unfold dot cross
   simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
   ring
-
-/-- Dot product symmetry `⟨u, v⟩ = ⟨v, u⟩`. -/
-theorem dot_comm (u v : Vec3) : dot u v = dot v u := by
-  unfold dot; ring
 
 /-- Bilinear expansion of `⟨α₀ e₀ + α₁ e₁ + α₂ e₂, β₀ e₀ + β₁ e₁ + β₂ e₂⟩`. -/
 theorem dot_lincomb3 (α₀ α₁ α₂ β₀ β₁ β₂ : ℝ) (e₀ e₁ e₂ : Vec3) :
@@ -572,9 +603,6 @@ theorem sum_three_unit_vectors_dot_ge_neg_three_halves
     unfold dot; ring
   linarith
 
-/-- Negation of a vector in `ℝ³`. -/
-def negVec (u : Vec3) : Vec3 := fun i => -u i
-
 theorem dot_negVec_left (u v : Vec3) : dot (negVec u) v = -dot u v := by
   unfold dot negVec; ring
 
@@ -768,6 +796,13 @@ def v_F3_tet : Fin 3 → Vec3
   | ⟨1, _⟩ => v_Tet3
   | ⟨2, _⟩ => v_Tet2
 
+/-- The four faces of the regular tetrahedral packing, as vertex maps. -/
+def n4FaceVerts : Fin 4 → Fin 3 → Vec3
+  | 0 => v_F0_plus
+  | 1 => v_F1_plus
+  | 2 => v_F2_plus
+  | 3 => v_F3_tet
+
 def F3_tet : SphericalTriangle where
   v := v_F3_tet
   unit_vertices := by
@@ -798,18 +833,21 @@ theorem disjoint_F0p_F3tet : DisjointInteriors F0_plus F3_tet := by
   fin_cases j
   · change dot (F0_plus.edgeNormal 0) (F3_tet.v 0) ≤ 0
     have h : dot (F0_plus.edgeNormal 0) (F3_tet.v 0) = 0 := by
-      unfold F0_plus F3_tet v_F0_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F3_tet v_F0_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F0_plus.edgeNormal 0) (F3_tet.v 1) ≤ 0
     have h : dot (F0_plus.edgeNormal 0) (F3_tet.v 1) = -4 * sq3 / 9 := by
-      unfold F0_plus F3_tet v_F0_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F3_tet v_F0_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-4 / 27) * sq3_cubed
     linarith [sq3_pos]
   · change dot (F0_plus.edgeNormal 0) (F3_tet.v 2) ≤ 0
     have h : dot (F0_plus.edgeNormal 0) (F3_tet.v 2) = 0 := by
-      unfold F0_plus F3_tet v_F0_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F0_plus F3_tet v_F0_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
 
@@ -819,18 +857,21 @@ theorem disjoint_F1p_F3tet : DisjointInteriors F1_plus F3_tet := by
   fin_cases j
   · change dot (F1_plus.edgeNormal 0) (F3_tet.v 0) ≤ 0
     have h : dot (F1_plus.edgeNormal 0) (F3_tet.v 0) = -4 * sq3 / 9 := by
-      unfold F1_plus F3_tet v_F1_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F3_tet v_F1_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-4 / 27) * sq3_cubed
     linarith [sq3_pos]
   · change dot (F1_plus.edgeNormal 0) (F3_tet.v 1) ≤ 0
     have h : dot (F1_plus.edgeNormal 0) (F3_tet.v 1) = 0 := by
-      unfold F1_plus F3_tet v_F1_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F3_tet v_F1_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F1_plus.edgeNormal 0) (F3_tet.v 2) ≤ 0
     have h : dot (F1_plus.edgeNormal 0) (F3_tet.v 2) = 0 := by
-      unfold F1_plus F3_tet v_F1_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F1_plus F3_tet v_F1_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
 
@@ -840,17 +881,20 @@ theorem disjoint_F2p_F3tet : DisjointInteriors F2_plus F3_tet := by
   fin_cases j
   · change dot (F2_plus.edgeNormal 0) (F3_tet.v 0) ≤ 0
     have h : dot (F2_plus.edgeNormal 0) (F3_tet.v 0) = 0 := by
-      unfold F2_plus F3_tet v_F2_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F2_plus F3_tet v_F2_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F2_plus.edgeNormal 0) (F3_tet.v 1) ≤ 0
     have h : dot (F2_plus.edgeNormal 0) (F3_tet.v 1) = 0 := by
-      unfold F2_plus F3_tet v_F2_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F2_plus F3_tet v_F2_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
   · change dot (F2_plus.edgeNormal 0) (F3_tet.v 2) ≤ 0
     have h : dot (F2_plus.edgeNormal 0) (F3_tet.v 2) = -4 * sq3 / 9 := by
-      unfold F2_plus F3_tet v_F2_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold F2_plus F3_tet v_F2_plus v_F3_tet v_Tet0 v_Tet1 v_Tet2 v_Tet3 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-4 / 27) * sq3_cubed
     linarith [sq3_pos]
@@ -1155,19 +1199,22 @@ theorem disjoint_U0_U1 : DisjointInteriors U0_up U1_up := by
   fin_cases j
   · change dot (U0_up.edgeNormal 2) (U1_up.v 0) ≤ 0
     have h : dot (U0_up.edgeNormal 2) (U1_up.v 0) = -9 * (sq3 * sq5) / 50 := by
-      unfold U0_up U1_up v_U0 v_U1 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U0_up U1_up v_U0 v_U1 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-9 * sq3 / 250) * sq5_cubed
     linarith
   · change dot (U0_up.edgeNormal 2) (U1_up.v 1) ≤ 0
     have h : dot (U0_up.edgeNormal 2) (U1_up.v 1) = -3 * (sq3 * sq5) / 25 := by
-      unfold U0_up U1_up v_U0 v_U1 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U0_up U1_up v_U0 v_U1 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-3 * sq3 / 125) * sq5_cubed
     linarith
   · change dot (U0_up.edgeNormal 2) (U1_up.v 2) ≤ 0
     have h : dot (U0_up.edgeNormal 2) (U1_up.v 2) = 0 := by
-      unfold U0_up U1_up v_U0 v_U1 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U0_up U1_up v_U0 v_U1 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
 
@@ -1178,19 +1225,22 @@ theorem disjoint_U1_U2 : DisjointInteriors U1_up U2_up := by
   fin_cases j
   · change dot (U1_up.edgeNormal 2) (U2_up.v 0) ≤ 0
     have h : dot (U1_up.edgeNormal 2) (U2_up.v 0) = -9 * (sq3 * sq5) / 50 := by
-      unfold U1_up U2_up v_U1 v_U2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U1_up U2_up v_U1 v_U2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       ring_nf; rw [sq5_cubed]; ring
     linarith
   · change dot (U1_up.edgeNormal 2) (U2_up.v 1) ≤ 0
     have h : dot (U1_up.edgeNormal 2) (U2_up.v 1) = -3 * (sq3 * sq5) / 25 := by
-      unfold U1_up U2_up v_U1 v_U2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U1_up U2_up v_U1 v_U2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       ring_nf; rw [sq5_cubed]; ring
     linarith
   · change dot (U1_up.edgeNormal 2) (U2_up.v 2) ≤ 0
     have h : dot (U1_up.edgeNormal 2) (U2_up.v 2) = 0 := by
-      unfold U1_up U2_up v_U1 v_U2 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U1_up U2_up v_U1 v_U2 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
 
@@ -1201,19 +1251,22 @@ theorem disjoint_U2_U0 : DisjointInteriors U2_up U0_up := by
   fin_cases j
   · change dot (U2_up.edgeNormal 2) (U0_up.v 0) ≤ 0
     have h : dot (U2_up.edgeNormal 2) (U0_up.v 0) = -9 * (sq3 * sq5) / 50 := by
-      unfold U2_up U0_up v_U2 v_U0 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U2_up U0_up v_U2 v_U0 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       linear_combination (-9 * sq3 / 250) * sq5_cubed
     linarith
   · change dot (U2_up.edgeNormal 2) (U0_up.v 1) ≤ 0
     have h : dot (U2_up.edgeNormal 2) (U0_up.v 1) = -3 * (sq3 * sq5) / 25 := by
-      unfold U2_up U0_up v_U2 v_U0 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U2_up U0_up v_U2 v_U0 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]
       ring_nf; rw [sq5_cubed]; ring
     linarith
   · change dot (U2_up.edgeNormal 2) (U0_up.v 2) ≤ 0
     have h : dot (U2_up.edgeNormal 2) (U0_up.v 2) = 0 := by
-      unfold U2_up U0_up v_U2 v_U0 SphericalTriangle.edgeNormal dot cross
+      simp only [SphericalTriangle.edgeNormal_zero, SphericalTriangle.edgeNormal_one, SphericalTriangle.edgeNormal_two]
+      unfold U2_up U0_up v_U2 v_U0 dot cross
       simp [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons]; ring
     linarith
 
@@ -1450,7 +1503,7 @@ theorem upright_origin_grad_and_hessian (t : ℝ) (ht : 0 < t) :
   unfold d2W_up_ddpsi2_origin dW_up_ddelta_origin d2W_up_ddelta2_origin
   have h_den : 3 * t ^ 2 + 4 ≠ 0 := by positivity
   refine ⟨?_, ?_, ?_, by ring⟩
-  · field_simp [h_den]; ring
+  · field_simp [h_den]
   · have h_5t2 : 0 < 5 * t ^ 2 + 4 := by positivity
     have h_num : 0 < 4 * sq3 * t * (5 * t ^ 2 + 4) :=
       mul_pos (mul_pos (mul_pos (by norm_num) sq3_pos) ht) h_5t2
@@ -1523,10 +1576,8 @@ theorem upright_morse_saddle_at_delta_star (t cd sd S4 : ℝ)
     have h_det_eq : (sq3 * t * S4 / (2 * (t ^ 2 + 1))) * (-2 * sq3 * t / ((t ^ 2 + 1) * S4)) =
         -(sq3 ^ 2) * (t ^ 2 * S4 / ((t ^ 2 + 1) ^ 2 * S4)) := by
       field_simp
-      ring
     rw [h_det_eq, sq3_sq]
     field_simp [h_t2p1_ne, hS4_ne]
-    ring
   · linear_combination hcd + t * hsd
   · intro ht2
     have h_prod : S4 * (cd + t * sd) = 2 - t ^ 2 := by linear_combination hcd + t * hsd

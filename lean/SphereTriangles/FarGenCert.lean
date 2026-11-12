@@ -6,9 +6,17 @@
     η (`etaAll`), ε ≤ π, hw (εi + εj + η ≤ w), and the shifted range/Cover9 side conditions.
   `close_of_coordBox` discharges hε from coordinate boxes (via `close_of_boxNear`).
 -/
-import SphereTriangles.FarEtaWire
-import SphereTriangles.FarShift
-import SphereTriangles.FarBoxEps
+module
+
+public import SphereTriangles.FarEtaWire
+public meta import SphereTriangles.FarEtaWire
+public import SphereTriangles.FarShift
+public meta import SphereTriangles.FarShift
+public import SphereTriangles.FarBoxEps
+public meta import SphereTriangles.FarBoxEps
+
+
+@[expose] public section
 
 namespace SphereTriangles.Far.G1
 open SphereTriangles SphereTriangles.Far SphereTriangles.AtomGlue
