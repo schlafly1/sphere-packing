@@ -125,6 +125,35 @@ Names are in the namespace `SphereTriangles` unless the table already shows `N8.
 
 The \(N=2\) theorems, `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `six_frame`, `spin_forced`, `n6_squares_cube`, and `n6_squares_unique` were checked with `#print axioms` after `lake build SphereTriangles.SquaresN6Unique`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list also imports older modules; in this environment `SphereTriangles.Theorem.olean` was not already built, so that full script was not re-run to completion. The new names are included in both axiom scripts.
 
+## Regular polygons: `NGonN3` and `PentagonN3`
+
+Two more libraries in the same Lake project, added 13 November 2026. Both build with the project toolchain (`v4.35.0-rc2`) and the same Mathlib pin, use the module system, and have no `sorry`, `admit`, `native_decide`, or `axiom` declaration. Every theorem below depends only on `propext`, `Classical.choice`, and `Quot.sound` (`docs/print_axioms.sh`, run on 13 November 2026 after a clean `lake build` of the whole project: 115 declarations, all with exactly those three axioms except the two toy AC-3 examples, which also use the `native_decide` axiom).
+
+A regular spherical `n`-gon of circumradius `R` is given by an orthonormal positively oriented frame; its open interior is the set of unit vectors strictly inside every edge plane. A packing is three such `n`-gons with pairwise disjoint open interiors. Congruence is a rotation in SO(3) after relabeling the polygons and cyclically relabeling vertices. The bound is stated for `0 < R < π/2`.
+
+| Statement | Lean name | File | Status |
+|---|---|---|---|
+| \(n\ge3\): \(\tan R^*(n)=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)\); every packing with \(0<R<\pi/2\) has \(R\le R^*(n)\); a packing at \(R^*(n)\) exists; even \(n\): every optimal packing is congruent to the lune packing `modelA`; odd \(n\): every optimal packing is congruent to `modelA` or `modelB`, and these are not congruent | `NGonN3.n3_ngon_packing_theorem` | `NGonN3/Main.lean` | unconditional |
+| The same bound, attainment, and classification, with \(R^*(n)\) written out and without the model packings (compared statements) | `NGonN3.ngon_bound`, `ngon_attained`, `ngon_even_unique`, `ngon_odd_two_classes`, `ngon_Rstar_five` | `NGonN3/Statements.lean` | unconditional |
+| Bound, separately | `NGonN3.n3_circumradius_le`, `n3_tan_circumradius_le`, `n3_Rstar_isGreatest` | `NGonN3/Bound.lean`, `Construction.lean` | unconditional |
+| Even \(n\): centers pairwise at inner product \(-1/2\) on a great circle; inradius \(60^\circ\) | `NGonN3.n3_even_centers`, `inradius_Rstar_even` | `NGonN3/Uniqueness.lean`, `Rstar.lean` | unconditional |
+| Odd \(n\): center inner products \((3z^2-1)/2\) (class A) and \(-(1+z^2)/2\) (class B), \(z\ne0\); inradius below \(60^\circ\) | `NGonN3.n3_odd_optimal_center_dots`, `inradius_Rstar_odd_lt` | `NGonN3/Uniqueness.lean`, `Rstar.lean` | unconditional |
+| \(n=3,4,5,6\): \(R^*=\arccos(1/3)\), \(\arccos(1/\sqrt7)\), \(\arctan 2\), \(\arctan 2\); two, one, two, one classes | `NGonN3.Rstar_three_arccos`, `Rstar_four_arccos`, `Rstar_five`, `Rstar_six`, `n3_three_classes`, `n3_four_unique`, `n3_five_classes`, `n3_six_unique` | `NGonN3/Special.lean` | unconditional |
+| Three pentagons: \(R\le\arctan 2\) for \(0<R<\pi/2\), attained | `PentagonN3.n3_regular_pentagon_circumradius_le`, `n3_regular_pentagon_existence`, `n3_regular_pentagon_sharp` | `PentagonN3/LuneBound.lean`, `Icosahedron.lean` | unconditional |
+| Three pentagons at \(\arctan 2\): every packing is congruent to the icosahedral packing or the mixed packing; the two are not congruent; centers pairwise at \(-1/\sqrt5\) force the icosahedral packing | `PentagonN3.n3_equality_classification`, `mixedPacking_not_congruent_icosahedral`, `n3_equality_not_unique`, `n3_equality_unique_of_center_dots` | `PentagonN3/Uniqueness.lean` | unconditional |
+| The two \(C_3\) descriptions of the icosahedral packing are the same configuration | `PentagonN3.c3_descriptions_same` | `PentagonN3/C3Equivalence.lean` | unconditional |
+
+`PentagonN3` is an independent, earlier formalization of the case \(n=5\), with explicit icosahedral frames; `NGonN3` covers every \(n\ge3\) and includes \(n=5\). The full lists of checked names are in `docs/print_axioms.sh` (41 for `NGonN3`, 24 for `PentagonN3`).
+
+### Comparator configurations
+
+There are two Challenge/Solution pairs:
+
+- `lean/comparator.json`: `Challenge` / `Solution`, the triangle and square theorems (unchanged).
+- `lean/comparator_ngon.json`: `ChallengeNGon` / `SolutionNGon`, the five `NGonN3.ngon_*` theorems. `ChallengeNGon.lean` imports only Mathlib, restates the definitions it needs (vectors, frames, regular `n`-gons, packings, congruence) with the same names and bodies as the library, and writes \(R^*(n)\) out explicitly.
+
+The polygon statements are in a separate configuration because one Lean module cannot reproduce the names of the auxiliary proof terms (`dot._proof_1` and the like) that the library generates in several modules; Comparator would see different definitions. Each configuration is one Palomar entry. Comparator itself was not run here. A structural check written for this repository (it loads the Challenge and the Solution environments separately and compares the types of the compared theorems and the types and values of every Challenge definition they use) reports 0 mismatches for both configurations: 28 definitions for `comparator_ngon.json` and 132 for `comparator.json`.
+
 ## lean4checker and blueprint
 
 `lean4checker` was not run. Building it against Lean 4.14.0 and replaying every Mathlib olean is a separate project, and this environment did not have the checker installed. The kernel check that was run is `lake build` together with `#print axioms`.

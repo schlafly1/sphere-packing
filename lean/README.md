@@ -10,6 +10,8 @@ is the angle of the existing packing. It is not an unconditional Lean upper boun
 
 Unconditional Lean results also include triangles for $N=2$, $N=3$ (bound, classification, and Class I distinct from Class II), $N=4$ (bound, tetrahedron, uniqueness), and $N=8$ (bound and twisted-octahedron classification, including the corner-to-corner octahedron), and squares for $N=2$, $N=3$ (bound, attainment, centers, and forced axis, not a final congruence), and $N=6$ (the cube, up to an orthogonal map). The declaration table is in `../docs/LEAN.md`.
 
+The same project also contains two libraries on three congruent regular spherical polygons. `NGonN3` proves, for every \(n\ge3\), the sharp bound \(R\le R^*(n)\) with \(\tan R^*(n)=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)\) for circumradius \(0<R<\pi/2\), attainment, uniqueness up to rotation for even \(n\), and exactly two congruence classes for odd \(n\) (`NGonN3.n3_ngon_packing_theorem`). `PentagonN3` is the earlier proof of the case \(n=5\) (\(R^*=\arctan 2\), icosahedral and mixed classes). Both are unconditional, with axioms `propext`, `Classical.choice`, and `Quot.sound`. Their compared statements are in `ChallengeNGon.lean` / `SolutionNGon.lean` with `comparator_ngon.json`.
+
 ## Building & Verifying
 
 With `elan` (`leanprover/lean4:v4.35.0-rc2`) on `PATH`:

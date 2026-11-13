@@ -22,5 +22,21 @@ lean_lib Challenge where
 lean_lib Solution where
   roots := #[`Solution]
 
+@[default_target]
+lean_lib ChallengeNGon where
+  roots := #[`ChallengeNGon]
+
+@[default_target]
+lean_lib SolutionNGon where
+  roots := #[`SolutionNGon]
+
 lean_exe checkatoms where
   root := `CheckAtoms
+
+@[default_target]
+lean_lib NGonN3 where
+  globs := #[.andSubmodules `NGonN3]
+
+@[default_target]
+lean_lib PentagonN3 where
+  globs := #[.andSubmodules `PentagonN3]

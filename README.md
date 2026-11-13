@@ -30,6 +30,8 @@ Nothing in this repository asserts more than those three. In particular, Lean do
 | Squares, \(N=6\): \(\cos^2 R\ge 1/3\), the cube, unique up to rotation | Lean, unconditional: `n6_squares_bound`, `n6_squares_attained`, `n6_squares_cube`, `n6_squares_unique`. The named map is orthogonal; reversing one frame vector when the determinant is \(-1\) makes it a rotation and does not change the cube |
 | Triangles, \(N=7\): octahedron minus one triangle, conjectured \(\theta^*=90^\circ\) | Conjecture. Not Lean. No saved \(N=7\) search. The configuration is seven faces of the \(N=8\) octahedron |
 | Squares, \(N=4\): \(R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01\), with \(R^*=\arctan\sqrt{1+\sqrt{5}}\) and \(\cos^2 R^*=\sqrt{5}-2\) | Exact lower bound in `n4_upper_exact.py`. Upper bound by the interval branch-and-bound in `results/squares/`, with the paper lemmas and the `ivsmax` gap stated in `manuscripts/squares.md`. Not a Lean theorem. Exact optimality is open |
+| Three regular \(n\)-gons, any \(n\ge3\): \(\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)\) bounds every packing with \(0<R<\pi/2\) and is attained; unique up to rotation for even \(n\); exactly two classes for odd \(n\) | Lean, unconditional: `NGonN3.n3_ngon_packing_theorem`; compared statements `NGonN3.ngon_bound`, `ngon_attained`, `ngon_even_unique`, `ngon_odd_two_classes` (`lean/comparator_ngon.json`) |
+| Three regular pentagons: \(R^*=\arctan 2\); icosahedral and mixed packings, exactly two classes | Lean, unconditional: `PentagonN3.n3_regular_pentagon_sharp`, `n3_equality_classification`, `mixedPacking_not_congruent_icosahedral`; also the case \(n=5\) of the \(n\)-gon theorem (`NGonN3.ngon_Rstar_five`) |
 
 ## How to verify
 
@@ -59,6 +61,7 @@ python3 programs/n5/n5_local.py
 
 ```text
 summary/         announcement of the results (summary.tex and summary.pdf)
+manuscripts/announcement/  "Optimal Packings on the Sphere" (announcement.tex, announcement.pdf, figures/)
 manuscripts/     n5-triangles, n234-triangles, squares  (.md, .tex, and .pdf)
 lean/            Lean 4 project (do not treat build products as sources)
 docs/            LEAN.md, axiom scripts, and the Pages viewer

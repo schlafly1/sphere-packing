@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ChallengeNGon",
+  "solution_module": "SolutionNGon",
+  "theorem_names": [
+    "NGonN3.ngon_bound",
+    "NGonN3.ngon_attained",
+    "NGonN3.ngon_even_unique",
+    "NGonN3.ngon_odd_two_classes",
+    "NGonN3.ngon_Rstar_five"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

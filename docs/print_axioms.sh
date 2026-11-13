@@ -25,6 +25,8 @@ import SphereTriangles.SquaresN2
 import SphereTriangles.SquaresN6
 import SphereTriangles.SquaresN6Unique
 import SphereTriangles.GlobalCertificate
+import NGonN3
+import PentagonN3
 
 #print axioms SphereTriangles.n5_existence_at_optimal_angle
 #print axioms SphereTriangles.n5_sharp_upper_bound
@@ -71,4 +73,74 @@ import SphereTriangles.GlobalCertificate
 #print axioms SphereTriangles.SquaresN6.n6_squares_unique
 #print axioms SphereTriangles.example_ac3_certificate_verified
 #print axioms SphereTriangles.example_ac3_infeasible
+#print axioms NGonN3.ngon_bound
+#print axioms NGonN3.ngon_attained
+#print axioms NGonN3.ngon_even_unique
+#print axioms NGonN3.ngon_odd_two_classes
+#print axioms NGonN3.ngon_Rstar_five
+#print axioms NGonN3.n3_ngon_packing_theorem
+#print axioms NGonN3.tan_Rstar
+#print axioms NGonN3.tauStar_even
+#print axioms NGonN3.tauStar_odd
+#print axioms NGonN3.fTan_sub_half
+#print axioms NGonN3.edge_normal_inner
+#print axioms NGonN3.edge_normal_inner_min
+#print axioms NGonN3.n3_circumradius_le
+#print axioms NGonN3.n3_tan_circumradius_le
+#print axioms NGonN3.n3_equality_separators
+#print axioms NGonN3.n3_packing_exists
+#print axioms NGonN3.n3_Rstar_isGreatest
+#print axioms NGonN3.modelPoly_subset_lune
+#print axioms NGonN3.modelPoly_edges_on_meridians
+#print axioms NGonN3.Uv_dot_ne
+#print axioms NGonN3.Uv_dot_Bax
+#print axioms NGonN3.optimal_is_model
+#print axioms NGonN3.n3_classes
+#print axioms NGonN3.n3_even_unique
+#print axioms NGonN3.n3_even_centers
+#print axioms NGonN3.n3_odd_A_not_congr_B
+#print axioms NGonN3.n3_odd_B_not_congr_A
+#print axioms NGonN3.n3_odd_center_dots
+#print axioms NGonN3.n3_odd_optimal_center_dots
+#print axioms NGonN3.inradius_Rstar_even
+#print axioms NGonN3.inradius_Rstar_odd_lt
+#print axioms NGonN3.Rstar_three
+#print axioms NGonN3.Rstar_three_arccos
+#print axioms NGonN3.Rstar_four
+#print axioms NGonN3.Rstar_four_arccos
+#print axioms NGonN3.Rstar_five
+#print axioms NGonN3.Rstar_six
+#print axioms NGonN3.inradius_Rstar_six
+#print axioms NGonN3.n3_three_classes
+#print axioms NGonN3.n3_four_unique
+#print axioms NGonN3.n3_five_classes
+#print axioms NGonN3.n3_six_unique
+#print axioms NGonN3.dual_cone_inequality
+#print axioms NGonN3.cone_equality
+#print axioms NGonN3.ngon_rigid
+#print axioms NGonN3.Frame.toMatrix_mem_specialOrthogonalGroup
+#print axioms PentagonN3.n3_regular_pentagon_existence
+#print axioms PentagonN3.n3_regular_pentagon_circumradius_le
+#print axioms PentagonN3.n3_regular_pentagon_tan_circumradius_le
+#print axioms PentagonN3.n3_regular_pentagon_sharp
+#print axioms PentagonN3.n3_equality_separators
+#print axioms PentagonN3.dual_cone_inequality_fTan
+#print axioms PentagonN3.fTan_sub_half
+#print axioms PentagonN3.Frame.toMatrix_mem_specialOrthogonalGroup
+#print axioms PentagonN3.cone_equality
+#print axioms PentagonN3.pentagon_rigid
+#print axioms PentagonN3.n3_equality_models
+#print axioms PentagonN3.model_FFF_isImage_icosahedral
+#print axioms PentagonN3.n3_equality_classification
+#print axioms PentagonN3.mixedPacking_not_congruent_icosahedral
+#print axioms PentagonN3.icosahedral_not_congruent_mixedPacking
+#print axioms PentagonN3.n3_equality_not_unique
+#print axioms PentagonN3.n3_equality_unique_of_center_dots
+#print axioms PentagonN3.frameY0_halfTurn
+#print axioms PentagonN3.c3South_isImage_c3North
+#print axioms PentagonN3.c3South_congruent_icosahedral
+#print axioms PentagonN3.c3North_C3
+#print axioms PentagonN3.c3North_profile
+#print axioms PentagonN3.c3South_profile
+#print axioms PentagonN3.c3_descriptions_same
 EOF

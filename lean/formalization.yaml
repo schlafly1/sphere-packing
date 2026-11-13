@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Packing congruent equilateral spherical triangles and regular spherical squares"
+  name: "Packing congruent equilateral spherical triangles, regular spherical squares, and three regular spherical polygons"
   description: >-
     Machine-checked Lean 4 results on packing congruent equilateral spherical
     triangles and congruent regular spherical squares on the unit sphere S^2.
@@ -22,6 +22,13 @@ project:
     cube theorem (bound, attainment, and uniqueness up to an orthogonal map
     and relabeling). Global optimality for six triangles, seven triangles,
     five squares, and exact optimality for four squares are not claimed.
+    For three congruent regular spherical n-gons (any n at least 3) it
+    proves the sharp bound R at most R*(n), with tan R*(n) equal to
+    sqrt(1 - 2 cos(2 pi floor(n/2)/n)) / cos(pi/n), for circumradius
+    0 < R < pi/2, together with attainment, uniqueness up to rotation for
+    even n, and exactly two congruence classes for odd n; for n = 5,
+    R* = arctan 2. Those statements are compared through a second
+    configuration, comparator_ngon.json.
   authors:
     - "R. Schlafly"
   license: "Apache-2.0"
@@ -74,6 +81,19 @@ sources:
       when the determinant is -1 produces a rotation and leaves the cube
       unchanged; that sign flip is not a separate Lean declaration.
     author_endorsement: "participated"
+  - title: "Optimal Packings on the Sphere"
+    authors:
+      - "R. Schlafly"
+    type: "other"
+    location: "manuscripts/announcement/announcement.tex in this repository"
+    relationship: "formalizes"
+    note: >-
+      Unpublished announcement. Its theorem on three regular n-gons and
+      its theorem on three regular pentagons are formalized without extra
+      hypotheses in the libraries NGonN3 and PentagonN3. The compared
+      statements are those of ChallengeNGon.lean. Center inner products for
+      the odd-n classes are Lean theorems in NGonN3 but are not compared.
+    author_endorsement: "participated"
   - title: "On the origin of number and arrangement of the places of exit on the surface of pollen-grains"
     authors:
       - "P. M. L. Tammes"
@@ -97,7 +117,11 @@ status:
     unconditional theorems: N=5 sharp global bound and uniqueness (they
     assume GlobalToLocalReduction), N=6 triangle global optimality, N=7
     triangles, N=5 squares, N=4 squares exact optimality, N=3 square
-    uniqueness up to congruence, and N=3 triangle saddles.
+    uniqueness up to congruence, and N=3 triangle saddles. Three regular
+    spherical n-gons for every n at least 3 (bound for 0 < R < pi/2,
+    attainment, even-n uniqueness, odd-n two classes) and three regular
+    pentagons are unconditional Lean theorems (NGonN3, PentagonN3); the
+    n-gon statements are compared via comparator_ngon.json.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -145,6 +169,31 @@ review:
 alignment:
   namespace: "SphereTriangles"
   statements:
+    - source: "Three regular n-gons, bound R at most R*(n) for 0 < R < pi/2"
+      lean: "NGonN3.ngon_bound"
+      module: "NGonN3.Statements"
+      status: "proved"
+      note: "Compared through comparator_ngon.json (ChallengeNGon / SolutionNGon). R*(n) is written out explicitly."
+    - source: "Three regular n-gons, attainment at R*(n)"
+      lean: "NGonN3.ngon_attained"
+      module: "NGonN3.Statements"
+      status: "proved"
+      note: "The lune packing."
+    - source: "Three regular n-gons, even n: unique up to rotation"
+      lean: "NGonN3.ngon_even_unique"
+      module: "NGonN3.Statements"
+      status: "proved"
+      note: "Congruence is a rotation in SO(3) with relabeling of polygons and cyclic relabeling of vertices."
+    - source: "Three regular n-gons, odd n: exactly two classes"
+      lean: "NGonN3.ngon_odd_two_classes"
+      module: "NGonN3.Statements"
+      status: "proved"
+      note: "Two non-congruent optimal packings, and every optimal packing is congruent to one of them."
+    - source: "Three regular pentagons, R* = arctan 2, icosahedral and mixed classes"
+      lean: "PentagonN3.n3_equality_classification"
+      module: "PentagonN3.Uniqueness"
+      status: "proved"
+      note: "Not in a comparator configuration; the case n = 5 of the n-gon theorem is (NGonN3.ngon_Rstar_five with ngon_odd_two_classes)."
     - source: "Triangles N=2, angle cosine -1"
       lean: "SphereTriangles.n2_hemisphere_pair"
       module: "SphereTriangles.TrianglesN2"
