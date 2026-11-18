@@ -66,6 +66,7 @@ manuscripts/     n5-triangles, n234-triangles, squares  (.md, .tex, and .pdf)
 lean/            Lean 4 project (do not treat build products as sources)
 docs/            LEAN.md, axiom scripts, and the Pages viewer
 viewer pages     docs/viewer/index.html  (self-contained; no local model files)
+RP2 viewer       docs/viewer/rp2.html  (self-contained; models/ holds the same .glb files for download)
 background/      course notes and working notes, with TeX and PDF
 programs/        scripts for the published computer checks
 figures/         figures cited by the manuscripts, plus three glTF models
@@ -74,6 +75,10 @@ SUMMARY.md       what is proved, and what is left for a later paper
 ```
 
 Pictures of the packings are in [`docs/viewer/index.html`](docs/viewer/index.html). After GitHub Pages is enabled for this repository, the same file is intended at `https://schlafly1.github.io/sphere-packing/viewer/index.html` when the Pages source is the `docs/` folder on `main`. The page does not load other files from the repository. Enabling Pages is the owner's step. GitHub serves Pages for a private repository only on a paid plan; a public repository can use the free Pages hosting.
+
+Packings of the projective plane RP² by equilateral triangles (N = 1, 2, 3, 4, 10, with the N = 3 fan, hybrid, and pinwheel types and continuous morphs through the hybrid and pinwheel families) are in [`docs/viewer/rp2.html`](docs/viewer/rp2.html), intended at `https://schlafly1.github.io/sphere-packing/viewer/rp2.html` under the same Pages setup. The page builds its models from vertex data embedded in the file and does not need a server; the matching `.glb` files are in [`docs/viewer/models/`](docs/viewer/models) and are linked from the page with relative paths. The models are generated and checked numerically by [`programs/rp2_viewer/make_rp2_glb.py`](programs/rp2_viewer/make_rp2_glb.py). The captions say which statements are proved in Lean (`lean/RP2`) and which are numerical.
+
+![RP² packings: each RP² triangle is drawn with its antipode in a lighter shade; gold dots are shared RP² vertices](docs/viewer/rp2_preview.png)
 
 ## Follow-up, not claimed here
 

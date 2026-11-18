@@ -202,6 +202,7 @@ PAGE = r"""<!DOCTYPE html>
 <div class="bar">
   <label>Packing <select id="pick"></select></label>
   <a class="btn" id="all" href="index.html">All packings</a>
+  <a class="btn" id="rp2" href="rp2.html">RP&sup2; packings (animated)</a>
 </div>
 <canvas id="c" width="920" height="680"></canvas>
 <footer>Drag to rotate. Scroll to zoom. Vertices are embedded in this file. No model file is loaded.</footer>

@@ -79,6 +79,7 @@ page = r'''<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>RP&sup2; Triangle Packings — Interactive 3D .glb Viewer</title>
   <style>
+    .box code { white-space: normal; overflow-wrap: anywhere; }
     :root { --bg: #0f172a; --panel: #1e293b; --border: #334155; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -143,6 +144,7 @@ page = r'''<!DOCTYPE html>
       <label><input type="checkbox" id="chk-edges" checked /> Black borders</label>
       <label><input type="checkbox" id="chk-contacts" checked /> Shared vertices</label>
       <button class="btn btn-secondary" id="btn-reset">Reset camera</button>
+      <a class="btn btn-secondary" href="index.html" style="text-decoration:none">S&sup2; packings</a>
     </div>
   </header>
   <div class="model-bar" id="model-bar"></div>
