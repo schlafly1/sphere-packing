@@ -155,6 +155,7 @@ page = r'''<!DOCTYPE html>
         <div class="overlay-bar">
           <span class="status-pill" id="status-0">Building watertight .glb…</span>
           <a class="btn" id="dl-0" href="#" download>⬇ Download .glb</a>
+          <a class="btn" id="stl-0" href="#" title="Uncolored STL copy; GitHub's file view renders .stl files in 3D">STL (view on GitHub)</a>
         </div>
       </div>
       <div class="morph-bar" id="morph-bar">
@@ -215,6 +216,7 @@ __ENGINE__
   viewer.resetCamera();
   let current = null, morph = { playing: true, t: 0, dir: 1, frame: -1 };
   const dl = document.getElementById("dl-0");
+  const stl = document.getElementById("stl-0");
 
   function legendHTML(n) {
     let s = '<div class="legend">';
@@ -248,6 +250,7 @@ __ENGINE__
       const buf = encodeGLB(rp2Parts(e.draw, e.shared_axes, 24), { name: e.id });
       viewer.loadGLBBuffer(buf, e.glb);
       dl.href = e.glb; dl.download = e.glb.split("/").pop(); dl.textContent = "⬇ Download .glb";
+      stl.href = e.glb.replace(/\.glb$/, ".stl"); stl.style.display = "";
     } else {
       morph.frame = -1; morph.t = 0; morph.dir = 1;
       document.getElementById("morph-slider").max = e.frames.length - 1;
@@ -267,6 +270,7 @@ __ENGINE__
     if (dl.href.startsWith("blob:")) URL.revokeObjectURL(dl.href);
     dl.href = URL.createObjectURL(new Blob([buf], { type: "model/gltf-binary" }));
     dl.download = `${e.id}_frame${k + 1}.glb`; dl.textContent = "⬇ Download frame .glb";
+    stl.style.display = "none";
   }
   function buildBar(filter) {
     const bar = document.getElementById("model-bar");
