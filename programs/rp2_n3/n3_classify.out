@@ -1,0 +1,8 @@
+A {'grid_points': 20736, 'valid': 1406, 'mismatches_vs_gap_simplex': 0} [((0, 1, 2), 0.0, 'fan'), ((0, 1, 3), 0.0, 'fan'), ((0, 2, 3), 0.0, 'fan'), ((1, 2, 3), 0.0, 'fan')]
+B {'q=e2': {'configs': 169600, 'valid': 362, 'valid_with_pair23_mixed': 0, 'best_margin_when_pair23_mixed': [-0.00017518323664655053, -0.00011445122148392855, -8.219723067295528e-05], 'valid_b_values': [90.0, 91.0, 92.0, 93.0, 94.0, 95.0, 96.0, 97.0, 98.0, 99.0, 100.0, 101.0]}, 'q=e3': {'configs': 169600, 'valid': 362, 'valid_with_pair23_mixed': 0, 'best_margin_when_pair23_mixed': [-0.0001003886738294168, -3.952327618425522e-05, -3.509410749725567e-05], 'valid_b_values': [90.0, 91.0, 92.0, 93.0, 94.0, 95.0, 96.0, 97.0, 98.0, 99.0, 100.0, 101.0]}}
+B-exact {'case1 (b in (180,270), c in (90,180)): x=(1,1,-K) in int T2 and int T3': True, 'case2 (b in (90,180), c in (90,180)): x=(U e/(2V), -1, e), e=Q/(2P+2Q) in int T2 and int -T3': True, 'case3 (b in (90,180), c in (180,270)): x=(1,-1,0) in int T2 and int -T3': True, 'case4 (b in (180,270), c in (180,270)): x=(1+UK/V, -1, -K), K=1+P/Q+Q/P in int T2 and int -T3': True}
+C {'generic b | hybrid': {'count': 31, 'local_dim': [2], 'n_index_branches': 11, 'open_fraction_mean': 1.0}, 'generic b | fan': {'count': 135, 'local_dim': [], 'n_index_branches': 36, 'open_fraction_mean': None}, 'b in {90,180,270} | fan': {'count': 121, 'local_dim': [], 'n_index_branches': 59, 'open_fraction_mean': None}}
+D {'pinwheel': {'count': 8, 'local_dim': [3], 'zero_pair_counts': [(1, 1, 1)], 'open_fraction_mean': 1.0}}
+E {'pinwheel': 7} {'hybrid': 6, 'fan': 6}
+done
+EXIT 0

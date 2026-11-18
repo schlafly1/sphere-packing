@@ -1,0 +1,3 @@
+hybrids {'samples': 259200, 'valid': 9806, 'by_class': {'fan': 8742, 'hybrid': 1064}, 'branches_valid': 12, 'b_range': [np.float64(90.00372211945009), np.float64(269.8033871328307)], 'b_special': {}}
+pinwheels {'samples': 583200, 'valid': 851, 'by_class': {'pinwheel': 851}, 'branches_valid': 209}
+EXIT 0
