@@ -186,3 +186,17 @@ New file `RP2/N3Class.lean`, building on `N2Class` / `Pairwise` / `N3`.
 Estimate: about 900–1100 lines for 1–8, or 1300–1600 with 9. Build one module at a time under `nice`.
 The risk is in step 4, where the case analysis over which vertex index is shared (3 × 3 × sign) must be
 cut down by the `rot`/`neg` symmetry lemmas.
+
+## 6. Lean status (18 November 2026)
+
+Steps 1–8 are done in `lean/RP2/N3Class.lean` (782 lines). It has no sorry, admit, or native_decide, and
+every theorem depends only on [propext, Classical.choice, Quot.sound]. Main theorems:
+* `rp2_n3_classification`
+* `rp2_n3_types_exclusive`
+* `rp2_n3_types_exist`
+* `sss_fan`
+* `no_SSM`
+
+The shared-pair normal form was not needed as a separate rotation. The proof works in the vertex frame
+(p, q, r) of the central triangle, using only open cones. Cones ignore vertex order and orientation, so the
+3×3×sign index split collapses to `exists_two`/`exists_third` plus two `orth2` wedge cases.

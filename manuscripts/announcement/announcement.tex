@@ -1363,7 +1363,7 @@ summarizes the results of this section; all Lean files are in \code{lean/RP2}.
 \midrule
 $N=1$ & $\theta^*_{\RP}=180\dg$, not attained & degenerate: a hemisphere and its antipode & Lean (\code{rp2\_n1}, \code{rp2\_n1\_degenerate}) \\
 $N=2$ & $\theta^*_{\RP}=90\dg$ & two octants in adjacent quarter-lunes; shared or mixed type, each triangle free to spin & Lean: bound, classification, converse (Thms.~\ref{thm:rp2n2}, \ref{thm:rp2n2class}) \\
-$N=3$ & $\theta^*_{\RP}=90\dg$ & fans and pinwheels; not unique & Lean: bound, pairwise characterization and converse, fan and pinwheel; complete list conjectural (Thm.~\ref{thm:rp2n3}, Conj.~\ref{conj:rp2n3}) \\
+$N=3$ & $\theta^*_{\RP}=90\dg$ & fans, hybrids, and pinwheels; not unique & Lean: bound, pairwise characterization and converse, classification into the three types, each type attained (Thms.~\ref{thm:rp2n3}, \ref{thm:rp2n3class}); dimensions of the families numerical \\
 $N=4$ & $\theta^*_{\RP}=90\dg$ & regular octahedron, unique & Lean (Thm.~\ref{thm:rp2n4}) \\
 $N=9$ & conjectured $72\dg$ & icosahedron minus one antipodal pair of faces & conjecture; the area bound gives only $11\pi/27\approx73.33\dg$ \\
 $N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron & Lean: bound and attainment (Thm.~\ref{thm:rp2n10}); uniqueness conjectured, in progress \\
@@ -1503,22 +1503,52 @@ vertex.}
 \label{fig:rp2n3}
 \end{figure}
 
-\paragraph{The numerical picture for $N=3$ (not proved).}
-Local optimization from random starts, and a search in which two triangles were forced to share a vertex, found optimal
-packings of three kinds, by the kinds of their three pairs:
+\paragraph{The classification for $N=3$.}
+Call two triangles \emph{shared} if they have a common vertex in $\RP$ (some vertex of one is $\pm$ a vertex of the other),
+and \emph{mixed} otherwise. Sorting the three pairs by kind gives the following types:
 \begin{itemize}
-\item \emph{fans} (all three pairs shared, with a common vertex);
-\item \emph{hybrids} (one shared pair and two mixed pairs, with no common vertex);
-\item \emph{pinwheels} (all three pairs mixed).
+\item \emph{fans}: some vertex of $\RP$ is common to all three triangles (then all three pairs are shared);
+\item \emph{hybrids}: exactly one pair is shared;
+\item \emph{pinwheels}: all three pairs are mixed.
 \end{itemize}
-We found no optimum with exactly two shared pairs. The generic optima found from random starts were all pinwheels.
-A heuristic dimension count agrees with this. Three octants modulo rotation have $6$ parameters, and each mixed pair
-imposes one equation (a vertex of one triangle is orthogonal to a vertex of the other), so the pinwheels form a family of
-dimension about $3$, larger than the fans.
 
-\begin{conjecture}\label{conj:rp2n3}
-Every optimal $\RP$ packing of three triangles is a fan, a hybrid, or a pinwheel.
-\end{conjecture}
+\begin{theorem}[$N=3$ classification, Lean]\label{thm:rp2n3class}
+Every optimal $\RP$ packing of three triangles is a fan, a hybrid, or a pinwheel; the three types are mutually exclusive,
+and each occurs. More precisely, in an optimal packing:
+\begin{enumerate}
+\item if all three pairs are shared, then the three triangles have a common vertex;
+\item no packing has exactly two shared pairs: if $T_i$ shares a vertex with $T_j$ and with $T_k$, then $T_j$ and $T_k$
+share a vertex.
+\end{enumerate}
+\end{theorem}
+
+In Lean (\code{N3Class.lean}) the types are \code{IsFan}, \code{IsHybrid}, \code{IsPinwheel}, and the theorem is
+\code{rp2\_n3\_classification : IsFan P $\lor$ IsHybrid P $\lor$ IsPinwheel P} for every \code{P : RP2Packing 3 0}, with
+\code{rp2\_n3\_types\_exclusive}, and \code{rp2\_n3\_types\_exist} (witnesses \code{n3Fan}, \code{n3Hybrid},
+\code{pinwheel}). Parts (1) and (2) are \code{sss\_fan} and \code{no\_SSM}. The proof is short. For (1), two axes of
+one octant frame are equal or orthogonal; if the three shared axes are distinct, each is orthogonal to the other two, so
+the third shared axis lies in all three frames. For (2), write $p,q,r$ for the vertices of $T_i$, with $p$ shared with
+$T_j$ and $q$ with $T_k$. The other two vertices of the right lift of $T_j$ form a quarter wedge in $p^\perp$, and those of
+$T_k$ one in $q^\perp$. In each of the sign cases of the two wedges, an explicit point (a polynomial in the wedge
+coordinates with positive coefficients) lies in the open cones of two lifts of different triangles. When a wedge points
+toward $T_i$, the point is in $T_i$ and that lift. Otherwise both wedges point away, and the point is in $T_j$ and $\pm T_k$.
+If $T_j$ and $T_k$ shared no vertex, this would contradict disjointness. The hybrid \code{n3Hybrid} is exact and rational:
+$T_1=(e_1,e_2,e_3)$, $T_2=\bigl(e_1,\tfrac1{17}(0,-8,-15),\tfrac1{17}(0,15,-8)\bigr)$, and $T_3$ with vertices
+\[
+\bigl(-\tfrac{495}{1073},0,-\tfrac{952}{1073}\bigr),\quad
+\bigl(-\tfrac{56}{65},\tfrac{264}{1105},\tfrac{99}{221}\bigr),\quad
+\bigl(\tfrac{14784}{69745},\tfrac{1073}{1105},-\tfrac{26136}{237133}\bigr),
+\]
+with each of its $12$ disjointness conditions certified by a rational separating normal.
+
+\paragraph{The families (numerical, not proved).}
+The fans are explicit. Turning about the common vertex $e_1$, $T_2$ and $T_3$ are turned by angles $b,c$ such that the three
+$90\dg$ wedges $[0,90\dg]$, $[b,b+90\dg]$, $[c,c+90\dg]$ about $e_1$ are disjoint, a $2$-simplex of gaps. For hybrids and
+pinwheels, each mixed pair imposes one equation (a vertex of one triangle is orthogonal to a vertex of the other). Dense
+sampling of these equations (about $8\times10^5$ samples over all index choices), Jacobian ranks, and perturbation tests
+indicate that the hybrids form a family of dimension $2$, with the turning angle of the shared pair filling
+$(90\dg,270\dg)$, and the pinwheels a family of dimension $3$. These dimensions are numerical; only the classification above and the
+existence of each type are proved. No sample of any other type was found, as the theorem requires.
 
 \paragraph{Four triangles: the octahedron.}
 \begin{theorem}[$N=4$, Lean]\label{thm:rp2n4}
