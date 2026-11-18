@@ -1,0 +1,22 @@
+# Nineteen equilateral triangles (icosahedron minus a face)
+
+Numerical search for whether 19 congruent equilateral spherical triangles can be packed with interior angle
+above 72 degrees (the icosahedron minus one face). Announcement, Section "Nineteen triangles".
+
+- `pack.py`: SLSQP maximization of theta, with a separating great circle for each pair as extra variables (`s2` mode).
+- `ico.py`: icosahedron faces and the rotations (quaternions) that place the reference triangle on them.
+- `run19.py M s2 seed n scale [theta_start]`: starts from the icosahedron minus a face, perturbed by Gaussian noise
+  of size `scale` (radians, in quaternion coordinates); `scale < 0` means random starts.
+  Logs: `run_s219_1..3.jsonl` (10 perturbed starts), `run_s219_9.jsonl` (12 random starts, `rand19.log`).
+- `hop19.py seed n`: the icosahedron minus a face with 1 to 5 triangles moved to random positions.
+  Logs: `hop19_1.jsonl`, `hop19_2.jsonl` (27 starts).
+- `check72.py`: checks that every 72-degree result has the center distances of the icosahedron minus a face.
+- `rhomb.py`: linear program showing that a triangle next to the empty face has no nonzero first-order motion
+  inside the rhombus formed by its own face and the empty face, with the others fixed.
+
+Result (18 November 2026): 49 runs, all converged; maximum theta 72.00000000000001 deg (that is, 72 to rounding);
+32 runs at 72 deg, all the icosahedron minus a face (including 7 of the 12 random starts); the other 17 between
+70.07 and 71.73 deg. No packing above 72 deg was found, so there is no witness and no Lean proof of non-optimality.
+Numerical evidence only.
+
+Run with `OMP_NUM_THREADS=1`; needs numpy and scipy.

@@ -49,7 +49,8 @@ exactly two packings, one of which consists of three vertex figures of the regul
 for three congruent regular $n$-gons, $n\ge3$, the largest circumradius satisfies
 $\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)$; the optimum is unique for even $n$ and has exactly two
 classes for odd $n$. We also find the first examples of local maxima, saddle points, and anti-optimum
-configurations of triangles. For each statement we say whether it is a theorem checked in the Lean proof
+configurations of triangles. Through the Tammes problem for circles, five squares and eleven pentagons are optimally
+packed by the cube and the dodecahedron with one face removed, and these packings are unique. For each statement we say whether it is a theorem checked in the Lean proof
 assistant, a result that rests on a computer search not yet checked in Lean, or a conjecture. Some proofs are
 Lean-verified; the five-triangle and six-triangle optimality claims are not yet established.
 \end{abstract}
@@ -78,6 +79,19 @@ are also known for every $N\le 14$ and for $N=24$, often with considerable effor
 $N=14$ were only settled in the 2010s by Musin and Tarasov \cite{WikiTammes,GrokTammes,MusinTarasov}.
 For most larger $N$ the answer is unknown.
 
+\paragraph{From circles to polygons.}
+A packing of polygons also gives a packing of their inscribed circles, so a solution of the Tammes problem gives a
+bound on the polygon packing. The Tammes solution for $5$ points, due to Sch\"utte and van der Waerden
+\cite{SchutteWaerden}, has minimum distance $90\dg$, and one optimal configuration is the set of centers of the cube
+minus a square. The Tammes solution for $11$ points, due to B\"or\"oczky \cite{Boroczky11}, has the same minimum
+distance $\arctan2\approx63.4349\dg$ as for $12$ points, and the configuration is the icosahedron minus a vertex,
+that is, the set of centers of the dodecahedron minus a pentagon; it is unique \cite{Boroczky11,BHS}. This implies
+that the cube minus a square is an optimal packing of $5$ squares and the dodecahedron minus a pentagon is an optimal
+packing of $11$ pentagons, and with a short tangency argument both are unique (Section~\ref{sec:tammessharp}). To
+get a Lean proof along these lines, the Tammes results have to be formalized. For $5$ points the part we need, that
+five points on $S^2$ cannot all be more than $90\dg$ apart, is elementary, and it is in Lean. For $11$ points it
+would mean formalizing B\"or\"oczky's proof, and we do not know whether that is feasible.
+
 \paragraph{Packing regular polygons.}
 Packing regular spherical polygons also has a long history, which by one account goes back to Aristotle.
 In \emph{On the Heavens} (De Caelo III.8) Aristotle claimed that regular tetrahedra can fill space without
@@ -97,7 +111,8 @@ upper bounds (via semidefinite programming) for many cases.
 
 \paragraph{This paper.}
 We focus on equilateral triangles and squares, with sharp results for three regular pentagons and, more generally,
-for three regular $n$-gons for every $n\ge3$ (Section~\ref{sec:ngon3}), and report several new sharp results
+for three regular $n$-gons for every $n\ge3$ (Section~\ref{sec:ngon3}), and for five squares and eleven pentagons
+(Section~\ref{sec:tammessharp}), and report several new sharp results
 (Table~\ref{tab:summary}).
 Three kinds of claims appear, and we keep them apart throughout. A \emph{Lean theorem} has been checked
 in the Lean~4 proof assistant with no unproved steps; a \emph{conditional} Lean theorem is checked in Lean
@@ -107,13 +122,13 @@ replayed. Anything else is a conjecture. Section~\ref{sec:rp2} treats packings o
 
 \begin{table}[p]
 \centering
-\caption{Summary of results as of 17 November 2026. For triangles, $\theta^*(N)$ is the largest possible interior
-angle; for squares, pentagons, and $n$-gons, $R^*(N)$ is the largest possible circumradius. The table starts at $N=2$;
-$N=1$ is also a degenerate case, with $\theta=360\dg$ (Section~\ref{sec:defs}). ``Lean'' means a Lean~4 theorem with no \code{sorry} that depends only on Lean's standard
+\caption{Summary of results as of 18 November 2026. For triangles, $\theta^*(N)$ is the largest possible interior
+angle; for squares, pentagons, and $n$-gons, $R^*(N)$ is the largest possible circumradius. $N=1$ is degenerate (Section~\ref{sec:defs}). ``Lean'' means a Lean~4 theorem with no \code{sorry} that depends only on Lean's standard
 axioms.}
 \label{tab:summary}
-\small
-\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.0cm} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{5.0cm}@{}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
 \toprule
  & value & packing & how it is known \\
 \midrule
@@ -125,17 +140,19 @@ triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & Lean, uncon
 triangles, $N=5$ & conjectured $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & existence Lean; bound and uniqueness Lean \emph{assuming} \code{hRed}; \code{hRed} rests on a search that is not finished (Sec.~\ref{sec:n5}) \\
 triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & local certificate (floating point with explicit margins); global search must be rerun \\
 triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & conjecture \\
-triangles, $N=8$ & $\theta^*=90\dg$ & every optimum is a twisted octahedron; not unique & Lean, unconditional \\
+triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & Lean, unconditional \\
+triangles, $N=19$ & $72\dg\le\theta^*\le72.63\dg$; conjectured $\theta^*=72\dg$ & icosahedron minus one face & $\ge$: Lean icosahedron; $\le$: area bound; numerical search finds nothing above $72\dg$ (Sec.~\ref{sec:n19}) \\
 triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness not formalized \\
 \midrule
 squares, $N=2$ & $R^*=90\dg$ ($\cos^2R=0$), degenerate & two opposite hemispheres & Lean, unconditional \\
-squares, $N=3$ & $R^*=\arccos(1/\sqrt7)\approx67.7923\dg$ & right prism, unique & Lean (bound, attainment, equality conditions); last congruence step on paper (Thm.~\ref{thm:sq3}); also the case $n=4$ of Thm.~\ref{thm:ngon3}, Lean in full \\
+squares, $N=3$ & $R^*=\arccos(1/\sqrt7)\approx67.7923\dg$ & right prism, unique & Lean (bound, attainment, equality conditions; last step on paper, Thm.~\ref{thm:sq3}); Lean in full as $n=4$ of Thm.~\ref{thm:ngon3} \\
 squares, $N=4$ & $R^*\le R^*(4)<\mathrm{fl}(R^*)+0.01$ rad, where $R^*=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$ & exact $D_2$ packing & exact check of the packing; interval search, not Lean; exact optimality open \\
-squares, $N=5$ & conjectured $\cos^2R^*=1/3$ & cube minus one face & conjecture \\
+squares, $N=5$ & $R^*=\arccos(1/\sqrt3)\approx54.7356\dg$, same as $N=6$ & cube minus one face, unique & bound and attainment Lean, unconditional (\code{n5\_squares\_sharp}); uniqueness a paper proof (Thm.~\ref{thm:sq5}) \\
 squares, $N=6$ & $R^*=\arccos(1/\sqrt3)\approx54.7356\dg$ & cube, unique up to rotation & Lean, unconditional \\
 \midrule
 pentagons, $N=2$ & $R^*=90\dg$ ($\theta=180\dg$), degenerate & two opposite hemispheres & area bound (degenerate tiling); not formalized \\
 pentagons, $N=3$ & $R^*=\arctan2\approx63.4349\dg$ & icosahedral and mixed; exactly two & Lean, unconditional (bound and classification; Thm.~\ref{thm:pent3}) \\
+pentagons, $N=11$ & $R^*=\arctan(3-\sqrt5)\approx37.3774\dg$, same as $N=12$ & dodecahedron minus one face, unique & from the classical Tammes theorem for $11$ points \cite{Boroczky11} (not Lean) and a paper proof (Thm.~\ref{thm:pent11}) \\
 pentagons, $N=12$ & $R^*=\arctan(3-\sqrt5)\approx37.3774\dg$ & regular dodecahedron & area bound (tiling); not formalized \\
 \midrule
 $n$-gons, $N=3$ & any $n\ge3$: $\tan R^*=\dfrac{\sqrt{1-2\cos(2\pi m/n)}}{\cos(\pi/n)}$, $m=\lfloor n/2\rfloor$ & lune packings: one class for even $n$ (prism), two for odd $n$ & Lean, unconditional (bound and classification; Thm.~\ref{thm:ngon3}) \\
@@ -257,8 +274,8 @@ For $N=5$, the Tammes optimum has minimum distance $90\dg$, so $r_5=45\dg$ and \
 $\theta^*(5)\le\arccos(-1/4)\approx104.48\dg$, better than the area bound $108\dg$.
 For $N=3$ it gives $128.68\dg$ (versus $140\dg$). For $N=4$ both bounds give $120\dg$, and for $N\ge6$
 the area bound is the better of the two. Figure~\ref{fig:bounds} compares both bounds with the known optima.
-The same inscribed-cap argument applies to squares, and for three and six squares it is already sharp
-(Sections~\ref{sec:tilings} and~\ref{sec:gaps}).
+The same inscribed-cap argument applies to squares and pentagons. It is sharp for three, five, and six squares and
+for eleven pentagons (Sections~\ref{sec:tilings} and~\ref{sec:gaps}).
 
 \begin{figure}[htbp]
 \centering
@@ -542,7 +559,9 @@ the incomplete hemisphere share its pole as a vertex, and one of them can be tur
 space, exactly as for the hemisphere packings of three triangles above. So uniqueness can only hold up to such
 motions inside the incomplete hemisphere. Neither part of Conjecture~\ref{conj:n7} is proved, and neither is a Lean
 theorem. Theorem~\ref{thm:hemi} is a natural ingredient: if $\theta>90\dg$, then each closed hemisphere contains at
-most one whole triangle.
+most one whole triangle. Beyond that we have no idea how to prove the conjecture. The inscribed-circle bound does
+not help here: the Tammes optimum for $7$ points has minimum distance about $77.87\dg$ \cite{SchutteWaerden}, so \eqref{eq:tammes}
+only gives $\theta^*(7)\le95.30\dg$, weaker than the area bound $94.29\dg$.
 
 \begin{figure}[htbp]
 \centering
@@ -552,23 +571,116 @@ Right: one face removed, the conjectured optimum for $N=7$. Optimality for $N=7$
 \label{fig:n78}
 \end{figure}
 
-\subsection{Five squares: a conjecture}
+\subsection{Five squares and eleven pentagons: the Tammes bound is sharp}\label{sec:tammessharp}
 
-Removing one face from the cube gives five squares with $\cos^2R=1/3$, and five of the six faces in
-\code{n6\_squares\_attained} are pairwise disjoint at that radius (Figure~\ref{fig:sqn5}).
+For both shapes the inscribed-circle bound is attained by a Platonic tiling with one face removed. In both proofs
+the last step is the same tangency argument as Step~3 of the proof of Theorem~\ref{thm:sq3}: \emph{if two of the
+polygons have inradius $r$, disjoint interiors, and centers exactly $2r$ apart, then the arc from each center to
+the other passes through the midpoint of an edge.} Indeed, the two inscribed caps touch at the midpoint $P$ of
+the arc between the centers $c_i$ and $c_j$. Write an edge normal of polygon $i$ as $n=s\,c_i+t\,e$, with $s=\sin r$,
+$t=\cos r$, and $-e$ the unit tangent at $c_i$ toward that edge's midpoint, and let $u$ be the unit tangent at $c_i$
+toward $c_j$, so $c_j=\cos2r\,c_i+\sin2r\,u$. Then $n\cdot(c_i+c_j)=2st^2(1+e\cdot u)\ge0$, with equality only for
+$e=-u$. If no edge midpoint lies in the direction $u$, then $P$ lies in the open polygon $i$, and so do nearby
+points of the open cap about $c_j$, which lie in the open polygon $j$; this contradicts disjointness.
 
-\begin{conjecture}\label{conj:sq5}
-$\cos^2R^*(5)=1/3$, and the cube with one face removed is the unique optimal packing of five squares up to rotation.
-\end{conjecture}
+\begin{theorem}[$N=5$ squares]\label{thm:sq5}
+Five congruent regular squares with pairwise disjoint interiors satisfy $\cos^2R\ge1/3$, that is,
+$R^*(5)=\arccos(1/\sqrt3)\approx54.7356\dg$, the same as for six squares. The bound is attained by five faces of the
+cube, and every optimal packing is the cube minus one face, up to rotation.
+\end{theorem}
 
-Optimality and uniqueness are not proved, and the repository has no saved numerical search for five squares.
+In Lean (\code{lean/SphereTriangles/SquaresN5.lean}), \code{SquaresN5.no\_five\_pairwise\_neg} says that five unit
+vectors in $\mathbb{R}^3$ cannot have all pairwise inner products negative, \code{n5\_squares\_bound} is the bound,
+\code{n5\_squares\_attained} is the attainment by five faces of the cube of \code{n6\_squares\_attained}, and
+\code{n5\_squares\_sharp} combines them. All four depend only on Lean's standard axioms (\code{propext},
+\code{Classical.choice}, \code{Quot.sound}). Uniqueness is the paper argument below; it is not formalized.
+
+\begin{proof}
+\emph{Bound.} As in Step~1 of Theorem~\ref{thm:sq3}, the centers satisfy $c_i\cdot c_j\le\cos2r=2t^2-1$. If
+$t^2<1/2$, all ten inner products are negative, which is impossible for five vectors in $\mathbb{R}^3$. (Project
+onto the orthogonal complement of $c_5$: the projections of $c_1,\dots,c_4$ still have pairwise negative inner
+products, which is impossible for four vectors in a plane.) So $t^2\ge1/2$, and \eqref{eq:sq} gives
+$\cos^2R=t^2/(1+s^2)\ge1/3$. This is the part of the Tammes theorem for $N=5$ \cite{SchutteWaerden} that we need.
+
+\emph{Centers at equality.} Now $t^2=1/2$, $r=45\dg$, and $c_i\cdot c_j\le0$ for $i\ne j$. We claim that two of the
+centers are antipodal and the other three are orthogonal to them. Let $w_1,\dots,w_4$ be the projections of
+$c_1,\dots,c_4$ onto $c_5^\perp$, so that $c_i\cdot c_j=w_i\cdot w_j+\alpha_i\alpha_j$ with $\alpha_i=c_i\cdot c_5\le0$.
+Then $w_i\cdot w_j\le-\alpha_i\alpha_j\le0$. If some $w_i=0$, then $c_i=-c_5$. Otherwise four nonzero vectors in a
+plane are pairwise at least $90\dg$ apart, so they point along $e,f,-e,-f$ for an orthonormal pair $e,f$, say
+$w_1,w_2$ along $\pm e$ and $w_3,w_4$ along $\pm f$. For a pair at exactly $90\dg$, $0\ge c_i\cdot c_j=\alpha_i\alpha_j\ge0$,
+so $\alpha_1\alpha_3=\alpha_1\alpha_4=\alpha_2\alpha_3=\alpha_2\alpha_4=0$. Either $\alpha_3=\alpha_4=0$, and then
+$c_4=-c_3$, or $\alpha_1=\alpha_2=0$, and then $c_2=-c_1$. Finally, if $c_k=-c_l$, every other center $c_m$ has
+$c_m\cdot c_k\le0$ and $c_m\cdot c_l\le0$, so $c_m\perp c_k$. (Unlike the squares, the five Tammes points are not
+unique: the three points on the equator may move, as long as they stay at least $90\dg$ apart.)
+
+\emph{Frames.} Relabel so that $c_4=p$ and $c_5=-p$, with $c_1,c_2,c_3$ on the equator. Each $c_k$, $k\le3$, is at
+distance $90\dg=2r$ from $p$, so by the tangency argument the direction from $p$ to $c_k$ is a frame axis of square
+$4$. Hence $c_1,c_2,c_3$ are three of the four points $\pm e_1,\pm e_2$ for the frame $(e_1,e_2)$ of square $4$; say
+$c_1=e_1$, $c_2=e_2$, $c_3=-e_1$ after renaming and changing signs of the axes. The same argument at $-p$ shows that
+the frame of square $5$ contains $\pm e_1$ and $\pm e_2$, so squares $4$ and $5$ are the faces of the cube with
+centers $\pm p$. For $k\le3$, the direction from $c_k$ to $p$ is $p$ itself, so $\pm p$ is a frame axis of square $k$,
+and the other axis is $\pm\,p\times c_k$; so square $k$ is the cube face with center $c_k$. Thus the packing is the cube
+with the face centered at $-e_2$ removed.
+\end{proof}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.36\textwidth]{fig_sq_n5.pdf}
-\caption{Five faces of the cube, the conjectured optimal packing of five squares. Optimality is not proved.}
+\caption{Five faces of the cube, the optimal packing of five squares (Theorem~\ref{thm:sq5}). The bound is a Lean
+theorem; uniqueness is a paper proof.}
 \label{fig:sqn5}
 \end{figure}
+
+\begin{theorem}[$N=11$ pentagons]\label{thm:pent11}
+Eleven congruent regular pentagons with pairwise disjoint interiors have $R\le\arctan(3-\sqrt5)\approx37.3774\dg$,
+so $R^*(11)=R^*(12)$. The bound is attained by eleven faces of the regular dodecahedron, and every optimal packing is
+the dodecahedron minus one face, up to rotation.
+\end{theorem}
+
+This theorem rests on B\"or\"oczky's solution of the Tammes problem for $11$ points \cite{Boroczky11}, including its
+uniqueness statement (as used in \cite{BHS}), which we have not formalized. Nothing in this theorem is a Lean
+theorem. It proves the case $n=11$ of the Tarnai--G\'asp\'ar problem \cite{TarnaiGaspar}; we have not checked against
+their figures that their arrangement for $n=11$ is this one.
+
+\begin{proof}
+The inscribed caps of radius $r$ form a packing of $11$ circles, so $2r$ is at most the optimal minimum distance
+for $11$ points, which is $\arctan2$, the edge of the icosahedron \cite{Boroczky11}. By \eqref{eq:pent}, $R$ is
+an increasing function of $r$, and $2r=\arctan2$ gives $\tan r=1/\varphi$ and $\tan R=\tan r/\cos(\pi/5)=3-\sqrt5$,
+the face of the dodecahedron (Section~\ref{sec:tilings}). Its faces have disjoint interiors, so the bound is attained.
+At equality, B\"or\"oczky's uniqueness theorem says that the centers are the vertices of a regular icosahedron
+minus one vertex. Each center has at least four others at distance exactly $2r$, so by the tangency argument an edge
+midpoint of each pentagon points to a neighboring center. A regular pentagon of given size is determined by its
+center and the direction to one edge midpoint, and in the dodecahedron dual to this icosahedron the face centered
+at $c_i$ has its edge midpoints pointing to the neighbors of $c_i$. So each pentagon is a face of that dodecahedron.
+\end{proof}
+
+\subsection{Nineteen triangles: the icosahedron minus a face}\label{sec:n19}
+
+Removing one face from the icosahedron gives $19$ triangles with $\theta=72\dg$, so $\theta^*(19)\ge72\dg$; these
+are $19$ of the $20$ triangles of the Lean icosahedron packing (\code{s2\_ico\_packing} in \code{lean/RP2/N10.lean}). The area bound gives
+$\theta^*(19)\le60\dg+240\dg/19\approx72.63\dg$. The inscribed-circle bound does not help: at $\theta=72\dg$ the
+inscribed circles have diameter $2r\approx41.81\dg$, while $19$ points can be spread with minimum distance above
+$45\dg$. We expected that the empty face would leave room to move the triangles around it and then enlarge all of
+them, perhaps to about $\theta=72.03\dg$. Two checks do not support this. First, no single triangle can move: the
+empty face and a triangle next to it form a rhombus, the triangle must stay in it while the others are fixed, and a
+linear-programming check of the first-order motions shows that the only one is zero. Second, motions of many
+triangles at once were tested numerically. We maximized $\theta$ by
+sequential quadratic programming, with one separating great circle for each pair of triangles as extra variables,
+starting from $10$ random perturbations of the icosahedron minus a face, from $27$ copies of the icosahedron minus
+a face with one to five triangles moved to random positions, and from $12$ random packings, with $\theta$ started
+between $62\dg$ and $71.5\dg$. All $49$ runs converged. None ended above $72\dg$; $32$ of them, including $7$ of the
+$12$ random starts, ended at $\theta=72\dg$ to within $10^{-12}$ degrees, and in each of these the centers have the
+pairwise distances of the icosahedron minus a face. The other $17$ ended between $70.07\dg$ and $71.73\dg$. So we have no example to turn into an exact
+witness, and no Lean proof that the icosahedron minus a face is not optimal. The search scripts and logs are in
+\code{programs/n19\_triangles} of the repository.
+
+\begin{conjecture}\label{conj:n19}
+$\theta^*(19)=72\dg$.
+\end{conjecture}
+
+This is only numerical evidence. A naive local argument does not settle it either: the three vertices of the empty face have
+only four triangles each, and around any other vertex the five triangles could move apart and leave small gaps, so
+the corner count $5\theta\le360\dg$ need not hold. The same question arises for $\RP$ with $N=9$ (Section~\ref{sec:rp2}).
 
 \subsection{Three pentagons}\label{sec:pent3}
 
@@ -1623,7 +1735,9 @@ and the technical manuscripts \cite{ManN234,ManN5,ManSquares}, are in the GitHub
 (\code{N3Saddles.lean}), the corrected $N=5$ search code, and the results of the reruns described in Section~\ref{sec:n5}
 postdate that repository's last update and are not yet in its main branch. The Lean proofs of
 Theorem~\ref{thm:pent3} on three pentagons (\code{PentagonN3}) and Theorem~\ref{thm:ngon3} on three regular
-$n$-gons (\code{NGonN3}) are in the repository's Palomar-preparation branch, not yet in its main branch. The Lean proofs for $\RP$ in Section~\ref{sec:rp2} (directory \code{lean/RP2}) are on a private local branch built on the Palomar-preparation branch and are not yet in the repository.
+$n$-gons (\code{NGonN3}) are in the repository's Palomar-preparation branch, not yet in its main branch. The Lean proofs for $\RP$ in Section~\ref{sec:rp2} (directory \code{lean/RP2}) and for five squares
+(\code{lean/SphereTriangles/SquaresN5.lean}, Theorem~\ref{thm:sq5}) are on the repository's \code{rp2-viewer} branch,
+built on the Palomar-preparation branch, and are not yet in its main branch.
 
 \begin{thebibliography}{9}
 \bibitem{Tammes1930}
@@ -1639,6 +1753,17 @@ Grokipedia, \emph{Tammes problem}, \url{https://grokipedia.com/page/tammes_probl
 \bibitem{MusinTarasov}
 O.~R. Musin and A.~S. Tarasov, \emph{The Tammes problem for $N=14$}, Experimental Mathematics \textbf{24} (2015),
 460--468.
+
+\bibitem{SchutteWaerden}
+K.~Sch\"utte and B.~L. van der Waerden, \emph{Auf welcher Kugel haben 5, 6, 7, 8 oder 9 Punkte mit Mindestabstand
+Eins Platz?}, Math. Ann. \textbf{123} (1951), 96--124, \url{https://doi.org/10.1007/BF02054944}.
+
+\bibitem{Boroczky11}
+K.~B\"or\"oczky, \emph{The problem of Tammes for $n=11$}, Studia Sci. Math. Hungar. \textbf{18} (1983), 165--171.
+
+\bibitem{BHS}
+A.~V. Bondarenko, D.~P. Hardin, and E.~B. Saff, \emph{Mesh ratios for best-packing and limits of minimal energy
+configurations}, Acta Math. Hungar. \textbf{142} (2014), 118--131, \url{https://doi.org/10.1007/s10474-013-0339-3}.
 
 \bibitem{OSV2026}
 F.~M. de Oliveira Filho, A.~Spomer, and F.~Vallentin, \emph{Bounding the density of spherical polygon packings},
