@@ -1,0 +1,44 @@
+The packing and its certificate are in two files in your working directory, and the certificate verifies: 19 congruent equilateral triangles with θ = 72.0289294°, with all 171 pairs strictly separated by great circles.
+
+The numbers
+
+┌──────────────┬───────────────────┬──────────────────┬─────────────┐
+│   Quantity   │ Certified packing │ Optimizer's best │ Icosahedron │
+├──────────────┼───────────────────┼──────────────────┼─────────────┤
+│ θ            │ 72.0289294008°    │ 72.0289377397°   │ 72°         │
+├──────────────┼───────────────────┼──────────────────┼─────────────┤
+│ Side         │ 63.4993180122°    │ 63.4993365501°   │ 63.4349488° │
+├──────────────┼───────────────────┼──────────────────┼─────────────┤
+│ Circumradius │ 37.4171541357°    │ 37.4171655948°   │ 37.3773681° │
+└──────────────┴───────────────────┴──────────────────┴─────────────┘
+
+The certified packing is the optimizer's result with each triangle shrunk about its own centre by 2 × 10⁻⁷ radians, so that every separation is strict rather than touching. The smallest separation margin is 1.18 × 10⁻⁷, far above double-precision rounding (about 10⁻¹⁵).
+
+What the specification contains
+
+ico19_packing.json has:
+- triangles: 19 triangles, each as three unit vectors (x, y, z) on the unit sphere, to full double precision.
+- separators: 171 entries [i, j, nx, ny, nz], one per pair. The unit normal n satisfies n·v > 0 for every vertex of triangle i and n·w < 0 for every vertex of triangle j.
+- theta_deg, side_deg, circumradius_deg: the values above.
+
+Since each triangle is the convex hull of its vertices, a great circle with the vertices of one triangle strictly on one side and the vertices of the other strictly on the other side proves the two triangles are disjoint.
+
+Checking it
+
+verify_ico19.py is pure Python with no dependencies. Run python verify_ico19.py in the same folder. It checks that:
+1. every vertex is a unit vector (worst error 6.7 × 10⁻¹⁶);
+2. every triangle is equilateral with the stated side (worst deviation 2.8 × 10⁻¹⁴ degrees);
+3. all 171 pairs have a strictly separating normal;
+4. θ computed from the side exceeds 72°.
+
+Structure of the packing
+
+- 36 of the 171 pairs are in contact or nearly so (margin under 10⁻⁵); the rest are well separated.
+- The pairwise distances between triangle centers fall into six classes of three triangles and one class of one. That suggests a 3-fold rotational symmetry with one triangle on the axis; I have not confirmed it by finding the rotation.
+- The coordinates are in an arbitrary orientation, not aligned with the icosahedron's axes.
+
+This is a floating-point certificate with a margin eleven orders above rounding error, not an exact-arithmetic proof. It shows a 19-triangle packing with θ > 72° exists; it does not show 72.0289° is the maximum.
+
+Files are in C:\sd\work:
+- ico19_packing.json
+- verify_ico19.py

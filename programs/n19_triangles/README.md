@@ -1,5 +1,21 @@
 # Nineteen equilateral triangles (icosahedron minus a face)
 
+**Update, 18 November 2026: the icosahedron minus a face is not optimal.** R. Schlafly found a packing with
+theta = 72.0289 deg (`ico19.txt`, `ico19_packing.json`, floating-point certificate `verify_ico19.py`).
+
+- `polish_user.py`: re-polishes it with `pack.py` (theta = 72.0289377397 deg) -> `user_polished.json`.
+- `sym.py`: 3-fold rotation symmetry (C3, error about 1e-14), one triangle on the axis, six orbits of three, no mirror.
+- `build_exact.py 72.02` (with `QS=10000`): exact rational C3-symmetric packing -> `exact19.json`. Reference
+  triangle (a,b,b),(b,a,b),(b,b,a), a = 26287/27537, b = 5800/27537, edge cosine c = 37618800/84254041,
+  cos theta = c/(1+c) = 37618800/121872841, theta = 72.0207499065 deg; six integer quaternions; integer normals;
+  min margin about 8e-5.
+- `verify_exact19.py`: independent exact check with Python fractions.
+- `gen_lean.py`: writes `lean/SphereTriangles/N19.lean` (theorem `SphereTriangles.N19.n19_exists`).
+
+The earlier search below missed this packing.
+
+## Earlier search (all runs ended at theta <= 72 deg)
+
 Numerical search for whether 19 congruent equilateral spherical triangles can be packed with interior angle
 above 72 degrees (the icosahedron minus one face). Announcement, Section "Nineteen triangles".
 
@@ -16,7 +32,6 @@ above 72 degrees (the icosahedron minus one face). Announcement, Section "Ninete
 
 Result (18 November 2026): 49 runs, all converged; maximum theta 72.00000000000001 deg (that is, 72 to rounding);
 32 runs at 72 deg, all the icosahedron minus a face (including 7 of the 12 random starts); the other 17 between
-70.07 and 71.73 deg. No packing above 72 deg was found, so there is no witness and no Lean proof of non-optimality.
-Numerical evidence only.
+70.07 and 71.73 deg. No packing above 72 deg was found by this search; see the update above.
 
 Run with `OMP_NUM_THREADS=1`; needs numpy and scipy.

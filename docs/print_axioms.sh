@@ -25,6 +25,7 @@ import SphereTriangles.SquaresN2
 import SphereTriangles.SquaresN6
 import SphereTriangles.SquaresN6Unique
 import SphereTriangles.SquaresN5
+import SphereTriangles.N19
 import SphereTriangles.GlobalCertificate
 import NGonN3
 import PentagonN3
@@ -68,6 +69,7 @@ import PentagonN3
 #print axioms SphereTriangles.SquaresN2.n2_hemisphere_interior
 #print axioms SphereTriangles.SquaresN2.n2_cos_sq_zero_iff
 #print axioms SphereTriangles.SquaresN2.n2_squares_hemispheres
+#print axioms SphereTriangles.N19.n19_exists
 #print axioms SphereTriangles.SquaresN5.no_five_pairwise_neg
 #print axioms SphereTriangles.SquaresN5.n5_squares_bound
 #print axioms SphereTriangles.SquaresN5.n5_squares_attained

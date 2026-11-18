@@ -50,7 +50,8 @@ for three congruent regular $n$-gons, $n\ge3$, the largest circumradius satisfie
 $\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)$; the optimum is unique for even $n$ and has exactly two
 classes for odd $n$. We also find the first examples of local maxima, saddle points, and anti-optimum
 configurations of triangles. Through the Tammes problem for circles, five squares and eleven pentagons are optimally
-packed by the cube and the dodecahedron with one face removed, and these packings are unique. For each statement we say whether it is a theorem checked in the Lean proof
+packed by the cube and the dodecahedron with one face removed, and these packings are unique. For nineteen triangles, the icosahedron with one face removed ($\theta=72\dg$) is
+not optimal: an exact packing with $\theta\approx72.02\dg$ is checked in Lean. For each statement we say whether it is a theorem checked in the Lean proof
 assistant, a result that rests on a computer search not yet checked in Lean, or a conjecture. Some proofs are
 Lean-verified; the five-triangle and six-triangle optimality claims are not yet established.
 \end{abstract}
@@ -141,7 +142,7 @@ triangles, $N=5$ & conjectured $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique
 triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & local certificate (floating point with explicit margins); global search must be rerun \\
 triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & conjecture \\
 triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & Lean, unconditional \\
-triangles, $N=19$ & $72\dg\le\theta^*\le72.63\dg$; conjectured $\theta^*=72\dg$ & icosahedron minus one face & $\ge$: Lean icosahedron; $\le$: area bound; numerical search finds nothing above $72\dg$ (Sec.~\ref{sec:n19}) \\
+triangles, $N=19$ & $72.02\dg<\theta^*\le72.63\dg$; best known $72.0289\dg$ & $C_3$ packing (R.~Schlafly) & $\theta>72\dg$ Lean (\code{n19\_exists}; exact packing, $\theta\approx72.0207\dg$); $\le$: area; $72.0289\dg$ numerical (Thm.~\ref{thm:n19}) \\
 triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness not formalized \\
 \midrule
 squares, $N=2$ & $R^*=90\dg$ ($\cos^2R=0$), degenerate & two opposite hemispheres & Lean, unconditional \\
@@ -654,33 +655,55 @@ center and the direction to one edge midpoint, and in the dodecahedron dual to t
 at $c_i$ has its edge midpoints pointing to the neighbors of $c_i$. So each pentagon is a face of that dodecahedron.
 \end{proof}
 
-\subsection{Nineteen triangles: the icosahedron minus a face}\label{sec:n19}
+\subsection{Nineteen triangles: the icosahedron minus a face is not optimal}\label{sec:n19}
 
-Removing one face from the icosahedron gives $19$ triangles with $\theta=72\dg$, so $\theta^*(19)\ge72\dg$; these
-are $19$ of the $20$ triangles of the Lean icosahedron packing (\code{s2\_ico\_packing} in \code{lean/RP2/N10.lean}). The area bound gives
-$\theta^*(19)\le60\dg+240\dg/19\approx72.63\dg$. The inscribed-circle bound does not help: at $\theta=72\dg$ the
-inscribed circles have diameter $2r\approx41.81\dg$, while $19$ points can be spread with minimum distance above
-$45\dg$. We expected that the empty face would leave room to move the triangles around it and then enlarge all of
-them, perhaps to about $\theta=72.03\dg$. Two checks do not support this. First, no single triangle can move: the
-empty face and a triangle next to it form a rhombus, the triangle must stay in it while the others are fixed, and a
-linear-programming check of the first-order motions shows that the only one is zero. Second, motions of many
-triangles at once were tested numerically. We maximized $\theta$ by
-sequential quadratic programming, with one separating great circle for each pair of triangles as extra variables,
-starting from $10$ random perturbations of the icosahedron minus a face, from $27$ copies of the icosahedron minus
-a face with one to five triangles moved to random positions, and from $12$ random packings, with $\theta$ started
-between $62\dg$ and $71.5\dg$. All $49$ runs converged. None ended above $72\dg$; $32$ of them, including $7$ of the
-$12$ random starts, ended at $\theta=72\dg$ to within $10^{-12}$ degrees, and in each of these the centers have the
-pairwise distances of the icosahedron minus a face. The other $17$ ended between $70.07\dg$ and $71.73\dg$. So we have no example to turn into an exact
-witness, and no Lean proof that the icosahedron minus a face is not optimal. The search scripts and logs are in
-\code{programs/n19\_triangles} of the repository.
+Removing one face from the icosahedron gives $19$ triangles with $\theta=72\dg$; these are $19$ of the $20$
+triangles of the Lean icosahedron packing (\code{s2\_ico\_packing} in \code{lean/RP2/N10.lean}). The area bound
+gives $\theta^*(19)\le60\dg+240\dg/19\approx72.63\dg$. The inscribed-circle bound does not help: at $\theta=72\dg$
+the inscribed circles have diameter $2r\approx41.81\dg$, while $19$ points can be spread with minimum distance above
+$45\dg$. The icosahedron minus a face is not optimal.
 
-\begin{conjecture}\label{conj:n19}
-$\theta^*(19)=72\dg$.
-\end{conjecture}
+\begin{theorem}[$N=19$ triangles]\label{thm:n19}
+There are $19$ congruent equilateral spherical triangles with pairwise disjoint interiors and edge cosine
+$c=37618800/84254041<1/\sqrt5$, that is, with $\cos\theta=c/(1+c)=37618800/121872841$ and
+$\theta\approx72.0207499065\dg>72\dg$. Hence $72.02\dg<\theta^*(19)\le72.63\dg$, and the icosahedron minus a face
+is not an optimal packing of $19$ triangles.
+\end{theorem}
 
-This is only numerical evidence. A naive local argument does not settle it either: the three vertices of the empty face have
-only four triangles each, and around any other vertex the five triangles could move apart and leave small gaps, so
-the corner count $5\theta\le360\dg$ need not hold. The same question arises for $\RP$ with $N=9$ (Section~\ref{sec:rp2}).
+The packing was found numerically by R.~Schlafly, with $\theta=72.0289377397\dg$ after polishing; a floating-point
+certificate (separating great circles with margin about $10^{-7}$) gives $\theta=72.0289294\dg$. The packing has a
+rotational symmetry of order $3$, checked numerically to $10^{-14}$, with one triangle centered on the axis and the
+other $18$ in six orbits of three; it has no mirror symmetry.
+
+To make the statement exact we shrink the triangles slightly and use rational coordinates. The triangle on the axis
+has vertices $(a,b,b)$, $(b,a,b)$, $(b,b,a)$ with $a=26287/27537$ and $b=5800/27537$, so $a^2+2b^2=1$ and all
+three edges have cosine $2ab+b^2=c$. Six rational rotations, given by integer quaternions with entries below $10^4$,
+place six more copies near the numerical packing, and the cyclic permutation of coordinates, a rotation by $120\dg$
+about $(1,1,1)$, gives the other twelve. Every vertex has rational coordinates and lies exactly on the unit sphere,
+and every triangle is exactly congruent to the first. For each of the $171$ pairs an integer vector $n$ has
+$n\cdot v>0$ at the three vertices of one triangle and $n\cdot w<0$ at the three of the other, so the plane
+$n\cdot x=0$ separates them; the smallest margin is about $8\times10^{-5}$ for a unit normal.
+
+In Lean, \code{SphereTriangles.N19.n19\_exists} (\code{lean/SphereTriangles/N19.lean}) states that there are a real
+$c$ below \code{cIco}${}=1/\sqrt5$ and $19$ triangles of type \code{SphericalTriangle} (unit vertices, positive orientation),
+all satisfying \code{IsEquilateralWithEdgeCos c}, with pairwise \code{DisjointInteriors}. This is the same
+formulation as \code{s2\_ico\_bound}, which says that $20$ such triangles force $c\ge1/\sqrt5$. The integer
+identities and inequalities are checked by \code{decide +kernel}, that is, by evaluation in the Lean kernel, with
+no \code{native\_decide}; the theorem depends only on \code{propext}, \code{Classical.choice}, and
+\code{Quot.sound}. The conversion of $c$ to the angle $72.0207\dg$ is a numerical evaluation outside Lean; Lean
+proves $c<1/\sqrt5$, which is $\theta>72\dg$. The value $72.0289377397\dg$ and the symmetry are numerical only, and
+we do not know whether this packing is optimal. The data, an independent exact check in Python, and the scripts are
+in \code{programs/n19\_triangles} of the repository.
+
+Our own numerical search, reported in an earlier version of this paper, missed this packing. Starting from $10$
+perturbations of the icosahedron minus a face, from $27$ copies of it with one to five triangles moved to random
+positions, and from $12$ random packings, all $49$ runs ended at $\theta\le72\dg$, most of them at the icosahedron
+minus a face, and we conjectured $\theta^*(19)=72\dg$. That conjecture is false. In the icosahedron minus a face no
+single triangle can move while the others stay fixed (a first-order check), so the better packing is reached only
+by moving many triangles at once, far from the icosahedron.
+
+The question for $\RP$ with $N=9$ (Section~\ref{sec:rp2}) is different: an antipodally symmetric packing has an
+even number of triangles on $S^2$, and the new packing has no antipodal symmetry.
 
 \subsection{Three pentagons}\label{sec:pent3}
 
@@ -1735,8 +1758,9 @@ and the technical manuscripts \cite{ManN234,ManN5,ManSquares}, are in the GitHub
 (\code{N3Saddles.lean}), the corrected $N=5$ search code, and the results of the reruns described in Section~\ref{sec:n5}
 postdate that repository's last update and are not yet in its main branch. The Lean proofs of
 Theorem~\ref{thm:pent3} on three pentagons (\code{PentagonN3}) and Theorem~\ref{thm:ngon3} on three regular
-$n$-gons (\code{NGonN3}) are in the repository's Palomar-preparation branch, not yet in its main branch. The Lean proofs for $\RP$ in Section~\ref{sec:rp2} (directory \code{lean/RP2}) and for five squares
-(\code{lean/SphereTriangles/SquaresN5.lean}, Theorem~\ref{thm:sq5}) are on the repository's \code{rp2-viewer} branch,
+$n$-gons (\code{NGonN3}) are in the repository's Palomar-preparation branch, not yet in its main branch. The Lean proofs for $\RP$ in Section~\ref{sec:rp2} (directory \code{lean/RP2}) for five squares
+(\code{lean/SphereTriangles/SquaresN5.lean}, Theorem~\ref{thm:sq5}), and for nineteen triangles
+(\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}) are on the repository's \code{rp2-viewer} branch,
 built on the Palomar-preparation branch, and are not yet in its main branch.
 
 \begin{thebibliography}{9}
