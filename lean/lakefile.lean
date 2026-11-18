@@ -40,3 +40,6 @@ lean_lib NGonN3 where
 @[default_target]
 lean_lib PentagonN3 where
   globs := #[.andSubmodules `PentagonN3]
+
+lean_lib RP2 where
+  globs := #[.andSubmodules `RP2]
