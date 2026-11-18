@@ -31,6 +31,7 @@
 
 \newcommand{\dg}{^\circ}
 \newcommand{\Area}{\operatorname{Area}}
+\newcommand{\RP}{\mathbb{RP}^2}
 
 \title{Optimal Packings on the Sphere}
 \author{R.~Schlafly}
@@ -101,12 +102,12 @@ for three regular $n$-gons for every $n\ge3$ (Section~\ref{sec:ngon3}), and repo
 Three kinds of claims appear, and we keep them apart throughout. A \emph{Lean theorem} has been checked
 in the Lean~4 proof assistant with no unproved steps; a \emph{conditional} Lean theorem is checked in Lean
 from a named hypothesis; a \emph{search result} rests on a computer branch-and-bound search that Lean has not
-replayed. Anything else is a conjecture. The full arguments are in the technical manuscripts
+replayed. Anything else is a conjecture. Section~\ref{sec:rp2} treats packings of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}). The full arguments are in the technical manuscripts
 \cite{ManN234,ManN5,ManSquares} and in the repository described in Section~\ref{sec:tools}.
 
 \begin{table}[p]
 \centering
-\caption{Summary of results as of 12 November 2026. For triangles, $\theta^*(N)$ is the largest possible interior
+\caption{Summary of results as of 17 November 2026. For triangles, $\theta^*(N)$ is the largest possible interior
 angle; for squares, pentagons, and $n$-gons, $R^*(N)$ is the largest possible circumradius. The table starts at $N=2$;
 $N=1$ is also a degenerate case, with $\theta=360\dg$ (Section~\ref{sec:defs}). ``Lean'' means a Lean~4 theorem with no \code{sorry} that depends only on Lean's standard
 axioms.}
@@ -125,7 +126,7 @@ triangles, $N=5$ & conjectured $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique
 triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & local certificate (floating point with explicit margins); global search must be rerun \\
 triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & conjecture \\
 triangles, $N=8$ & $\theta^*=90\dg$ & every optimum is a twisted octahedron; not unique & Lean, unconditional \\
-triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & area bound (tiling); not formalized \\
+triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness not formalized \\
 \midrule
 squares, $N=2$ & $R^*=90\dg$ ($\cos^2R=0$), degenerate & two opposite hemispheres & Lean, unconditional \\
 squares, $N=3$ & $R^*=\arccos(1/\sqrt7)\approx67.7923\dg$ & right prism, unique & Lean (bound, attainment, equality conditions); last congruence step on paper (Thm.~\ref{thm:sq3}); also the case $n=4$ of Thm.~\ref{thm:ngon3}, Lean in full \\
@@ -284,7 +285,7 @@ up to rotations and reflections, since a tiling by four triangles with $\theta=1
 triangles at each vertex. In Lean, the bound is \code{n4\_packing\_cos\_edge\_ge} (via \code{n3\_n4\_sharp\_bound}),
 and uniqueness of the vertex set up to an orthogonal transformation is \code{n4\_uniqueness}; the Lean bound
 restricts a four-triangle packing to three triangles and does not use Girard's theorem.
-The case $N=20$ is classical and is not formalized here.
+The case $N=20$ is classical. Its bound is now also a Lean theorem, \code{s2\_ico\_bound}, proved by the volume argument of Section~\ref{sec:rp2}, but uniqueness is not formalized.
 
 \paragraph{The octahedron is not unique.}
 For $N=8$ the octahedron is optimal but \emph{not} the unique optimum: keep the four triangles of the northern
@@ -1325,6 +1326,257 @@ $0.01$ radian.}
 \label{fig:sqn4}
 \end{figure}
 
+\section{Packings of the projective plane}\label{sec:rp2}
+
+The real projective plane $\RP$ is the sphere with antipodal points identified. A triangle in $\RP$ is the image of a
+spherical triangle $T$ (which lies in an open hemisphere), and it lifts to the two triangles $T$ and $-T$. Packing $\RP$
+is therefore the same as packing $S^2$ symmetrically.
+
+\begin{definition}\label{def:rp2}
+An \emph{$\RP$ packing} of $N$ triangles is a list $T_1,\dots,T_N$ of congruent equilateral spherical triangles such
+that the $2N$ triangles $\pm T_1,\dots,\pm T_N$ have pairwise disjoint interiors; equivalently, an antipodally symmetric
+packing of $S^2$ by $2N$ triangles. (The interiors of $T$ and $-T$ are always disjoint, because $T$ lies in an open
+hemisphere.) Let $\theta^*_{\RP}(N)$ be the supremum of the interior angles of such packings.
+\end{definition}
+
+In Lean this is the structure \code{RP2Packing N c} (edge cosine $c$) in \code{lean/RP2/Basic.lean}; the antipode
+\code{RP2.neg} lists the vertices of $-T$ as $(-v_0,-v_2,-v_1)$, so that the orientation stays positive, and
+\code{RP2Packing.lift} with \code{lift\_disjoint} gives the $2N$-triangle packing of $S^2$. The area bound
+\eqref{eq:area} applied to $2N$ triangles gives
+\begin{equation}\label{eq:rp2area}
+\theta^*_{\RP}(N)\le 60\dg+\frac{120\dg}{N}.
+\end{equation}
+This is $180\dg$, $120\dg$, $100\dg$, $90\dg$ for $N=1,2,3,4$, about $73.33\dg$ ($=11\pi/27$) for $N=9$, and $72\dg$ for $N=10$.
+It is sharp for $N=4$ (the octahedron) and $N=10$ (the icosahedron), whose face sets are antipodally symmetric,
+but not for $N=2,3$. The regular tetrahedron is not centrally symmetric and gives no $\RP$ packing. Table~\ref{tab:rp2}
+summarizes the results of this section; all Lean files are in \code{lean/RP2}.
+
+\begin{table}[ht]
+\centering
+\caption{Packings of $\RP$ by $N$ congruent equilateral triangles. ``Lean'' means a Lean~4 theorem with no
+\code{sorry} that depends only on Lean's standard axioms.}
+\label{tab:rp2}
+\small
+\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+ & value & packing & how it is known \\
+\midrule
+$N=1$ & $\theta^*_{\RP}=180\dg$, not attained & degenerate: a hemisphere and its antipode & Lean (\code{rp2\_n1}, \code{rp2\_n1\_degenerate}) \\
+$N=2$ & $\theta^*_{\RP}=90\dg$ & two octants in adjacent quarter-lunes; shared or mixed type, each triangle free to spin & Lean: bound, classification, converse (Thms.~\ref{thm:rp2n2}, \ref{thm:rp2n2class}) \\
+$N=3$ & $\theta^*_{\RP}=90\dg$ & fans and pinwheels; not unique & Lean: bound, pairwise characterization and converse, fan and pinwheel; complete list conjectural (Thm.~\ref{thm:rp2n3}, Conj.~\ref{conj:rp2n3}) \\
+$N=4$ & $\theta^*_{\RP}=90\dg$ & regular octahedron, unique & Lean (Thm.~\ref{thm:rp2n4}) \\
+$N=9$ & conjectured $72\dg$ & icosahedron minus one antipodal pair of faces & conjecture; the area bound gives only $11\pi/27\approx73.33\dg$ \\
+$N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron & Lean: bound and attainment (Thm.~\ref{thm:rp2n10}); uniqueness conjectured, in progress \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{One triangle.}
+\begin{theorem}[$N=1$, Lean]\label{thm:rp2n1}
+Every equilateral spherical triangle $T$, of any angle $\theta\in(60\dg,180\dg)$, is an $\RP$ packing by itself, so
+$\theta^*_{\RP}(1)=180\dg$, and the supremum is not attained by a nondegenerate triangle. In the degenerate convention of
+Section~\ref{sec:defs}, a hemisphere and its antipodal hemisphere have disjoint interiors and cover every point off the
+common boundary circle.
+\end{theorem}
+
+These are \code{rp2\_n1} and \code{rp2\_n1\_degenerate} in \code{N1.lean}. The first gives an explicit triangle for
+each edge cosine $c\in(-1/2,1)$ and the bound $c>-1/2$ for every triangle.
+
+\paragraph{Two triangles.}
+The key step is an elementary lemma about a triangle in a lune of angle at most $90\dg$.
+
+\begin{lemma}[Quarter-lune lemma, Lean]\label{lem:lune}
+Let $u,w$ be unit vectors with $u\cdot w\le0$, and let a spherical triangle have vertices $v_0,v_1,v_2$ with
+$u\cdot v_k\ge0$ and $w\cdot v_k\ge0$ for all $k$. Then $v_i\cdot v_j\ge0$ for some $i\ne j$. In particular an
+equilateral triangle in a lune of angle at most $90\dg$ has edge cosine $\ge0$, that is, $\theta\le90\dg$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+If $u\cdot w=-1$, then $w=-u$ and all three vertices lie on the great circle $u^\perp$, which is impossible for a triangle.
+Otherwise put $n=u\times w$. For all $x,y$,
+\[
+\bigl(1-(u\cdot w)^2\bigr)\,x\cdot y=(n\cdot x)(n\cdot y)+(u\cdot x)(u\cdot y)+(w\cdot x)(w\cdot y)
+-(u\cdot w)\bigl[(u\cdot x)(w\cdot y)+(w\cdot x)(u\cdot y)\bigr].
+\]
+For two vertices, every term after the first is $\ge0$. Among the three numbers $n\cdot v_k$, two have the same sign, and
+for that pair the first term is $\ge0$ too.
+\end{proof}
+
+This is \code{lune\_pair\_nonneg} in \code{N2Bound.lean}, proved from the displayed Gram identity (\code{gram\_identity}).
+
+\begin{theorem}[$N\ge2$ bound, Lean]\label{thm:rp2n2}
+Every $\RP$ packing of $N\ge2$ triangles has $\theta\le90\dg$ (edge cosine $\ge0$), and two coordinate octants that are not
+antipodal attain $\theta=90\dg$. Hence $\theta^*_{\RP}(2)=\theta^*_{\RP}(3)=\theta^*_{\RP}(4)=90\dg$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Two triangles with disjoint interiors are separated by a great circle (\code{exists\_separating\_unit\_normal}, by
+Hahn--Banach). Separate $T_1$ from $T_2$ by $u^\perp$, so that $T_1$ and $-T_2$ lie in the hemisphere $u\ge0$, and then
+separate $T_1$ from $-T_2$ by $w^\perp$. Then $T_1$ lies in the lune $\{u\ge0,\,w\ge0\}$ and $-T_2$ in the lune
+$\{u\ge0,\,w\le0\}$. The two lunes have angles adding up to $180\dg$, so one of them has angle at most $90\dg$, and
+Lemma~\ref{lem:lune} applies to the triangle in it. For $N>2$, restrict to two triangles.
+\end{proof}
+
+The Lean names are \code{rp2\_n2\_sharp\_bound} and, for $N\ge2$, \code{rp2\_cos\_nonneg\_of\_two\_le}. Equality has a
+complete description. When $\theta=90\dg$, the vertices of each triangle are orthonormal, so the triangle is an octant
+of some orthonormal frame.
+
+\begin{theorem}[$N=2$ classification, Lean]\label{thm:rp2n2class}
+Let $T_1,T_2$ be an $\RP$ packing with $\theta=90\dg$. Then there are orthonormal $u,w$ such that $T_1$ lies in the
+quarter-lune $\{u\ge0,\,w\ge0\}$, $-T_2$ lies in the adjacent quarter-lune $\{u\ge0,\,w\le0\}$, and each of the two
+triangles, in its own quarter-lune, is of one of two types:
+\begin{itemize}
+\item[(A)] it has a vertex at the pole $u$, and the point $\pm w$ on the boundary of its quarter-lune lies on the opposite
+edge;
+\item[(B)] it has a vertex at $\pm w$, and $u$ lies on the opposite edge.
+\end{itemize}
+Conversely, any two octant triangles with $T_1\subset\{u\ge0,\,w\ge0\}$ and $-T_2\subset\{u\ge0,\,w\le0\}$ for some
+nonzero $u,w$ form an $\RP$ packing with $\theta=90\dg$.
+\end{theorem}
+
+The Lean statements are \code{rp2\_n2\_classification} and the converse \code{rp2\_n2\_of\_quarters} (\code{N2Class.lean});
+the converse is just weak separation by $u$ and by $w$. In type (A) the octant can spin about $u$, and in type (B) the
+point $u$ can slide along the opposite edge, so each triangle has one free rotation parameter, an angle in
+$[0\dg,90\dg]$. There are two kinds of optimal pairs (Figure~\ref{fig:rp2n2}):
+\begin{itemize}
+\item \emph{shared}: both of type (A), or both of type (B). Then $T_1$ and $\pm T_2$ have a common vertex, $u$ or $\pm w$, so
+the two triangles share a point of $\RP$;
+\item \emph{mixed}: one of each type. A vertex of each triangle lies on an edge of the other (or of its antipode), and in
+general the two triangles share no point of $\RP$ as a vertex.
+\end{itemize}
+For example, with $u=e_z$, $w=e_y$ and $0\le a,b\le90\dg$, the pair
+\[
+T_1=\{e_z,\,(\cos a,\sin a,0),\,(-\sin a,\cos a,0)\},\qquad -T_2=\{-e_y,\,(\cos b,0,\sin b),\,(-\sin b,0,\cos b)\}
+\]
+is mixed: $T_1$ is of type (A) and $-T_2$ is of type (B). Up to rotation, the optimal pairs form a two-parameter family of each kind. The mixed kind is not a
+relabeling of the shared kind.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_rp2_n2.pdf}
+\caption{Optimal $\RP$ packings of two triangles ($\theta=90\dg$), viewed from near the pole $u=e_z$; each triangle is shown
+with its antipode (lighter). Left: shared type, $T_1$ and $-T_2$ have the common vertex $u$. Right: mixed type, a vertex of
+$-T_2$ is at $-w$ and $u$ lies on its edge, while $T_1$ has its vertex at $u$.}
+\label{fig:rp2n2}
+\end{figure}
+
+\paragraph{Three triangles.}
+Removing a triangle from an optimal $\RP$ packing of three triangles leaves an optimal packing of two, so every pair
+is one of the pairs of Theorem~\ref{thm:rp2n2class}. One might expect that this makes the three-triangle optima
+essentially the same as the two-triangle optima. It does not: the three pairs may use three different frames $(u,w)$, and
+they may be of different kinds. In particular, three triangles need not have a common vertex.
+
+\begin{theorem}[$N=3$, Lean]\label{thm:rp2n3}
+\leavevmode
+\begin{enumerate}
+\item Every $\RP$ packing of three triangles has $\theta\le90\dg$, with equality attained.
+\item (Any $N$.) An $\RP$ packing with $\theta=90\dg$ is the same thing as a list of octant triangles in which every pair
+$(T_i,T_j)$ is in the position of Theorem~\ref{thm:rp2n2class}, for some orthonormal $u,w$ depending on the pair.
+\item (Fan.) Three of the four triangles of the octahedral packing of Theorem~\ref{thm:rp2n4} form an optimal packing in
+which all three triangles share a vertex in $\RP$.
+\item (Pinwheel.) Let $C(x,y,z)=(z,x,y)$, $s=\sqrt{27985}$, and
+\[
+f_0=\tfrac1{13}(-12,-3,4),\qquad f_1=\tfrac1s(57,-20,156),\qquad f_2=\tfrac1{13s}(-388,2100,411).
+\]
+Then $T_1=\{f_0,f_1,f_2\}$, $T_2=CT_1$, $T_3=C^2T_1$ is an optimal $\RP$ packing of three triangles, and no two of its
+triangles share a vertex in $\RP$: $|v\cdot v'|<1$ whenever $v,v'$ are vertices of different triangles.
+\end{enumerate}
+\end{theorem}
+
+In Lean these are \code{rp2\_n3\_sharp\_bound} (bound, and attainment by the fan), \code{rp2\_pairwise\_classification}
+with its converse \code{rp2\_of\_pairwise\_quarters} (\code{Pairwise.lean}; also \code{rp2\_n3\_pairwise}), and
+\code{pinwheel}, \code{pinwheel\_no\_shared\_vertex}, \code{pinwheel\_not\_fan} (\code{N3.lean}). For the pinwheel the
+vertex vectors $(-12,-3,4)$, $(57,-20,156)$, $(-388,2100,411)$ are pairwise orthogonal with determinant $4729465>0$, and
+each of the $12$ disjointness conditions is certified by an integer separating normal, for example $(-4,12,3)$ for $T_1$
+and $T_2$, and $(57,-20,156)$ for $T_1$ and $-T_2$. The largest value of $|v\cdot v'|$ is about $0.9899$. By part~(2),
+every pair of the pinwheel is in the position of Theorem~\ref{thm:rp2n2class}; since no vertex is shared, every pair is
+of the mixed kind, each with its own frame. For example, $f_1\cdot Cf_0=0$. The three frames are permuted cyclically by
+$C$, so there is no common pole (Figure~\ref{fig:rp2n3}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{fig_rp2_n3.pdf}
+\caption{Two optimal $\RP$ packings of three triangles ($\theta=90\dg$), each triangle with its antipode (lighter). Left: a
+fan, three octants with a common vertex, one of them turned about it. Right: the exact pinwheel of
+Theorem~\ref{thm:rp2n3}(4), viewed along the axis $(1,1,1)$ of its three-fold symmetry $C$; no two triangles share a
+vertex.}
+\label{fig:rp2n3}
+\end{figure}
+
+\paragraph{The numerical picture for $N=3$ (not proved).}
+Local optimization from random starts, and a search in which two triangles were forced to share a vertex, found optimal
+packings of three kinds, by the kinds of their three pairs:
+\begin{itemize}
+\item \emph{fans} (all three pairs shared, with a common vertex);
+\item \emph{hybrids} (one shared pair and two mixed pairs, with no common vertex);
+\item \emph{pinwheels} (all three pairs mixed).
+\end{itemize}
+We found no optimum with exactly two shared pairs. The generic optima found from random starts were all pinwheels.
+A heuristic dimension count agrees with this. Three octants modulo rotation have $6$ parameters, and each mixed pair
+imposes one equation (a vertex of one triangle is orthogonal to a vertex of the other), so the pinwheels form a family of
+dimension about $3$, larger than the fans.
+
+\begin{conjecture}\label{conj:rp2n3}
+Every optimal $\RP$ packing of three triangles is a fan, a hybrid, or a pinwheel.
+\end{conjecture}
+
+\paragraph{Four triangles: the octahedron.}
+\begin{theorem}[$N=4$, Lean]\label{thm:rp2n4}
+$\theta^*_{\RP}(4)=90\dg$, and every optimal $\RP$ packing of four triangles is the regular octahedron: in some orthonormal
+frame, every triangle is a coordinate octant.
+\end{theorem}
+
+The Lean names are \code{rp2\_n4\_sharp\_bound} and \code{rp2\_n4\_octahedron} (\code{N4.lean}). The bound is
+Theorem~\ref{thm:rp2n2}. For uniqueness, the eight lifts $\pm T_i$ form an optimal packing of eight triangles on $S^2$, so by
+Theorem~\ref{thm:n8} they form a twisted octahedron, with the lower octants turned by an angle $\alpha$ about the pole. The
+antipode of an upper octant is one of the lower triangles, and this forces $\cos\alpha\sin\alpha=0$, so the twist is a
+multiple of $90\dg$ and the packing is the regular octahedron. Unlike on $S^2$, there is no twisted family in $\RP$.
+
+\paragraph{Ten triangles: the icosahedron.}
+\begin{theorem}[$N=10$, Lean]\label{thm:rp2n10}
+Any $20$ congruent equilateral spherical triangles with pairwise disjoint interiors have edge cosine at least $1/\sqrt5$,
+that is, $\theta\le72\dg$. Hence every $\RP$ packing of ten triangles has $\theta\le72\dg$. Ten faces of the regular
+icosahedron, one from each antipodal pair, attain this, so $\theta^*_{\RP}(10)=72\dg$.
+\end{theorem}
+
+The Lean names are \code{s2\_ico\_bound} and \code{s2\_ico\_packing} for $S^2$, and \code{rp2\_n10\_bound},
+\code{icoRP2}, and \code{rp2\_n10\_sharp\_bound} for $\RP$ (\code{N10.lean}, \code{IcoData.lean}, \code{ConeVol.lean}).
+The proof does not use Girard's theorem. It is the volume argument used for $N=8$ (Theorem~\ref{thm:n8}), applied to the
+open cones over the triangles, cut off by the unit ball $B$.
+\begin{itemize}
+\item \emph{Cover.} Take the icosahedron with vertices $(0,\pm1,\pm\varphi)$, $(\pm1,\pm\varphi,0)$, $(\pm\varphi,0,\pm1)$,
+and let $c_F$ be the sum of the vertices of face $F$. Each inward edge normal of $F$ equals $c_F-c_G$, where $G$ is the
+neighbor of $F$ across that edge; this is an exact identity in $\mathbb{Q}(\varphi)$. So every point $x$ lies in the closed
+cone of a face $F$ maximizing $c_F\cdot x$, and, up to finitely many planes, $B$ is covered by the $20$ open face cones.
+Hence $\operatorname{vol}B\le20\operatorname{vol}(\mathrm{cone}(F_0)\cap B)$.
+\item \emph{Comparison.} If a triangle $T$ has edge cosine $c<c_0=1/\sqrt5$, put $g=v_0+v_1+v_2$ and $u_k=v_k+\tau g$,
+where $\tau>0$ solves $(1-c_0)(1+2c)(3\tau^2+2\tau)=c_0-c$. Normalized, the $u_k$ span an equilateral triangle $U$ with edge
+cosine $c_0$ whose cone lies in the cone of $T$, and the cone of $T$ contains, in addition, a nonempty open set disjoint
+from the cone of $U$. The linear map that sends the vertices of $F_0$ to those of $U$ preserves the Gram matrix, so it is
+orthogonal and preserves volume (\code{coneMap\_vol}, \code{shrink}, \code{cone\_volume\_gt\_ref}).
+\item \emph{Conclusion.} If all $20$ triangles had $c<c_0$, their disjoint cones would have total volume greater than
+$20\operatorname{vol}(\mathrm{cone}(F_0)\cap B)\ge\operatorname{vol}B$, which is impossible.
+\end{itemize}
+Disjointness for the icosahedron itself is certified by the separating normals $c_F-c_G$.
+This also gives a Lean proof of the classical bound $\theta^*(20)\le72\dg$ for $S^2$ (Section~\ref{sec:tilings}).
+
+\begin{conjecture}\label{conj:rp2n10}
+Every optimal $\RP$ packing of ten triangles is the regular icosahedron.
+\end{conjecture}
+
+Equality in the bound forces the $20$ lifts to tile $S^2$, so we expect the conjecture to follow from a uniqueness argument
+for such tilings, as for $N=4$. This has not been written out or checked in Lean; a Lean proof is in progress.
+
+\paragraph{Nine triangles.}
+Removing one antipodal pair of faces from the icosahedron gives an $\RP$ packing of nine triangles with $\theta=72\dg$.
+
+\begin{conjecture}\label{conj:rp2n9}
+$\theta^*_{\RP}(9)=72\dg$, attained by the icosahedron minus one antipodal pair of faces.
+\end{conjecture}
+
+The only upper bound we have is the area bound \eqref{eq:rp2area}, $\theta^*_{\RP}(9)\le11\pi/27\approx73.33\dg$. For $N=3$
+the optimum stays at the $N=4$ value but becomes flexible, and we do not know whether the same happens for $N=9$.
+
 \section{Tools and procedures}\label{sec:tools}
 
 The numerical optimizations and the branch-and-bound searches were written in Python, using NumPy for the searches,
@@ -1341,7 +1593,7 @@ and the technical manuscripts \cite{ManN234,ManN5,ManSquares}, are in the GitHub
 (\code{N3Saddles.lean}), the corrected $N=5$ search code, and the results of the reruns described in Section~\ref{sec:n5}
 postdate that repository's last update and are not yet in its main branch. The Lean proofs of
 Theorem~\ref{thm:pent3} on three pentagons (\code{PentagonN3}) and Theorem~\ref{thm:ngon3} on three regular
-$n$-gons (\code{NGonN3}) are in the repository's Palomar-preparation branch, not yet in its main branch.
+$n$-gons (\code{NGonN3}) are in the repository's Palomar-preparation branch, not yet in its main branch. The Lean proofs for $\RP$ in Section~\ref{sec:rp2} (directory \code{lean/RP2}) are on a private local branch built on the Palomar-preparation branch and are not yet in the repository.
 
 \begin{thebibliography}{9}
 \bibitem{Tammes1930}
