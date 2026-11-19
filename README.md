@@ -68,6 +68,7 @@ lean/            Lean 4 project (do not treat build products as sources)
 docs/            LEAN.md, axiom scripts, and the Pages viewer
 viewer pages     docs/viewer/index.html  (self-contained; no local model files)
 RP2 viewer       docs/viewer/rp2.html  (self-contained; models/ holds the colored .glb and uncolored .stl copies)
+N=19 viewer      docs/viewer/n19.html  (self-contained; animated morph; models/n19_*.glb, .stl)
 background/      course notes and working notes, with TeX and PDF
 programs/        scripts for the published computer checks
 figures/         figures cited by the manuscripts, plus three glTF models
@@ -78,6 +79,8 @@ SUMMARY.md       what is proved, and what is left for a later paper
 Pictures of the packings are in [`docs/viewer/index.html`](docs/viewer/index.html). After GitHub Pages is enabled for this repository, the same file is intended at `https://schlafly1.github.io/sphere-packing/viewer/index.html` when the Pages source is the `docs/` folder on `main`. The page does not load other files from the repository. Enabling Pages is the owner's step. GitHub serves Pages for a private repository only on a paid plan; a public repository can use the free Pages hosting.
 
 Packings of the projective plane RP² by equilateral triangles (N = 1, 2, 3, 4, 10, with the N = 3 fan, hybrid, and pinwheel types and continuous morphs through the hybrid and pinwheel families) are in [`docs/viewer/rp2.html`](docs/viewer/rp2.html), intended at `https://schlafly1.github.io/sphere-packing/viewer/rp2.html` under the same Pages setup. The page builds its models from vertex data embedded in the file and does not need a server; the matching `.glb` files are in [`docs/viewer/models/`](docs/viewer/models) and are linked from the page with relative paths. The models are generated and checked numerically by [`programs/rp2_viewer/make_rp2_glb.py`](programs/rp2_viewer/make_rp2_glb.py). Each model also has an uncolored binary `.stl` copy in the same folder (written by [`programs/rp2_viewer/make_rp2_stl.py`](programs/rp2_viewer/make_rp2_stl.py)); GitHub's file view renders `.stl` files in 3D, for example [`rp2_n3_pinwheel_lean.stl`](docs/viewer/models/rp2_n3_pinwheel_lean.stl). The `.glb` files are the colored versions; GitHub does not render them. The captions say which statements are proved in Lean (`lean/RP2`) and which are numerical.
+
+19 equilateral triangles: [`docs/viewer/n19.html`](docs/viewer/n19.html) (intended at `https://schlafly1.github.io/sphere-packing/viewer/n19.html`) shows R. Schlafly's packing with θ = 72.0289377°, the exact Lean packing of `lean/SphereTriangles/N19.lean` (θ ≈ 72.0207°), the icosahedron minus a face (θ = 72°), and an animated morph between the icosahedron minus a face and Schlafly's packing (θ increases monotonically along it). The `.glb` files (including the animated `n19_morph.glb`) and `.stl` copies are in [`docs/viewer/models/`](docs/viewer/models); the generators are in [`programs/n19_triangles/`](programs/n19_triangles) (`make_n19_glb.py`, `build_n19_viewer.py`, `make_n19_preview.py`). Lean proves only θ > 72° for the exact packing; the other values and the morph path are numerical.
 
 ![RP² packings: each RP² triangle is drawn with its antipode in a lighter shade; gold dots are shared RP² vertices](docs/viewer/rp2_preview.png)
 
