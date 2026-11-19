@@ -1,5 +1,7 @@
 # Checking the Lean proofs
 
+A step-by-step guide for readers new to Lean, including the N = 5 checker, is [`VERIFY.md`](../VERIFY.md).
+
 The project in `lean/` is the Lean 4 tree from the authors' development repository, copied without edits to the proof files. It is the package `sphere-triangles`. There is no separate Lean development for squares: `SphereTriangles/SquaresN3.lean` is the \(N=3\) squares proof.
 
 ## Versions
@@ -23,9 +25,9 @@ lake build
 
 ## Sorry, admit, axiom
 
-A search of `lean/**/*.lean` for the tokens `sorry` and `admit` finds them only inside comments (the phrase "zero `sorry`s" in docstrings, and comments about a future `native_decide` checker). There is no `axiom` declaration. The proof files were not edited.
+In the default build (the libraries `SphereTriangles`, `RP2`, `NGonN3`, `PentagonN3`, `N5Pilot`, `N5Far`, `Solution`, `SolutionNGon`), `sorry` and `admit` occur only in comments. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state the theorems for Comparator, and `Solution.lean` / `SolutionNGon.lean` prove them. There is no `axiom` declaration.
 
-`native_decide` occurs in 24 files. The one that the main \(N=5\) file actually mentions is the toy AC-3 example in `SphereTriangles/GlobalCertificate.lean` (`example_ac3_certificate_verified`, `example_ac3_infeasible`). The files under `SphereTriangles/Certs/`, `EtaTest/`, and `FarEtaCert.lean` are partial attempts to import search data. They are built, because `lakefile.lean` globs every module under `SphereTriangles`. They do not discharge `hRed`.
+`native_decide` does not occur in the default build (not even in comments). The files that use it were moved on 18 November 2026 to the non-default library `Experimental` (`lean/Experimental/`): the pilot certificate files `Certs/` (formerly `SphereTriangles/Certs/`), `EtaTest/`, `TableRows`, `CTDecode`, the toy AC-3 example from `GlobalCertificate.lean` (now `Experimental/AC3Example.lean`), and the smoke test from `FarEtaCert.lean` (now `Experimental/FarEtaCertExample.lean`). No default module imports them. They never discharged `hRed`. `lake build Experimental` builds them.
 
 ```bash
 # comments included; inspect hits by hand
@@ -40,42 +42,13 @@ grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean'
 pwsh -File docs/print_axioms.ps1
 ```
 
-Both scripts were run in this environment after `lake build` of the imported modules. `docs/print_axioms.sh` exited 0. `pwsh -File docs/print_axioms.ps1` (PowerShell 7.4.6) exited 0 and printed the same lines, followed by one extra blank line. The bash output was exactly:
+Both scripts print one line per theorem and then check them. On 18 November 2026, after a full `lake build` of the default targets, `docs/print_axioms.sh` exited 0 and ended with
 
 ```
-'SphereTriangles.n5_existence_at_optimal_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n5_sharp_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n5_uniqueness_at_optimal_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n5_equilateral_spherical_triangles_sharp_bound' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-'SphereTriangles.local_uniqueness_from_positivstellensatz' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n3_packing_cos_edge_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n4_packing_cos_edge_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n3_n4_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n3_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.classI_not_map_classII' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n3_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.n4_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.n8_packing_cos_edge_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.n8_sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.n8_not_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.n8_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.octant_det_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.edgeNormal_eq_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.closedCone_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.vertex_not_mem_openCone' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.pullTri_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.N8.pull_octant_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.SquaresN3.n3_squares_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.SquaresN3.n3_squares_equality_centres' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.SquaresN3.n3_squares_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.SquaresN3.n3_squares_forced_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
-'SphereTriangles.example_ac3_certificate_verified' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
-'SphereTriangles.example_ac3_infeasible' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+AXIOM CHECK OK: 138 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
-`Lean.ofReduceBool` is the axiom introduced by `native_decide`. It appears on the toy AC-3 example and not on the packing theorems above. `Classical.choice` is the usual classical axiom; it is not a custom geometric axiom.
+The 138 names are the ones in the scripts. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and `N5Far.farSearchClaimRoot_of_chk`. The script runs Lean twice, because `N5Far` and `N5Pilot` carry their own copy of the basic definitions (`N5Pilot/SP`) and cannot be imported in the same file as `SphereTriangles`. The toy AC-3 example, whose axioms include `Lean.ofReduceBool` (the axiom introduced by `native_decide`), is no longer in the default build or in the scripts. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
 
 The conditional \(N=5\) theorems depend only on those three standard axioms **and** on their hypothesis `hRed`. `#print axioms` does not list hypotheses. `hRed` is still an assumption. The fields `far_boxes_verified` and `peel_boxes_verified` on `GlobalBranchAndBoundCertificate` are default natural numbers in a structure, not theorems.
 
@@ -122,15 +95,16 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 | \(N=3\) squares, prism attains the bound | `SquaresN3.n3_squares_attained` | `SphereTriangles/SquaresN3.lean` | unconditional |
 | \(N=3\) squares, spin forced by the neighbouring cap | `SquaresN3.n3_squares_forced_axis` | `SphereTriangles/SquaresN3Spin.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
 | \(N=4\) squares, \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) | — | — | not in Lean. Interval search in `results/squares/` |
-| Toy AC-3 certificate | `example_ac3_certificate_verified` | `SphereTriangles/GlobalCertificate.lean` | proved by `native_decide`; axioms include `Lean.ofReduceBool` |
+| Toy AC-3 certificate | `example_ac3_certificate_verified` | `Experimental/AC3Example.lean` | non-default library `Experimental`; proved by `native_decide`, axioms include `Lean.ofReduceBool` |
+| \(N=5\) far search: an accepted certificate tree implies the far-search claim | `N5Far.farSearchClaimRoot_of_chk` | `N5Far/Main.lean` | unconditional; the compiled run that would supply `chk T = true` is in progress (see `VERIFY.md`) |
 
 Names are in the namespace `SphereTriangles` unless the table already shows `N8.`, `SquaresN3.`, `SquaresN2.`, or `SquaresN6.`.
 
-The \(N=2\) theorems, `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `six_frame`, `spin_forced`, `n6_squares_cube`, and `n6_squares_unique` were checked with `#print axioms` after `lake build SphereTriangles.SquaresN6Unique`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list also imports older modules; in this environment `SphereTriangles.Theorem.olean` was not already built, so that full script was not re-run to completion. The new names are included in both axiom scripts.
+The \(N=2\) theorems, `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `six_frame`, `spin_forced`, `n6_squares_cube`, and `n6_squares_unique` were checked with `#print axioms` after `lake build SphereTriangles.SquaresN6Unique`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list was run to completion on 18 November 2026 (see Axiom check).
 
 ## Regular polygons: `NGonN3` and `PentagonN3`
 
-Two more libraries in the same Lake project, added 13 November 2026. Both build with the project toolchain (`v4.35.0-rc2`) and the same Mathlib pin, use the module system, and have no `sorry`, `admit`, `native_decide`, or `axiom` declaration. Every theorem below depends only on `propext`, `Classical.choice`, and `Quot.sound` (`docs/print_axioms.sh`, run on 13 November 2026 after a clean `lake build` of the whole project: 115 declarations, all with exactly those three axioms except the two toy AC-3 examples, which also use the `native_decide` axiom).
+Two more libraries in the same Lake project, added 13 November 2026. Both build with the project toolchain (`v4.35.0-rc2`) and the same Mathlib pin, use the module system, and have no `sorry`, `admit`, `native_decide`, or `axiom` declaration. Every theorem below depends only on `propext`, `Classical.choice`, and `Quot.sound` (`docs/print_axioms.sh`; on 13 November 2026 its 115 declarations all had exactly those three axioms, apart from the two toy AC-3 examples, which used the `native_decide` axiom and have since moved to `Experimental`; on 18 November 2026 all 138 declarations pass).
 
 A regular spherical `n`-gon of circumradius `R` is given by an orthonormal positively oriented frame; its open interior is the set of unit vectors strictly inside every edge plane. A packing is three such `n`-gons with pairwise disjoint open interiors. Congruence is a rotation in SO(3) after relabeling the polygons and cyclically relabeling vertices. The bound is stated for `0 < R < π/2`.
 

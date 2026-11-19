@@ -1,10 +1,30 @@
-# Print the kernel axioms of the theorems named in docs/LEAN.md.
-# PowerShell equivalent of print_axioms.sh.
-# Run from anywhere. Requires the lean/ toolchain on PATH and a built or buildable project.
+# Print the kernel axioms of the main theorems (see VERIFY.md and docs/LEAN.md), then check that every
+# theorem listed uses only the three standard axioms propext, Classical.choice, Quot.sound.
+# PowerShell equivalent of print_axioms.sh. Requires the lean/ toolchain on PATH and a built project.
 $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location (Join-Path $Root 'lean')
-$src = @'
+function Invoke-LeanStdin([string]$src) {
+  $psi = New-Object System.Diagnostics.ProcessStartInfo
+  $psi.FileName = 'lake'
+  $psi.Arguments = 'env lean --stdin'
+  $psi.WorkingDirectory = (Get-Location).Path
+  $psi.RedirectStandardInput = $true
+  $psi.RedirectStandardOutput = $true
+  $psi.RedirectStandardError = $true
+  $psi.UseShellExecute = $false
+  $psi.CreateNoWindow = $true
+  $p = [System.Diagnostics.Process]::Start($psi)
+  $utf8 = New-Object System.Text.UTF8Encoding $false
+  $writer = New-Object System.IO.StreamWriter($p.StandardInput.BaseStream, $utf8)
+  $writer.Write($src.Replace("`r`n", "`n"))
+  $writer.Close()
+  $out = $p.StandardOutput.ReadToEnd()
+  $err = $p.StandardError.ReadToEnd()
+  $p.WaitForExit()
+  return $out + $err
+}
+$src1 = @'
 import SphereTriangles.Theorem
 import SphereTriangles.SeparationBound
 import SphereTriangles.N3Classify
@@ -29,6 +49,14 @@ import SphereTriangles.N19
 import SphereTriangles.GlobalCertificate
 import NGonN3
 import PentagonN3
+import RP2.N1
+import RP2.N2Bound
+import RP2.N2Class
+import RP2.N3
+import RP2.N3Class
+import RP2.N4
+import RP2.N10
+import RP2.Pairwise
 
 #print axioms SphereTriangles.n5_existence_at_optimal_angle
 #print axioms SphereTriangles.n5_sharp_upper_bound
@@ -78,8 +106,6 @@ import PentagonN3
 #print axioms SphereTriangles.SquaresN6.n6_squares_attained
 #print axioms SphereTriangles.SquaresN6.n6_squares_cube
 #print axioms SphereTriangles.SquaresN6.n6_squares_unique
-#print axioms SphereTriangles.example_ac3_certificate_verified
-#print axioms SphereTriangles.example_ac3_infeasible
 #print axioms NGonN3.ngon_bound
 #print axioms NGonN3.ngon_attained
 #print axioms NGonN3.ngon_even_unique
@@ -150,24 +176,36 @@ import PentagonN3
 #print axioms PentagonN3.c3North_profile
 #print axioms PentagonN3.c3South_profile
 #print axioms PentagonN3.c3_descriptions_same
+#print axioms SphereTriangles.RP2.rp2_n1
+#print axioms SphereTriangles.RP2.rp2_n1_degenerate
+#print axioms SphereTriangles.RP2.rp2_n2_cos_nonneg
+#print axioms SphereTriangles.RP2.rp2_n2_sharp_bound
+#print axioms SphereTriangles.RP2.rp2_n2_classification
+#print axioms SphereTriangles.RP2.rp2_cos_nonneg_of_two_le
+#print axioms SphereTriangles.RP2.rp2_n3_sharp_bound
+#print axioms SphereTriangles.RP2.rp2_n3_pairwise
+#print axioms SphereTriangles.RP2.rp2_n3_classification
+#print axioms SphereTriangles.RP2.rp2_n3_types_exclusive
+#print axioms SphereTriangles.RP2.rp2_n3_types_exist
+#print axioms SphereTriangles.RP2.rp2_n4_sharp_bound
+#print axioms SphereTriangles.RP2.rp2_n4_octahedron
+#print axioms SphereTriangles.RP2.rp2_n10_bound
+#print axioms SphereTriangles.RP2.rp2_n10_sharp_bound
+#print axioms SphereTriangles.RP2.rp2_pairwise_classification
 '@
-$psi = New-Object System.Diagnostics.ProcessStartInfo
-$psi.FileName = 'lake'
-$psi.Arguments = 'env lean --stdin'
-$psi.WorkingDirectory = (Get-Location).Path
-$psi.RedirectStandardInput = $true
-$psi.RedirectStandardOutput = $true
-$psi.RedirectStandardError = $true
-$psi.UseShellExecute = $false
-$psi.CreateNoWindow = $true
-$p = [System.Diagnostics.Process]::Start($psi)
-$utf8 = New-Object System.Text.UTF8Encoding $false
-$writer = New-Object System.IO.StreamWriter($p.StandardInput.BaseStream, $utf8)
-$writer.Write($src.Replace("`r`n", "`n"))
-$writer.Close()
-$out = $p.StandardOutput.ReadToEnd()
-$err = $p.StandardError.ReadToEnd()
-$p.WaitForExit()
-if ($out) { Write-Output $out }
-if ($err) { Write-Error $err }
-exit $p.ExitCode
+$src2 = @'
+import N5Far.Main
+
+#print axioms N5Far.farSearchClaimRoot_of_chk
+#print axioms N5Far.chk_sound
+#print axioms N5Pilot.AC.claimDom_of_root
+#print axioms N5Pilot.AC.root_facts
+'@
+$out = (Invoke-LeanStdin $src1) + (Invoke-LeanStdin $src2)
+Write-Output $out
+$lines = ($out -replace "\r?\n +", ' ') -split "`n"
+$n = ($lines | Where-Object { $_ -match 'depends on axioms|does not depend on any axioms' }).Count
+$bad = $lines | Where-Object { $_ -match 'depends on axioms' -and $_ -notmatch 'depends on axioms: \[propext, Classical\.choice, Quot\.sound\]\s*$' }
+$errs = $lines | Where-Object { $_ -match '(?i)error' }
+if ($bad -or $errs) { Write-Output 'AXIOM CHECK FAILED:'; $bad; $errs; exit 1 }
+Write-Output "AXIOM CHECK OK: $n theorems, each uses at most propext, Classical.choice, Quot.sound"

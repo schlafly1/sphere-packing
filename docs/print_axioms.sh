@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
-# Print the kernel axioms of the theorems named in docs/LEAN.md.
-# Run from anywhere. Requires the lean/ toolchain and a built or buildable project.
+# Print the kernel axioms of the main theorems (see VERIFY.md and docs/LEAN.md), then check that every
+# theorem listed uses only the three standard axioms propext, Classical.choice, Quot.sound.
+# Run from anywhere. Requires the lean/ toolchain and a built project (`cd lean && lake build`).
+# Two separate Lean runs: N5Far (with its N5Pilot copy of the basic definitions) cannot be imported in the
+# same file as SphereTriangles, because N5Pilot/SP repeats some SphereTriangles declarations.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/lean"
-lake env lean --stdin << 'EOF'
+OUT="$(mktemp)"
+lake env lean --stdin << 'EOF' | tee "$OUT"
 import SphereTriangles.Theorem
 import SphereTriangles.SeparationBound
 import SphereTriangles.N3Classify
@@ -29,6 +33,14 @@ import SphereTriangles.N19
 import SphereTriangles.GlobalCertificate
 import NGonN3
 import PentagonN3
+import RP2.N1
+import RP2.N2Bound
+import RP2.N2Class
+import RP2.N3
+import RP2.N3Class
+import RP2.N4
+import RP2.N10
+import RP2.Pairwise
 
 #print axioms SphereTriangles.n5_existence_at_optimal_angle
 #print axioms SphereTriangles.n5_sharp_upper_bound
@@ -78,8 +90,6 @@ import PentagonN3
 #print axioms SphereTriangles.SquaresN6.n6_squares_attained
 #print axioms SphereTriangles.SquaresN6.n6_squares_cube
 #print axioms SphereTriangles.SquaresN6.n6_squares_unique
-#print axioms SphereTriangles.example_ac3_certificate_verified
-#print axioms SphereTriangles.example_ac3_infeasible
 #print axioms NGonN3.ngon_bound
 #print axioms NGonN3.ngon_attained
 #print axioms NGonN3.ngon_even_unique
@@ -150,4 +160,35 @@ import PentagonN3
 #print axioms PentagonN3.c3North_profile
 #print axioms PentagonN3.c3South_profile
 #print axioms PentagonN3.c3_descriptions_same
+#print axioms SphereTriangles.RP2.rp2_n1
+#print axioms SphereTriangles.RP2.rp2_n1_degenerate
+#print axioms SphereTriangles.RP2.rp2_n2_cos_nonneg
+#print axioms SphereTriangles.RP2.rp2_n2_sharp_bound
+#print axioms SphereTriangles.RP2.rp2_n2_classification
+#print axioms SphereTriangles.RP2.rp2_cos_nonneg_of_two_le
+#print axioms SphereTriangles.RP2.rp2_n3_sharp_bound
+#print axioms SphereTriangles.RP2.rp2_n3_pairwise
+#print axioms SphereTriangles.RP2.rp2_n3_classification
+#print axioms SphereTriangles.RP2.rp2_n3_types_exclusive
+#print axioms SphereTriangles.RP2.rp2_n3_types_exist
+#print axioms SphereTriangles.RP2.rp2_n4_sharp_bound
+#print axioms SphereTriangles.RP2.rp2_n4_octahedron
+#print axioms SphereTriangles.RP2.rp2_n10_bound
+#print axioms SphereTriangles.RP2.rp2_n10_sharp_bound
+#print axioms SphereTriangles.RP2.rp2_pairwise_classification
 EOF
+lake env lean --stdin << 'EOF' | tee -a "$OUT"
+import N5Far.Main
+
+#print axioms N5Far.farSearchClaimRoot_of_chk
+#print axioms N5Far.chk_sound
+#print axioms N5Pilot.AC.claimDom_of_root
+#print axioms N5Pilot.AC.root_facts
+EOF
+J="$(mktemp)"; awk '/^ /{sub(/^ +/," "); printf "%s", $0; next} NR>1{print ""} {printf "%s", $0} END{print ""}' "$OUT" > "$J"; mv "$J" "$OUT"
+n=$(grep -c "depends on axioms\|does not depend on any axioms" "$OUT" || true)
+bad=$(grep "depends on axioms" "$OUT" | grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" || true)
+err=$(grep -i "error" "$OUT" || true)
+rm -f "$OUT"
+if [ -n "$bad" ] || [ -n "$err" ]; then echo "AXIOM CHECK FAILED:"; echo "$bad"; echo "$err"; exit 1; fi
+echo "AXIOM CHECK OK: $n theorems, each uses at most propext, Classical.choice, Quot.sound"

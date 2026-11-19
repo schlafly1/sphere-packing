@@ -13,8 +13,9 @@ global 8-D centre-space branch-and-bound and AC-3 spin-domain elimination (`n5_f
      `mem_openInterior_of_pos_barycentric`, `lipschitz_box_overlap_sound`).
   3. Soundness of 4-corner bilinear/quasiconvex box pruning (`bilinear_four_corner_gt`).
   4. Soundness of AC-3 arc-consistency spin-domain pruning (`ac3PruneArc_sound`,
-     `ac3PruneSchedule_sound`, `ac3_empty_domain_infeasible`) and executable boolean
-     AC-3 verification via `native_decide`.
+     `ac3PruneSchedule_sound`, `ac3_empty_domain_infeasible`) and the executable boolean
+     AC-3 propagator (`ac3BoolCertificate_sound`); a toy instance checked by compiled evaluation is in
+     `Experimental/AC3Example.lean`.
   5. Soundness of branch-and-bound tree partitioning (`branch_and_bound_cover_sound`)
      and collar inclusion (`2.62° < 2.65° < 3.00°`, `inCube_mono`).
 -/
@@ -311,7 +312,7 @@ theorem ac3_empty_domain_infeasible {S : Type*} (R : Fin 5 → Fin 5 → S → S
   rw [hempty] at hfinal
   exact hfinal
 
-/-! ### 5. Computable Boolean AC-3 Propagator & `native_decide` Certificate Replay -/
+/-! ### 5. Computable Boolean AC-3 Propagator & Certificate Soundness -/
 
 /-- Computable single-arc pruning over `Fin M` spin bitmasks (`Fin 5 → Fin M → Bool`). -/
 def ac3BoolPruneArc {M : Nat} (R : Fin 5 → Fin 5 → Fin M → Fin M → Bool)
@@ -369,9 +370,9 @@ theorem ac3BoolPruneSchedule_sound {M : Nat}
       ac3BoolPruneArc_sound R D hd.1 hd.2 hhd s hcompat hdom
     exact ih htl (ac3BoolPruneArc R D hd.1 hd.2) s hcompat hdom' k
 
-/-- **Executable `native_decide` AC-3 Certificate Soundness Theorem**:
+/-- **Executable AC-3 Certificate Soundness Theorem**:
     If `ac3BoolDomainEmpty (ac3BoolPruneSchedule R D arcs) i₀ = true` (which Lean's kernel
-    can check via `by native_decide`), then no valid 5-tuple of spins `s : Fin 5 → Fin M`
+    can check by evaluation), then no valid 5-tuple of spins `s : Fin 5 → Fin M`
     exists in `D`. -/
 theorem ac3BoolCertificate_sound {M : Nat}
     (R : Fin 5 → Fin 5 → Fin M → Fin M → Bool)
@@ -391,42 +392,8 @@ theorem ac3BoolCertificate_sound {M : Nat}
   rw [hs_in] at hnot
   contradiction
 
-/-- Example concrete 3-ring AC-3 spin-elimination certificate on `M = 6` cyclic spin bins:
-    each equatorial pair `(1,2), (2,3), (3,1)` requires a cyclic shift by `+2 (mod 6)` while
-    the North-Pole constraint restricts triangle 1 to bin `0`, leaving no consistent cycle
-    after propagating `1 ← 2 ← 3 ← 1`. Verified by the Lean 4 kernel via `native_decide`. -/
-def exampleEquatorialCycleRelation : Fin 5 → Fin 5 → Fin 6 → Fin 6 → Bool :=
-  fun i j x y =>
-    if (i.val == 1 && j.val == 2) || (i.val == 2 && j.val == 3) then
-      y.val == (x.val + 2) % 6
-    else if i.val == 3 && j.val == 1 then
-      y.val == (x.val + 1) % 6
-    else
-      true
-
-def exampleInitialSpinDomain : Fin 5 → Fin 6 → Bool :=
-  fun i x => if i.val == 1 then x.val == 0 else true
-
-def exampleArcSchedule : List (Fin 5 × Fin 5) :=
-  [(⟨3, by decide⟩, ⟨1, by decide⟩),
-   (⟨2, by decide⟩, ⟨3, by decide⟩),
-   (⟨1, by decide⟩, ⟨2, by decide⟩)]
-
-theorem example_ac3_certificate_verified :
-    ac3BoolDomainEmpty
-      (ac3BoolPruneSchedule exampleEquatorialCycleRelation exampleInitialSpinDomain exampleArcSchedule)
-      ⟨1, by decide⟩ = true := by
-  native_decide
-
-theorem example_ac3_infeasible :
-    ¬ ∃ s : Fin 5 → Fin 6,
-        (∀ a b : Fin 5, a ≠ b → exampleEquatorialCycleRelation a b (s a) (s b) = true) ∧
-        (∀ k : Fin 5, exampleInitialSpinDomain k (s k) = true) := by
-  apply ac3BoolCertificate_sound exampleEquatorialCycleRelation exampleInitialSpinDomain
-    exampleArcSchedule
-  · intro p hp
-    fin_cases hp <;> decide
-  · exact example_ac3_certificate_verified
+/- The toy AC-3 example (`example_ac3_certificate_verified`, `example_ac3_infeasible`), which used
+compiled evaluation, is in `Experimental/AC3Example.lean` (non-default library `Experimental`). -/
 
 /-! ### 6. Branch-and-Bound Tree Partition Soundness & Collar Inclusion (`2.62° < 2.65° < 3.00°`) -/
 

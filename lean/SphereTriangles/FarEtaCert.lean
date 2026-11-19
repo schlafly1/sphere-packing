@@ -207,9 +207,6 @@ theorem eta_close {ψi ti φi ψj tj φj A D B η : ℚ}
   · rw [comp_app', zyzInv_app, zyz_app]; simp only [appL, LRel, Rat.cast_neg, Bool.false_eq_true, ↓reduceIte]
   · rw [zyz_app]; simp only [appL, LZ, Bool.false_eq_true, ↓reduceIte]
 
-/-- Smoke test (data from python/n5_eta_cert.py). -/
-example : Close ((zyzInv (3/10 : ℚ) (11/10 : ℚ) (-2/5 : ℚ)).comp (zyz (2 : ℚ) (9/10 : ℚ) (7/10 : ℚ)))
-    (zyz (985609/375000 : ℚ) (4132751/3000000 : ℚ) (-421/1000 : ℚ)) (17499/50000000000 : ℚ) :=
-  eta_close (by native_decide)
+-- The smoke test (checked by compiled evaluation) is in `Experimental/FarEtaCertExample.lean`.
 
 end SphereTriangles.Far.G1

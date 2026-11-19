@@ -36,6 +36,8 @@ Nothing in this repository asserts more than those three. In particular, Lean do
 
 ## How to verify
 
+**Start with [`VERIFY.md`](VERIFY.md)**, a step-by-step guide for readers new to Lean. It covers the prerequisites, the build, the axiom check, a status table for every result, and what a reader has to do to check the \(N=5\) computer search (Level 1 in `lake build`, Level 2 the full compiled run, Level 3 a kernel spot check). The \(N=5\) checker is in `lean/N5Far/`, `lean/n5check/` and [`n5far/`](n5far). The files that use `native_decide` are in the non-default Lean library `Experimental`.
+
 Lean, from `lean/` after [elan](https://github.com/leanprover/elan) is installed:
 
 ```bash
@@ -65,7 +67,9 @@ summary/         announcement of the results (summary.tex and summary.pdf)
 manuscripts/announcement/  "Optimal Packings on the Sphere" (announcement.tex, announcement.pdf, figures/)
 manuscripts/     n5-triangles, n234-triangles, squares  (.md, .tex, and .pdf)
 lean/            Lean 4 project (do not treat build products as sources)
+VERIFY.md        how to check everything, including the N=5 checker
 docs/            LEAN.md, axiom scripts, and the Pages viewer
+n5far/           N=5 far-search checker: design, driver, assemble.py, spot checks (Lean code in lean/N5Far, lean/n5check)
 viewer pages     docs/viewer/index.html  (self-contained; no local model files)
 RP2 viewer       docs/viewer/rp2.html  (self-contained; models/ holds the colored .glb and uncolored .stl copies)
 N=19 viewer      docs/viewer/n19.html  (self-contained; animated morph; models/n19_*.glb, .stl)

@@ -96,7 +96,7 @@ def verifiedLocalCertificate : LocalPositivstellensatzCertificate where
     - Exact spherical trigonometric evaluations at `cos θ* = -1/7` (`cos a* = -1/8`, `cos² R* = 1/4`,
       `cos(2R*) = -1/2`, `cos(2r*) = 1/7`);
     - Strict collar hierarchy `rad_2p62deg_ub < rad_2p65deg_ub < rad_3deg_ub`;
-    - Soundness of AC-3 spin-domain elimination (`example_ac3_infeasible`) and hypercube inclusion
+    - Soundness of AC-3 spin-domain elimination (`ac3_empty_domain_infeasible`) and hypercube inclusion
       `[-2.65°, 2.65°]¹² ⊆ [-3.00°, 3.00°]¹²`. -/
 structure GlobalBranchAndBoundCertificate where
   outer_collar_deg : ℝ := 6.00
