@@ -146,6 +146,7 @@ page = r'''<!DOCTYPE html>
       <button class="btn btn-secondary" id="btn-reset">Reset camera</button>
       <a class="btn btn-secondary" href="index.html" style="text-decoration:none">S&sup2; packings</a>
       <a class="btn btn-secondary" href="n19.html" style="text-decoration:none">19 triangles</a>
+      <a class="btn btn-secondary" href="viewers.html" style="text-decoration:none">All viewers</a>
     </div>
   </header>
   <div class="model-bar" id="model-bar"></div>

@@ -69,12 +69,15 @@ docs/            LEAN.md, axiom scripts, and the Pages viewer
 viewer pages     docs/viewer/index.html  (self-contained; no local model files)
 RP2 viewer       docs/viewer/rp2.html  (self-contained; models/ holds the colored .glb and uncolored .stl copies)
 N=19 viewer      docs/viewer/n19.html  (self-contained; animated morph; models/n19_*.glb, .stl)
+All viewers      docs/viewer/viewers.html  (clickable list of every viewer, with thumbnails)
 background/      course notes and working notes, with TeX and PDF
 programs/        scripts for the published computer checks
 figures/         figures cited by the manuscripts, plus three glTF models
 results/         small logs. No per-leaf search certificates
 SUMMARY.md       what is proved, and what is left for a later paper
 ```
+
+**All viewers in one list:** [`docs/viewer/viewers.html`](docs/viewer/viewers.html) links every viewer below, grouped by topic (triangles on S² by N, saddle points, 19 triangles, squares, pentagons, RP²), with a thumbnail and a Lean/numerical tag for each. It also links the 3D `.glb` gallery for N = 3 and N = 5 ([`docs/viewer/s2-triangles-glb.html`](docs/viewer/s2-triangles-glb.html), copied from `sphere-triangles/viewer.html` in the math repository, with the four N = 3 saddle points), the N = 3 pentagon packings ([`docs/viewer/pentagons-n3.html`](docs/viewer/pentagons-n3.html), see `lean/PentagonN3`), and the best numerical RP² packing with N = 5 ([`docs/viewer/rp2-n5.html`](docs/viewer/rp2-n5.html)). Builders and a link checker are in [`programs/viewers/`](programs/viewers).
 
 Pictures of the packings are in [`docs/viewer/index.html`](docs/viewer/index.html). After GitHub Pages is enabled for this repository, the same file is intended at `https://schlafly1.github.io/sphere-packing/viewer/index.html` when the Pages source is the `docs/` folder on `main`. The page does not load other files from the repository. Enabling Pages is the owner's step. GitHub serves Pages for a private repository only on a paid plan; a public repository can use the free Pages hosting.
 

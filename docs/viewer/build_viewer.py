@@ -204,6 +204,7 @@ PAGE = r"""<!DOCTYPE html>
   <a class="btn" id="all" href="index.html">All packings</a>
   <a class="btn" id="rp2" href="rp2.html">RP&sup2; packings (animated)</a>
   <a class="btn" id="n19" href="n19.html">19 triangles (animated)</a>
+  <a class="btn" id="viewers" href="viewers.html">All viewers</a>
 </div>
 <canvas id="c" width="920" height="680"></canvas>
 <footer>Drag to rotate. Scroll to zoom. Vertices are embedded in this file. No model file is loaded.</footer>

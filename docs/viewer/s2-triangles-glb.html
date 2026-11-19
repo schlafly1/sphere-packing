@@ -1,0 +1,3163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N = 3 &amp; N = 5 Spherical Triangle Packing — Interactive 3D .glb Viewer</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      padding: 14px 22px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    header p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+    .controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: #cbd5e1;
+      user-select: none;
+    }
+    .filter-tabs {
+      display: inline-flex;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .tab-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .btn {
+      background: #2563eb;
+      color: #fff;
+      border: 1px solid #3b82f6;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: #1d4ed8; }
+    .btn-secondary {
+      background: #334155;
+      border-color: #475569;
+    }
+    .btn-secondary:hover { background: #475569; }
+    .section-banner {
+      margin: 14px 14px 0 14px;
+      padding: 10px 16px;
+      background: #172033;
+      border: 1px solid var(--border);
+      border-left: 4px solid #38bdf8;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .section-banner h2 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .section-banner span {
+      font-size: 0.80rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 14px;
+      padding: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 490px;
+    }
+    .card-header {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .badge {
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-opt { background: rgba(16, 185, 129, 0.18); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-loc { background: rgba(245, 158, 11, 0.18); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .card-meta {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.38;
+    }
+    .card-meta code {
+      color: #e2e8f0;
+      background: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 340px;
+      background: radial-gradient(circle at 50% 38%, #1e293b 0%, #090d16 100%);
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+    .overlay-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .overlay-bar > * { pointer-events: auto; }
+    .status-pill {
+      font-size: 0.71rem;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      padding: 3px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+    .btn-group {
+      display: flex;
+      gap: 5px;
+    }
+    .legend-bar {
+      padding: 7px 14px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .legend-Colors {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 3px;
+    }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Equilateral Spherical Triangle Packings (N = 3 &amp; N = 5) — Interactive 3D .glb Viewer</h1>
+      <p>Drag to orbit · Scroll to zoom · Right-drag (or Shift-drag) to pan · Works directly over <code>file://</code> in Chrome, Edge &amp; Firefox</p>
+    </div>
+    <div class="controls">
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all">All (N=3 &amp; N=5)</button>
+        <button class="tab-btn" data-filter="n3">N = 3 Only (6)</button>
+        <button class="tab-btn" data-filter="n5">N = 5 Only (3)</button>
+      </div>
+      <label><input type="checkbox" id="chk-autorotate" checked /> Auto-rotate</label>
+      <label><input type="checkbox" id="chk-sphere" checked /> Inner Sphere</label>
+      <label><input type="checkbox" id="chk-graticule" checked /> Graticule</label>
+      <label><input type="checkbox" id="chk-edges" checked /> Black Borders</label>
+      <label><input type="checkbox" id="chk-contacts" checked /> Gold Contacts</label>
+      <button class="btn btn-secondary" id="btn-reset-all">Reset Cameras</button>
+      <a class="btn btn-secondary" href="viewers.html">All viewers</a>
+    </div>
+  </header>
+
+  <div class="section-banner" id="banner-n3">
+    <h2>N = 3 Configurations — Two Global Maximum Classes at θ*(3) = 120° &amp; Four Algebraic Saddle Points</h2>
+    <span>100% of 995 feasible random SLSQP starts converge to θ* = 120° (25.5% Class I, 74.5% Class II; 0 sub-optimal local maxima)</span>
+  </div>
+  <div class="grid" id="grid-n3">
+    <div class="card" data-group="n3">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Global Maximum — Class I: 3-Face Tetrahedron (F₀⁺, F₁⁺, F₂⁺)</span>
+          <span class="badge badge-opt">Global Max I · C₃ᵥ (25.5%)</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>120.0000000000°</code> &nbsp;(arccos(-1/2) = 120°)</div>
+          <div>Symmetry: <b>C_{3v} (3 faces of regular tetrahedron sharing North Pole)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">Three faces of the regular tetrahedron meeting at the North Pole (+z) and sharing 3 full meridian edges of length a* = arccos(-1/3) ≈ 109.4712° at longitudes 0°, 120°, 240° (centre cosines (-1/3, -1/3, -1/3), 2/8 = 25% of lune states).</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="0">
+        <canvas id="canvas-0"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-0">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-0" href="models/n3_class1_120p0000.glb" download="n3_class1_120p0000.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="0" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>F0_plus</span>
+          <span><i class="dot" style="background:#DC2626"></i>F1_plus</span>
+          <span><i class="dot" style="background:#059669"></i>F2_plus</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (4)</span>
+        </div>
+        <span><code>models/n3_class1_120p0000.glb</code></span>
+      </div>
+    </div>
+
+    <div class="card" data-group="n3">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Global Maximum — Class II: Antipodal-Lune Packing (F₀⁺, F₁⁺, F₂⁻)</span>
+          <span class="badge badge-opt">Global Max II · Cₛ (74.5%)</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>120.0000000000°</code> &nbsp;(arccos(-1/2) = 120°)</div>
+          <div>Symmetry: <b>C_s (2 northern faces + 1 antipodal southern face in 3rd 120° lune)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">F₀⁺ and F₁⁺ meet at the North Pole (+z), while F₂⁻ slides along the third 120° lune [240°, 360°] to the South Pole (-z), sharing partial meridian segments of length 2a* - π = arccos(7/9) ≈ 38.9424° with 4 interior vertex-on-edge contacts (centre cosines (-1/3, -5/9, -5/9), 6/8 = 75% of lune states).</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="1">
+        <canvas id="canvas-1"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-1">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-1" href="models/n3_class2_120p0000.glb" download="n3_class2_120p0000.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="1" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>F0_plus</span>
+          <span><i class="dot" style="background:#DC2626"></i>F1_plus</span>
+          <span><i class="dot" style="background:#059669"></i>F2_minus</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (6)</span>
+        </div>
+        <span><code>models/n3_class2_120p0000.glb</code></span>
+      </div>
+    </div>
+
+    <div class="card" data-group="n3">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Saddle 1 — Tilted Mountain-Pass (Class I ↔ Class II)</span>
+          <span class="badge badge-loc">Saddle · Cₛ (118.2606°)</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>118.2606023338°</code> &nbsp;(Root of 4 cos⁴θ - 8 cos³θ + 4 cos²θ + 2 cos θ - 1 = 0)</div>
+          <div>Symmetry: <b>C_s (mountain-pass saddle between Class I and Class II)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">Minimum-drop transition pathway between Class I and Class II: as T₂ slides from the North Pole to the South Pole inside the third lune, it tilts by 30° at the equator where its longitudinal span is R + arctan(½ tan R) = 2π - 2θ, requiring θ to dip by only 1.7394° below 120°.</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="2">
+        <canvas id="canvas-2"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-2">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-2" href="models/n3_saddle1_118p2606.glb" download="n3_saddle1_118p2606.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="2" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>T_0</span>
+          <span><i class="dot" style="background:#DC2626"></i>T_1</span>
+          <span><i class="dot" style="background:#059669"></i>T_2</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (5)</span>
+        </div>
+        <span><code>models/n3_saddle1_118p2606.glb</code></span>
+      </div>
+    </div>
+
+    <div class="card" data-group="n3">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Saddle 2 — C₃ₕ Equatorial 3-Bladed Turbine</span>
+          <span class="badge badge-loc">Saddle · C₃ₕ (114.9315°)</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>114.9315468953°</code> &nbsp;(arccos(-(1 + √33)/16) ≈ 114.931547°)</div>
+          <div>Symmetry: <b>C_{3h} (3-fold equatorial turbine in fixed 120° lunes)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">All three triangles cross the equator simultaneously inside the fixed 120° lunes [0°,120°], [120°,240°], [240°,360°], each tilted so R + arctan(½ tan R) = 120° (cos θ = -(1+√33)/16, cos a = (1-√33)/16). Each equatorial apex touches the midpoint of the next triangle's vertical meridian edge.</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="3">
+        <canvas id="canvas-3"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-3">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-3" href="models/n3_saddle2_114p9315.glb" download="n3_saddle2_114p9315.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="3" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>T_0</span>
+          <span><i class="dot" style="background:#DC2626"></i>T_1</span>
+          <span><i class="dot" style="background:#059669"></i>T_2</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (3)</span>
+        </div>
+        <span><code>models/n3_saddle2_114p9315.glb</code></span>
+      </div>
+    </div>
+
+    <div class="card" data-group="n3">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Saddle 3 — C₂ᵥ Untwisted Mountain-Pass</span>
+          <span class="badge badge-loc">Saddle · C₂ᵥ (114.6950°)</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>114.6949803140°</code> &nbsp;(Root of 9 cos⁶R + cos⁴R + 7 cos²R - 1 = 0)</div>
+          <div>Symmetry: <b>C_{2v} (reflection-symmetric mountain pass between Class I & Class II)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">Reflection-symmetric transition between Class I and Class II in which T₂ slides across the equator upright (without tilting), spanning 2 arctan((√3/2) tan R) = 2π - 2θ between the outer meridian edges of T₀ and T₁.</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="4">
+        <canvas id="canvas-4"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-4">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-4" href="models/n3_saddle3_114p6950.glb" download="n3_saddle3_114p6950.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="4" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>T_0</span>
+          <span><i class="dot" style="background:#DC2626"></i>T_1</span>
+          <span><i class="dot" style="background:#059669"></i>T_2</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (4)</span>
+        </div>
+        <span><code>models/n3_saddle3_114p6950.glb</code></span>
+      </div>
+    </div>
+
+    <div class="card" data-group="n3">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Saddle 4 — D₃ₕ Equatorial Upright Belt</span>
+          <span class="badge badge-loc">Saddle · D₃ₕ (104.4775°)</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>104.4775121859°</code> &nbsp;(arccos(-1/4) ≈ 104.477512° (tan R = 2, cos a = -1/5))</div>
+          <div>Symmetry: <b>D_{3h} / C_{3v} (upright equatorial belt in 120° lunes)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">All three triangles sit upright on the equator inside the three 120° lunes without tilting, each spanning 2 arctan((√3/2) tan R) = 120°, which forces tan R = 2, cos a = -1/5, and cos θ = -1/4 (the same angle as the N = 5 inscribed-circle bound).</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="5">
+        <canvas id="canvas-5"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-5">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-5" href="models/n3_saddle4_104p4775.glb" download="n3_saddle4_104p4775.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="5" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>T_0</span>
+          <span><i class="dot" style="background:#DC2626"></i>T_1</span>
+          <span><i class="dot" style="background:#059669"></i>T_2</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (3)</span>
+        </div>
+        <span><code>models/n3_saddle4_104p4775.glb</code></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-banner" id="banner-n5">
+    <h2>N = 5 Configurations — Unique Global Maximum at θ*(5) = arccos(−1/7) ≈ 98.2132° &amp; Two Sub-Optimal Local Maxima</h2>
+    <span>500 multi-start runs: 74.5% converge to K₂,₃ bipyramid (98.2132°), 13.6% to Local Max #2 (97.6284°), 11.6% to Local Max #3 (97.6247°)</span>
+  </div>
+  <div class="grid" id="grid-n5">
+    <div class="card" data-group="n5">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Global Maximum — Optimal C₃ₕ / K₂,₃ Bipyramid</span>
+          <span class="badge badge-opt">Rank #1 · Optimal (74.5%)</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>98.2132107017°</code> &nbsp;(arccos(-1/7) = 2*arctan(2/sqrt(3)))</div>
+          <div>Symmetry: <b>C₃ₕ = C₃ × Z₂ (6 contacts · 12 incidences · 2 polar + 3 equatorial)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">Two polar caps T_N, T_S at ±z and three equatorial triangles E_0, E_1, E_2 locked in a 6-edge K_{2,3} contact graph at θ* = arccos(-1/7) ≈ 98.2132107°.</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="6">
+        <canvas id="canvas-6"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-6">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-6" href="models/n5_optimal_98p2132.glb" download="n5_optimal_98p2132.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="6" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>T_N / T_0</span>
+          <span><i class="dot" style="background:#DC2626"></i>T_S / T_1</span>
+          <span><i class="dot" style="background:#059669"></i>E_0 / T_2</span>
+          <span><i class="dot" style="background:#D97706"></i>E_1 / T_3</span>
+          <span><i class="dot" style="background:#7C3AED"></i>E_2 / T_4</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (12)</span>
+        </div>
+        <span><code>models/n5_optimal_98p2132.glb</code></span>
+      </div>
+    </div>
+
+    <div class="card" data-group="n5">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Local Maximum #2 — 4-Cycle + 1 Equatorial Band</span>
+          <span class="badge badge-loc">Rank #2 · Δθ = −0.5848°</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>97.6283722493°</code></div>
+          <div>Symmetry: <b>C₁ (7 contacts · 12 incidences · 4-cycle belt + 1 polar cap)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">Four triangles form a 4-cycle belt around the sphere while the 5th triangle caps one pole, reaching θ ≈ 97.6283722° (68/500 = 13.6% of random starts).</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="7">
+        <canvas id="canvas-7"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-7">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-7" href="models/n5_local2_97p6284.glb" download="n5_local2_97p6284.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="7" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>T_N / T_0</span>
+          <span><i class="dot" style="background:#DC2626"></i>T_S / T_1</span>
+          <span><i class="dot" style="background:#059669"></i>E_0 / T_2</span>
+          <span><i class="dot" style="background:#D97706"></i>E_1 / T_3</span>
+          <span><i class="dot" style="background:#7C3AED"></i>E_2 / T_4</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (12)</span>
+        </div>
+        <span><code>models/n5_local2_97p6284.glb</code></span>
+      </div>
+    </div>
+
+    <div class="card" data-group="n5">
+      <div class="card-header">
+        <div class="card-title-row">
+          <span class="card-title">Local Maximum #3 — K₅ Minus 2 Edges</span>
+          <span class="badge badge-loc">Rank #3 · Δθ = −0.5885°</span>
+        </div>
+        <div class="card-meta">
+          <div>θ = <code>97.6247188889°</code></div>
+          <div>Symmetry: <b>C₁ (8 contacts · 12 incidences · 8 of 10 pairs in contact)</b></div>
+          <div style="margin-top:3px;color:#cbd5e1;">Asymmetric jammed configuration with 8 active triangle-pair contacts (K_5 minus 2 disjoint edges) and 12 vertex-on-edge incidences at θ ≈ 97.6247189° (58/500 = 11.6% of random starts).</div>
+        </div>
+      </div>
+      <div class="canvas-wrap" data-slot="8">
+        <canvas id="canvas-8"></canvas>
+        <div class="overlay-bar">
+          <span class="status-pill" id="status-8">Building watertight .glb…</span>
+          <div class="btn-group">
+            <a class="btn" id="dl-8" href="models/n5_local3_97p6247.glb" download="n5_local3_97p6247.glb">⬇ Download .glb</a>
+            <label class="btn">📂 Open .glb<input type="file" accept=".glb" class="file-input" data-slot="8" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-Colors">
+          <span><i class="dot" style="background:#2563EB"></i>T_N / T_0</span>
+          <span><i class="dot" style="background:#DC2626"></i>T_S / T_1</span>
+          <span><i class="dot" style="background:#059669"></i>E_0 / T_2</span>
+          <span><i class="dot" style="background:#D97706"></i>E_1 / T_3</span>
+          <span><i class="dot" style="background:#7C3AED"></i>E_2 / T_4</span>
+          <span><i class="dot" style="background:#FFD61A"></i>Contact (12)</span>
+        </div>
+        <span><code>models/n5_local3_97p6247.glb</code></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const CONFIGS = [
+  {
+    "rank": 1,
+    "name": "n3_class1_tetrahedral",
+    "title": "Global Maximum \u2014 Class I: 3-Face Tetrahedron (F\u2080\u207a, F\u2081\u207a, F\u2082\u207a)",
+    "badge": "Global Max I \u00b7 C\u2083\u1d65 (25.5%)",
+    "badge_class": "badge-opt",
+    "filename_glb": "n3_class1_120p0000.glb",
+    "theta_deg": 120.0,
+    "theta_closed_form": "arccos(-1/2) = 120\u00b0",
+    "runs_count": 254,
+    "symmetry": "C_{3v} (3 faces of regular tetrahedron sharing North Pole)",
+    "description": "Three faces of the regular tetrahedron meeting at the North Pole (+z) and sharing 3 full meridian edges of length a* = arccos(-1/3) \u2248 109.4712\u00b0 at longitudes 0\u00b0, 120\u00b0, 240\u00b0 (centre cosines (-1/3, -1/3, -1/3), 2/8 = 25% of lune states).",
+    "triangle_labels": [
+      "F0_plus",
+      "F1_plus",
+      "F2_plus"
+    ],
+    "vertices": [
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.942809041582,
+          0.0,
+          -0.333333333333
+        ],
+        [
+          -0.471404520791,
+          0.816496580928,
+          -0.333333333333
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.471404520791,
+          0.816496580928,
+          -0.333333333333
+        ],
+        [
+          -0.471404520791,
+          -0.816496580928,
+          -0.333333333333
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.471404520791,
+          -0.816496580928,
+          -0.333333333333
+        ],
+        [
+          0.942809041582,
+          -0.0,
+          -0.333333333333
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 0,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          -0.471404520791,
+          0.816496580928,
+          -0.333333333333
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 1,
+        "tri_e": 2,
+        "edge": 1,
+        "point": [
+          0.942809041582,
+          0.0,
+          -0.333333333333
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 2,
+        "tri_e": 2,
+        "edge": 0,
+        "point": [
+          -0.471404520791,
+          -0.816496580928,
+          -0.333333333333
+        ]
+      }
+    ],
+    "group": "n3",
+    "symmetry_display": "C_{3v} (3 faces of regular tetrahedron sharing North Pole)"
+  },
+  {
+    "rank": 2,
+    "name": "n3_class2_flipped_lune",
+    "title": "Global Maximum \u2014 Class II: Antipodal-Lune Packing (F\u2080\u207a, F\u2081\u207a, F\u2082\u207b)",
+    "badge": "Global Max II \u00b7 C\u209b (74.5%)",
+    "badge_class": "badge-opt",
+    "filename_glb": "n3_class2_120p0000.glb",
+    "theta_deg": 120.0,
+    "theta_closed_form": "arccos(-1/2) = 120\u00b0",
+    "runs_count": 741,
+    "symmetry": "C_s (2 northern faces + 1 antipodal southern face in 3rd 120\u00b0 lune)",
+    "description": "F\u2080\u207a and F\u2081\u207a meet at the North Pole (+z), while F\u2082\u207b slides along the third 120\u00b0 lune [240\u00b0, 360\u00b0] to the South Pole (-z), sharing partial meridian segments of length 2a* - \u03c0 = arccos(7/9) \u2248 38.9424\u00b0 with 4 interior vertex-on-edge contacts (centre cosines (-1/3, -5/9, -5/9), 6/8 = 75% of lune states).",
+    "triangle_labels": [
+      "F0_plus",
+      "F1_plus",
+      "F2_minus"
+    ],
+    "vertices": [
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.942809041582,
+          0.0,
+          -0.333333333333
+        ],
+        [
+          -0.471404520791,
+          0.816496580928,
+          -0.333333333333
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.471404520791,
+          0.816496580928,
+          -0.333333333333
+        ],
+        [
+          -0.471404520791,
+          -0.816496580928,
+          -0.333333333333
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.942809041582,
+          -0.0,
+          0.333333333333
+        ],
+        [
+          -0.471404520791,
+          -0.816496580928,
+          0.333333333333
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 0,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          -0.471404520791,
+          0.816496580928,
+          -0.333333333333
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 1,
+        "tri_e": 2,
+        "edge": 0,
+        "point": [
+          0.942809041582,
+          0.0,
+          -0.333333333333
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 2,
+        "tri_e": 2,
+        "edge": 2,
+        "point": [
+          -0.471404520791,
+          -0.816496580928,
+          -0.333333333333
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 1,
+        "tri_e": 0,
+        "edge": 0,
+        "point": [
+          0.942809041582,
+          -0.0,
+          0.333333333333
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 2,
+        "point": [
+          -0.471404520791,
+          -0.816496580928,
+          0.333333333333
+        ]
+      }
+    ],
+    "group": "n3",
+    "symmetry_display": "C_s (2 northern faces + 1 antipodal southern face in 3rd 120\u00b0 lune)"
+  },
+  {
+    "rank": 3,
+    "name": "n3_saddle1_mountain_pass",
+    "title": "Saddle 1 \u2014 Tilted Mountain-Pass (Class I \u2194 Class II)",
+    "badge": "Saddle \u00b7 C\u209b (118.2606\u00b0)",
+    "badge_class": "badge-loc",
+    "filename_glb": "n3_saddle1_118p2606.glb",
+    "theta_deg": 118.2606023338,
+    "theta_closed_form": "Root of 4 cos\u2074\u03b8 - 8 cos\u00b3\u03b8 + 4 cos\u00b2\u03b8 + 2 cos \u03b8 - 1 = 0",
+    "runs_count": 0,
+    "symmetry": "C_s (mountain-pass saddle between Class I and Class II)",
+    "description": "Minimum-drop transition pathway between Class I and Class II: as T\u2082 slides from the North Pole to the South Pole inside the third lune, it tilts by 30\u00b0 at the equator where its longitudinal span is R + arctan(\u00bd tan R) = 2\u03c0 - 2\u03b8, requiring \u03b8 to dip by only 1.7394\u00b0 below 120\u00b0.",
+    "triangle_labels": [
+      "T_0",
+      "T_1",
+      "T_2"
+    ],
+    "vertices": [
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.448371666339,
+          -0.834090032012,
+          -0.321335754815
+        ],
+        [
+          0.946965328128,
+          0.0,
+          -0.321335754815
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.946965328128,
+          0.0,
+          -0.321335754815
+        ],
+        [
+          -0.448371666339,
+          0.834090032012,
+          -0.321335754815
+        ]
+      ],
+      [
+        [
+          -0.473482664064,
+          -0.880803137387,
+          0.0
+        ],
+        [
+          -0.275814166831,
+          0.513087388237,
+          0.812814786657
+        ],
+        [
+          -0.275814166831,
+          0.513087388237,
+          -0.812814786657
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 0,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          0.946965328128,
+          0.0,
+          -0.321335754815
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 2,
+        "tri_e": 2,
+        "edge": 1,
+        "point": [
+          -0.448371666339,
+          0.834090032012,
+          -0.321335754815
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 0,
+        "tri_e": 0,
+        "edge": 0,
+        "point": [
+          -0.473482664064,
+          -0.880803137387,
+          0.0
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 1,
+        "tri_e": 1,
+        "edge": 2,
+        "point": [
+          -0.275814166831,
+          0.513087388237,
+          0.812814786657
+        ]
+      }
+    ],
+    "group": "n3",
+    "symmetry_display": "C_s (mountain-pass saddle between Class I and Class II)"
+  },
+  {
+    "rank": 4,
+    "name": "n3_saddle2_turbine",
+    "title": "Saddle 2 \u2014 C\u2083\u2095 Equatorial 3-Bladed Turbine",
+    "badge": "Saddle \u00b7 C\u2083\u2095 (114.9315\u00b0)",
+    "badge_class": "badge-loc",
+    "filename_glb": "n3_saddle2_114p9315.glb",
+    "theta_deg": 114.9315468953,
+    "theta_closed_form": "arccos(-(1 + \u221a33)/16) \u2248 114.931547\u00b0",
+    "runs_count": 0,
+    "symmetry": "C_{3h} (3-fold equatorial turbine in fixed 120\u00b0 lunes)",
+    "description": "All three triangles cross the equator simultaneously inside the fixed 120\u00b0 lunes [0\u00b0,120\u00b0], [120\u00b0,240\u00b0], [240\u00b0,360\u00b0], each tilted so R + arctan(\u00bd tan R) = 120\u00b0 (cos \u03b8 = -(1+\u221a33)/16, cos a = (1-\u221a33)/16). Each equatorial apex touches the midpoint of the next triangle's vertical meridian edge.",
+    "triangle_labels": [
+      "T_0",
+      "T_1",
+      "T_2"
+    ],
+    "vertices": [
+      [
+        [
+          -0.5,
+          0.866025403784,
+          0.0
+        ],
+        [
+          0.593070330817,
+          0.0,
+          0.805150658389
+        ],
+        [
+          0.593070330817,
+          -0.0,
+          -0.805150658389
+        ]
+      ],
+      [
+        [
+          -0.5,
+          -0.866025403784,
+          0.0
+        ],
+        [
+          -0.296535165409,
+          0.513613972719,
+          0.805150658389
+        ],
+        [
+          -0.296535165409,
+          0.513613972719,
+          -0.805150658389
+        ]
+      ],
+      [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          -0.296535165409,
+          -0.513613972719,
+          0.805150658389
+        ],
+        [
+          -0.296535165409,
+          -0.513613972719,
+          -0.805150658389
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 0,
+        "tri_e": 1,
+        "edge": 1,
+        "point": [
+          -0.5,
+          0.866025403784,
+          0.0
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 0,
+        "tri_e": 2,
+        "edge": 1,
+        "point": [
+          -0.5,
+          -0.866025403784,
+          0.0
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 0,
+        "tri_e": 0,
+        "edge": 1,
+        "point": [
+          1.0,
+          -0.0,
+          0.0
+        ]
+      }
+    ],
+    "group": "n3",
+    "symmetry_display": "C_{3h} (3-fold equatorial turbine in fixed 120\u00b0 lunes)"
+  },
+  {
+    "rank": 5,
+    "name": "n3_saddle3_untwisted_pass",
+    "title": "Saddle 3 \u2014 C\u2082\u1d65 Untwisted Mountain-Pass",
+    "badge": "Saddle \u00b7 C\u2082\u1d65 (114.6950\u00b0)",
+    "badge_class": "badge-loc",
+    "filename_glb": "n3_saddle3_114p6950.glb",
+    "theta_deg": 114.694980314,
+    "theta_closed_form": "Root of 9 cos\u2076R + cos\u2074R + 7 cos\u00b2R - 1 = 0",
+    "runs_count": 0,
+    "symmetry": "C_{2v} (reflection-symmetric mountain pass between Class I & Class II)",
+    "description": "Reflection-symmetric transition between Class I and Class II in which T\u2082 slides across the equator upright (without tilting), spanning 2 arctan((\u221a3/2) tan R) = 2\u03c0 - 2\u03b8 between the outer meridian edges of T\u2080 and T\u2081.",
+    "triangle_labels": [
+      "T_0",
+      "T_1",
+      "T_2"
+    ],
+    "vertices": [
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          -0.39923659633,
+          -0.868202965029,
+          -0.294675671994
+        ],
+        [
+          0.955597325412,
+          0.0,
+          -0.294675671994
+        ]
+      ],
+      [
+        [
+          0.0,
+          0.0,
+          1.0
+        ],
+        [
+          0.955597325412,
+          0.0,
+          -0.294675671994
+        ],
+        [
+          -0.39923659633,
+          0.868202965029,
+          -0.294675671994
+        ]
+      ],
+      [
+        [
+          -0.369976871354,
+          -0.0,
+          -0.929040965008
+        ],
+        [
+          -0.369976871354,
+          -0.804573076853,
+          0.464520482504
+        ],
+        [
+          -0.369976871354,
+          0.804573076853,
+          0.464520482504
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 0,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          0.955597325412,
+          0.0,
+          -0.294675671994
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 1,
+        "tri_e": 0,
+        "edge": 0,
+        "point": [
+          -0.369976871354,
+          -0.804573076853,
+          0.464520482504
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 2,
+        "point": [
+          -0.369976871354,
+          0.804573076853,
+          0.464520482504
+        ]
+      }
+    ],
+    "group": "n3",
+    "symmetry_display": "C_{2v} (reflection-symmetric mountain pass between Class I & Class II)"
+  },
+  {
+    "rank": 6,
+    "name": "n3_saddle4_hourglass",
+    "title": "Saddle 4 \u2014 D\u2083\u2095 Equatorial Upright Belt",
+    "badge": "Saddle \u00b7 D\u2083\u2095 (104.4775\u00b0)",
+    "badge_class": "badge-loc",
+    "filename_glb": "n3_saddle4_104p4775.glb",
+    "theta_deg": 104.4775121859,
+    "theta_closed_form": "arccos(-1/4) \u2248 104.477512\u00b0 (tan R = 2, cos a = -1/5)",
+    "runs_count": 0,
+    "symmetry": "D_{3h} / C_{3v} (upright equatorial belt in 120\u00b0 lunes)",
+    "description": "All three triangles sit upright on the equator inside the three 120\u00b0 lunes without tilting, each spanning 2 arctan((\u221a3/2) tan R) = 120\u00b0, which forces tan R = 2, cos a = -1/5, and cos \u03b8 = -1/4 (the same angle as the N = 5 inscribed-circle bound).",
+    "triangle_labels": [
+      "T_0",
+      "T_1",
+      "T_2"
+    ],
+    "vertices": [
+      [
+        [
+          0.22360679775,
+          0.387298334621,
+          0.894427191
+        ],
+        [
+          0.894427191,
+          -0.0,
+          -0.4472135955
+        ],
+        [
+          -0.4472135955,
+          0.774596669241,
+          -0.4472135955
+        ]
+      ],
+      [
+        [
+          -0.4472135955,
+          0.0,
+          0.894427191
+        ],
+        [
+          -0.4472135955,
+          0.774596669241,
+          -0.4472135955
+        ],
+        [
+          -0.4472135955,
+          -0.774596669241,
+          -0.4472135955
+        ]
+      ],
+      [
+        [
+          0.22360679775,
+          -0.387298334621,
+          0.894427191
+        ],
+        [
+          -0.4472135955,
+          -0.774596669241,
+          -0.4472135955
+        ],
+        [
+          0.894427191,
+          -0.0,
+          -0.4472135955
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          -0.4472135955,
+          0.774596669241,
+          -0.4472135955
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 1,
+        "tri_e": 2,
+        "edge": 1,
+        "point": [
+          0.894427191,
+          -0.0,
+          -0.4472135955
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 2,
+        "tri_e": 2,
+        "edge": 0,
+        "point": [
+          -0.4472135955,
+          -0.774596669241,
+          -0.4472135955
+        ]
+      }
+    ],
+    "group": "n3",
+    "symmetry_display": "D_{3h} / C_{3v} (upright equatorial belt in 120\u00b0 lunes)"
+  },
+  {
+    "rank": 1,
+    "name": "optimal_K23_bipyramid",
+    "filename_glb": "n5_optimal_98p2132.glb",
+    "theta_deg": 98.21321070173819,
+    "theta_closed_form": "arccos(-1/7) = 2*arctan(2/sqrt(3))",
+    "runs_count": 285,
+    "symmetry": "C3h",
+    "triangle_labels": [
+      "T_N (North)",
+      "T_S (South)",
+      "E_0 (Equatorial 0)",
+      "E_1 (Equatorial 1)",
+      "E_2 (Equatorial 2)"
+    ],
+    "vertices": [
+      [
+        [
+          0.75,
+          0.4330127018922193,
+          0.5
+        ],
+        [
+          -0.75,
+          0.4330127018922193,
+          0.5
+        ],
+        [
+          0.0,
+          -0.8660254037844386,
+          0.5
+        ]
+      ],
+      [
+        [
+          0.75,
+          0.4330127018922193,
+          -0.5
+        ],
+        [
+          -0.75,
+          0.4330127018922193,
+          -0.5
+        ],
+        [
+          0.0,
+          -0.8660254037844386,
+          -0.5
+        ]
+      ],
+      [
+        [
+          0.5,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          0.5,
+          -0.4330127018922193,
+          0.75
+        ],
+        [
+          0.5,
+          -0.4330127018922193,
+          -0.75
+        ]
+      ],
+      [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.125,
+          0.649519052838329,
+          0.75
+        ],
+        [
+          0.125,
+          0.649519052838329,
+          -0.75
+        ]
+      ],
+      [
+        [
+          0.5,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.625,
+          -0.21650635094610965,
+          0.75
+        ],
+        [
+          -0.625,
+          -0.21650635094610965,
+          -0.75
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        2,
+        "collinear edges (partial)"
+      ],
+      [
+        0,
+        3,
+        "collinear edges (partial)"
+      ],
+      [
+        0,
+        4,
+        "collinear edges (partial)"
+      ],
+      [
+        1,
+        2,
+        "collinear edges (partial)"
+      ],
+      [
+        1,
+        3,
+        "collinear edges (partial)"
+      ],
+      [
+        1,
+        4,
+        "collinear edges (partial)"
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 0,
+        "tri_e": 2,
+        "edge": 0,
+        "point": [
+          0.75,
+          0.433012701892,
+          0.5
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 1,
+        "tri_e": 0,
+        "edge": 2,
+        "point": [
+          0.5,
+          -0.433012701892,
+          0.75
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 1,
+        "tri_e": 3,
+        "edge": 0,
+        "point": [
+          -0.75,
+          0.433012701892,
+          0.5
+        ]
+      },
+      {
+        "tri_v": 3,
+        "vert": 1,
+        "tri_e": 0,
+        "edge": 0,
+        "point": [
+          0.125,
+          0.649519052838,
+          0.75
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 2,
+        "tri_e": 4,
+        "edge": 0,
+        "point": [
+          0.0,
+          -0.866025403784,
+          0.5
+        ]
+      },
+      {
+        "tri_v": 4,
+        "vert": 1,
+        "tri_e": 0,
+        "edge": 1,
+        "point": [
+          -0.625,
+          -0.216506350946,
+          0.75
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 0,
+        "tri_e": 2,
+        "edge": 2,
+        "point": [
+          0.75,
+          0.433012701892,
+          -0.5
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 2,
+        "point": [
+          0.5,
+          -0.433012701892,
+          -0.75
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 1,
+        "tri_e": 3,
+        "edge": 2,
+        "point": [
+          -0.75,
+          0.433012701892,
+          -0.5
+        ]
+      },
+      {
+        "tri_v": 3,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          0.125,
+          0.649519052838,
+          -0.75
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 2,
+        "tri_e": 4,
+        "edge": 2,
+        "point": [
+          0.0,
+          -0.866025403784,
+          -0.5
+        ]
+      },
+      {
+        "tri_v": 4,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 1,
+        "point": [
+          -0.625,
+          -0.216506350946,
+          -0.75
+        ]
+      }
+    ],
+    "group": "n5",
+    "title": "Global Maximum \u2014 Optimal C\u2083\u2095 / K\u2082,\u2083 Bipyramid",
+    "badge": "Rank #1 \u00b7 Optimal (74.5%)",
+    "badge_class": "badge-opt",
+    "symmetry_display": "C\u2083\u2095 = C\u2083 \u00d7 Z\u2082 (6 contacts \u00b7 12 incidences \u00b7 2 polar + 3 equatorial)",
+    "description": "Two polar caps T_N, T_S at \u00b1z and three equatorial triangles E_0, E_1, E_2 locked in a 6-edge K_{2,3} contact graph at \u03b8* = arccos(-1/7) \u2248 98.2132107\u00b0."
+  },
+  {
+    "rank": 2,
+    "name": "local2_band_4plus1",
+    "filename_glb": "n5_local2_97p6284.glb",
+    "theta_deg": 97.6283722492764,
+    "runs_count": 43,
+    "symmetry": "C1",
+    "triangle_labels": [
+      "T_0",
+      "T_1",
+      "T_2",
+      "T_3",
+      "T_4"
+    ],
+    "quaternions_xyzw": [
+      [
+        0.6111162900882184,
+        -0.6051416643534382,
+        -0.3275120322310459,
+        -0.39124968344556377
+      ],
+      [
+        -0.03580313913293154,
+        0.3143724669218132,
+        0.8597960142269584,
+        0.4007978308189272
+      ],
+      [
+        0.7347732860329189,
+        -0.02848453295197468,
+        0.6555314022345949,
+        0.17197508598410435
+      ],
+      [
+        0.48007552355971655,
+        -0.18985163506317826,
+        0.22954485843570313,
+        0.8251018157224204
+      ],
+      [
+        0.7171839795506508,
+        0.17982334797161756,
+        -0.6438859043413931,
+        -0.19677816238250784
+      ]
+    ],
+    "vertices": [
+      [
+        [
+          0.0828006497042152,
+          0.024685706311369068,
+          -0.9962603416338865
+        ],
+        [
+          -0.7302404336623927,
+          0.6791959433337676,
+          0.07376841874077388
+        ],
+        [
+          0.7584182639190209,
+          0.6215787273071416,
+          0.1960653531690188
+        ]
+      ],
+      [
+        [
+          -0.4873316669306989,
+          0.8629643197409476,
+          0.13341824935364005
+        ],
+        [
+          -0.14396393146124428,
+          -0.35963227198942727,
+          0.921921371583252
+        ],
+        [
+          0.9199038612686831,
+          0.35945194948201736,
+          0.15675197618066863
+        ]
+      ],
+      [
+        [
+          0.6016095745235591,
+          0.011921110339709325,
+          0.798701325258604
+        ],
+        [
+          0.22195598445674394,
+          -0.9277375756870739,
+          -0.3000642124981072
+        ],
+        [
+          0.6215559837933573,
+          0.4762035868736583,
+          -0.6220114973690877
+        ]
+      ],
+      [
+        [
+          0.6629268167080437,
+          -0.2746548952660692,
+          0.6964859827704535
+        ],
+        [
+          -0.8212056038365799,
+          -0.20491658745136807,
+          0.5325697592003173
+        ],
+        [
+          0.017491137066523055,
+          -0.8531647568400448,
+          -0.5213482116687344
+        ]
+      ],
+      [
+        [
+          -0.41071203846243387,
+          0.46689511881434265,
+          -0.7831504130685073
+        ],
+        [
+          -0.5447404066833894,
+          -0.8362189409342538,
+          -0.06321212027143923
+        ],
+        [
+          -0.5515080118959709,
+          0.4461326070609867,
+          0.7048436775140435
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        1,
+        "collinear edges (partial)"
+      ],
+      [
+        0,
+        2,
+        "vertex on edge"
+      ],
+      [
+        0,
+        4,
+        "collinear edges (partial)"
+      ],
+      [
+        1,
+        2,
+        "collinear edges (partial)"
+      ],
+      [
+        1,
+        3,
+        "vertex on edge"
+      ],
+      [
+        2,
+        3,
+        "collinear edges (partial)"
+      ],
+      [
+        3,
+        4,
+        "collinear edges (partial)"
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 2,
+        "tri_e": 1,
+        "edge": 2,
+        "point": [
+          0.758418263919,
+          0.621578727307,
+          0.196065353169
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 0,
+        "tri_e": 0,
+        "edge": 1,
+        "point": [
+          -0.487331666931,
+          0.862964319741,
+          0.133418249354
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 2,
+        "tri_e": 0,
+        "edge": 2,
+        "point": [
+          0.621555983793,
+          0.476203586874,
+          -0.622011497369
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 1,
+        "tri_e": 4,
+        "edge": 2,
+        "point": [
+          -0.730240433662,
+          0.679195943334,
+          0.073768418741
+        ]
+      },
+      {
+        "tri_v": 4,
+        "vert": 0,
+        "tri_e": 0,
+        "edge": 0,
+        "point": [
+          -0.410712038462,
+          0.466895118814,
+          -0.783150413069
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 2,
+        "tri_e": 2,
+        "edge": 2,
+        "point": [
+          0.919903861269,
+          0.359451949482,
+          0.156751976181
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 0,
+        "tri_e": 1,
+        "edge": 1,
+        "point": [
+          0.601609574524,
+          0.01192111034,
+          0.798701325259
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 1,
+        "tri_e": 3,
+        "edge": 0,
+        "point": [
+          -0.143963931461,
+          -0.359632271989,
+          0.921921371583
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 1,
+        "tri_e": 3,
+        "edge": 2,
+        "point": [
+          0.221955984457,
+          -0.927737575687,
+          -0.300064212498
+        ]
+      },
+      {
+        "tri_v": 3,
+        "vert": 0,
+        "tri_e": 2,
+        "edge": 0,
+        "point": [
+          0.662926816708,
+          -0.274654895266,
+          0.69648598277
+        ]
+      },
+      {
+        "tri_v": 3,
+        "vert": 1,
+        "tri_e": 4,
+        "edge": 1,
+        "point": [
+          -0.821205603837,
+          -0.204916587451,
+          0.5325697592
+        ]
+      },
+      {
+        "tri_v": 4,
+        "vert": 1,
+        "tri_e": 3,
+        "edge": 1,
+        "point": [
+          -0.544740406683,
+          -0.836218940934,
+          -0.063212120271
+        ]
+      }
+    ],
+    "group": "n5",
+    "title": "Local Maximum #2 \u2014 4-Cycle + 1 Equatorial Band",
+    "badge": "Rank #2 \u00b7 \u0394\u03b8 = \u22120.5848\u00b0",
+    "badge_class": "badge-loc",
+    "symmetry_display": "C\u2081 (7 contacts \u00b7 12 incidences \u00b7 4-cycle belt + 1 polar cap)",
+    "description": "Four triangles form a 4-cycle belt around the sphere while the 5th triangle caps one pole, reaching \u03b8 \u2248 97.6283722\u00b0 (68/500 = 13.6% of random starts)."
+  },
+  {
+    "rank": 3,
+    "name": "local3_K5_minus_2e",
+    "filename_glb": "n5_local3_97p6247.glb",
+    "theta_deg": 97.62471888891758,
+    "runs_count": 64,
+    "symmetry": "C1",
+    "triangle_labels": [
+      "T_0",
+      "T_1",
+      "T_2",
+      "T_3",
+      "T_4"
+    ],
+    "quaternions_xyzw": [
+      [
+        0.4627327236482343,
+        0.38849934423756655,
+        -0.15681429657236304,
+        0.7812528159197781
+      ],
+      [
+        -0.1159134174179524,
+        0.3127527393754753,
+        0.6944800854107875,
+        0.6375321283225283
+      ],
+      [
+        -0.5746364515285353,
+        -0.03795995814649956,
+        0.7711785331986298,
+        -0.27135891377623694
+      ],
+      [
+        -0.2732475339847829,
+        0.7734594408806645,
+        0.023471695359914748,
+        0.5714414738192674
+      ],
+      [
+        -0.4259672607981965,
+        -0.7272151315689082,
+        -0.17397132342635951,
+        0.5093564800516216
+      ]
+    ],
+    "vertices": [
+      [
+        [
+          0.793405712771961,
+          -0.3280071619743885,
+          -0.5127559620660924
+        ],
+        [
+          0.40517594860829703,
+          -0.0856916144427433,
+          0.9102139297349624
+        ],
+        [
+          -0.4984999875533567,
+          -0.8668120630072524,
+          0.01160214783625016
+        ]
+      ],
+      [
+        [
+          -0.018151276422576162,
+          0.995750595402263,
+          -0.09028445558494907
+        ],
+        [
+          -0.5267242690196796,
+          -0.050305181964142014,
+          0.8485463647280795
+        ],
+        [
+          0.9052645675958049,
+          -0.06304492224402074,
+          0.4201444994699161
+        ]
+      ],
+      [
+        [
+          -0.6033250895619326,
+          -0.510679316096408,
+          -0.6125401802464809
+        ],
+        [
+          -0.008969004061627208,
+          -0.6605211027720135,
+          0.7507539075882228
+        ],
+        [
+          -0.6997814665279167,
+          0.6097887462137721,
+          0.3721069524949432
+        ]
+      ],
+      [
+        [
+          0.2696022983865969,
+          -0.16551452602577016,
+          -0.948640892213239
+        ],
+        [
+          0.18941104604323508,
+          0.9818795542964901,
+          0.005999707604032231
+        ],
+        [
+          0.8613275765658016,
+          -0.2880161982487623,
+          0.41852296877664136
+        ]
+      ],
+      [
+        [
+          -0.4014139673433426,
+          0.7287781234895179,
+          0.55475154217431
+        ],
+        [
+          0.3470994979177755,
+          0.5871230827125375,
+          -0.7313059717323216
+        ],
+        [
+          -0.8438685660482251,
+          -0.27470847952824534,
+          -0.4608916298990381
+        ]
+      ]
+    ],
+    "contacts": [
+      [
+        0,
+        1,
+        "vertex on edge"
+      ],
+      [
+        0,
+        2,
+        "collinear edges (partial)"
+      ],
+      [
+        0,
+        3,
+        "collinear edges (partial)"
+      ],
+      [
+        1,
+        2,
+        "vertex on edge"
+      ],
+      [
+        1,
+        3,
+        "collinear edges (partial)"
+      ],
+      [
+        1,
+        4,
+        "vertex on edge"
+      ],
+      [
+        2,
+        4,
+        "collinear edges (partial)"
+      ],
+      [
+        3,
+        4,
+        "vertex on edge"
+      ]
+    ],
+    "incidences": [
+      {
+        "tri_v": 0,
+        "vert": 1,
+        "tri_e": 1,
+        "edge": 1,
+        "point": [
+          0.405175948608,
+          -0.085691614443,
+          0.910213929735
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 2,
+        "tri_e": 2,
+        "edge": 0,
+        "point": [
+          -0.498499987553,
+          -0.866812063007,
+          0.011602147836
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 1,
+        "tri_e": 0,
+        "edge": 1,
+        "point": [
+          -0.008969004062,
+          -0.660521102772,
+          0.750753907588
+        ]
+      },
+      {
+        "tri_v": 0,
+        "vert": 0,
+        "tri_e": 3,
+        "edge": 2,
+        "point": [
+          0.793405712772,
+          -0.328007161974,
+          -0.512755962066
+        ]
+      },
+      {
+        "tri_v": 3,
+        "vert": 2,
+        "tri_e": 0,
+        "edge": 0,
+        "point": [
+          0.861327576566,
+          -0.288016198249,
+          0.418522968777
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 1,
+        "tri_e": 2,
+        "edge": 1,
+        "point": [
+          -0.52672426902,
+          -0.050305181964,
+          0.848546364728
+        ]
+      },
+      {
+        "tri_v": 1,
+        "vert": 2,
+        "tri_e": 3,
+        "edge": 1,
+        "point": [
+          0.905264567596,
+          -0.063044922244,
+          0.42014449947
+        ]
+      },
+      {
+        "tri_v": 3,
+        "vert": 1,
+        "tri_e": 1,
+        "edge": 2,
+        "point": [
+          0.189411046043,
+          0.981879554296,
+          0.005999707604
+        ]
+      },
+      {
+        "tri_v": 4,
+        "vert": 0,
+        "tri_e": 1,
+        "edge": 0,
+        "point": [
+          -0.401413967343,
+          0.72877812349,
+          0.554751542174
+        ]
+      },
+      {
+        "tri_v": 2,
+        "vert": 2,
+        "tri_e": 4,
+        "edge": 2,
+        "point": [
+          -0.699781466528,
+          0.609788746214,
+          0.372106952495
+        ]
+      },
+      {
+        "tri_v": 4,
+        "vert": 2,
+        "tri_e": 2,
+        "edge": 2,
+        "point": [
+          -0.843868566048,
+          -0.274708479528,
+          -0.460891629899
+        ]
+      },
+      {
+        "tri_v": 4,
+        "vert": 1,
+        "tri_e": 3,
+        "edge": 0,
+        "point": [
+          0.347099497918,
+          0.587123082713,
+          -0.731305971732
+        ]
+      }
+    ],
+    "group": "n5",
+    "title": "Local Maximum #3 \u2014 K\u2085 Minus 2 Edges",
+    "badge": "Rank #3 \u00b7 \u0394\u03b8 = \u22120.5885\u00b0",
+    "badge_class": "badge-loc",
+    "symmetry_display": "C\u2081 (8 contacts \u00b7 12 incidences \u00b7 8 of 10 pairs in contact)",
+    "description": "Asymmetric jammed configuration with 8 active triangle-pair contacts (K_5 minus 2 disjoint edges) and 12 vertex-on-edge incidences at \u03b8 \u2248 97.6247189\u00b0 (58/500 = 11.6% of random starts)."
+  }
+];
+
+  const PALETTE_RGBA = [
+    [0.145, 0.388, 0.922, 1.0],
+    [0.863, 0.149, 0.149, 1.0],
+    [0.020, 0.588, 0.412, 1.0],
+    [0.851, 0.467, 0.024, 1.0],
+    [0.486, 0.227, 0.929, 1.0]
+  ];
+
+  function norm3(v) {
+    const l = Math.hypot(v[0], v[1], v[2]) || 1e-15;
+    return [v[0] / l, v[1] / l, v[2] / l];
+  }
+  function dot3(a, b) { return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
+  function cross3(a, b) {
+    return [
+      a[1]*b[2] - a[2]*b[1],
+      a[2]*b[0] - a[0]*b[2],
+      a[0]*b[1] - a[1]*b[0]
+    ];
+  }
+  function add3(a, b) { return [a[0]+b[0], a[1]+b[1], a[2]+b[2]]; }
+  function sub3(a, b) { return [a[0]-b[0], a[1]-b[1], a[2]-b[2]]; }
+  function scale3(a, s) { return [a[0]*s, a[1]*s, a[2]*s]; }
+
+  function slerpArc(u0, v0, nSteps) {
+    const u = norm3(u0), v = norm3(v0);
+    const d = Math.max(-1, Math.min(1, dot3(u, v)));
+    const omega = Math.acos(d);
+    const out = [];
+    if (omega < 1e-12) {
+      for (let i = 0; i <= nSteps; i++) out.push(u.slice());
+      return out;
+    }
+    const sinO = Math.sin(omega);
+    for (let i = 0; i <= nSteps; i++) {
+      const t = i / nSteps;
+      const a = Math.sin((1 - t) * omega) / sinO;
+      const b = Math.sin(t * omega) / sinO;
+      out.push(norm3([a*u[0] + b*v[0], a*u[1] + b*v[1], a*u[2] + b*v[2]]));
+    }
+    return out;
+  }
+
+  function buildUvSphere(radius = 0.988, nLat = 48, nLon = 96, center = [0, 0, 0]) {
+    const verts = [
+      center[0], center[1], center[2] + radius,
+      center[0], center[1], center[2] - radius
+    ];
+    const norms = [
+      0, 0, 1,
+      0, 0, -1
+    ];
+    for (let i = 1; i < nLat; i++) {
+      const th = Math.PI * i / nLat;
+      const st = Math.sin(th), ct = Math.cos(th);
+      for (let j = 0; j < nLon; j++) {
+        const ph = 2 * Math.PI * j / nLon;
+        const nx = st * Math.cos(ph), ny = st * Math.sin(ph), nz = ct;
+        norms.push(nx, ny, nz);
+        verts.push(center[0] + radius * nx, center[1] + radius * ny, center[2] + radius * nz);
+      }
+    }
+    const ringIdx = (i, j) => 2 + (i - 1) * nLon + (j % nLon);
+    const tris = [];
+    for (let j = 0; j < nLon; j++) {
+      tris.push(0, ringIdx(1, j), ringIdx(1, j + 1));
+    }
+    for (let i = 1; i < nLat - 1; i++) {
+      for (let j = 0; j < nLon; j++) {
+        const a = ringIdx(i, j), b = ringIdx(i + 1, j), c = ringIdx(i + 1, j + 1), d = ringIdx(i, j + 1);
+        tris.push(a, b, c, a, c, d);
+      }
+    }
+    for (let j = 0; j < nLon; j++) {
+      tris.push(ringIdx(nLat - 1, j), 1, ringIdx(nLat - 1, j + 1));
+    }
+    return {
+      verts: new Float32Array(verts),
+      norms: new Float32Array(norms),
+      indices: new Uint32Array(tris)
+    };
+  }
+
+  function buildSphericalTriangleMesh(V, radius = 1.0030, rInner = 0.9965, subdiv = 24) {
+    let v0 = norm3(V[0]), v1 = norm3(V[1]), v2 = norm3(V[2]);
+    if (dot3(cross3(v0, v1), v2) < 0) { const tmp = v1; v1 = v2; v2 = tmp; }
+
+    const unitPts = [];
+    const idxMap = new Map();
+    const key = (i, j) => `${i},${j}`;
+    for (let i = 0; i <= subdiv; i++) {
+      for (let j = 0; j <= subdiv - i; j++) {
+        const k = subdiv - i - j;
+        const w0 = k / subdiv, w1 = i / subdiv, w2 = j / subdiv;
+        const p = norm3([
+          w0*v0[0] + w1*v1[0] + w2*v2[0],
+          w0*v0[1] + w1*v1[1] + w2*v2[1],
+          w0*v0[2] + w1*v1[2] + w2*v2[2]
+        ]);
+        idxMap.set(key(i, j), unitPts.length);
+        unitPts.push(p);
+      }
+    }
+    const nCap = unitPts.length;
+    const subTris = [];
+    for (let i = 0; i < subdiv; i++) {
+      for (let j = 0; j < subdiv - i; j++) {
+        const a = idxMap.get(key(i, j));
+        const b = idxMap.get(key(i + 1, j));
+        const c = idxMap.get(key(i, j + 1));
+        subTris.push([a, b, c]);
+        if (i + j + 1 < subdiv) {
+          const d = idxMap.get(key(i + 1, j + 1));
+          subTris.push([b, d, c]);
+        }
+      }
+    }
+
+    const boundary = [];
+    for (let i = 0; i < subdiv; i++) boundary.push(idxMap.get(key(i, 0)));
+    for (let j = 0; j < subdiv; j++) boundary.push(idxMap.get(key(subdiv - j, j)));
+    for (let k = 0; k < subdiv; k++) boundary.push(idxMap.get(key(0, subdiv - k)));
+
+    const nB = boundary.length;
+    const bNormals = new Array(nCap).fill([0, 0, 0]);
+    for (let bi = 0; bi < nB; bi++) {
+      const uPrev = unitPts[boundary[(bi - 1 + nB) % nB]];
+      const uCurr = unitPts[boundary[bi]];
+      const uNext = unitPts[boundary[(bi + 1) % nB]];
+      const tau = norm3(sub3(uNext, uPrev));
+      bNormals[boundary[bi]] = norm3(cross3(tau, uCurr));
+    }
+
+    const outerNorms = unitPts.map(p => p.slice());
+    const innerNorms = unitPts.map(p => [-p[0], -p[1], -p[2]]);
+    for (const bi of boundary) {
+      const u = unitPts[bi], bn = bNormals[bi];
+      outerNorms[bi] = norm3(add3(u, scale3(bn, 1.25)));
+      innerNorms[bi] = norm3(add3([-u[0], -u[1], -u[2]], scale3(bn, 1.25)));
+    }
+
+    const verts = new Float32Array(nCap * 2 * 3);
+    const norms = new Float32Array(nCap * 2 * 3);
+    for (let i = 0; i < nCap; i++) {
+      const u = unitPts[i];
+      verts.set(scale3(u, radius), i * 3);
+      verts.set(scale3(u, rInner), (nCap + i) * 3);
+      norms.set(outerNorms[i], i * 3);
+      norms.set(innerNorms[i], (nCap + i) * 3);
+    }
+
+    const tris = [];
+    for (const [a, b, c] of subTris) {
+      tris.push(a, b, c);
+      tris.push(nCap + a, nCap + c, nCap + b);
+    }
+    for (let bi = 0; bi < nB; bi++) {
+      const u = boundary[bi], v = boundary[(bi + 1) % nB];
+      const uIn = nCap + u, vIn = nCap + v;
+      tris.push(u, uIn, v, v, uIn, vIn);
+    }
+    return { verts, norms, indices: new Uint32Array(tris) };
+  }
+
+  function buildTriangleBorderLoop(V, sphereRadius = 1.0030, tubeRadius = 0.0085, nStepsEdge = 28, nRad = 12) {
+    let v0 = norm3(V[0]), v1 = norm3(V[1]), v2 = norm3(V[2]);
+    if (dot3(cross3(v0, v1), v2) < 0) { const tmp = v1; v1 = v2; v2 = tmp; }
+
+    const arc01 = slerpArc(v0, v1, nStepsEdge).slice(0, -1);
+    const arc12 = slerpArc(v1, v2, nStepsEdge).slice(0, -1);
+    const arc20 = slerpArc(v2, v0, nStepsEdge).slice(0, -1);
+    const pts = arc01.concat(arc12, arc20);
+    const nLoop = pts.length;
+
+    const verts = [], norms = [], tris = [];
+    for (let i = 0; i < nLoop; i++) {
+      const pPrev = pts[(i - 1 + nLoop) % nLoop];
+      const p = pts[i];
+      const pNext = pts[(i + 1) % nLoop];
+
+      let tIn = sub3(p, pPrev);
+      tIn = norm3(sub3(tIn, scale3(p, dot3(tIn, p))));
+      let tOut = sub3(pNext, p);
+      tOut = norm3(sub3(tOut, scale3(p, dot3(tOut, p))));
+
+      const tau = norm3(add3(tIn, tOut));
+      const nHat = p;
+      const bHat = norm3(cross3(tau, nHat));
+      const cosHalf = Math.max(dot3(tIn, tau), 0.5);
+      const miterScale = 1.0 / cosHalf;
+      const c = scale3(p, sphereRadius);
+
+      for (let j = 0; j < nRad; j++) {
+        const a = 2 * Math.PI * j / nRad;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        const off = add3(scale3(nHat, ca), scale3(bHat, sa * miterScale));
+        const nOut = norm3(add3(scale3(nHat, ca), scale3(bHat, sa / miterScale)));
+        const pt = add3(c, scale3(off, tubeRadius));
+        verts.push(pt[0], pt[1], pt[2]);
+        norms.push(nOut[0], nOut[1], nOut[2]);
+      }
+    }
+    for (let i = 0; i < nLoop; i++) {
+      const iNext = (i + 1) % nLoop;
+      const b0 = i * nRad, b1 = iNext * nRad;
+      for (let j = 0; j < nRad; j++) {
+        const jn = (j + 1) % nRad;
+        const a = b0 + j, b = b1 + j, c = b1 + jn, d = b0 + jn;
+        tris.push(a, d, b, b, d, c);
+      }
+    }
+    return {
+      verts: new Float32Array(verts),
+      norms: new Float32Array(norms),
+      indices: new Uint32Array(tris)
+    };
+  }
+
+  function mergeMeshes(list) {
+    let vLen = 0, iLen = 0;
+    for (const m of list) { vLen += m.verts.length; iLen += m.indices.length; }
+    const verts = new Float32Array(vLen);
+    const norms = new Float32Array(vLen);
+    const indices = new Uint32Array(iLen);
+    let vOff = 0, iOff = 0, vertBase = 0;
+    for (const m of list) {
+      verts.set(m.verts, vOff);
+      norms.set(m.norms, vOff);
+      for (let k = 0; k < m.indices.length; k++) indices[iOff + k] = m.indices[k] + vertBase;
+      vOff += m.verts.length;
+      iOff += m.indices.length;
+      vertBase += m.verts.length / 3;
+    }
+    return { verts, norms, indices };
+  }
+
+  function buildGraticuleTorus(axis = "eq", sphereRadius = 0.9945, tubeRadius = 0.0016, nSeg = 96, nRad = 8) {
+    const verts = [], norms = [], tris = [];
+    for (let i = 0; i < nSeg; i++) {
+      const a = 2 * Math.PI * i / nSeg;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      let p, tau;
+      if (axis === "eq") { p = [ca, sa, 0]; tau = [-sa, ca, 0]; }
+      else if (axis === "mer0") { p = [ca, 0, sa]; tau = [-sa, 0, ca]; }
+      else { p = [0, ca, sa]; tau = [0, -sa, ca]; }
+      const nHat = p;
+      const bHat = norm3(cross3(tau, nHat));
+      const c = scale3(p, sphereRadius);
+      for (let j = 0; j < nRad; j++) {
+        const r = 2 * Math.PI * j / nRad;
+        const cr = Math.cos(r), sr = Math.sin(r);
+        const nOut = add3(scale3(nHat, cr), scale3(bHat, sr));
+        const pt = add3(c, scale3(nOut, tubeRadius));
+        verts.push(pt[0], pt[1], pt[2]);
+        norms.push(nOut[0], nOut[1], nOut[2]);
+      }
+    }
+    for (let i = 0; i < nSeg; i++) {
+      const iNext = (i + 1) % nSeg;
+      const b0 = i * nRad, b1 = iNext * nRad;
+      for (let j = 0; j < nRad; j++) {
+        const jn = (j + 1) % nRad;
+        const a = b0 + j, b = b1 + j, c = b1 + jn, d = b0 + jn;
+        tris.push(a, d, b, b, d, c);
+      }
+    }
+    return {
+      verts: new Float32Array(verts),
+      norms: new Float32Array(norms),
+      indices: new Uint32Array(tris)
+    };
+  }
+
+  function buildSceneParts(cfg) {
+    const parts = [];
+    const sph = buildUvSphere(0.988, 48, 96);
+    parts.push({ name: "unit_sphere", category: "sphere", ...sph, color: [0.91, 0.93, 0.96, 1.0], roughness: 0.75, metallic: 0.04 });
+
+    const grat = mergeMeshes([
+      buildGraticuleTorus("eq", 0.9945, 0.0016),
+      buildGraticuleTorus("mer0", 0.9945 - 2.4 * 0.0016, 0.0016),
+      buildGraticuleTorus("mer90", 0.9945 - 4.8 * 0.0016, 0.0016)
+    ]);
+    parts.push({ name: "reference_graticule", category: "graticule", ...grat, color: [0.68, 0.72, 0.78, 1.0], roughness: 0.6, metallic: 0.05 });
+
+    const borderLoops = [];
+    const nTris = cfg.vertices.length;
+    for (let i = 0; i < nTris; i++) {
+      const triMesh = buildSphericalTriangleMesh(cfg.vertices[i], 1.0030, 0.9965, 24);
+      parts.push({
+        name: cfg.triangle_labels[i] || `T_${i}`,
+        category: "triangle",
+        ...triMesh,
+        color: PALETTE_RGBA[i % PALETTE_RGBA.length],
+        roughness: 0.38,
+        metallic: 0.08
+      });
+      borderLoops.push(buildTriangleBorderLoop(cfg.vertices[i], 1.0030 + i * 0.00015, 0.0085, 28, 12));
+    }
+
+    const edgesMesh = mergeMeshes(borderLoops);
+    parts.push({ name: "triangle_edges", category: "edges", ...edgesMesh, color: [0.10, 0.12, 0.16, 1.0], roughness: 0.30, metallic: 0.15 });
+
+    if (cfg.incidences && cfg.incidences.length > 0) {
+      const uniqCenters = [];
+      const contactMeshes = [];
+      for (const inc of cfg.incidences) {
+        const c = scale3(norm3(inc.point), 1.0030);
+        const isDup = uniqCenters.some(q => Math.hypot(c[0]-q[0], c[1]-q[1], c[2]-q[2]) < 1e-4);
+        if (!isDup) {
+          uniqCenters.push(c);
+          contactMeshes.push(buildUvSphere(0.024, 14, 24, c));
+        }
+      }
+      if (contactMeshes.length > 0) {
+        const cMesh = mergeMeshes(contactMeshes);
+        parts.push({
+          name: "contact_incidences",
+          category: "contacts",
+          ...cMesh,
+          color: [1.0, 0.84, 0.10, 1.0],
+          emissive: [0.22, 0.16, 0.0],
+          roughness: 0.22,
+          metallic: 0.45
+        });
+      }
+    }
+    return parts;
+  }
+
+  function encodeGLB(parts, metadata) {
+    const bufferViews = [], accessors = [], materials = [], meshes = [], nodes = [];
+    const chunks = [];
+    let byteOffset = 0;
+
+    function pushBytes(typedArr, target) {
+      const raw = new Uint8Array(typedArr.buffer, typedArr.byteOffset, typedArr.byteLength);
+      const pad = (4 - (raw.byteLength % 4)) % 4;
+      const chunk = new Uint8Array(raw.byteLength + pad);
+      chunk.set(raw);
+      chunks.push(chunk);
+      const bv = { buffer: 0, byteOffset, byteLength: raw.byteLength };
+      if (target) bv.target = target;
+      const idx = bufferViews.length;
+      bufferViews.push(bv);
+      byteOffset += chunk.byteLength;
+      return idx;
+    }
+
+    function minMaxVec3(arr) {
+      const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < arr.length; i += 3) {
+        for (let k = 0; k < 3; k++) {
+          const v = arr[i + k];
+          if (v < min[k]) min[k] = v;
+          if (v > max[k]) max[k] = v;
+        }
+      }
+      return { min, max };
+    }
+
+    for (const p of parts) {
+      const bvV = pushBytes(p.verts, 34962);
+      const bvN = pushBytes(p.norms, 34962);
+      const bvI = pushBytes(p.indices, 34963);
+      const mmV = minMaxVec3(p.verts);
+      const mmN = minMaxVec3(p.norms);
+      let maxI = 0;
+      for (let i = 0; i < p.indices.length; i++) if (p.indices[i] > maxI) maxI = p.indices[i];
+
+      const accV = accessors.length;
+      accessors.push({ bufferView: bvV, byteOffset: 0, componentType: 5126, count: p.verts.length / 3, type: "VEC3", min: mmV.min, max: mmV.max });
+      const accN = accessors.length;
+      accessors.push({ bufferView: bvN, byteOffset: 0, componentType: 5126, count: p.norms.length / 3, type: "VEC3", min: mmN.min, max: mmN.max });
+      const accI = accessors.length;
+      accessors.push({ bufferView: bvI, byteOffset: 0, componentType: 5125, count: p.indices.length, type: "SCALAR", min: [0], max: [maxI] });
+
+      const matIdx = materials.length;
+      const mat = {
+        name: p.name + "_mat",
+        pbrMetallicRoughness: {
+          baseColorFactor: p.color,
+          roughnessFactor: p.roughness ?? 0.45,
+          metallicFactor: p.metallic ?? 0.1
+        },
+        doubleSided: false
+      };
+      if (p.emissive) mat.emissiveFactor = p.emissive;
+      materials.push(mat);
+
+      const meshIdx = meshes.length;
+      meshes.push({
+        name: p.name,
+        primitives: [{ attributes: { POSITION: accV, NORMAL: accN }, indices: accI, material: matIdx, mode: 4 }]
+      });
+      nodes.push({ name: p.name, mesh: meshIdx });
+    }
+
+    const rootIdx = nodes.length;
+    nodes.push({ name: metadata.name || "Packing", children: nodes.map((_, i) => i) });
+
+    const gltf = {
+      asset: { version: "2.0", generator: "sphere-triangles/viewer.html (watertight 2-manifold)" },
+      scene: 0,
+      scenes: [{ name: "Scene", nodes: [rootIdx] }],
+      nodes, meshes, materials, accessors, bufferViews,
+      buffers: [{ byteLength: byteOffset }]
+    };
+
+    const jsonEncoder = new TextEncoder();
+    let jsonBytes = jsonEncoder.encode(JSON.stringify(gltf));
+    const jsonPad = (4 - (jsonBytes.byteLength % 4)) % 4;
+    if (jsonPad > 0) {
+      const padded = new Uint8Array(jsonBytes.byteLength + jsonPad);
+      padded.set(jsonBytes);
+      for (let i = 0; i < jsonPad; i++) padded[jsonBytes.byteLength + i] = 0x20;
+      jsonBytes = padded;
+    }
+
+    const totalLen = 12 + 8 + jsonBytes.byteLength + 8 + byteOffset;
+    const out = new ArrayBuffer(totalLen);
+    const dv = new DataView(out);
+    const u8 = new Uint8Array(out);
+
+    dv.setUint32(0, 0x46546C67, true);
+    dv.setUint32(4, 2, true);
+    dv.setUint32(8, totalLen, true);
+    dv.setUint32(12, jsonBytes.byteLength, true);
+    dv.setUint32(16, 0x4E4F534A, true);
+    u8.set(jsonBytes, 20);
+
+    const binHeaderOff = 20 + jsonBytes.byteLength;
+    dv.setUint32(binHeaderOff, byteOffset, true);
+    dv.setUint32(binHeaderOff + 4, 0x004E4942, true);
+    let pos = binHeaderOff + 8;
+    for (const c of chunks) { u8.set(c, pos); pos += c.byteLength; }
+    return out;
+  }
+
+  function parseGLB(arrayBuffer) {
+    const dv = new DataView(arrayBuffer);
+    const magic = dv.getUint32(0, true);
+    if (magic !== 0x46546C67) throw new Error("Not a valid .glb file");
+    const jsonLen = dv.getUint32(12, true);
+    const jsonStr = new TextDecoder().decode(new Uint8Array(arrayBuffer, 20, jsonLen));
+    const gltf = JSON.parse(jsonStr);
+    const binOff = 20 + jsonLen + 8;
+
+    function getAccArray(accIdx) {
+      const acc = gltf.accessors[accIdx];
+      const bv = gltf.bufferViews[acc.bufferView];
+      const offset = binOff + (bv.byteOffset || 0) + (acc.byteOffset || 0);
+      const comps = acc.type === "VEC3" ? 3 : acc.type === "VEC2" ? 2 : 1;
+      const len = acc.count * comps;
+      if (acc.componentType === 5126) return new Float32Array(arrayBuffer, offset, len);
+      if (acc.componentType === 5125) return new Uint32Array(arrayBuffer, offset, len);
+      if (acc.componentType === 5123) {
+        const u16 = new Uint16Array(arrayBuffer, offset, len);
+        const u32 = new Uint32Array(len);
+        for (let i = 0; i < len; i++) u32[i] = u16[i];
+        return u32;
+      }
+      throw new Error("Unsupported componentType " + acc.componentType);
+    }
+
+    const parsedParts = [];
+    for (const mesh of (gltf.meshes || [])) {
+      for (const prim of (mesh.primitives || [])) {
+        const verts = getAccArray(prim.attributes.POSITION);
+        const norms = getAccArray(prim.attributes.NORMAL);
+        const indices = getAccArray(prim.indices);
+        const mat = gltf.materials && prim.material != null ? gltf.materials[prim.material] : {};
+        const pbr = mat.pbrMetallicRoughness || {};
+        parsedParts.push({
+          name: mesh.name || "part",
+          verts, norms, indices,
+          color: pbr.baseColorFactor || [0.8, 0.8, 0.8, 1.0],
+          roughness: pbr.roughnessFactor ?? 0.45,
+          metallic: pbr.metallicFactor ?? 0.1,
+          emissive: mat.emissiveFactor || [0, 0, 0]
+        });
+      }
+    }
+    return parsedParts;
+  }
+
+  const VS_SRC = `
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    uniform mat4 uProj;
+    uniform mat4 uView;
+    varying vec3 vNorm;
+    varying vec3 vViewPos;
+    void main() {
+      vec4 viewPos = uView * vec4(aPos, 1.0);
+      vViewPos = viewPos.xyz;
+      vNorm = mat3(uView) * aNorm;
+      gl_Position = uProj * viewPos;
+    }
+  `;
+
+  const FS_SRC = `
+    precision highp float;
+    varying vec3 vNorm;
+    varying vec3 vViewPos;
+    uniform vec4 uColor;
+    uniform vec3 uEmissive;
+    uniform float uRoughness;
+    uniform float uMetallic;
+    void main() {
+      vec3 N = normalize(vNorm);
+      vec3 V = normalize(-vViewPos);
+
+      vec3 L1 = normalize(vec3(0.55, 0.72, 0.68));
+      vec3 L2 = normalize(vec3(-0.65, -0.35, 0.45));
+      vec3 L3 = normalize(vec3(0.0, 0.85, -0.52));
+
+      float diff1 = max(dot(N, L1), 0.0);
+      float diff2 = max(dot(N, L2), 0.0);
+      float diff3 = max(dot(N, L3), 0.0);
+
+      vec3 H1 = normalize(L1 + V);
+      float shininess = mix(96.0, 10.0, clamp(uRoughness, 0.05, 0.95));
+      float spec1 = pow(max(dot(N, H1), 0.0), shininess) * mix(0.22, 0.65, 1.0 - uRoughness);
+
+      float hemi = 0.5 * N.y + 0.5;
+      vec3 ambient = mix(vec3(0.16, 0.19, 0.25), vec3(0.34, 0.38, 0.45), hemi);
+
+      vec3 base = uColor.rgb;
+      vec3 lit = base * (ambient + 0.78 * diff1 + 0.28 * diff2 + 0.18 * diff3)
+               + mix(vec3(1.0), base, uMetallic) * spec1
+               + uEmissive;
+
+      float rim = pow(1.0 - max(dot(N, V), 0.0), 3.2) * 0.14;
+      lit += rim * vec3(0.65, 0.78, 0.95);
+
+      gl_FragColor = vec4(pow(clamp(lit, 0.0, 1.0), vec3(1.0 / 1.08)), uColor.a);
+    }
+  `;
+
+  function mat4Perspective(fovRad, aspect, near, far) {
+    const f = 1.0 / Math.tan(fovRad / 2);
+    const nf = 1 / (near - far);
+    return new Float32Array([
+      f / aspect, 0, 0, 0,
+      0, f, 0, 0,
+      0, 0, (far + near) * nf, -1,
+      0, 0, (2 * far * near) * nf, 0
+    ]);
+  }
+
+  function mat4OrbitView(yaw, pitch, dist, panX, panY) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+    const r00 = -sy,       r01 = cy,       r02 = 0;
+    const r10 = -sp * cy,  r11 = -sp * sy, r12 = cp;
+    const r20 =  cp * cy,  r21 =  cp * sy, r22 = sp;
+
+    return new Float32Array([
+      r00, r10, r20, 0,
+      r01, r11, r21, 0,
+      r02, r12, r22, 0,
+      panX, panY, -dist, 1
+    ]);
+  }
+
+  class GLBViewer {
+    constructor(canvas, statusEl) {
+      this.canvas = canvas;
+      this.statusEl = statusEl;
+      const gl = canvas.getContext("webgl", { antialias: true, alpha: false });
+      if (!gl) {
+        statusEl.textContent = "WebGL not available";
+        return;
+      }
+      this.gl = gl;
+      this.extUint = gl.getExtension("OES_element_index_uint");
+
+      const vs = this.compileShader(gl.VERTEX_SHADER, VS_SRC);
+      const fs = this.compileShader(gl.FRAGMENT_SHADER, FS_SRC);
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      this.prog = prog;
+
+      this.loc = {
+        aPos: gl.getAttribLocation(prog, "aPos"),
+        aNorm: gl.getAttribLocation(prog, "aNorm"),
+        uProj: gl.getUniformLocation(prog, "uProj"),
+        uView: gl.getUniformLocation(prog, "uView"),
+        uColor: gl.getUniformLocation(prog, "uColor"),
+        uEmissive: gl.getUniformLocation(prog, "uEmissive"),
+        uRoughness: gl.getUniformLocation(prog, "uRoughness"),
+        uMetallic: gl.getUniformLocation(prog, "uMetallic")
+      };
+
+      this.gpuParts = [];
+      this.resetCamera();
+      this.dragging = false;
+      this.dragButton = 0;
+      this.lastX = 0;
+      this.lastY = 0;
+      this.lastInteractTime = 0;
+      this.bindEvents();
+    }
+
+    resetCamera() {
+      this.yaw = -0.62;
+      this.pitch = 0.34;
+      this.dist = 2.85;
+      this.panX = 0.0;
+      this.panY = 0.0;
+    }
+
+    compileShader(type, src) {
+      const gl = this.gl;
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+
+    loadGLBBuffer(arrayBuffer, label = "") {
+      const gl = this.gl;
+      const parts = parseGLB(arrayBuffer);
+      for (const old of this.gpuParts) {
+        gl.deleteBuffer(old.vbo);
+        gl.deleteBuffer(old.nbo);
+        gl.deleteBuffer(old.ibo);
+      }
+      this.gpuParts = [];
+      let totalTris = 0;
+
+      for (const p of parts) {
+        const vbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, vbo);
+        gl.bufferData(gl.ARRAY_BUFFER, p.verts, gl.STATIC_DRAW);
+
+        const nbo = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, nbo);
+        gl.bufferData(gl.ARRAY_BUFFER, p.norms, gl.STATIC_DRAW);
+
+        const ibo = gl.createBuffer();
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
+        let indexType = gl.UNSIGNED_INT;
+        if (!this.extUint) {
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(p.indices), gl.STATIC_DRAW);
+          indexType = gl.UNSIGNED_SHORT;
+        } else {
+          gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, p.indices, gl.STATIC_DRAW);
+        }
+
+        const lname = (p.name || "").toLowerCase();
+        let category = "triangle";
+        if (lname.includes("unit_sphere")) category = "sphere";
+        else if (lname.includes("graticule")) category = "graticule";
+        else if (lname.includes("edge")) category = "edges";
+        else if (lname.includes("contact")) category = "contacts";
+
+        this.gpuParts.push({
+          name: p.name,
+          category,
+          vbo, nbo, ibo,
+          count: p.indices.length,
+          indexType,
+          color: p.color || [0.8, 0.8, 0.8, 1.0],
+          emissive: p.emissive || [0, 0, 0],
+          roughness: p.roughness ?? 0.45,
+          metallic: p.metallic ?? 0.1
+        });
+        totalTris += p.indices.length / 3;
+      }
+      const kb = (arrayBuffer.byteLength / 1024).toFixed(1);
+      this.statusEl.textContent = `${label} (${kb} KB · ${this.gpuParts.length} meshes · ${totalTris.toLocaleString()} tris)`;
+    }
+
+    bindEvents() {
+      const c = this.canvas;
+      c.addEventListener("contextmenu", e => e.preventDefault());
+      c.addEventListener("pointerdown", e => {
+        this.dragging = true;
+        this.dragButton = e.button;
+        this.lastX = e.clientX;
+        this.lastY = e.clientY;
+        this.lastInteractTime = performance.now();
+        c.setPointerCapture(e.pointerId);
+      });
+      c.addEventListener("pointermove", e => {
+        if (!this.dragging) return;
+        const dx = e.clientX - this.lastX;
+        const dy = e.clientY - this.lastY;
+        this.lastX = e.clientX;
+        this.lastY = e.clientY;
+        this.lastInteractTime = performance.now();
+        if (this.dragButton === 2 || e.shiftKey) {
+          this.panX += dx * 0.003;
+          this.panY -= dy * 0.003;
+        } else {
+          this.yaw += dx * 0.0075;
+          this.pitch = Math.max(-1.52, Math.min(1.52, this.pitch + dy * 0.0075));
+        }
+      });
+      const stopDrag = () => {
+        if (this.dragging) {
+          this.dragging = false;
+          this.lastInteractTime = performance.now();
+        }
+      };
+      c.addEventListener("pointerup", stopDrag);
+      c.addEventListener("pointercancel", stopDrag);
+      c.addEventListener("wheel", e => {
+        e.preventDefault();
+        this.lastInteractTime = performance.now();
+        const factor = Math.exp(e.deltaY * 0.001);
+        this.dist = Math.max(1.45, Math.min(7.0, this.dist * factor));
+      }, { passive: false });
+    }
+
+    render(dt, flags) {
+      const gl = this.gl;
+      if (!gl || this.canvas.offsetParent === null) return;
+      if (flags.autoRotate && !this.dragging && (performance.now() - this.lastInteractTime > 1200)) {
+        this.yaw += dt * 0.22;
+      }
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(this.canvas.clientWidth * dpr));
+      const h = Math.max(1, Math.floor(this.canvas.clientHeight * dpr));
+      if (this.canvas.width !== w || this.canvas.height !== h) {
+        this.canvas.width = w;
+        this.canvas.height = h;
+      }
+
+      gl.viewport(0, 0, w, h);
+      gl.enable(gl.DEPTH_TEST);
+      gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(gl.BACK);
+      gl.clearColor(0.06, 0.09, 0.15, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      gl.useProgram(this.prog);
+      const proj = mat4Perspective(0.68, w / h, 0.1, 20.0);
+      const view = mat4OrbitView(this.yaw, this.pitch, this.dist, this.panX, this.panY);
+      gl.uniformMatrix4fv(this.loc.uProj, false, proj);
+      gl.uniformMatrix4fv(this.loc.uView, false, view);
+
+      gl.enableVertexAttribArray(this.loc.aPos);
+      gl.enableVertexAttribArray(this.loc.aNorm);
+
+      for (const part of this.gpuParts) {
+        if (part.category === "sphere" && !flags.sphere) continue;
+        if (part.category === "graticule" && !flags.graticule) continue;
+        if (part.category === "edges" && !flags.edges) continue;
+        if (part.category === "contacts" && !flags.contacts) continue;
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, part.vbo);
+        gl.vertexAttribPointer(this.loc.aPos, 3, gl.FLOAT, false, 0, 0);
+
+        gl.bindBuffer(gl.ARRAY_BUFFER, part.nbo);
+        gl.vertexAttribPointer(this.loc.aNorm, 3, gl.FLOAT, false, 0, 0);
+
+        gl.uniform4fv(this.loc.uColor, part.color);
+        gl.uniform3fv(this.loc.uEmissive, part.emissive);
+        gl.uniform1f(this.loc.uRoughness, part.roughness);
+        gl.uniform1f(this.loc.uMetallic, part.metallic);
+
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, part.ibo);
+        gl.drawElements(gl.TRIANGLES, part.count, part.indexType, 0);
+      }
+    }
+  }
+
+  const viewers = [];
+  for (let i = 0; i < CONFIGS.length; i++) {
+    const canvas = document.getElementById(`canvas-${i}`);
+    const status = document.getElementById(`status-${i}`);
+    const v = new GLBViewer(canvas, status);
+    viewers.push(v);
+
+    const cfg = CONFIGS[i];
+    const parts = buildSceneParts(cfg);
+    const glbBuffer = encodeGLB(parts, cfg);
+    v.loadGLBBuffer(glbBuffer, cfg.filename_glb);
+
+    const blob = new Blob([glbBuffer], { type: "model/gltf-binary" });
+    const dlLink = document.getElementById(`dl-${i}`);
+    if (dlLink) {
+      dlLink.href = URL.createObjectURL(blob);
+      dlLink.download = cfg.filename_glb;
+    }
+  }
+
+  function loadFileIntoSlot(file, slotIdx) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        viewers[slotIdx].loadGLBBuffer(reader.result, file.name);
+      } catch (err) {
+        document.getElementById(`status-${slotIdx}`).textContent = "Error: " + err.message;
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  document.querySelectorAll(".file-input").forEach(input => {
+    input.addEventListener("change", e => {
+      const slot = Number(e.target.dataset.slot || 0);
+      loadFileIntoSlot(e.target.files[0], slot);
+    });
+  });
+
+  document.querySelectorAll(".canvas-wrap").forEach(wrap => {
+    const slot = Number(wrap.dataset.slot || 0);
+    wrap.addEventListener("dragover", e => { e.preventDefault(); });
+    wrap.addEventListener("drop", e => {
+      e.preventDefault();
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        loadFileIntoSlot(e.dataTransfer.files[0], slot);
+      }
+    });
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const filter = btn.dataset.filter;
+      const showN3 = (filter === "all" || filter === "n3");
+      const showN5 = (filter === "all" || filter === "n5");
+      document.getElementById("banner-n3").style.display = showN3 ? "flex" : "none";
+      document.getElementById("grid-n3").style.display = showN3 ? "grid" : "none";
+      document.getElementById("banner-n5").style.display = showN5 ? "flex" : "none";
+      document.getElementById("grid-n5").style.display = showN5 ? "grid" : "none";
+    });
+  });
+
+  {
+    const h = (location.hash || "").slice(1);
+    const b = document.querySelector('.tab-btn[data-filter="' + h + '"]');
+    if (b) b.click();
+  }
+
+  document.getElementById("btn-reset-all").addEventListener("click", () => {
+    viewers.forEach(v => v.resetCamera());
+  });
+
+  let lastTime = performance.now();
+  function animate(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    const flags = {
+      autoRotate: document.getElementById("chk-autorotate").checked,
+      sphere: document.getElementById("chk-sphere").checked,
+      graticule: document.getElementById("chk-graticule").checked,
+      edges: document.getElementById("chk-edges").checked,
+      contacts: document.getElementById("chk-contacts").checked
+    };
+    for (const v of viewers) v.render(dt, flags);
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
