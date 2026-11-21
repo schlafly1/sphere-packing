@@ -69,7 +69,7 @@ names). Warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` give 
 and ends with
 
 ```
-AXIOM CHECK OK: 150 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 156 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
 It exits with an error if any listed theorem uses another axiom (for example `Lean.ofReduceBool` from

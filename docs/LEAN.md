@@ -45,10 +45,10 @@ pwsh -File docs/print_axioms.ps1
 Both scripts print one line per theorem and then check them. On 21 November 2026, after a full `lake build` of the default targets, `docs/print_axioms.sh` exited 0 and ended with
 
 ```
-AXIOM CHECK OK: 150 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 156 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
-The 150 names are the ones in the scripts. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and the soundness theorems of the N = 5 checkers (`N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.gc_sound`, `genAndChk_acc`, `gc2_sound`, `genAndChk2_acc`, …). The script runs Lean twice; the second run imports the N = 5 checker libraries, which now use the `SphereTriangles` definitions (`N5Pilot/SP/Basic.lean` imports them). The N = 5 theorems `N5Native.FullR1.n5`, `n5_unique`, `n5_no_packing_below`, `n5_optimal`, `n5_hRed`, `n5_main` and `n5_nonempty_iff` are not in the scripts: their axioms include 8,108 `native_decide` axioms, listed in `n5native/results/axioms_n5.txt` and `axioms_optimal.txt`. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
+The 156 names are the ones in the scripts. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and the soundness theorems of the N = 5 checkers (`N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.gc_sound`, `genAndChk_acc`, `gc2_sound`, `genAndChk2_acc`, …). The script runs Lean twice; the second run imports the N = 5 checker libraries, which now use the `SphereTriangles` definitions (`N5Pilot/SP/Basic.lean` imports them). The N = 5 theorems `N5Native.FullR1.n5`, `n5_unique`, `n5_no_packing_below`, `n5_optimal`, `n5_hRed`, `n5_main` and `n5_nonempty_iff` are not in the scripts: their axioms include 8,108 `native_decide` axioms, listed in `n5native/results/axioms_n5.txt` and `axioms_optimal.txt`. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
 
 The conditional \(N=5\) theorems in `SphereTriangles` depend only on those three standard axioms **and** on their hypothesis `hRed`. `#print axioms` does not list hypotheses. `N5Native.FullR1.n5_hRed` proves `hRed`, modulo `native_decide`. The fields `far_boxes_verified` and `peel_boxes_verified` on `GlobalBranchAndBoundCertificate` are default natural numbers in a structure, not theorems.
 
