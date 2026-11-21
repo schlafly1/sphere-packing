@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 6: pair-level angle bounds. Two pose families S (actual) and S₀ (reference)
   whose poses are εₖ-close give, for the pair (i, j), with sin d ≥ s₀ > 0:
   β: |a − (a₀ + 2πk)| ≤ π(εᵢ + εⱼ)/s₀ for some k (`beta_bound`, β = −a);

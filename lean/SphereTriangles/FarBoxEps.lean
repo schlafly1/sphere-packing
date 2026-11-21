@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 8 (items 1–2): εk from box half-widths, and the 2π shift as 3k multiples of 2π/3.
   If both poses are ZYZ with coordinates within half-widths (wψ, wt, wφ) of the reference poses,
   then β = −a and π − b move by at most π(εi+εj)/s₀ modulo (2π/3)ℤ.

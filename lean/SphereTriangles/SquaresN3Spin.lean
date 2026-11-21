@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Spin is forced for three optimal regular spherical squares.
 
   At equality the inscribed caps have radius 60° and the centres are 120° apart, so

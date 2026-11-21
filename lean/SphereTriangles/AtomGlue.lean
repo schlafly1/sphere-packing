@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Per-atom glue: the rounding hypotheses `hA`/`hB` of `cell_not_disjoint` are discharged by the
   decidable check `cellOK` (rational cell centre β₀, d₀, σ₀; interval cos/sin via `csK`;
   vertex enclosures `X`). Includes the √3 enclosure and the θ* base-triangle vertex enclosures

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Equality analysis for N = 3 at the optimum `cos a = -1/3` (`θ = 120°`).
 
 `n3_optimal_lune_structure`: in ANY optimal 3-packing, the three separating great circles

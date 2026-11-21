@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The equality case of the dual-cone inequality at `R = arctan 2`.
 
 At `R = arctan 2` the raw inward normals `n_k = v_k × v_{k+1}` have Gram matrix

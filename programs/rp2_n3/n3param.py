@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Explicit parametrization of the M-pair varieties (vectorized).
 
 An M pair (A,B) satisfies A_i . B_j = 0 for some vertex indices (Lean: rp2_pairwise_classification,

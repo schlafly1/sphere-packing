@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Write binary STL copies of the RP2 viewer models (GitHub's file view renders .stl in 3D, without color).
 
 Each spherical triangle (and its antipode) becomes a closed solid tile between radii 0.975 and 1.0;

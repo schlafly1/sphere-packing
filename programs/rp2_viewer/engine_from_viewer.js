@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Roger Schlafly. All rights reserved.
+// Released under Apache 2.0 license as described in the file LICENSE.
   function norm3(v) {
     const l = Math.hypot(v[0], v[1], v[2]) || 1e-15;
     return [v[0] / l, v[1] / l, v[2] / l];

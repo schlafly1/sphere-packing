@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Bridge1
 /-! Far -> Euler bridge, part 2: an equilateral triangle (edge cosine -1/8, positively oriented) centred on the
 x-axis (resp. the -z axis) is a rotation about that axis of the E (resp. S) reference triangle; the 120° symmetries. -/

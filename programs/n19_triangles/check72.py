@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Classify the N=19 runs: is each 72-degree result the icosahedron minus a face (by center distances)?"""
 import json, glob, numpy as np
 from pack import Problem

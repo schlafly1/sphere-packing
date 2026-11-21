@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Thumbnails for docs/viewer/viewers.html (docs/viewer/thumbs/*.jpg).
 
 Screenshots each viewer with headless Chrome (SwiftShader WebGL), crops to 4:3, saves 480x360 JPEG.

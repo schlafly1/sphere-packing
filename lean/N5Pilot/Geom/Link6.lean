@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.Geom.Contact
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """N=4 squares: redesigned global branch-and-bound (centre-pinned gauge + centre-distance reductions).
 Test radius RT = R* + eta.  WLOG (relabel) pair (0,1) is a closest pair of centres: d01 = min_ij d_ij.
 Gauge: c0 = north pole, c1 on meridian phi=0 (theta1 = d01).  Mirror y->-y fixes c0,c1 => phi2 in [0,pi].

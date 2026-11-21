@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 14 (item 2): top-level `BoxCoverMod` for concrete poses.
   Reference poses R i u (per item and bin, with inverses Ri) whose pairwise relative rotations
   have exact ZYZ angles (A, D, B); actual poses within w i u of their bin's reference.

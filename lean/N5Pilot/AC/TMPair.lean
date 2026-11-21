@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib
 /-! Item 1 (spin contraction) in Lean, prototype layer 1: first-order Taylor models of 3-vectors and the
 pair bound used by the arc-consistency (AC) checker.  Integer data only; everything is kernel-decidable. -/

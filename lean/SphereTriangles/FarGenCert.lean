@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 22: one generated certificate ⇒ BoxCoverMod, end to end.
   Rational data per item/bin: snapped ZYZ reference (ψ, t, φ) and per-coordinate radii
   (eψ, et, eφ) = box half-width + snap error, rounded up. Per pair: (A, D, B), η, w, eb, ed, es,

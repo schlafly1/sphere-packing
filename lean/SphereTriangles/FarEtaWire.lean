@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 21: wiring the rigorous η certificate (`etaOK`, part 20) into
   `boxCoverMod_refs`. References are rational ZYZ poses R i u = zyz (ψ i u) (t i u) (φ i u)
   with exact inverses zyzInv; per bin pair, a rational target (A, D, B) and η with

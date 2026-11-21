@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Independent checker for the interval eta=0.01 N=4 B&B chain (n4_bb_iv.py -> n4_bb_iv_surv.py tail -> tail2).
 Pure numpy + mpmath; does NOT import the B&B code (the box-splitting rule is re-implemented here and the chunk
 tree is checked to be an exact partition at every split).  Checks:

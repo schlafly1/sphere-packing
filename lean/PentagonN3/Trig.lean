@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The exact constants `cx k`, `sy k` used for the vertices of a regular pentagon are
 `cos(2πk/5)` and `sin(2πk/5)`.
 -/

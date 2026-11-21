@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   High-precision interval sin/cos: K argument halvings, then K double-angle steps, with outward
   dyadic rounding (2^-P) after each step to keep denominators bounded.
   `csK_mem : |q| ≤ 2^K → sin q ∈ (csK K q).1 ∧ cos q ∈ (csK K q).2`.

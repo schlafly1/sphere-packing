@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.TMCheck
 /-! Item 1, layer 3: exact Taylor shift `t_d = (M_d + R_d u_d) / 2^K_d` of a polynomial of degree ≤ 2 in each variable,
 computed by the kernel.  `evalU (shiftP ax P) u = 4^(K0+K1+K2) * evalU P (tOf ax u)`. -/

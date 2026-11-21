@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Kernel-only checker for one sparse Putinar certificate (N=5 triangles, step 3), version 2.
 * A Q(sqrt3) number is an integer pair (a, b) meaning (a + b*sqrt 3)/DELTA (DELTA fixed per slab).
 * A monomial y^e (12 variables, each exponent ≤ 6) is its code  sum_i e_i 8^i : monomial product = Nat addition.

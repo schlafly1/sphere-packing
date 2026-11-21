@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 9 (item 3): wrap splitting. If y and x₀' both lie in [L, L + p), and
   |y − (x₀' + j p)| ≤ e for some integer j with e < p, then the shift is j ∈ {−1, 0, 1}; so y lies
   in [x₀' − e, x₀' + e] ∪ [x₀' + p − e, x₀' + p + e] ∪ [x₀' − p − e, x₀' − p + e] (clipped to

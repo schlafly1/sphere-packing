@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Build docs/viewer/n19.html: a single self-contained page (works over file://) for the N = 19 packings.
 
 Same engine and style as docs/viewer/rp2.html (programs/rp2_viewer/build_rp2_viewer.py): vertex data are

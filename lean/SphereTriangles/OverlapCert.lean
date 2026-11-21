@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   hRed pilot, Layer A: trig-free, sound overlap atom with rational data.
 
   A certificate consists of rational (integer/D) approximations of the vertices of two

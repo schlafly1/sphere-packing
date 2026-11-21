@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Gap 4 (cont.): linking the G1 kill to `Table.sound`. A configuration `c : Cfg` of n triangles is
   abstract here. For each pair it has frame coordinates (β, d, σ) such that the pair's interiors
   are disjoint iff the standard pair `rotZ β · T0star` / `rotY d · rotZ σ · T0star` is

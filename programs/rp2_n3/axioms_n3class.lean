@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import RP2.N3Class
 open SphereTriangles SphereTriangles.RP2
 #print axioms sss_fan

@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2026. All rights reserved.
-Released under Apache 2.0 license.
-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Layer 2 — Local Positivstellensatz & Collar-to-Local Spin Bridge Certificate
 for the C_{3h} / K_{2,3} bipyramid packing of 5 congruent equilateral spherical triangles
 at cos(θ*) = -1/7 (cos(a*) = -1/8).

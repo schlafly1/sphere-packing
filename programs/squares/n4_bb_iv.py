@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Interval-hardened n4_bb (eta B&B). Every KILL is now proved in mpmath interval arithmetic:
  - motions(): per-square motion budgets computed in iv with hw = max(c-lo, hi-c) (float midpoint c), upper endpoints.
  - cap / minpair: centre-distance tests via cosines in iv (no acos needed): arccos(x) < X  <=>  x > cos X.

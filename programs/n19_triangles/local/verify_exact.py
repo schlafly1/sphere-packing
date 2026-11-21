@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Exact verification of the one-parameter family P(t), 0 < t <= T0, near the icosahedron minus a face.
 Arithmetic: Q(phi) elements as (a,b) = a + b*phi (phi^2 = phi + 1), Fractions; polynomials in t as lists.
 Triangle i, vertex k (unnormalized, |v|^2 = K = phi+2 exactly):

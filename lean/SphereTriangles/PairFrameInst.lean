@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   PairFrame, part 2: the concrete frame. A configuration assigns each triangle a pose `P c i`
   (a rotation with a two-sided inverse `Pi c i`), the triangle being `(P c i).tri T0star`.
   For a pair (i, j) the relative rotation `Pi c i ∘ P c j` is written rotZ a ∘ rotY d ∘ rotZ b

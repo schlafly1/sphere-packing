@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Bridge2
 import N5Pilot.SP.N5Collar
 /-! Far -> Euler bridge, part 3: the E and S pose lemmas.

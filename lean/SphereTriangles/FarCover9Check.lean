@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 11 (item 4): a Bool check for `Cover9` with rational reference data, using
   π ∈ [3.141592, 3.141593]. `cover9_of_check` makes generated box lists checkable by `norm_num` (kernel `decide` gets stuck on ℚ).
 -/

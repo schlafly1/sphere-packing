@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 7 (item 1): pose closeness from coordinate boxes. rotZ α and rotZ α' are
   |α − α'|-close (same for rotY) when |α − α'| ≤ π; so a ZYZ pose rotZ ψ ∘ rotY t ∘ rotZ φ is
   (|Δψ| + |Δt| + |Δφ|)-close to its reference (`zyz_close`).

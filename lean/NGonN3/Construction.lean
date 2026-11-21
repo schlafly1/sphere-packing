@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The optimal configurations at `R = R*(n)`: the lune packings.
 
 Write `p = nvec 0`, `q = nvec ⌊n/2⌋` (directions of the most-opposite pair of edge normals of the

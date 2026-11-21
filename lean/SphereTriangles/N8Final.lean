@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 From the probe dichotomy, walk around a pole and read the opposite hemisphere.
 -/
 module

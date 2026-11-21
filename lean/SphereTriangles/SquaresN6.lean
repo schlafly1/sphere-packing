@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Six congruent regular spherical squares.
 
   Disjoint squares of inradius cosine `t` have centers at most `2t² - 1` in inner

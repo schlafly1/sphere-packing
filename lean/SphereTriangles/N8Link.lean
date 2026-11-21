@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Link of a vertex in an optimal eight-triangle packing, and the passage from a pole to a
 twisted octahedron.
 -/

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 RP², N = 3: classification of the optimal (`θ = 90°`) packings (Conjecture 10.7 of the
 announcement, now a theorem).
 

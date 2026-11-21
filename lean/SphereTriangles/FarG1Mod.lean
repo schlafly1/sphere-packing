@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   G1 kill through the 120° wrap. `BoxCoverMod` only has to cover the reduced pose congruent to
   the pair's frame pose mod 2π/3 (β' ∈ [−2π/3, 0), σ' ∈ [0, 2π/3)), as delivered by
   `Table.sound_mod`; a list of boxes per bin pair handles the wrap (a bound around the reference

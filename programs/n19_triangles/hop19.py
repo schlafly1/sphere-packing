@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Starts for N=19: icosahedron minus one face with k triangles re-placed at random, then SLSQP."""
 import numpy as np, sys, json, time
 from pack import Problem, T0

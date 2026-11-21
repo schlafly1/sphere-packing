@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Generate lean/SphereTriangles/N19Local.lean data: the family P(s) in RP2 indexing, integer Z[phi] polynomials.
 Reparametrization t = M*s.  Usage: python3 gen_lean_local.py OUT.lean"""
 import json, sys, math

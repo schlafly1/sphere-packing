@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """N=3 congruent spherical squares: exact optimum and complete (global) optimality proof.
 
 THEOREM. Three congruent spherical squares with pairwise disjoint interiors on S^2 have circumradius

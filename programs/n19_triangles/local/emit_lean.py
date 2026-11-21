@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Emit lean/SphereTriangles/N19Local.lean from lean_data.json (made by gen_lean_local.py)."""
 import json, sys
 d=json.load(open('lean_data.json'))

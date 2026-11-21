@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Re-run the hybrid sampling of n3_sample.py (same seed) and inspect configurations classified SSM."""
 import sys, itertools, numpy as np
 from n3lib import E, Rx, classify, packing_margin, shared_axes, kind

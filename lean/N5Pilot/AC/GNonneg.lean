@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.IncRed
 import N5Pilot.AC.Geo
 /-! The twelve incidence inequalities from VX: on the v2 Euler box, Euler VX on the six polar-equatorial pairs

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Elementary trigonometric facts about the angles `j π / N` (`j ∈ ℤ`), used for the vertex and
 edge-normal inner products of a regular spherical `n`-gon.
 

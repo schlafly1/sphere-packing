@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The two `C₃` descriptions of the icosahedral optimal packing are the same packing.
 
 Fix the `C₃` axis `W = n₀ × n₂` (`n_k` the edge normals of the standard pentagon `pentN`), the

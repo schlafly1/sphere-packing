@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Gap 5 (symmetry breaking), first steps: rotations about z compose additively, and the
   θ* base triangle is invariant under the 120° rotation (vertices cycle k ↦ k+1). These give
   the reduction β ↦ β mod 2π/3 (and likewise σ) used by the spin tables.

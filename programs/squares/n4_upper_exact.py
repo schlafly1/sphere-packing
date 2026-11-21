@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Exact check that the N=4 candidate is a packing at R* = arctan(sqrt(1+sqrt5)) (so R_opt >= R*).
 Arithmetic in K = Q(sqrt2, sqrt tau) (n4_exact.K); a nonzero element's sign is read from a 200-bit interval enclosure
 (rigorous once the element is exactly nonzero).  Checks, per square: 4 vertices on the unit sphere, all at angular

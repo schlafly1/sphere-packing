@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Separation of two regular pentagons with disjoint interiors.
 
 If two regular spherical pentagons (circumradius `0 < R < π/2`) have disjoint open interiors,

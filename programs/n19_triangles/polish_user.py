@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 import json, numpy as np, sys
 from pack import Problem, T0
 from ico import face_quats

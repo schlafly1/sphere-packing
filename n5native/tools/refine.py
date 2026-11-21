@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """refine.py OUTDIR [--target SEC] [--depth D] [--maxcells N]
 Cell refinement for the south half r1: start from r1 itself; a cell whose *estimated* Lean cost exceeds TARGET is
 replaced by its planner-aligned top tree of depth D (`n5shard --topbox D CELL`, the cell as a fresh unit), repeatedly.

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 N = 4 uniqueness at the optimum `cos a = -1/3`: every optimal 4-packing is the image of the
 regular-tetrahedron packing `n4TetrahedralPacking` under an orthogonal map of ℝ³ (an isometry
 of S²), triangle by triangle, as vertex sets.  No relabelling is needed.

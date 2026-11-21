@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Explicit rotations used in the constructions:
 
 * `rot120 B x = -x/2 + B × x + 2⟨B, x⟩ B`: for `|B|² = 3/4` this is the rotation by `120°` about

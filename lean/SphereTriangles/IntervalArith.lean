@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Verified rational interval arithmetic, cos/sin enclosures on |q| ≤ 4 (covers [0, π]) by
   double-angle range reduction, and the rounding check `roundOK` that discharges the
   ρ-hypothesis of `cell_not_disjoint` for the mid-pose vertex `Ry(d₀)Rz(σ₀)x`.

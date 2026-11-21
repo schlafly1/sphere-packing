@@ -1,4 +1,6 @@
 #!/bin/bash
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 # hostctl.sh WDIR CMD ... : box-side control of hostworker.py (status | queue K.. | fetch K.. | ack K.. | jobs N | putsrc M < src | start)
 W=$1; cmd=$2; shift 2; cd $W || exit 1
 case $cmd in

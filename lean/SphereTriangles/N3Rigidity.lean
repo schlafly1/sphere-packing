@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 N = 3 rigidity at the optimum `cos a = -1/3` (θ = 120°).
 
 * `unit_vec_unique`: a unit vector is determined by its dots with an orthonormal pair `p, n₁`

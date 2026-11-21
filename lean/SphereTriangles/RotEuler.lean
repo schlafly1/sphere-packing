@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   PairFrame, part 1: rotations are linear, disjointness is rotation-invariant in both directions,
   and every rotation is rotZ a ∘ rotY d ∘ rotZ b with cos d = ⟨Q e₂, e₂⟩ (ZYZ Euler angles).
 -/

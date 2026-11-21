@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Independent exact check (Python fractions) of the rational 19-triangle packing in exact19.json."""
 import json, itertools
 from fractions import Fraction as Fr

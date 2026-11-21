@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Build small self-contained viewers for .glb models that had no HTML page.
 
 Each page embeds its .glb files (base64) so it works over file:// with no server.

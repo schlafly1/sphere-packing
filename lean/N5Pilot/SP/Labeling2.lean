@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.SP.Labeling
 /-! Item 2, with the far search's root-box domain: colatitudes in [0, π], azimuths ψ₂, ψ₃, ψ₄ in [0, 2π), and ψ₁
 prescribed (the D₃ reduction ψ₁ ∈ [0, π/3] is done on the packing, in `AC/Bridge7.lean`). -/

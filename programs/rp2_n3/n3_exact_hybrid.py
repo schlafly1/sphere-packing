@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Find and exactly certify a rational hybrid (SMM) RP^2 3-packing.
 T1 = E (positive octant), T2 = Rx(b) with rational (cos b, sin b) (shares vertex e1 with T1),
 T3 = [c, s, c x s] with s orthogonal to T2's third vertex and c orthogonal to e2 and s.  Exact checks with Fractions:

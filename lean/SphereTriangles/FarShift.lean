@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 19: references shifted by multiples of 2π/3. A general ZYZ reference (A, D, B)
   need not satisfy -A ∈ [-2π/3, 0), B ∈ [0, 2π/3); with integers mA, mB the pair cover is taken
   at β₀ = -A + mA·2π/3, σ₀ = B + mB·2π/3 instead (`boxCoverMod_relS`, `boxCoverMod_refsS`).

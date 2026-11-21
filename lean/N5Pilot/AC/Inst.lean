@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.FrameP
 import N5Pilot.AC.ShiftD
 /-! Item 1, layer 5'': the VX problem in half-angle coordinates `t = tan(x/2)`, stated with the exact polynomial

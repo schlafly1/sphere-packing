@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """INTERVAL version of n4_bb_surv (uses n4_bb_iv kills). Re-run undecided survivors of n4_bb at the same eta with a larger node cap (and optional pre-split for parallelism).
 usage: python n4_bb_surv.py eta workers [presplit] ; env MAXNODES (default 5e7).
 Input: survivors of n4_bb_ckpt_eta*.json (or of a previous pass n4_bb_surv_eta*_pass*.json); output: next pass file.

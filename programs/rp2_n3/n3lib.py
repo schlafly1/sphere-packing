@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Core numerics for RP^2, N=3, theta=90 deg: triangles are octants R e_i of rotations R."""
 import numpy as np
 from itertools import combinations

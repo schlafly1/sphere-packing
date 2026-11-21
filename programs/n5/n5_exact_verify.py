@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """
 n5_exact_verify.py - exact verification that 5 congruent equilateral spherical
 triangles with interior angle arccos(-1/7) pack the unit sphere without

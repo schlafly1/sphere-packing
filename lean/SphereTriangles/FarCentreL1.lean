@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Gap 4 (cont.): the third `CentreBound` branch (taken when g_min < 0). The search uses
   Dc = hypot(wt, S·wp) with S ≥ sin t on the box; the straight-coordinate-path argument behind
   hypot needs path-length theory that is not available here, so we prove the slightly weaker

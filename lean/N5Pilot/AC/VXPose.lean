@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Geo2
 import N5Pilot.SP.Vertex
 /-! VX from packing non-overlap, in the Euler / `poseR` parametrization.

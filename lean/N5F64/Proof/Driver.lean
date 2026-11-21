@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5F64.Proof.Tree
 /-!
 # Driver equalities: the cached helpers used by `checker/N5Check.lean` decide the same pieces as `chkWith`

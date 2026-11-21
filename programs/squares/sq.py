@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Packing N congruent spherical squares on S^2 (maximize circumradius R; side via spherical trig).
 Square: centre c, orientation phi, vertices at angular distance R from c at azimuths phi + k*90deg.
 Interiors of two spherically convex polygons (each in an open hemisphere) are disjoint iff their cones

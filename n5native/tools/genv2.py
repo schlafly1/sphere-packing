@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """genv2.py NAME K... : switch cell modules C<K> of N5Native/<NAME> to the second-chance checker.
 Writes G<K>.lean (same cells, `theorem ok2_i : genAndChk2 c_i = true := by native_decide`, imports
 N5Native.GenAndChk2) and rewrites the T parts that use them: `import .C<K>` -> `import .G<K>`,
@@ -25,6 +27,8 @@ for t, cells in P['parts'].items():
         s = s.replace(f'import {ns}.C{k}\n', f'import {ns}.G{k}\n')
         for i in P['modules'][m]['cells']: s = s.replace(f'genAndChk_acc _ ok_{i},', f'genAndChk2_acc _ ok2_{i},')
     if s != s0:
-        if 'import N5Native.Sound2\n' not in s: s = 'import N5Native.Sound2\n' + s
+        if 'import N5Native.Sound2\n' not in s:      # first import, after the copyright header if there is one
+            h = s.index('-/\n') + 3 if s.startswith('/-\nCopyright') else 0
+            s = s[:h] + 'import N5Native.Sound2\n' + s[h:]
         open(f, 'w').write(s); print('rewrote', t)
 json.dump(sorted(V), open(vf, 'w')); print('v2 modules', sorted(V))

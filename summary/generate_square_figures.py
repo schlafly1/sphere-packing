@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Draw the square packings named in summary.tex.
 
 Coordinates for N=3 and N=4 come from docs/viewer/build_viewer.py.

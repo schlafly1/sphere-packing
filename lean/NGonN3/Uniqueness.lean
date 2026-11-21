@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Uniqueness of the optimal packings at `R = R*(n)`.
 
 * `optimal_is_model`: every packing at `R*` is the image of a model packing `modelPacking f`

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 import numpy as np, sys, pickle, itertools, os
 sys.argv=['x','0.002']
 exec(open('lp3.py').read().split('cands=[cand_normals')[0])

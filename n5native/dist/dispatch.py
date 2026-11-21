@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """dispatch.py run|status|once : box-side dynamic handout of the 600 cell modules N5Native.FullR1.C<k>.
 hosts.json: {host: {"wdir":..., "jobs": N, "enabled": bool, "ssh": "ssh-alias", "wsl": bool}}; edit it any time
 (re-read each loop) to add a host, change slots, or disable one. "box" runs locally; other hosts are reached by

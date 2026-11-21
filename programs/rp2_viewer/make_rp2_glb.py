@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """GLB models and viewer data for the RP^2 packings (announcement, Section 10).
 
 Each RP^2 triangle T is drawn as its antipodal pair T, -T on S^2 (the lighter shade is -T).  Colors are

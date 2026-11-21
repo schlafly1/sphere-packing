@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 RP², N = 4: the regular octahedron.
 
 * `rp2_n4_sharp_bound`: `θ ≤ 90°` (from N = 2 by restriction), attained by four coordinate octants.

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Icosahedron data: 12 vertices `(0, ±1, ±φ)`, `(±1, ±φ, 0)`, `(±φ, 0, ±1)` (unnormalized,
 `|v|² = φ + 2`, adjacent `⟨v, w⟩ = φ`), 20 positively oriented faces, neighbor table, antipodes.
 All facts are checked by `simp` + `linarith` from `φ² = φ + 1`, or by `decide` on the index tables.

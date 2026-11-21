@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The sharp bound for three regular spherical `n`-gons.
 
 For three regular spherical `n`-gons (`n ≥ 3`) of circumradius `R ∈ (0, π/2)` with pairwise

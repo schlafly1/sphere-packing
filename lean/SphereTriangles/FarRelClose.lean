@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 18: per-item-pair, per-bin-pair `rel_close` bound feeding `boxCoverMod_rel`.
   Per item and bin, a reference pose R i u (with inverse Ri i u) and a closeness radius ε i u
   (e.g. from a ZYZ coordinate box via `close_of_boxNear`). Per pair of bins, the reference

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Bridge5
 /-! Far -> Euler bridge, part 6: triangle centres, the far/model frame map `Q` (an involution preserving dot
 products), and how centres move under rotations. Used by `AC/Bridge7.lean` (D₃ reduction and the end-to-end

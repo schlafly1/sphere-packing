@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Geo
 import Mathlib.Analysis.Real.Pi.Bounds
 /-! Item 1, layer 6 (assembly, part 2): initial boxes from the angle hypotheses, angle bounds from the final boxes,

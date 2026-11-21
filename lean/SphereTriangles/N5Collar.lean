@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   N = 5 `hRed` support: the analytic polar-spin collar lemma (manuscript §4, "cos b · cos c = cos δ
   ⇒ max(|b|,|c|) ≤ δ"). For a polar triangle at colatitude offset δ, the two tilt spins are
   bounded by δ. This is the only purely analytic step of the collar → local reduction; the rest

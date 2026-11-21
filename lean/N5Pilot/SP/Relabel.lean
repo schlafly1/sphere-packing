@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.SP.Basic
 /-! Cyclic vertex relabeling of a spherical triangle: same vertex set, same orientation, same open interior.
 Hence relabeling the triangles of a packing gives a packing. -/

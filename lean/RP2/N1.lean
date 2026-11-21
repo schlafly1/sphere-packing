@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 RP², N = 1.  A single RP² triangle is a triangle `T` together with its antipode, which never
 overlap (`disjoint_self_neg`).  So every edge cosine `c ∈ (-1/2, 1)` is attained, and
 `c > -1/2` always (`θ < 180°`): the supremum `θ = 180°` is not attained by a nondegenerate

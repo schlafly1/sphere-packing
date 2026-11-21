@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Build docs/viewer/viewers.html: one clickable list of every viewer in docs/viewer/.
 
 Usage: python3 programs/viewers/build_viewers_index.py

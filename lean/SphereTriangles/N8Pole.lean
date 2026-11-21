@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The edge branches of the upper link are T-junctions. Their second corner is forced,
 and the two edges through one vertex cannot carry opposite apices.
 -/

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The equality case `R = arctan 2`: classification of optimal packings.
 
 **Correction to the expected uniqueness statement.** The optimal packing is *not* unique up to

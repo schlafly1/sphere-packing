@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.Step1
 /-!
 # Item 2, coordinate part: a spin `≥ 2.65°` with centres `< 2.65°` forces a spin Cayley coordinate `≥ 225/10000`

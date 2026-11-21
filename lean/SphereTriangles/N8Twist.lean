@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   N = 8: the optimal packing (c = 0, side 90°) is NOT unique up to isometry.
 
   `twistPacking`: the 4 upper octants (z > 0) together with the 4 lower octants rotated about the

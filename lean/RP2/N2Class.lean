@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 RP², N = 2: classification of the optimal (`θ = 90°`, edge cosine `0`) packings.
 
 Every optimal pair is two octant-shaped triangles `T₀, T₁` with two perpendicular great circles

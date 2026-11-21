@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 17 (gap 2): unary witness wiring. One residual cell r of the table (located
   by its tree keys d₀ ∈ ds, b₀ ∈ bs, s₀ ∈ ss) supplies the unary half of `BoxCoverMod` whenever
   every unary list contains a box around r's centre — e.g. the point box `QBox.pt r`.

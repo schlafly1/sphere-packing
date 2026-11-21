@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 15 (item 4): integer-scaled Cover9 check. All data are integers over
   N = 3·10⁶ (so t·2π/3 with π ∈ [3.141592, 3.141593] is exact: t·2·3141592 / N). The check is
   pure `Int` comparison, so `decide` reduces it; `cover9_of_checkI` is proved once.

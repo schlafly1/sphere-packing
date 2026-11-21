@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The optimal circumradius `R*(n)` and the edge-normal inner products.
 
 With `m = ⌊n/2⌋`, `μ = cos(2πm/n)` (the smallest value of `cos(2πk/n)`), `γ = cos(π/n)`:

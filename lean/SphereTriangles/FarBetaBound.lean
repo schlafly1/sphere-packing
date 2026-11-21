@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 5: from rotation closeness to an angle bound on the Euler azimuth.
   If u = (sin d cos a, sin d sin a, cos d) and u' = (sin d' cos a', sin d' sin a', cos d') are within
   spherical distance ε, sin d ≥ s₀ > 0 and sin d' ≥ 0, then for some integer k,

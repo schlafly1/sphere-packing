@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Mathlib
 /-! Item 1, layer 5 (logic): a generic arc-consistency certificate checker over integer boxes, with abstract
 exclusion tests.  Steps are applied sequentially, so every removal is justified against the sets AT THAT TIME.

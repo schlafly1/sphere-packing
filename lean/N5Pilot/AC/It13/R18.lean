@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.It13.W18
 import N5Pilot.AC.It13.R17
 set_option maxRecDepth 200000

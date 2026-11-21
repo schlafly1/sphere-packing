@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Unconditional upper bounds for N = 3 and N = 4 congruent equilateral spherical triangles.
 
 * `exists_separating_unit_normal`: two spherical triangles with disjoint open interiors are

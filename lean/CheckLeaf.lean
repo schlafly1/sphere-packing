@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 /- Builds the `LT` tree of a leaf log (roots file + shard files, keyed by path) and runs
    `LT.check` (see `LT.sound`), then lists the remaining obligations by kind and reason.
    Untrusted runner (compiled); a theorem version would go through native_decide as in Certs/.

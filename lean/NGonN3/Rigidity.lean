@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Rigidity of a regular `n`-gon at `R = R*`, recovery of the center from the vertices, and
 congruence of packings.
 

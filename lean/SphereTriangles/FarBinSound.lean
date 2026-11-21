@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   G1 tests recomputed from the Lean `Table`. A test is a rational box in (β, d, σ) and passes iff
   some residual cell of the table meets it (`Table.hits`, decidable). This over-approximates
   residual-cell membership: if the reduced pose lies in the box and in a residual cell, the test

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Whole spin-table certificate for the θ* base triangle. A table is: the d-centres `ds`
   (half-width `hd`), β-centres `bs` and σ-centres `ss` (half-width `w`), the inradius witness
   `q`, and a cell tree for each grid cell. `tableOK` (decidable) ⇒ every pose with

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Figures for the RP^2 section: N=2 shared/mixed pairs and N=3 fan vs pinwheel.
 
 Each RP^2 triangle T is drawn together with its antipode -T (lighter shade) in an orthographic

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 2: azimuth perturbation away from the poles. A point at polar angle d and
   azimuth a has horizontal part sin d · e^{ia}. If two such points have horizontal parts p, p'
   then sin d · |e^{ia} − e^{ia'}| ≤ 2 |p − p'| (`azimuth_pert`); so with d ∈ [d₀, π − d₀] the

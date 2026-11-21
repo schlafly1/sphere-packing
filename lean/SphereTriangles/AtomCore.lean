@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 /- Core-only (no Mathlib) integer overlap-atom checker, so that `lake exe checkatoms` links only
    the Lean runtime. Soundness: `SphereTriangles.OverlapCert.not_disjoint_of_atomCheckZ`.
    Data: vertices `A k i / D`, `B k i / D`, witness `P i / Dp` (exact unit vector: P·P = Dp²),

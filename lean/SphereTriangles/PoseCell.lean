@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   hRed box replay, Layer B: rotations, overlap invariance, and the ε-cell pose lemma.
 
   * `Rot`: a linear map of ℝ³ preserving `dot` and `cross` (i.e. an element of SO(3)).

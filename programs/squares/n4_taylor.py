@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Degree-3 Taylor polynomials (exact up to interval rounding) of the 24 active contact functions in the exp-map chart
 g_k(z) = s_k (n*_p + a_p t1_p + b_p t2_p) . exp([w_q]x) u_qk(R* + r),  u(R*+r) = cos r * v + sin r * v',  v' = dv/dR = (cosR* v - c)/sinR*.
 exp([w]x) x = sum_a [w]x^a x / a!.  z = (w1,w2,w3, r, (a_p,b_p)_p), square 0 frozen (gauge)."""

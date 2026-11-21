@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 16 (gap 1, per-pair reference frames). In item i's frame the reference for i is
   the identity and the reference for j is Z(A)·Y(D)·Z(B); the hypothesis is per pair:
   the actual relative rotation rel c i j is w-close to Z(A)·Y(D)·Z(B), w = w i j (bin c i) (bin c j).

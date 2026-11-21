@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Geometry for the N=19 viewer: user's packing in C3-axis-up coordinates, the icosahedron minus a face,
 the matching between them, a separating-axis disjointness test, and the morph path."""
 import json, os, itertools

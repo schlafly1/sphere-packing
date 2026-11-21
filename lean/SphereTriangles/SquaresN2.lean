@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   N = 2 regular spherical squares, including the degenerate inradius π/2.
 
   `RegSquare` allows `t = cos r = 0` and `s = sin r = 1`.  In that case every

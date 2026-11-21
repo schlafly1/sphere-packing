@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   N = 8 congruent equilateral spherical triangles: the octahedral (octant) packing is optimal.
 
   `n8_packing_cos_edge_nonneg`: every packing of 8 congruent equilateral spherical triangles

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 import numpy as np, itertools
 from scipy.optimize import linprog
 phi=(1+5**.5)/2

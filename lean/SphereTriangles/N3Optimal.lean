@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2026. All rights reserved.
-Released under Apache 2.0 license.
-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Complete formalization of the sharp N = 3 equilateral spherical triangle packing theorem:
   1. Exact algebraic construction in ℚ(√3) of BOTH non-isometric global maximum classes at
      θ*(3) = 120° = arccos(-1/2) (edge cosine cos a* = -1/3):

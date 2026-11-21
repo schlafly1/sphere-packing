@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Exact check: a shared pair T1 = E, T2 = Rx(b) (both containing axis e1) can only pack if cos b <= 0.
 If cos b > 0 the point x below lies in int T1 and int T2 (in the octant model interiors are {x : R^T x > 0}).
   sin b >= 0: x = (1, cb - e sb, sb + e cb),  e = cb/2

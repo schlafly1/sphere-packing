@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 /- Checks the d-range coverage of a spin table: `coverOK hd (2·π₂₀/3) (13/10·q) ds`, together with the
    hypotheses of `le_inradius 19 q` (so 13/10·q ≤ 1.3·r) — see `coverOK_sound`, `two_pi_div_three_le`.
    Usage: lake env lean --run CheckCover.lean FILE (from python/n5_cover_list.py) -/

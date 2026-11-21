@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 4 (assembly pieces).
   * `rel_close`: if each pose is εₖ-close to its reference, the relative rotation of a pair is
     (εᵢ + εⱼ)-close to the reference relative rotation.

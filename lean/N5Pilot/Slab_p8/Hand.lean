@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.Slab_p8.Polys
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000

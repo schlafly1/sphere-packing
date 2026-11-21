@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 13 (final wiring pieces).
   * `beta_known` / `sigma_known`: compare the actual pair angles to a reference pose pair whose
     relative rotation has an explicitly known ZYZ decomposition (a₀, d₀, b₀) — no choice involved,

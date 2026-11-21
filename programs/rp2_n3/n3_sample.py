@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Dense sampling of the hybrid (SMM) and pinwheel (MMM) branches via the explicit parametrization
 of n3param.py, all index branches, both roots.  Writes n3_sample.json."""
 import sys, json, itertools

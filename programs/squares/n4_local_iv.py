@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """N=4 rigorous local certificate (interval arithmetic, mpmath.iv 120 bit + exact arithmetic in Q(sqrt2, sqrt tau)).
 Claim: let z = (w1,w2,w3, r, (a_p,b_p)_{p=1..6}) be exp-map / tangent-normal chart coordinates around the exact candidate
 (square 0 frozen).  If |z|_2 <= Z (Z below) and r > 0, then the 24 active separation inequalities g_k(z) >= 0 cannot all hold.

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Sub-cell / residual coverage: a cell tree whose leaves are certified atoms (`fullOK`) or
   residual cells, and whose internal nodes split a cell 2×2×2 with rationally rounded children.
   `CT.check t` ⇒ every pose in `t.cell` overlaps or lies in a residual leaf.

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Vec
 /-! Item 1, layer 6 (assembly, part 1): Euler-angle VX on a contact pair implies the polynomial VX used by the AC
 certificate.  `tri x n` are the half-angle tangents of triangle n. -/

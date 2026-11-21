@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 10 (item 3b): pair-level cover. If (β, d, σ) is within (eb, ed, es) of a
   reference (β₀, d₀, σ₀) modulo 2π/3 in β and σ, with β₀ ∈ [−2π/3, 0), σ₀ ∈ [0, 2π/3) and
   eb, es < 2π/3, then every reduction (β − k·2π/3, σ − l·2π/3) in the fundamental ranges lies in

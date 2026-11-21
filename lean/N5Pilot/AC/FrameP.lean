@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Frame
 /-! Item 1, layer 5': the AC frame with exclusions supplied as PROOFS (one theorem per witness, built from
 per-node Taylor-model theorems), so the kernel checks each node's TMs once.  The Bool step check only does

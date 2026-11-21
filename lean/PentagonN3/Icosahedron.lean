@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Existence: the icosahedral packing of three regular pentagons with circumradius `arctan 2`.
 
 Coordinates. Put one vertex `N = (0, 0, 1)` of a regular icosahedron at the north pole. Its five

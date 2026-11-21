@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Build docs/viewer/rp2.html: a single self-contained file (no network, works over file://).
 
 Same approach and style as sphere-triangles/viewer.html: the vertex data are embedded, and the page builds

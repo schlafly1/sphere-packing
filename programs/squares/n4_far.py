@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """N=4 global branch-and-bound (sound overlap pruning), squares of circumradius RT = R* + eta.
 Gauge: square 0 centred at north pole, spin 0.  Square k=1..3: frame F = Rz(phi) Ry(theta) Rz(psi), vertices at local
 azimuths 0,90,180,270 deg at distance RT.  Symmetries of square 0 (rotate z by 90, mirror y->-y) => phi_1 in [0,pi/4];

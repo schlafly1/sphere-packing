@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """genfull.py REFINEDIR NAME [--modules K] [--part P] [--only J]
 Lean layout of the full `Acc uR1` proof from refine.py output (top.json, cells.jsonl), under N5Native/<NAME>/:
   C<k>.lean  cell modules (import N5Native.GenAndChk only): `def c_i : UnitB`, `theorem ok_i : genAndChk c_i = true
@@ -10,6 +12,8 @@ Lean layout of the full `Acc uR1` proof from refine.py output (top.json, cells.j
 --only J: test layout with only part J (its cells repacked into K modules, no Root/N5).
 Writes NAME/plan.json: module -> cells, est seconds (for the multi-host plan)."""
 import json, sys, os, heapq
+HEADER = ('/-\nCopyright (c) 2026 Roger Schlafly. All rights reserved.\n'
+          'Released under Apache 2.0 license as described in the file LICENSE.\n-/\n')
 sys.setrecursionlimit(1000000)
 R, NAME = sys.argv[1], sys.argv[2]
 arg = lambda k, dflt: type(dflt)(sys.argv[sys.argv.index(k) + 1]) if k in sys.argv else dflt
@@ -47,7 +51,7 @@ for k, l, t in mods:
     out = ['import N5Native.GenAndChk', f'/-! cells, estimated {t/3600:.2f} h -/', f'namespace {ns}', 'open N5Native N5F64']
     for i in sorted(l):
         out += [f'def c_{i} : UnitB := {lit(C[i]["box"])}', f'theorem ok_{i} : genAndChk c_{i} = true := by native_decide']
-    open(f'{dd}/C{k}.lean', 'w').write('\n'.join(out + [f'end {ns}', '']))
+    open(f'{dd}/C{k}.lean', 'w').write(HEADER + '\n'.join(out + [f'end {ns}', '']))
 def tlit(j):
     if 'leaf' in j: return f'(.leaf c_{j["cell"]})'
     if 'part' in j: return f'(.leaf pu_{j["part"]})'
@@ -59,14 +63,14 @@ for p in use:
             f'def pu_{p} : UnitB := {lit(box)}', f'def pt_{p} : TopT := {tlit(sub)}',
             f'theorem acc_p{p} : Acc pu_{p} := topT_acc pu_{p} pt_{p} (by decide) ⟨'
             + ', '.join(f'genAndChk_acc _ ok_{i}' for i in cs) + ', trivial⟩', f'end {ns}', '']
-    open(f'{dd}/T{p}.lean', 'w').write('\n'.join(out))
+    open(f'{dd}/T{p}.lean', 'w').write(HEADER + '\n'.join(out))
 if T.get('rootcell'):     # dry test on one r1 cell: compose all parts into Acc of that cell
     out = ['import N5Native.Assemble'] + [f'import {ns}.T{p}' for p in range(len(parts))]
     out += ['set_option maxRecDepth 1000000', f'namespace {ns}', 'open N5Native N5F64',
             f'def rootU : UnitB := {lit(T["r1box"])}', f'def rootT : TopT := {tlit(rootT)}',
             'theorem acc_root : Acc rootU := topT_acc rootU rootT (by decide) ⟨' + ', '.join(f'acc_p{p}' for p in range(len(parts))) + ', trivial⟩',
             '#print axioms acc_root', f'end {ns}', '']
-    open(f'{dd}/Root.lean', 'w').write('\n'.join(out))
+    open(f'{dd}/Root.lean', 'w').write(HEADER + '\n'.join(out))
 elif ONLY < 0:
     out = ['import N5Native.Assemble'] + [f'import {ns}.T{p}' for p in range(len(parts))]
     out += ['set_option maxRecDepth 1000000', f'namespace {ns}', 'open N5Native N5F64',
@@ -74,17 +78,20 @@ elif ONLY < 0:
             'theorem acc_r1 : Acc uR1 := topT_acc uR1 rootT (by decide) ⟨' + ', '.join(f'acc_p{p}' for p in range(len(parts))) + ', trivial⟩',
             'theorem far_root : N5Pilot.AC.FarSearchClaimRoot := farSearchClaimRoot_of_r1 acc_r1',
             '#print axioms far_root', f'end {ns}', '']
-    open(f'{dd}/Root.lean', 'w').write('\n'.join(out))
-    open(f'{dd}/N5.lean', 'w').write('\n'.join([f'import {ns}.Root', 'import N5Native.Final', 'import N5Native.FinalUnique',
+    open(f'{dd}/Root.lean', 'w').write(HEADER + '\n'.join(out))
+    open(f'{dd}/N5.lean', 'w').write(HEADER + '\n'.join([f'import {ns}.Root', 'import N5Native.Final', 'import N5Native.FinalUnique',
         f'namespace {ns}', 'open Real SphereTriangles N5Pilot N5Pilot.Geom N5Pilot.Seam N5Pilot.AC N5Native',
         # explicit statements (copied from N5Native.Final / FinalUnique); `theorem n5 := ...` does not parse
+        '', '/-- **N = 5** (existence form): every packing of five triangles with parameter -1/8 is congruent to one realizing the',
+        'extremal pose family (from the far-search claim, proved here by the sharded `native_decide` run). -/',
         'theorem n5 (P : FiveTrianglePacking (-1 / 8)) :', '    ∃ P\' : FiveTrianglePacking (-1 / 8), Congr P P\' ∧',
         '      ∃ σ : Fin 5 → Fin 5, Function.Injective σ ∧ ∃ x : ℕ → ℝ,', '        (∀ n : Fin 5, PoseMatches (P\'.triangles (σ n)) x n) ∧',
         '        (∀ k < 12, 0 ≤ gEuler k x) ∧ ∀ i < 12, |x i| ≤ rad_2p65deg_ub :=', '  n5_of_r1 acc_r1 P',
+        '', '/-- **N = 5 uniqueness**: every such packing is congruent to the explicit configuration `vtx`. -/',
         'theorem n5_unique (P : FiveTrianglePacking (-1 / 8)) :', '    ∃ P\' : FiveTrianglePacking (-1 / 8), Congr P P\' ∧',
         '      ∃ σ : Fin 5 → Fin 5, Function.Injective σ ∧', '        ∀ (n : Fin 5) (p : Fin 3), (P\'.triangles (σ n)).v p = toVec (vtx n p) :=',
         '  n5_unique_of_r1 acc_r1 P',
-        '#print axioms n5', '#print axioms n5_unique', f'end {ns}', '']))
+        '', '#print axioms n5', '#print axioms n5_unique', f'end {ns}', '']))
 json.dump({'modules': {f'C{k}': {'cells': l, 'est_s': t} for k, l, t in mods}, 'parts': {f'T{p}': pcells[p] for p in use}},
           open(f'{dd}/plan.json', 'w'))
 ts = [t for _, _, t in mods]

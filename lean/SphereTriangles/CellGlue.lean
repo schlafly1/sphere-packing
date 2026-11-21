@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   hRed glue: a whole relative-pose cell is certified by one integer atom.
   Combines `poseA_vertex`/`poseB_vertex` (cell radius hd + S·w + ρ) with
   `OverlapCert.not_disjoint_of_atomCheckZ`. `S` is certified from a rational lower bound on the

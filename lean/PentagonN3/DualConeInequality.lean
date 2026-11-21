@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The sharp dual-cone inequality for a regular spherical pentagon.
 
 For unit vectors `n₁, n₂` in the dual cone `P* = {n : ⟨n, v_k⟩ ≥ 0 ∀ k}`, and when `f(τ) ≥ 0`

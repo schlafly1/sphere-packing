@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   N = 3 congruent regular spherical squares: optimality of R* = arccos(1/√7).
 
   Model. A regular spherical square with inradius r (sin r = s, cos r = t, s² + t² = 1) is

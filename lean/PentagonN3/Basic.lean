@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Basic vector algebra on ℝ³ (raw `Vec3 := Fin 3 → ℝ`), in the style of the
 three-triangle formalization: dot and cross products, the scalar triple product,
 Lagrange's identity, the vector Cramer identity, and coordinates in an orthonormal frame.

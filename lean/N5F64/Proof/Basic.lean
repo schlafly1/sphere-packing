@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5F64.Proof.Int64Facts
 /-!
 # Real semantics of the 64-bit intervals, and soundness of the linear operations

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Verified interval enclosures for cos / sin / arccos on rationals, from Mathlib's Taylor bounds
   `Real.cos_bound`, `Real.sin_bound` (valid for |x| ≤ 1). All bounds are rational expressions,
   so a box-replay checker can evaluate them exactly (or by `decide` on ℚ).

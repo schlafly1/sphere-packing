@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Far.Comp
 /-!
 # The far-search checker on native 64-bit fixed point (definitions; proofs in `N5F64.Proof.*`)

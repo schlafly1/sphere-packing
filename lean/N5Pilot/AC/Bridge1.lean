@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.VXPose
 /-! Far -> Euler bridge, part 1: rotations as structures, angle from a unit vector, ZYX Euler decomposition. -/
 namespace N5Pilot.AC

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Volume comparison for cones over equilateral spherical triangles (generalizing the N = 8
 argument of `N8Octahedron.lean` from the octant to any reference triangle).
 

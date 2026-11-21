@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """
 build_n6_local.py - Complete, rigorous local optimality certificate for N=6
 at theta*(6) = 96.000227945755203111 deg on the entire 1.75 deg geodesic collar

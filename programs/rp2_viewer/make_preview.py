@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Render a PNG contact sheet of all models in docs/viewer/rp2.html with headless Chrome (SwiftShader WebGL).
 Usage: make_preview.py [viewer_dir] [out.png]"""
 import json, os, subprocess, sys, tempfile

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Numerical packings of congruent equilateral spherical triangles.
 mode 'rp2' : M triangles Q_k T0 plus antipodes -Q_k T0 (2M on S^2), antipodally symmetric.
 mode 's2'  : M independent triangles on S^2.

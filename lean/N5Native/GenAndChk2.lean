@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Native.GenAndChk
 /-!
 # `gc2`: the fused generator + checker with a second-chance planner (trusted skeleton; soundness in

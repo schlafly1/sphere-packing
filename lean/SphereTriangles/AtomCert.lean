@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Full per-atom certificate for the θ* base triangle: `fullOK` (decidable) ⇒ every pose
   (β, d, σ) in the rational cell [β₀ ± w] × [d₀ ± hd] × [σ₀ ± w] has overlapping interiors.
 -/

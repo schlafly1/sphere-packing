@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Exact arithmetic in K = Q(u, w), u = sqrt2, w = sqrt(tau), tau = (sqrt5-1)/2  (w^4 + w^2 - 1 = 0), [K:Q] = 8,
 and the exact N=4 candidate (D2 frame).  cos^2 R* = sqrt5 - 2 = tau^3, cos R* = tau*w, sin R* = sqrt2*tau.
 Square 0 vertices (a,b,-a), (-d,-e,-c), (-c,-e,-d), (-a,b,a) with

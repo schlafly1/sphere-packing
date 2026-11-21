@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2026. All rights reserved.
-Released under Apache 2.0 license.
-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Basic definitions for congruent equilateral spherical triangles on the unit sphere S²
 as intersections of three linear half-spaces in ℝ³, together with the separating-plane
 lemmas for interior disjointness.

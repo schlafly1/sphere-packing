@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   The θ* base triangle `T0star` (vertices `tv`, circumradius 60°) as a `SphericalTriangle`,
   its horizontal-radius bound `hT` (x₀²+x₁² = 3/4), and 1-D rational coverage of the d-range
   with certified rational endpoints (r = arcsin √(3/7) lower bound, 2π/3 upper bound).

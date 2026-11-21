@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Inverse rotations, and the rotation carrying one pair of vectors to another pair with the same
 Gram matrix. Consequently congruence of packings is symmetric.
 -/

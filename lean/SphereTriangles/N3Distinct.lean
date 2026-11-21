@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Class I and Class II optimal N = 3 packings are not congruent.
 
   `classI_not_map_classII`: there is no map `Q : ℝ³ → ℝ³` at all (in particular no isometry)

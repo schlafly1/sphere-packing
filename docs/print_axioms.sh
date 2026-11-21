@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 # Print the kernel axioms of the main theorems (see VERIFY.md and docs/LEAN.md), then check that every
 # theorem listed uses only the three standard axioms propext, Classical.choice, Quot.sound.
 # Run from anywhere. Requires the lean/ toolchain and a built project (`cd lean && lake build`).

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The sharp dual-cone inequality for a regular spherical `n`-gon, and its equality case.
 
 For unit vectors `u₁, u₂` in the dual cone `P* = {u : ⟨u, v_k⟩ ≥ 0 ∀ k}`, if `gmin ≥ 0`

@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2026. All rights reserved.
-Released under Apache 2.0 license.
-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Exact algebraic definition and formal verification of the optimal C_{3h} / K_{2,3}
 bipyramid configuration of 5 congruent equilateral spherical triangles on S² at:
   cos(θ*) = -1/7,  cos(a*) = -1/8,  R* = π/3 (cos R* = 1/2).

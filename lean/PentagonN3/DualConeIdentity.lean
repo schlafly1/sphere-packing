@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 The Gram matrix of the inward edge normals of a regular spherical pentagon, and the key identity
 `f(τ) - 1/2 = (5 + √5)(τ² - 4) / (2 · den)`, where `τ = tan R` and
   `f(τ) = ⟨e₀, e₂⟩ = ((5 + √5)τ² - 4√5) / ((5 + √5)τ² - 4√5 + 20)`

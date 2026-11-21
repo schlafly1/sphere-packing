@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Spin-table tighten rules (psi_min_at, d_min_tab) in Table-hits form. A list of rational boxes
   all missing the table's residual cells (`Bs.all (T.hits · = false)`, decidable) forbids every
   pose whose reduced forms fall in their union. `d_min` is the instance where the boxes cover

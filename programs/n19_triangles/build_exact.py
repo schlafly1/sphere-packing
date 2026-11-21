@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Exact rational C3-symmetric 19-triangle packing near the user's 72.0289 deg packing."""
 import json, numpy as np, itertools
 from fractions import Fraction as Fr

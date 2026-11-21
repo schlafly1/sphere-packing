@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   `Table.sound` with the 120° wrap made explicit: the reduced pose (β', σ') returned for a
   residual leaf is congruent to (β, σ) modulo 2π/3. This is what lets a perturbation bound on
   (β, σ) be transported to the table's coordinates (`BoxCover` through the wrap).

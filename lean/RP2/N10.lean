@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 RP², N = 10: the icosahedral bound.
 
 * `s2_ico_bound`: any 20 congruent equilateral spherical triangles with disjoint interiors have

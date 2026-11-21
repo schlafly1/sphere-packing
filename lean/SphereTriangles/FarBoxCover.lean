@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 1 (perturbation lemmas). The d-coordinate of a pair frame is the spherical
   distance of the two centres (`Poses.d_eq`), so moving the centres by at most Dᵢ, Dⱼ from their
   reference positions moves d by at most Dᵢ + Dⱼ (`sdist_pert`, `d_pert`).

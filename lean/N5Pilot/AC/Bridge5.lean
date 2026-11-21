@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Bridge4
 import N5Pilot.SP.Labeling
 /-! Far -> Euler bridge, part 5: the rotation gauge. Rotating a packing gives a packing, and every equilateral

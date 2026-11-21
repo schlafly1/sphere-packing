@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 import json, math, itertools
 from fractions import Fraction as Fr
 d=json.load(open('exact19.json'))
@@ -15,6 +17,10 @@ N=d['normals']
 def tup(p): return f"({p[0]}, {p[1]}, {p[2]})"
 L=[]
 L.append("""/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Nineteen congruent equilateral spherical triangles with vertex angle above 72°.
 
   An explicit packing, found numerically by R. Schlafly and made exact here: every vertex has

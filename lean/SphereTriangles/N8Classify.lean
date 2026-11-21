@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Classification of an optimal packing of eight octants.
 
 After one triangle is pulled to the standard basis, the ray just outside the positive

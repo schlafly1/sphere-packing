@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 RP² packings at `θ = 90°` for any `N`: an RP² packing with edge cosine `0` is exactly a family of
 octant-shaped triangles in which every pair is in the N = 2 position (`rp2_n2_classification`).
 -/

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Standard-frame icosahedron minus a face, C3 axis (1,1,1); exact-friendly structure.
 Vertices unnormalized: cyclic perms of (0,+-1,+-phi), |u|^2 = K = phi+2.  Hole: face centered at -(1,1,1)."""
 import numpy as np, itertools

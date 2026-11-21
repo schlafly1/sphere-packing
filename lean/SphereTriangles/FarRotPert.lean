@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 3: rotation perturbation. A rotation is ε-close to another when it moves every
   unit vector by at most ε (spherical distance). Closeness adds under composition
   (`close_comp`), and inverting both rotations keeps it (`close_inv`). The horizontal part

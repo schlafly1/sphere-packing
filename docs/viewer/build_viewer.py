@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Write self-contained packing viewers from coordinates already in the repository.
 
 The HTML files embed every vertex. They do not fetch a model, a script, or a stylesheet.

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 /- Compiled checker for exported overlap atoms. One atom per line, 24 integers:
    `D Dp E A00 A01 A02 A10 .. A22 B00 .. B22 P0 P1 P2`. Runs exactly `AtomCore.atomCheckZ`, whose
    soundness is `SphereTriangles.OverlapCert.not_disjoint_of_atomCheckZ`. Imports no Mathlib. -/

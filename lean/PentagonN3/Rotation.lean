@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Rotations of ℝ³, images of pentagons and packings under a rotation, and congruence of packings.
 
 A positively oriented orthonormal frame `G = (a, b, c)` *is* a rotation: `G.act x = x₀ a + x₁ b + x₂ c`

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Once the four upper coordinate octants are present, every other open cone lies in `z ≤ 0`.
 -/
 module

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """hostworker.py WDIR : build queued cell modules N5Native.FullR1.C<k> with `nice -n 19 lake build`.
 Queue: WDIR/q/C<k> (dropped by the box dispatcher). Slots: WDIR/JOBS (re-read every loop; 0 = pause new
 work, running builds finish). PAUSE file = same as JOBS 0. Results: WDIR/done/C<k>.{olean,ilean,json} or

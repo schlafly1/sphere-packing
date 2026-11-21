@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Native.GenAndChk
 /-!
 # The root split (t₄ = 120°, `d = 6`) and its two halves, as exact `Int64` boxes (from the driver's r0/r1 unit

@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 RP², N = 2 upper bound: `θ ≤ 90°` (edge cosine `c ≥ 0`).
 
 * `lune_pair_nonneg` (quarter-lune lemma): if the vertices of a triangle satisfy `u·x ≥ 0`,

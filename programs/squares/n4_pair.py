@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """Pair-wise relative-pose tools for N=4 squares (circumradius RT).
 Relative pose of pair (i,j): d = centre distance; a_i = ccw angle (about c_i) from u_ij (unit tangent at c_i towards c_j)
 to square i's vertex-0 direction; a_j likewise with u_ji.  Angles mod 90 deg.

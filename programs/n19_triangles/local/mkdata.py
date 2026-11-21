@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 import numpy as np, sys, json
 from fractions import Fraction as Fr
 exec(open('global2.py').read().split("if __name__=='__main__':")[0])

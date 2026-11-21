@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Headline statements for three regular spherical `n`-gons, in the form compared by Palomar's
 Comparator (`ChallengeNGon.lean`, `comparator_ngon.json`). The optimal circumradius is written
 out explicitly, and the classification is stated without the explicit model packings

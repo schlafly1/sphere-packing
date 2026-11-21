@@ -1,4 +1,8 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 12 (gap 1): the rational s₀ bound and reference data for `boxCoverMod_of`.
   `sin_d_lower`: on the far d-range [1.3·arcsin √(3/7), 2π/3], sin d ≥ 2/3.
   `pair_data`: box-near poses plus rational approximants of the reference angles give the
