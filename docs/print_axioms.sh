@@ -4,16 +4,18 @@
 # Print the kernel axioms of the main theorems (see VERIFY.md and docs/LEAN.md), then check that every
 # theorem listed uses only the three standard axioms propext, Classical.choice, Quot.sound.
 # Run from anywhere. Requires the lean/ toolchain and a built project (`cd lean && lake build`).
-# Two separate Lean runs: N5Far / N5F64 / N5Native (with the N5Pilot copy of the basic definitions) cannot be
-# imported in the same file as SphereTriangles, because N5Pilot/SP repeats some SphereTriangles declarations.
-# The N = 5 theorems N5Native.FullR1.n5 / n5_unique use native_decide and are not in the default build; their
-# axioms are listed in n5native/results/axioms_n5.txt (see n5native/README.md).
+# Two Lean runs: the second one imports the N = 5 checker libraries N5Far / N5F64 / N5Native. (They now share
+# the SphereTriangles definitions; the split is kept so that each run stays small.)
+# The N = 5 theorems N5Native.FullR1.n5 / n5_unique / n5_optimal / n5_no_packing_below use native_decide and are
+# not in the default build; their axioms are listed in n5native/results/axioms_n5.txt and axioms_optimal.txt
+# (see n5native/README.md).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/lean"
 OUT="$(mktemp)"
 lake env lean --stdin << 'EOF' | tee "$OUT"
 import SphereTriangles.Theorem
+import SphereTriangles.N5Optimal
 import SphereTriangles.SeparationBound
 import SphereTriangles.N3Classify
 import SphereTriangles.N3Distinct
@@ -50,6 +52,12 @@ import RP2.Pairwise
 #print axioms SphereTriangles.n5_sharp_upper_bound
 #print axioms SphereTriangles.n5_uniqueness_at_optimal_angle
 #print axioms SphereTriangles.n5_equilateral_spherical_triangles_sharp_bound
+#print axioms SphereTriangles.N5Shrink.exists_shrink
+#print axioms SphereTriangles.N5Opt.no_packing_below
+#print axioms SphereTriangles.N5Opt.congruent_of_rigid
+#print axioms SphereTriangles.N5Opt.globalToLocalReduction_of_rigid
+#print axioms SphereTriangles.N5Opt.sharp_bound_of_rigid
+#print axioms SphereTriangles.N5Opt.nonempty_iff_of_rigid
 #print axioms SphereTriangles.local_uniqueness_from_positivstellensatz
 #print axioms SphereTriangles.n3_packing_cos_edge_ge
 #print axioms SphereTriangles.n4_packing_cos_edge_ge

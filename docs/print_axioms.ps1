@@ -28,6 +28,7 @@ function Invoke-LeanStdin([string]$src) {
 }
 $src1 = @'
 import SphereTriangles.Theorem
+import SphereTriangles.N5Optimal
 import SphereTriangles.SeparationBound
 import SphereTriangles.N3Classify
 import SphereTriangles.N3Distinct
@@ -64,6 +65,12 @@ import RP2.Pairwise
 #print axioms SphereTriangles.n5_sharp_upper_bound
 #print axioms SphereTriangles.n5_uniqueness_at_optimal_angle
 #print axioms SphereTriangles.n5_equilateral_spherical_triangles_sharp_bound
+#print axioms SphereTriangles.N5Shrink.exists_shrink
+#print axioms SphereTriangles.N5Opt.no_packing_below
+#print axioms SphereTriangles.N5Opt.congruent_of_rigid
+#print axioms SphereTriangles.N5Opt.globalToLocalReduction_of_rigid
+#print axioms SphereTriangles.N5Opt.sharp_bound_of_rigid
+#print axioms SphereTriangles.N5Opt.nonempty_iff_of_rigid
 #print axioms SphereTriangles.local_uniqueness_from_positivstellensatz
 #print axioms SphereTriangles.n3_packing_cos_edge_ge
 #print axioms SphereTriangles.n4_packing_cos_edge_ge

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import Lake
 open Lake DSL
 
@@ -90,7 +94,7 @@ and the 600 cell modules `N5Native.FullR1.C<k>` / `G<k>`, each `genAndChk … = 
 (about 540 core-hours in total). Build with `lake build N5NativeProof`; see `../n5native/README.md`. -/
 lean_lib N5NativeProof where
   globs := #[.one `N5Native.RootData, .one `N5Native.Assemble, .one `N5Native.Final,
-    .one `N5Native.FinalUnique, .submodules `N5Native.FullR1]
+    .one `N5Native.FinalUnique, .one `N5Native.Optimal, .submodules `N5Native.FullR1]
 
 /-- Untrusted tooling: unit-file parsing and the `n5shard` planner dry run used by `n5native/tools/refine.py`. -/
 lean_lib N5NativeTools where
