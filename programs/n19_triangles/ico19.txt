@@ -39,6 +39,6 @@ Structure of the packing
 
 This is a floating-point certificate with a margin eleven orders above rounding error, not an exact-arithmetic proof. It shows a 19-triangle packing with θ > 72° exists; it does not show 72.0289° is the maximum.
 
-Files are in C:\sd\work:
+Files (in this directory):
 - ico19_packing.json
 - verify_ico19.py

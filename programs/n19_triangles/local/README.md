@@ -6,7 +6,7 @@ coordinate within ε of the icosahedron minus face 15 of `RP2.ifc`), and `ico19_
 for every s in (0, 1/QQ]).  Axioms: propext, Classical.choice, Quot.sound.  Checks by `decide +kernel`; no
 native_decide.  `lake build SphereTriangles.N19Local` takes about 2 minutes.
 
-Pipeline (scipy for the LP steps: /workspace/cad-venv/bin/python; the rest is pure Python 3):
+Pipeline (scipy for the LP steps; the rest is pure Python 3):
 1. `model.py`: icosahedron minus a face in the RP2 frame (threefold axis (1,1,1), hole at -(1,1,1)).
 2. `lp3.py 0.002` -> `best_c3.pkl`; `refine.py` -> `centered.pkl`: first-order LP (C3-symmetric twist + growth).
 3. `mkdata.py` -> `family_exact.json`: rational Cayley rates W_i (denominator 4096), growth rate 1/500,

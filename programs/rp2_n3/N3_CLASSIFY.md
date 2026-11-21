@@ -1,7 +1,7 @@
 # N = 3 in RP²: classification of optimal packings (Conjecture 10.7)
 
-Branch `rp2-n3class` (local only, off `rp2-announcement`). Scripts: `/workspace/rp2/n3_classify.py`
-(driver) and `/workspace/rp2/n3class/*` (copied to `programs/rp2_n3/` in the repo). Date: 17 November 2026.
+Scripts: `run_all.py` (driver) and the other scripts in this directory (`programs/rp2_n3/`); the random-search
+inputs `n3search.py`, `census.out` and `hybrid.out` are here too. Date: 17 November 2026.
 
 **Statement (announcement, Conj. 10.7).** Every optimal RP² packing of three triangles is a fan,
 a hybrid, or a pinwheel.

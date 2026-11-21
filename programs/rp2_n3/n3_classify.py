@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """RP^2, N=3, theta=90: numerical + exact checks for the fan / hybrid / pinwheel classification.
 
 Sections
@@ -9,7 +11,7 @@ Sections
   F. Exact rational hybrid example (integer quaternion search), verified exactly.
 Run: venv-n3/bin/python n3_classify.py [nsamples]   (writes n3_classify.json)
 """
-import sys, json, itertools
+import os, sys, json, itertools
 import numpy as np
 from n3lib import *
 from n3batch import packing_margin_batch
@@ -191,14 +193,15 @@ print('C', out['C_SMM'], flush=True)
 # (dense sampling of all 729 index branches is in n3_sample.py; random Newton rarely lands in the
 #  valid region, so here we analyze the local dimension/openness at the exact pinwheel and at the
 #  random-search optima of census.out)
-exec(open('/workspace/rp2/n3search.py').read().split('sols=[]')[0], globals())
+HERE = os.path.dirname(os.path.abspath(__file__))  # n3search.py, census.out, hybrid.out live next to this script
+exec(open(os.path.join(HERE, 'n3search.py')).read().split('sols=[]')[0], globals())
 from scipy.spatial.transform import Rotation as _Rot
 sq = np.sqrt(27985.0)
 f0 = np.array([-12, -3, 4]) / 13; f1 = np.array([57, -20, 156]) / sq; f2 = np.array([-388, 2100, 411]) / (13 * sq)
 Cm = np.array([[0, 0, 1], [1, 0, 0], [0, 1, 0]])
 P1 = np.c_[f0, f1, f2]
 seeds = [[P1, Cm @ P1, Cm @ Cm @ P1]]
-for line in open('/workspace/rp2/census.out'):
+for line in open(os.path.join(HERE, 'census.out')):
     T = tris(np.array(json.loads(line)['x'])); seeds.append([T[0], T[2], T[4]])
 pin = {}
 for Rs in seeds:
@@ -224,13 +227,13 @@ print('D', out['D_MMM'], flush=True)
 
 # ---------------- E. earlier random-search optima ----------------
 re_cls = {}
-for line in open('/workspace/rp2/census.out'):
+for line in open(os.path.join(HERE, 'census.out')):
     j = json.loads(line)
     T = tris(np.array(j['x'])); Rs = [T[0], T[2], T[4]]
     c = classify(Rs); re_cls[c] = re_cls.get(c, 0) + 1
 out['E_census_reclassified'] = re_cls
 hy = {}
-for line in open('/workspace/rp2/hybrid.out'):
+for line in open(os.path.join(HERE, 'hybrid.out')):
     j = json.loads(line)
     lab = 'fan' if j['common'] else ('hybrid' if sorted(p[0] > 0 for p in j['pairs']) == [False, False, True] else 'other')
     hy[lab] = hy.get(lab, 0) + 1
