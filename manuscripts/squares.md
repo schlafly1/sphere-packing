@@ -144,7 +144,7 @@ These are the gaps recorded with the theorem, not later objections.
 \]
 radians (\(\approx 0.9264^\circ\)), with \(Z=0.07606658935546874\) and minimum multiplier \(0.019764235374542274\). The development history describes this file as an interval certificate that, at radius exactly \(R^*\), the only packing pose inside the corresponding neighbourhood is the candidate, and therefore that no packing with \(R>R^*\) lies in that neighbourhood. The \(0.01\) theorem does not use this collar: the open set is \(R^*<R<R_T\) outside the neighbourhood.
 
-`N4_THEOREM.md` still quotes an earlier collar \(\rho_w=9.733\times 10^{-3}\). The shipped JSON and the later entry in the development history both give \(1.617\times 10^{-2}\). This paper quotes the JSON.
+`docs/squares/N4_THEOREM.md` still quotes an earlier collar \(\rho_w=9.733\times 10^{-3}\). The shipped JSON and the later entry in the development history both give \(1.617\times 10^{-2}\). This paper quotes the JSON.
 
 ## 6. Six squares, and five
 
