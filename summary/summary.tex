@@ -36,9 +36,9 @@
 
 \begin{abstract}
 This note states the packing results recorded in this repository, and it says how each one was established.
-A claim is either an unconditional Lean theorem, a Lean theorem conditional on a named hypothesis supported by a computer search, or a computer search that Lean has not checked.
+A claim is either a Lean theorem that uses only the standard axioms, a Lean theorem that also trusts computations certified with \code{native\_decide}, or a computer search that Lean has not checked.
 For congruent equilateral triangles on \(S^2\), Lean proves the sharp bound and the classification for \(N=3\) and \(N=4\), the existence of the \(N=5\) packing at \(\cos\theta=-1/7\), and the classification of every optimal packing of eight triangles as a twisted octahedron.
-The \(N=5\) upper bound and its uniqueness are Lean theorems assuming a global-search hypothesis.
+The \(N=5\) upper bound and its uniqueness are Lean theorems that also trust \(8{,}108\) \code{native\_decide} computations.
 The \(N=6\) candidate has only a local certificate.
 For regular squares, Lean proves the hemisphere packing of two squares, that three squares have circumradius at most \(\arccos(1/\sqrt{7})\), attained only by the right prism up to an orthogonal transformation, and that six squares satisfy \(\cos^2 R\ge 1/3\), attained by the cube and unique up to rotation.
 Four squares satisfy \(R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01\), by an exact packing and an interval branch-and-bound.
@@ -68,7 +68,7 @@ Seven triangles and five squares are not Lean theorems in this repository.
 triangles, \(N=2\) & \(\theta^*=180\dg\), opposite hemispheres & Lean, unconditional \\
 triangles, \(N=3\) & \(\theta^*=120\dg\), two classes & Lean, unconditional \\
 triangles, \(N=4\) & \(\theta^*=120\dg\), regular tetrahedron, unique as a vertex set & Lean, unconditional. The Lean bound does not use Girard \\
-triangles, \(N=5\) & \(\theta^*=\arccos(-1/7)\approx 98.2132\dg\), unique & existence is Lean. The bound and uniqueness are Lean, assuming the search hypothesis \code{hRed} \\
+triangles, \(N=5\) & \(\theta^*=\arccos(-1/7)\approx 98.2132\dg\), unique & existence is Lean, unconditional. The bound and uniqueness are Lean, modulo \code{native\_decide} \\
 triangles, \(N=6\) & candidate \(\theta\approx 96.0002279\dg\) & local floating-point certificate. The global search at the candidate angle is unfinished \\
 triangles, \(N=7\) & conjectured \(\theta^*=90\dg\), octahedron minus one triangle & conjecture. Not Lean. No saved \(N=7\) search log \\
 triangles, \(N=8\) & edge cosine \(0\), every equality packing is a twisted octahedron & Lean, unconditional \\
@@ -143,7 +143,7 @@ Right: the tetrahedral tiling, \(N=4\) at \(120\dg\).}
 \begin{theorem}[\(N=3\) and \(N=4\), Lean]
 Three congruent equilateral triangles satisfy \(\cos\theta\ge -1/2\), so \(\theta\le 120\dg\), and the bound is attained.
 The Lean inequality is the edge form \(\cos a\ge -1/3\).
-Every optimal packing is, up to one orthogonal transformation and one cyclic relabelling of the vertices, the vertex sets of a Class~I or Class~II configuration.
+Every optimal packing is, up to one orthogonal transformation and one cyclic relabeling of the vertices, the vertex sets of a Class~I or Class~II configuration.
 The two classes are not orthogonal images of each other.
 Four triangles satisfy the same bound, attained by the regular tetrahedron, and an optimal packing has that vertex set up to an orthogonal transformation.
 \end{theorem}
@@ -190,17 +190,19 @@ The packing has two polar triangles and three equatorial triangles, with coordin
 
 \begin{theorem}[\(N=5\)]
 The packing exists.
-This is the unconditional Lean theorem \code{n5\_existence\_at\_optimal\_angle}.
-Assuming \code{hRed : GlobalToLocalReduction}, no packing has edge cosine below \(-1/8\), and equality is unique up to \(\mathrm{O}(3)\) and relabelling.
-Those are \code{n5\_sharp\_upper\_bound} and \code{n5\_uniqueness\_at\_optimal\_angle}.
+This is the Lean theorem \code{n5\_existence\_at\_optimal\_angle}, which uses only the standard axioms.
+No packing has edge cosine below \(-1/8\), and equality is unique up to \(\mathrm{O}(3)\) and relabeling.
+Those are \code{N5Native.FullR1.n5\_no\_packing\_below} and \code{n5\_optimal}, in \code{lean/N5Native/Optimal.lean}.
 \end{theorem}
 
-The computational evidence for \code{hRed} comes from the Python search in \code{results/n5/}, not a Lean check of the boxes.
-The far run at the candidate optimal angle, outside a \(6\dg\) collar, is recorded as \(13{,}235{,}121\) boxes, \(0\) survivors, and \(55{,}129\) collar boxes.
-The collar record has \(160{,}542\) boxes processed, \(0\) survivors outside \(2.62\dg\), and \(17{,}671\) boxes still pending.
-There is no per-leaf log.
-The fields \code{far\_boxes\_verified} and \code{peel\_boxes\_verified} on the Lean certificate structure are default numbers.
-\code{\#print axioms} does not display \code{hRed}, but the hypothesis is still an assumption.
+The bound and uniqueness rest on a branch-and-bound search over the positions of the triangle centers that runs inside Lean.
+It shows that every packing at edge cosine \(-1/8\) lies within \(6\dg\) of the optimum in the first seven center coordinates.
+The search box is covered by one half-box and \(8{,}107\) cells, each certified by \code{native\_decide}, about \(556\) core-hours in all.
+In each cell a floating-point planner proposes splits and pruning rules, and a checker on 64-bit integer intervals, whose soundness is proved in Lean, decides them.
+From the \(6\dg\) collar to the optimum, the proof is checked by the kernel.
+The axioms are the three standard ones and the \(8{,}108\) auxiliary axioms that \code{native\_decide} creates; these trust the Lean compiler, the C compiler and the hardware.
+The proof also supplies the hypothesis \code{hRed : GlobalToLocalReduction} of the earlier statements \code{n5\_sharp\_upper\_bound} and \code{n5\_uniqueness\_at\_optimal\_angle} (\code{N5Native.FullR1.n5\_hRed}).
+An earlier Python version of the search had an unsound pruning cut and has been removed; see \code{docs/HISTORY.md} and \code{n5native/README.md}.
 Two further numerical local maxima, near \(97.6284\dg\) and \(97.6247\dg\), are not certified.
 
 \begin{figure}[H]
@@ -298,9 +300,9 @@ The names are \code{SquaresN3.n3\_squares\_bound}, \code{n3\_squares\_equality\_
 The last theorem establishes the required frame alignment (the spin condition).
 The caps of radius \(60\dg\) touch at \(P_{ij}=c_i+c_j\).
 Every edge normal \(n=sc_i+te\) satisfies \(n\cdot P_{ij}\ge 0\), with equality exactly for the inward tangent.
-If the frame misses that tangent, \(P_{ij}\) lies in the open square, and a short push \(P_{ij}+\varepsilon c_j\) lies in both open squares, because the push lands in the open cap and the cap sits in the neighbouring square for every spin of the neighbour.
+If the frame misses that tangent, \(P_{ij}\) lies in the open square, and a short push \(P_{ij}+\varepsilon c_j\) lies in both open squares, because the push lands in the open cap and the cap sits in the neighboring square for every spin of the neighbor.
 A quarter-turn of the labels does not change the square.
-The two neighbours give opposite tangents, since the centers sum to zero, and the orthogonal line in the tangent plane is then the other axis.
+The two neighbors give opposite tangents, since the centers sum to zero, and the orthogonal line in the tangent plane is then the other axis.
 This argument applies to every frame rotation angle, not only to a small turn.
 On the sphere, a turn by an angle \(d\) from the aligned frame penetrates the common tangent at \(P\) by
 \[
@@ -343,7 +345,7 @@ Figure~\ref{fig:sqn4} is the exact \(D_2\) packing at \(R^*\).
 \begin{theorem}[\(N=6\) squares, Lean]
 Six congruent regular squares with inradius cosine \(t\) and pairwise disjoint open interiors satisfy \(t^2\ge 1/2\), hence \(\cos^2 R\ge 1/3\), that is \(R\le\arccos(1/\sqrt{3})\).
 The bound is attained by the six faces of the cube, with \(s=t=\sqrt{2}/2\) and centers \(\pm e_i\).
-Every packing at \(\cos^2 R=1/3\) is that cube written in some orthonormal frame, and any two such packings differ by a rotation and a relabelling of the six squares.
+Every packing at \(\cos^2 R=1/3\) is that cube written in some orthonormal frame, and any two such packings differ by a rotation and a relabeling of the six squares.
 \end{theorem}
 
 Figure~\ref{fig:sqn6} is the cube.
@@ -414,7 +416,7 @@ If \(\det R=-1\), replace \(b_3\) by \(-b_3\).
 The new map is a rotation, because one basis vector has changed sign.
 The set of cube faces is unchanged: the six centers are still \(\{\pm b_1,\pm b_2,\pm b_3\}\).
 That sign flip is not a separate Lean declaration.
-The named uniqueness theorem is the orthogonal map together with the relabelling.
+The named uniqueness theorem is the orthogonal map together with the relabeling.
 
 Five squares are a conjecture, not a Lean theorem.
 The conjectured optimum is the cube with one face removed, unique up to rotation, at the cube's circumradius \(\cos^2 R=1/3\).
@@ -432,15 +434,15 @@ Figure~\ref{fig:sqn5} is that configuration.
 
 \section{Where the proofs are}
 
-The project in \code{lean/} uses Lean \(4.14.0\) and Mathlib \code{v4.14.0} at revision
-{\ttfamily 4bbdccd9\allowbreak c5f862bf\allowbreak 90ff12f0\allowbreak a9e2c8be\allowbreak 032b9a84}.
+The project in \code{lean/} uses Lean \(4.35.0\)-rc2 and Mathlib \code{v4.35.0-rc2} at revision
+{\ttfamily 06535612\allowbreak 7b1dc001\allowbreak 6f66b728\allowbreak 3ce0ce2c\allowbreak 4055aa55}.
 The declaration table and the axiom listing are \code{docs/LEAN.md}.
 The same listing is produced by \code{docs/print\_axioms.sh} and by \code{docs/print\_axioms.ps1}.
 The packing theorems depend on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
-\code{Lean.ofReduceBool} appears on a toy AC-3 example and not on those theorems.
+The \(N=5\) bound and uniqueness also depend on the \(8{,}108\) \code{native\_decide} axioms of the global search.
 There is no \code{sorry}, no \code{admit}, and no extra \code{axiom} declaration in the proof files.
 
-The computer searches that remain hypotheses are the \(N=5\) boxes behind \code{hRed}, the unfinished \(N=6\) global run, and the \(N=4\) square interval search.
+The computer searches not checked by Lean are the unfinished \(N=6\) global run and the \(N=4\) square interval search.
 Interactive pictures of the configurations named above are in \code{docs/viewer/index.html}.
 The viewer is drawn from the coordinates in this repository and does not load any additional local files.
 

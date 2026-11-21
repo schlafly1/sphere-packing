@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """
 generate_figures.py - Generate publication-quality figures (PNG + PDF) for
 the N=5 equilateral spherical triangles paper in sphere-triangles/figures/:
@@ -8,10 +10,11 @@ the N=5 equilateral spherical triangles paper in sphere-triangles/figures/:
   2. fig2_local_maxima.png / .pdf : Side-by-side 3D views and contact graphs of
      all three local maxima discovered in the 392-start SLSQP survey
      (98.2132107 deg, 97.6283722 deg, 97.6247189 deg).
-  3. fig3_proof_architecture.png / .pdf : Diagram of the three-pillar computer-assisted
-     proof architecture and nested domain decomposition (8-D global far search
-     outside 6.0 deg collar -> collar peel 6.0 deg to 2.62 deg -> Stage 1 & 2
-     spin bridge [-60 deg, 60 deg]^4 to [-2.65 deg, 2.65 deg]^12 -> exact Q(sqrt(3))
+  3. fig3_proof_architecture.png / .pdf : Diagram of the computer-assisted proof
+     architecture and nested domain decomposition (8-D global far search in Lean with
+     native_decide outside the 6.0 deg collar -> kernel-checked collar-to-cube chain in
+     Lean (lean/N5Pilot) -> Stage 1 & 2 spin bridge [-60 deg, 60 deg]^4 to
+     [-2.65 deg, 2.65 deg]^12 (n5_local.py, floating point) -> exact Q(sqrt(3))
      Positivstellensatz certificate on [-3.00 deg, 3.00 deg]^12).
 """
 import json
@@ -302,7 +305,7 @@ def generate_fig3(out_dir):
     ax.text(
         50,
         50.3,
-        r"Complete partition of the 12-dimensional configuration space $\mathcal{C}_5 = \mathrm{SO}(3)^5 / \mathrm{SO}(3)$ modulo $S_5$ relabelling and $D_3$ symmetry",
+        r"Complete partition of the 12-dimensional configuration space $\mathcal{C}_5 = \mathrm{SO}(3)^5 / \mathrm{SO}(3)$ modulo $S_5$ relabeling and $D_3$ symmetry",
         fontsize=9.8,
         ha="center",
         va="center",
@@ -317,17 +320,17 @@ def generate_fig3(out_dir):
             "h": 32.5,
             "fc": "#EFF6FF",
             "ec": "#2563EB",
-            "title": "Pillar 3A: Global Far Search\n(8-D Centre Space)",
-            "code": "python/n5_far.py (--collar-deg 6.0)",
-            "domain": r"Domain: $\max_{k<7} |c_k - c_k^*| \geq 6.0^\circ$" + "\n" + r"Spins $\tilde{\phi}_i \in [0^\circ, 120^\circ)^4$ eliminated",
+            "title": "Global Far Search in Lean\n(8-D Center Space)",
+            "code": "lean/N5Native (native_decide)",
+            "domain": r"Domain: $\max_{k<7} |c_k - c_k^*| \geq 6.0^\circ$" + "\n" + r"Root box split at $t_4 = 120^\circ$",
             "bullets": [
-                "• Geodesic parallel-transport spin frames",
-                "• Min-pair pin $t_1 = d_{\\min} \\in [2r, 90^\\circ]$",
-                "• 4-corner/4-edge quasiconvex CSP tightening",
-                "• Hierarchical $O(1)$ tables $G_1(36)\\to G_2(108)\\to G_3(216)$",
-                "• Correlated South-Pole star AC-3 ($M=648$)",
+                "• Half $t_4 \\leq 120^\\circ$: one check (r0_ok)",
+                "• Other half: 8,107 cells",
+                "• Float planner proposes (untrusted)",
+                "• Int64 checker (N5F64), proved sound",
+                "• gc2 rerun: 266 cells",
             ],
-            "result": "13,235,121 boxes processed\n0 survivors outside 6.0° collar\n(100.00000% tree, 19,052.58 s / 24w)",
+            "result": "8,108 native_decide certificates\n0 survivors outside 6.0° collar\n(about 556 core-hours)",
             "res_bg": "#DBEAFE",
         },
         {
@@ -337,17 +340,18 @@ def generate_fig3(out_dir):
             "h": 32.5,
             "fc": "#ECFDF5",
             "ec": "#059669",
-            "title": "Pillar 3B: Collar Peeling\n(6.0° → 2.62° Annulus)",
-            "code": "python/n5_far.py (collar_peel)",
-            "domain": r"Domain: $2.62^\circ < \max_{k<7} |c_k - c_k^*| \leq 6.0^\circ$" + "\n" + r"(55,129 collar boxes from Pillar 3A)",
+            "title": "Collar to Local Cube in Lean\n(6.0° collar → [-2.65°, 2.65°]¹²)",
+            "code": "lean/N5Pilot (kernel)",
+            "domain": r"Domain: the $6.0^\circ$ collar" + "\n" + r"Euler pose coordinates $x \in \mathbb{R}^{12}$",
             "bullets": [
-                "• Exact 2-stage midpoint spin pruner",
-                "  ($M = 216 \\to 648$, $w_\\phi = 0.0926^\\circ$)",
-                "• Exact South-Pole star contraction",
-                "• 2-stage $4\\times 3$ equatorial sub-cell",
-                "  float64 refinement + 3-ring AC-3",
+                "• About 830 modules checked",
+                "  by the kernel (decide)",
+                "• Taylor-model certificates",
+                "• 16 slab certificates",
+                "• All 12 pose coordinates",
+                "  within 2.65° of the optimum",
             ],
-            "result": "160,542 boxes processed\n0 survivors in (2.62°, 6.0°]\n(100.00000% peeled, 110.54 s / 24w)",
+            "result": "No native_decide\nAC.FarChain: 6.0° collar → cube\nLoc: x = 0 in the cube",
             "res_bg": "#D1FAE5",
         },
         {
@@ -357,12 +361,11 @@ def generate_fig3(out_dir):
             "h": 32.5,
             "fc": "#FFFBEB",
             "ec": "#D97706",
-            "title": "Pillar 2A: 2-Stage Spin Bridge\n([-60°, 60°]⁴ → [-2.65°, 2.65°]¹²)",
-            "code": "python/n5_local.py (Stages 1 & 2)",
+            "title": "Numerical Spin Bridge\n([-60°, 60°]⁴ → [-2.65°, 2.65°]¹²)",
+            "code": "n5_local.py (floating point)",
             "domain": r"Domain: $|b_S|,|c_S|,|a_m|,|b_m| \leq 2.65^\circ$" + "\n" + r"Spins $(a_S, c_0, c_1, c_2) \in [-60^\circ, 60^\circ]^4$",
             "bullets": [
                 "• Exact $Q = R_z(30^\\circ)\\mathrm{diag}(1,-1,1)$",
-                "  isometry (zero nonlinear distortion)",
                 "• Stage 1 (9 steps): contracts spins to",
                 "  125 $S$-boxes × 41 $E$-boxes; certifies all",
                 "  24 non-touching edges $\\leq -0.2748 < 0$",
@@ -379,8 +382,8 @@ def generate_fig3(out_dir):
             "h": 32.5,
             "fc": "#F5F3FF",
             "ec": "#7C3AED",
-            "title": "Pillar 2B & 1: Exact Local Proof\n([-3.00°, 3.00°]¹² Cube & x = 0)",
-            "code": "python/n5_local.py & n5_exact_verify.py",
+            "title": "Exact Local Certificate\n([-3.00°, 3.00°]¹² Cube & x = 0)",
+            "code": "LocalCertificate.lean + n5_local.py",
             "domain": r"Domain: Single unsplit 12-D cube" + "\n" + r"$x \in [-3.00^\circ, 3.00^\circ]^{12} \supset [-2.65^\circ, 2.65^\circ]^{12}$",
             "bullets": [
                 "• Rank-11 Jacobian $J$, 1-D $C_3$ flex $d$,",
@@ -473,9 +476,8 @@ def generate_fig3(out_dir):
     ax.text(
         50.0,
         5.0,
-        r"$\mathcal{C}_5 \setminus B_\infty(c^*, 6.0^\circ)$ [0 survivors]  $\longrightarrow$  "
-        r"$B_\infty(c^*, 6.0^\circ) \setminus B_\infty(c^*, 2.62^\circ)$ [0 survivors]  $\subsetneq$  "
-        r"Bridge Collar $2.65^\circ \times [-60^\circ, 60^\circ]^4 \to [-2.65^\circ, 2.65^\circ]^{12}$ [0 survivors]  $\subsetneq$  "
+        r"$\mathcal{C}_5 \setminus B_\infty(c^*, 6.0^\circ)$ [0 survivors; Lean, native_decide]  $\longrightarrow$  "
+        r"$B_\infty(c^*, 6.0^\circ) \to [-2.65^\circ, 2.65^\circ]^{12}$ [Lean kernel]  $\subsetneq$  "
         r"Positivstellensatz Cube $[-3.00^\circ, 3.00^\circ]^{12}$ [Unique Point $x=0$]",
         fontsize=8.7,
         ha="center",

@@ -22,7 +22,7 @@ Students entering this course are assumed to know only:
 
 ## Software Environment Setup
 
-All computational examples and homework assignments run in Python 3.11+ and Lean 4 (`v4.14.0` with `mathlib4`). Students can install the complete Python scientific stack in a virtual environment via:
+All computational examples and homework assignments run in Python 3.11+ and Lean 4 (`v4.35.0-rc2` with Mathlib `v4.35.0-rc2`). Students can install the complete Python scientific stack in a virtual environment via:
 
 ``` bash
 python3 -m venv venv && source venv/bin/activate
@@ -31,7 +31,7 @@ pip install numpy scipy sympy mpmath python-flint numba matplotlib
 
 The seven Python libraries and the proof assistant play distinct, complementary roles:
 
-- `numpy` and `numba`: Fast vectorized floating-point array operations and JIT-compiled C-speed loops for global branch-and-bound tree search (`n5_far.py`, `n3_proof.py`).
+- `numpy` and `numba`: Fast vectorized floating-point array operations and JIT-compiled C-speed loops for global branch-and-bound tree search (`n3_proof.py`; also the former $N = 5$ search `n5_far.py`, now replaced by a search run inside Lean).
 
 - `scipy`: Multi-start nonlinear optimization (`scipy.optimize.minimize` with `SLSQP` and `trust-constr`) and linear programming (`scipy.optimize.linprog` with the `highs` solver).
 
@@ -91,7 +91,7 @@ Now specialize to an **equilateral spherical triangle** $T(\theta)$ with equal s
 
 <div id="prop:unit1_equilateral" class="proposition">
 
-**Proposition 2** (Fundamental Identities of Equilateral Spherical Triangles). *For an equilateral spherical triangle $T(\theta) \subset S^2$ with interior vertex angle $\theta \in (\pi/3, \pi)$, let $c = \cos\theta$, let $a \in (0, \pi)$ be its side length, let $R \in (0, \pi/2)$ be its circumradius (geodesic distance from the centre $C \in S^2$ to each vertex $v_k$), let $r \in (0, \pi/2)$ be its inradius (geodesic distance from $C$ to each edge midpoint), and set $t := \tan R \in (0, \infty)$. Then: $$\label{eq:unit1_all_trig}
+**Proposition 2** (Fundamental Identities of Equilateral Spherical Triangles). *For an equilateral spherical triangle $T(\theta) \subset S^2$ with interior vertex angle $\theta \in (\pi/3, \pi)$, let $c = \cos\theta$, let $a \in (0, \pi)$ be its side length, let $R \in (0, \pi/2)$ be its circumradius (geodesic distance from the center $C \in S^2$ to each vertex $v_k$), let $r \in (0, \pi/2)$ be its inradius (geodesic distance from $C$ to each edge midpoint), and set $t := \tan R \in (0, \infty)$. Then: $$\label{eq:unit1_all_trig}
 \cos a = \frac{\cos\theta}{1 - \cos\theta} = \frac{c}{1 - c}, \quad
 \tan R = t = \sqrt{\frac{2 - 4c}{1 + c}}, \quad
 \tan r = \frac{1}{2}\tan R = \frac{t}{2}, \quad
@@ -158,7 +158,7 @@ V_k(\delta, \psi, t) = \frac{1}{\sqrt{t^2 + 1}}\begin{pmatrix} \cos\delta - t\si
 
 - We fix Triangle 0 completely at the North Pole ($\delta_0 = \pi/2$, $\phi_0 = 0$, $\psi_0 = 0$), removing $3$ degrees of freedom (for $N = 5$, this reduces $3 \times 5 = 15$ variables to $12$).
 
-- Alternatively, if only the centres $c_0, c_1, \dots, c_{N-1}$ are fixed FIRST, fixing $c_0 = (0,0,1)$ (2 DOF) and constraining $c_1$ to lie on the prime meridian $\phi_1 = 0$ (1 DOF) removes the 3 rigid-body degrees of freedom without singularities whenever $c_1 \ne \pm c_0$.
+- Alternatively, if only the centers $c_0, c_1, \dots, c_{N-1}$ are fixed FIRST, fixing $c_0 = (0,0,1)$ (2 DOF) and constraining $c_1$ to lie on the prime meridian $\phi_1 = 0$ (1 DOF) removes the 3 rigid-body degrees of freedom without singularities whenever $c_1 \ne \pm c_0$.
 
 ## Worked Python Code: Spherical Trigonometry and $N = 3$ Lune Verification
 
@@ -283,7 +283,7 @@ Given $m$ vectors $v_1, \dots, v_m \in \mathbb{R}^3$, assembled as columns of $V
 
 - In **Class I** $(F_0^+, F_1^+, F_2^+)$, the three triangle circumcentres $C_0, C_1, C_2 \in S^2$ have $3 \times 3$ Gram matrix $$G_{\mathrm{I}} = \begin{pmatrix} 1 & -1/3 & -1/3 \\ -1/3 & 1 & -1/3 \\ -1/3 & -1/3 & 1 \end{pmatrix}.$$
 
-- In **Class II** $(F_0^+, F_1^+, F_2^-)$, reflecting $F_2^+$ to the antipodal lune face $F_2^-$ changes its centre dot products with $F_0^+, F_1^+$ from $-1/3$ to $-5/9$, giving the $3 \times 3$ Gram matrix $$G_{\mathrm{II}} = \begin{pmatrix} 1 & -1/3 & -5/9 \\ -1/3 & 1 & -5/9 \\ -5/9 & -5/9 & 1 \end{pmatrix}.$$
+- In **Class II** $(F_0^+, F_1^+, F_2^-)$, reflecting $F_2^+$ to the antipodal lune face $F_2^-$ changes its center dot products with $F_0^+, F_1^+$ from $-1/3$ to $-5/9$, giving the $3 \times 3$ Gram matrix $$G_{\mathrm{II}} = \begin{pmatrix} 1 & -1/3 & -5/9 \\ -1/3 & 1 & -5/9 \\ -5/9 & -5/9 & 1 \end{pmatrix}.$$
 
 Even allowing arbitrary permutations $P \in S_3$ of the three triangles and arbitrary reflections/rotations $Q \in \mathrm{O}(3)$, the multiset of off-diagonal entries of $P^\top G_{\mathrm{I}} P$ is $\{-1/3, -1/3, -1/3\}$, whereas that of $P^\top G_{\mathrm{II}} P$ is $\{-1/3, -5/9, -5/9\}$. By Theorem <a href="#thm:gram" data-reference-type="ref" data-reference="thm:gram">7</a>(2), Class I and Class II are strictly non-isometric!
 
@@ -567,7 +567,7 @@ At iterate $(x_k, \lambda_k)$, define the **Lagrangian function** $$\mathcal{L}(
 
 2.  **Active-Set Selection and Step Acceptance via the $\ell_1$ Merit Function:** An active-set QP solver identifies which constraints in <a href="#eq:sqp_qp" data-reference-type="eqref" data-reference="eq:sqp_qp">[eq:sqp_qp]</a> are tight ($J_i p + g_i = 0$) and produces both the primal step $p_k$ and updated Lagrange multipliers $\lambda_{k+1}$. To balance decreasing $f(x)$ against satisfying $g(x) \le 0$, SQP performs a line search on Han's exact **$\ell_1$ merit function** $$\phi_\mu(x) := f(x) + \mu \sum_{i=1}^m \max\bigl(0, g_i(x)\bigr) \qquad \left(\mu > \|\lambda_k\|_\infty\right).$$
 
-3.  **Multi-Start Basin-Hopping (`n5_search.py`, `n3_proof.py`):** Because nonconvex packing landscapes can have multiple local maxima (such as the 3 jammed local maxima in Unit <a href="#sec:unit4" data-reference-type="ref" data-reference="sec:unit4">4</a> for $N = 5$), we draw hundreds of random initial configurations $q^{(0)} \in \mathrm{SO}(3)^N$ uniformly (via Haar measure or uniform spherical centres + spins) and run SLSQP from each start to map out all attraction basins.
+3.  **Multi-Start Basin-Hopping (`n5_search.py`, `n3_proof.py`):** Because nonconvex packing landscapes can have multiple local maxima (such as the 3 jammed local maxima in Unit <a href="#sec:unit4" data-reference-type="ref" data-reference="sec:unit4">4</a> for $N = 5$), we draw hundreds of random initial configurations $q^{(0)} \in \mathrm{SO}(3)^N$ uniformly (via Haar measure or uniform spherical centers + spins) and run SLSQP from each start to map out all attraction basins.
 
 ## Worked Python Code: Farkas LP Rigidity Test and SLSQP Discovery
 
@@ -655,9 +655,9 @@ print(f"SLSQP on equator (delta=0 fixed if bounded) or rolling -> theta = {theta
 
 <div class="problem">
 
-**Problem 20** (Python Exercise: Multi-Start SLSQP Basin Ratio for $N = 3$). Write a Python script that runs 50 random starts of `SLSQP` maximizing $\theta$ for $N = 3$ triangles on $S^2$ (fixing $T_0$ and optimizing the 6 Euler angles of $T_1, T_2$ plus $\theta$), and classify each converged run with $\theta \approx 120^\circ$ as Class I or Class II by computing the sorted pairwise dot products of the three triangle centres $C_0, C_1, C_2$.
+**Problem 20** (Python Exercise: Multi-Start SLSQP Basin Ratio for $N = 3$). Write a Python script that runs 50 random starts of `SLSQP` maximizing $\theta$ for $N = 3$ triangles on $S^2$ (fixing $T_0$ and optimizing the 6 Euler angles of $T_1, T_2$ plus $\theta$), and classify each converged run with $\theta \approx 120^\circ$ as Class I or Class II by computing the sorted pairwise dot products of the three triangle centers $C_0, C_1, C_2$.
 
-*Target Answer:* $100\%$ of feasible converged runs reach $\theta = 120^\circ$, with approximately $25\%$ having centre dot products $(-1/3, -1/3, -1/3)$ (Class I) and $75\%$ having $(-1/3, -5/9, -5/9)$ (Class II).
+*Target Answer:* $100\%$ of feasible converged runs reach $\theta = 120^\circ$, with approximately $25\%$ having center dot products $(-1/3, -1/3, -1/3)$ (Class I) and $75\%$ having $(-1/3, -5/9, -5/9)$ (Class II).
 
 </div>
 
@@ -777,7 +777,7 @@ polish_and_recognize_saddle1()
 
 ## The Contact Angle Function $\theta_{\max}(q)$: Maxima, Saddles, and Jamming Minima
 
-Why can we speak meaningfully of *local maxima*, *saddle points*, and *jamming minima (anti-optimal configurations)* in a triangle-packing problem when triangles can always shrink freely into empty slack space ($\theta \downarrow 60^\circ$)? As established in equation <a href="#eq:unit6_theta_max" data-reference-type="eqref" data-reference="eq:unit6_theta_max">[eq:unit6_theta_max]</a>, we eliminate the trivial shrinking degree of freedom by fixing the arrangement $q = (q_1, \dots, q_N) \in \mathrm{SO}(3)^N$ of triangle centres and spins and inflating all $N$ triangles simultaneously until the first pair collides: $$\label{eq:unit6_theta_max}
+Why can we speak meaningfully of *local maxima*, *saddle points*, and *jamming minima (anti-optimal configurations)* in a triangle-packing problem when triangles can always shrink freely into empty slack space ($\theta \downarrow 60^\circ$)? As established in equation <a href="#eq:unit6_theta_max" data-reference-type="eqref" data-reference="eq:unit6_theta_max">[eq:unit6_theta_max]</a>, we eliminate the trivial shrinking degree of freedom by fixing the arrangement $q = (q_1, \dots, q_N) \in \mathrm{SO}(3)^N$ of triangle centers and spins and inflating all $N$ triangles simultaneously until the first pair collides: $$\label{eq:unit6_theta_max}
 \theta_{\max}(q) := \sup\bigl\{\theta \in (\pi/3, \pi) : g_k(q, \theta) \le 0 \text{ for all } k = 1, \dots, m\bigr\}.$$ On the configuration manifold $\mathrm{SO}(3)^N$, $\theta_{\max}(q)$ is a continuous, piecewise-smooth function whose critical points classify all equilibrium contact arrangements:
 
 1.  **Local Maximum of $\theta_{\max}$ (Optimal Contact Configuration):** Every small perturbation of $q^*$ causes at least one contact pair to collide *earlier* ($\theta_{\max}(q) \le \theta_{\max}(q^*)$). Examples: Class I and Class II at $120^\circ$ for $N = 3$, and the three jammed local maxima ($98.2132^\circ$, $97.6284^\circ$, $97.6247^\circ$) for $N = 5$.
@@ -1160,7 +1160,7 @@ Our Positivstellensatz + Taylor certificate (Units 7–8) proves that no packin
 
 4.  **Branching (Subdivision):** If $B$ cannot be pruned, split $B$ along its widest coordinate $j^* = \arg\max_j w_j r_j$ into two child half-boxes $B_{\mathrm{left}}, B_{\mathrm{right}}$ and push both onto the stack.
 
-In Python, evaluating millions of boxes one at a time in a pure Python loop is slow; in `n5_far.py` and `n3_proof.py`, we batch thousands of boxes into contiguous 2-D `NumPy` arrays and compile the inner bitwise/trigonometric pruning kernels to native machine code using `@numba.njit`.
+In Python, evaluating millions of boxes one at a time in a pure Python loop is slow; in `n3_proof.py` (and in the former `n5_far.py`), we batch thousands of boxes into contiguous 2-D `NumPy` arrays and compile the inner bitwise/trigonometric pruning kernels to native machine code using `@numba.njit`.
 
 ## Beating the Curse of Dimensionality: Symmetry Breaking and AC-3 Spin Elimination
 
@@ -1168,20 +1168,23 @@ A naive branch-and-bound search over 5 triangles in $\mathrm{SO}(3)^5$ has $15$ 
 
 1.  **$\mathrm{SO}(3)$ Gauge Fixing + Mirror Reflection ($15\text{-D} \to 12\text{-D}$, $2\times$ reduction):** Fix $T_0$ at the North Pole $(\theta_0 = 0, \psi_0 = 0)$ and restrict $\phi_1 \in [0, \pi/3]$ using the $D_{3h}$ symmetry of $T_0$.
 
-2.  **Permutation Symmetry Breaking ($4! = 24\times$ reduction):** Since the 4 remaining triangles $T_1, T_2, T_3, T_4$ are congruent, any packing can be relabelled so their polar colatitudes from the North Pole are sorted: $$\label{eq:perm_sym_break}
+2.  **Permutation Symmetry Breaking ($4! = 24\times$ reduction):** Since the 4 remaining triangles $T_1, T_2, T_3, T_4$ are congruent, any packing can be relabeled so their polar colatitudes from the North Pole are sorted: $$\label{eq:perm_sym_break}
     \theta_1 \le \theta_2 \le \theta_3 \le \theta_4.$$ Any box $B$ with $\overline{\theta}_{i} < \underline{\theta}_{i-1}$ is immediately pruned!
 
-3.  **Geodesic Parallel Transport + AC-3 Arc Consistency ($12\text{-D} \to 8\text{-D}$):** Instead of branching on the 4 spin angles $(\gamma_1, \gamma_2, \gamma_3, \gamma_4) \in [0, 120^\circ)^4$, we branch **only on the 8-D triangle centres** $(\theta_i, \phi_i)_{i=1}^4$! On each 8-D centre box, we discretize each triangle's spin circle $[0, 120^\circ)$ into $M$ bins ($M = 36 \to 108 \to 216 \to 648$, stored as bitmasks). In the geodesic parallel-transport frame along the great circle connecting $c_i$ and $c_j$, whether spin bin $s_i$ of $T_i$ overlaps spin bin $s_j$ of $T_j$ depends **only on the 1-D geodesic distance $d_{ij} = \arccos(c_i \cdot c_j)$** up to a precomputed parallel-transport shift! Using a 1-D lookup table and **AC-3 arc consistency** (`ac3_empty_domain_infeasible` in `GlobalCertificate.lean`), we iteratively delete spin bin $s_i$ from $T_i$'s bitmask whenever no compatible spin bin $s_j$ survives in $T_j$. Whenever any triangle's bitmask becomes `0`, the entire 4-D spin torus $[0, 120^\circ)^4$ is eliminated at once!
+3.  **Geodesic Parallel Transport + AC-3 Arc Consistency ($12\text{-D} \to 8\text{-D}$):** Instead of branching on the 4 spin angles $(\gamma_1, \gamma_2, \gamma_3, \gamma_4) \in [0, 120^\circ)^4$, we branch **only on the 8-D triangle centers** $(\theta_i, \phi_i)_{i=1}^4$! On each 8-D center box, we discretize each triangle's spin circle $[0, 120^\circ)$ into $M$ bins ($M = 36 \to 108 \to 216 \to 648$, stored as bitmasks). In the geodesic parallel-transport frame along the great circle connecting $c_i$ and $c_j$, whether spin bin $s_i$ of $T_i$ overlaps spin bin $s_j$ of $T_j$ depends **only on the 1-D geodesic distance $d_{ij} = \arccos(c_i \cdot c_j)$** up to a precomputed parallel-transport shift! Using a 1-D lookup table and **AC-3 arc consistency** (`ac3_empty_domain_infeasible` in `GlobalCertificate.lean`), we iteratively delete spin bin $s_i$ from $T_i$'s bitmask whenever no compatible spin bin $s_j$ survives in $T_j$. Whenever any triangle's bitmask becomes `0`, the entire 4-D spin torus $[0, 120^\circ)^4$ is eliminated at once!
 
 ## Collar Peeling and the Two-Stage Spin Bridge
 
-As our branch-and-bound tree approaches the optimal configuration $x^* = 0$, the maximum penetration depth $\max_{i<j} p_{ij}(x)$ approaches $0$. As demonstrated on the toy quartic in Section Q7.1 of `notes.pdf`, pure box subdivision can **never** eliminate a box containing $x^* = 0$! To seamlessly connect the global search (`n5_far.py`) to the local Positivstellensatz cube $[-3.00^\circ, 3.00^\circ]^{12}$ (`n5_local.py`), we use **Collar Peeling** and the **Two-Stage Spin Bridge**:
+As our branch-and-bound tree approaches the optimal configuration $x^* = 0$, the maximum penetration depth $\max_{i<j} p_{ij}(x)$ approaches $0$. As demonstrated on the toy quartic in Section Q7.1 of `notes.pdf`, pure box subdivision can **never** eliminate a box containing $x^* = 0$! To connect the global search to the local Positivstellensatz cube $[-3.00^\circ, 3.00^\circ]^{12}$ (`n5_local.py`), the original Python proof used **Collar Peeling** and the **Two-Stage Spin Bridge**, described below.
 
-1.  **Far Search outside $6.0^\circ$ Collar:** In Stage A of `n5_far.py`, any 8-D centre box whose midpoint lies within $6.0^\circ$ of any permutation/symmetry image of the $K_{2,3}$ centres is set aside into a collar list ($55{,}129$ collar boxes out of $13{,}235{,}121$ boxes; $0$ non-collar survivors).
+> **Update (November 21, 2026).** The Python global search `n5_far.py` (items 1 and 2 below) had an unsound pruning cut and has been removed from the repository (`docs/HISTORY.md`); its box counts are not part of the proof. In the Lean proof the global search outside the $6^\circ$ collar is run inside Lean with `native_decide` (`lean/N5Native`, about 556 core-hours, $8{,}107$ cells and one half-box), and the steps from the $6^\circ$ collar to the optimum are kernel-checked certificates in `lean/N5Pilot`. The items below still illustrate the method.
 
-2.  **Collar Peeling ($6.0^\circ \to 2.62^\circ$):** In Stage B of `n5_far.py`, we take the annular shell between $2.62^\circ$ and $6.0^\circ$ around the canonical $K_{2,3}$ centre arrangement and refine it using $M = 648$ spin bins, pruning $100\%$ of the annulus in $160{,}542$ boxes ($110.54\text{ s}$, $0$ survivors). Thus every feasible packing at $\theta^*$ has its 5 triangle centres within **$2.62^\circ < 2.65^\circ$** of $K_{2,3}$!
 
-3.  **Two-Stage Spin Bridge (`n5_local.py`):** On the $2.65^\circ$ centre collar, the 4 spins could still a priori lie anywhere in $[-60^\circ, 60^\circ]^4$. Stage 1 uses 1-D interval sweeps to contract $[-60^\circ, 60^\circ]^4$ down to $[-8.8^\circ, 8.8^\circ]^4$. Stage 2 uses the reflection-rotation isometry $Q = R_z(30^\circ)\operatorname{diag}(1,-1,1)$ and the exact **North+South paired gradient cancellation** (`stage2_combined_F0..F2_gradient` in `LocalCertificate.lean`): adding the North and South contact inequalities cancels the unknown centre perturbations $(b_m, c_m)$ to zero at first order, isolating the spin perturbation $2a_m - a_S$ and contracting the spins into $[-2.65^\circ, 2.65^\circ]^{12} \subset [-3.00^\circ, 3.00^\circ]^{12}$ in 13 interval steps ($0.67\text{ s}$)!
+1.  **Far Search outside $6.0^\circ$ Collar:** In Stage A of the former `n5_far.py`, any 8-D center box whose midpoint lies within $6.0^\circ$ of any permutation/symmetry image of the $K_{2,3}$ centers is set aside into a collar list ($55{,}129$ collar boxes out of $13{,}235{,}121$ boxes; $0$ non-collar survivors).
+
+2.  **Collar Peeling ($6.0^\circ \to 2.62^\circ$):** In Stage B of the former `n5_far.py`, we take the annular shell between $2.62^\circ$ and $6.0^\circ$ around the canonical $K_{2,3}$ center arrangement and refine it using $M = 648$ spin bins, pruning $100\%$ of the annulus in $160{,}542$ boxes ($110.54\text{ s}$, $0$ survivors). Thus every feasible packing at $\theta^*$ has its 5 triangle centers within **$2.62^\circ < 2.65^\circ$** of $K_{2,3}$!
+
+3.  **Two-Stage Spin Bridge (`n5_local.py`):** On the $2.65^\circ$ center collar, the 4 spins could still a priori lie anywhere in $[-60^\circ, 60^\circ]^4$. Stage 1 uses 1-D interval sweeps to contract $[-60^\circ, 60^\circ]^4$ down to $[-8.8^\circ, 8.8^\circ]^4$. Stage 2 uses the reflection-rotation isometry $Q = R_z(30^\circ)\operatorname{diag}(1,-1,1)$ and the exact **North+South paired gradient cancellation** (`stage2_combined_F0..F2_gradient` in `LocalCertificate.lean`): adding the North and South contact inequalities cancels the unknown center perturbations $(b_m, c_m)$ to zero at first order, isolating the spin perturbation $2a_m - a_S$ and contracting the spins into $[-2.65^\circ, 2.65^\circ]^{12} \subset [-3.00^\circ, 3.00^\circ]^{12}$ in 13 interval steps ($0.67\text{ s}$)!
 
 ## Designing an Auditable Box Certificate
 
@@ -1192,7 +1195,7 @@ How do we make a branch-and-bound proof independently auditable without trusting
 - **Exact Partition-of-Unity Volume Conservation Check:** A collection of interior-disjoint dyadic leaf boxes $\{B_i\}_{i=1}^N \subset [0, 1]^d$ covers $100\%$ of $[0, 1]^d$ if and only if their exact rational volumes sum to $1$: $$\label{eq:volume_conservation}
   \sum_{i=1}^N \operatorname{Vol}(B_i) = \sum_{i=1}^N 2^{-\sum_{j=1}^d k_{i,j}} = 1.$$ Multiplying by $2^{K_{\max}}$ turns <a href="#eq:volume_conservation" data-reference-type="eqref" data-reference="eq:volume_conservation">[eq:volume_conservation]</a> into a single exact integer addition check!
 
-- **Witness Logging:** Each leaf box $B_i$ records its witness rule (e.g. which triangle pair $(r, s)$ overlaps via Lipschitz midpoint penetration, or the sequence of AC-3 arc deletions emptying spin domain $r$), allowing a lightweight verifier (or Lean 4's `native_decide`) to check every leaf independently in linear time.
+- **Witness Logging:** Each leaf box $B_i$ records its witness rule (e.g. which triangle pair $(r, s)$ overlaps via Lipschitz midpoint penetration, or the sequence of AC-3 arc deletions emptying spin domain $r$), allowing a lightweight verifier (or Lean 4's `native_decide`) to check every leaf independently in linear time. The Lean search for $N = 5$ (`lean/N5Native`) works this way: a fixed tree of splits is checked by the kernel, and each leaf is a `native_decide` theorem that runs a verified interval checker.
 
 ## Worked Python Code: Collar-Peeling Branch-and-Bound with Auditable Dyadic Certificate
 
@@ -1239,7 +1242,7 @@ verify_toy_quartic_global()
 
 <div class="problem">
 
-**Problem 41** (Curse of Dimensionality vs. Spin Elimination). Suppose bisecting each coordinate to angular resolution $\Delta = 1.5^\circ$ over a $90^\circ$ range requires $60 \approx 2^6$ intervals per coordinate. Compare the worst-case number of boxes $2^{6d}$ for $d = 12$ (branching on centres + spins) versus $d = 8$ (branching on centres only and eliminating the 4 spins via AC-3 bitmasks). By what factor does $12\text{-D} \to 8\text{-D}$ reduce the grid size?
+**Problem 41** (Curse of Dimensionality vs. Spin Elimination). Suppose bisecting each coordinate to angular resolution $\Delta = 1.5^\circ$ over a $90^\circ$ range requires $60 \approx 2^6$ intervals per coordinate. Compare the worst-case number of boxes $2^{6d}$ for $d = 12$ (branching on centers + spins) versus $d = 8$ (branching on centers only and eliminating the 4 spins via AC-3 bitmasks). By what factor does $12\text{-D} \to 8\text{-D}$ reduce the grid size?
 
 *Target Answer:* $2^{72} \approx 4.72 \times 10^{21}$ vs. $2^{48} \approx 2.81 \times 10^{14}$, a reduction factor of $2^{24} = 16{,}777{,}216\times$!
 
@@ -1263,7 +1266,7 @@ verify_toy_quartic_global()
 
 <div class="problem">
 
-**Problem 44** (Why Stage-2 Spin Bridge Pairs North and South Contacts). For an equatorial triangle $E_m$ in the $N = 5$ $K_{2,3}$ configuration, let $g_m(x)$ be a North–Equatorial contact and $g_{3+m}(x)$ be the mirror-paired South–Equatorial contact. Explain geometrically and algebraically why tilting $E_m$'s centre northward ($\delta b_m > 0$) has opposite first-order effects on $g_m$ and $g_{3+m}$, so that the sum $F_m = (g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})$ has **zero** gradient with respect to the centre coordinates $(b_m, c_m)$ at $x = 0$.
+**Problem 44** (Why Stage-2 Spin Bridge Pairs North and South Contacts). For an equatorial triangle $E_m$ in the $N = 5$ $K_{2,3}$ configuration, let $g_m(x)$ be a North–Equatorial contact and $g_{3+m}(x)$ be the mirror-paired South–Equatorial contact. Explain geometrically and algebraically why tilting $E_m$'s center northward ($\delta b_m > 0$) has opposite first-order effects on $g_m$ and $g_{3+m}$, so that the sum $F_m = (g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})$ has **zero** gradient with respect to the center coordinates $(b_m, c_m)$ at $x = 0$.
 
 *Target Answer:* By the $z \mapsto -z$ reflection-rotation symmetry $Q = R_z(30^\circ)\operatorname{diag}(1,-1,1)$, moving $E_m$ northward moves it toward $T_N$ and away from $T_S$ at equal and opposite rates, so the $(b_m, c_m)$ linear gradients cancel identically in the $\lambda$-weighted sum $F_m$.
 
@@ -1460,7 +1463,9 @@ Our Lean 4 formalization (`lean/SphereTriangles/`) is organized into a modular 
 
 - **Layer 2 (`LocalCertificate.lean` and Section 2, 4, 5 of `N3Optimal.lean`): Local Positivstellensatz, Saddle, and Anti-Optimum Certificates.** Verifies the exact $12 \times 12$ Jacobian $J$, right nullvector $d \in \ker(J)$, left nullvector $\lambda \in \ker(J^\top)$, the 12-variable Positivstellensatz quadratic diagonalization identity (`positivstellensatz_quadratic_identity`), cubic flex cancellation (`cubic_flex_cancellation`), multiplier positivity $\Lambda_k(x) > 0$ and $\det_2(M) > 0$ on $[-3^\circ, 3^\circ]^{12}$, local uniqueness (`local_uniqueness_from_positivstellensatz`), the Stage-2 spin-bridge gradient cancellations, and all algebraic closed forms and saddle/jamming curvature theorems for $N = 3$.
 
-- **Layer 3 (`GlobalCertificate.lean`, `Theorem.lean`): Global Pruning Soundness and Master Theorem Synthesis.** Proves trigonometric monotonicity of $R(\theta)$ and $r(\theta)$, Lipschitz midpoint-penetration overlap soundness (`lipschitz_box_overlap_sound`), 4-corner bilinear rectangle pruning (`bilinear_four_corner_gt`), AC-3 spin-domain elimination soundness (`ac3_empty_domain_infeasible`), the collar hierarchy $2.62^\circ < 2.65^\circ < 3.00^\circ$, and the top-level master theorem `n5_equilateral_spherical_triangles_sharp_bound`.
+- **Layer 3 (`GlobalCertificate.lean`, `Theorem.lean`): Global Pruning Soundness and Master Theorem Synthesis.** Proves trigonometric monotonicity of $R(\theta)$ and $r(\theta)$, Lipschitz midpoint-penetration overlap soundness (`lipschitz_box_overlap_sound`), 4-corner bilinear rectangle pruning (`bilinear_four_corner_gt`), AC-3 spin-domain elimination soundness (`ac3_empty_domain_infeasible`), the collar hierarchy $2.62^\circ < 2.65^\circ < 3.00^\circ$, and the top-level master theorem `n5_equilateral_spherical_triangles_sharp_bound`, which assumes the hypothesis `hRed : GlobalToLocalReduction`.
+
+- **Beyond the three layers (`lean/N5Pilot`, `lean/N5F64`, `lean/N5Native`, `N5Shrink.lean`, `N5Optimal.lean`).** The global search and the collar-to-cube step for $N = 5$ are now in Lean as well. `N5Native.FullR1.n5_hRed` proves `hRed`, and `N5Native.FullR1.n5_optimal` is the full theorem: the bound, existence, and uniqueness. Besides the standard axioms it depends on the $8{,}108$ `native_decide` computations of the search.
 
 ## Automated Code Generation: Translating `SymPy` Certificates into Lean 4
 
@@ -1555,7 +1560,7 @@ And here is the corresponding self-contained Lean 4 proof excerpt from `lean/Sp
 
 <div class="problem">
 
-**Problem 55** (Python-to-Lean Codegen for the 2-Variable State-Dependent Multiplier Identity). Use the `SymPy` technique of `generate_lean4_sqrt_proof` to write a Python snippet that emits a self-contained Lean 4 theorem proving the 2-variable state-dependent multiplier identity $$(1 - v)(-drho + v - u^2 + u^3) + (1 + 2u + v)(-drho - v + 2uv + v^2 + u^3) = -2(1 + u)\,drho - (u^2 + v^2) + 3uv^2 + v^3 + 2u^4$$ via `by ring`, and verify it with `lean` in `/workspace/math_repo/sphere-triangles/lean/`.
+**Problem 55** (Python-to-Lean Codegen for the 2-Variable State-Dependent Multiplier Identity). Use the `SymPy` technique of `generate_lean4_sqrt_proof` to write a Python snippet that emits a self-contained Lean 4 theorem proving the 2-variable state-dependent multiplier identity $$(1 - v)(-drho + v - u^2 + u^3) + (1 + 2u + v)(-drho - v + 2uv + v^2 + u^3) = -2(1 + u)\,drho - (u^2 + v^2) + 3uv^2 + v^3 + 2u^4$$ via `by ring`, and verify it with `lean` in the repository's `lean/` directory.
 
 *Target Answer:* Because all coefficients are rational, `by ring` discharges the identity in Lean 4 with zero hypotheses!
 

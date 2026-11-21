@@ -1,24 +1,25 @@
 > In this repository the Lean project is the folder `lean/`, and the programs are under `programs/`. Where these notes say `python/`, read `programs/`.
+>
+> **Update (November 21, 2026).** These notes were written when the global step of the proof was the Python search `n5_far.py`. That program had an unsound pruning cut and has been removed (`docs/HISTORY.md`). The global step is now a search run inside Lean with `native_decide` (`lean/N5Native`, `n5native/README.md`), and the whole theorem is the Lean theorem `N5Native.FullR1.n5_optimal`. Q1 is rewritten for this. Q5, Q6 and the toy example still describe `n5_far.py` because they explain the ideas behind such a search; its box counts are not part of the proof.
 
 # Companion Explanatory Notes: How the $N = 5$ Spherical Triangle Proof Actually Works
 
 This companion document explains the intuition, mechanics, and division of labor behind the proof that five congruent non-overlapping equilateral spherical triangles on the unit sphere $S^2$ have maximum vertex angle
 $$\theta^*(5) = \arccos\!\left(-\frac{1}{7}\right) \approx 98.2132107^\circ.$$
-It is organized around the exact questions a skeptical mathematician or computer scientist should ask when reading `manuscript.pdf`, the Python scripts (`python/`), and the Lean 4 formalization (`lean/`).
+It is organized around the exact questions a skeptical mathematician or computer scientist should ask when reading `manuscripts/n5-triangles.pdf`, the Python scripts (`python/`), and the Lean 4 formalization (`lean/`).
 
 ---
 
-## Q1. If `n5_far.py` searched over 13 million boxes, why is the Lean 4 formalization only ~2,000 lines?
+## Q1. How does Lean check the global search?
 
-Because the current Lean 4 formalization (`lean/SphereTriangles/`) verifies **the algebraic certificates and the logical soundness of the pruning rules**, rather than re-running the 13.4-million-box numerical tree search inside Lean's kernel.
-
-Specifically, look at `n5_equilateral_spherical_triangles_sharp_bound` in `lean/SphereTriangles/Theorem.lean`:
+In two ways. The first version of the Lean formalization (`lean/SphereTriangles/`) verified **the algebraic certificates and the logical soundness of the pruning rules**, and left the search itself as a hypothesis:
 ```lean
 theorem n5_equilateral_spherical_triangles_sharp_bound
     (hRed : GlobalToLocalReduction) : ...
 ```
-Notice the hypothesis `(hRed : GlobalToLocalReduction)`:
-1. **What Lean 4 proves unconditionally right now (with zero `sorry`s and zero custom axioms):**
+The hypothesis `hRed : GlobalToLocalReduction` says that every packing at the optimal angle, written in suitable coordinates, lands in the $2.65^\circ$ cube around the optimum and satisfies the local certificate inequalities. It used to be supplied by the Python searches. It is now a Lean theorem, `N5Native.FullR1.n5_hRed`.
+
+1. **What Lean proves with only the standard axioms (`propext`, `Classical.choice`, `Quot.sound`):**
    - **Layer 1 (`Basic.lean`, `OptimalConfig.lean`):** The exact $\mathbb{Q}(\sqrt{3})$ construction of the $C_{3h} / K_{2,3}$ bipyramid configuration at $\cos\theta^* = -1/7$ ($\cos a^* = -1/8$), the 3D Cramer/Lagrange separating-plane lemma (`disjoint_of_edge_separates`), and the proof that all $\binom{5}{2} = 10$ pairs of triangles have disjoint open interiors (`n5_existence_at_optimal_angle`).
    - **Layer 2 (`LocalCertificate.lean`):** The exact symbolic algebra in $\mathbb{Q}(\sqrt{3})$ at the $K_{2,3}$ optimum:
      - the $12 \times 12$ Jacobian $J$, its right nullvector $d \in \ker J$, and its positive left nullvector $\lambda = (1,1,1,1,1,1,6,6,6,6,6,6)^T \in \ker(J^T)$;
@@ -27,13 +28,15 @@ Notice the hypothesis `(hRed : GlobalToLocalReduction)`:
      - the exact cubic flex cancellation (`cubic_flex_cancellation`);
      - the positivity of the multiplier $\Lambda(x) = \lambda - K_0 x \ge 0.055536 > 0$ on $[-3^\circ, 3^\circ]^{12}$ and positive definiteness of the $2 \times 2$ comparison matrix $M$ (`det2_M_3deg_pos`);
      - the Stage-2 North+South paired gradient cancellation identities (`stage2_combined_F0..F2_gradient`).
-   - **Layer 3 (`GlobalCertificate.lean`):** The **meta-theorems** proving that the pruning rules used by `n5_far.py` are mathematically valid:
+   - **Layer 3 (`GlobalCertificate.lean`):** Soundness lemmas for pruning rules of the kind a box search uses:
      - if a box midpoint has interior penetration exceeding the Lipschitz bound $D_{\text{lip}}$, no disjoint configuration exists in that box (`lipschitz_box_overlap_sound`);
      - if a bilinear function is positive at all 4 corners of a rectangle, it is positive on the whole rectangle (`bilinear_four_corner_gt`);
      - if AC-3 arc consistency empties a triangle's spin bitmask, no compatible 5-tuple of spins exists (`ac3_empty_domain_infeasible`).
-2. **What is packaged inside the `hRed : GlobalToLocalReduction` hypothesis (and verified in Python by `n5_far.py` and `n5_local.py`):**
-   - Executing the $13{,}235{,}121$ far-search box evaluations and $160{,}542$ collar-peel box evaluations (`n5_far.py`), plus the $125 \times 41$ Stage-1 spin boxes and 13 Stage-2 interval contraction steps (`n5_local.py`), and the 4th-order Taylor remainder bound on $[-3^\circ, 3^\circ]^{12}$.
-   - To eliminate the `hRed` hypothesis inside Lean 4 itself would require exporting a ~80 MB binary log of the 13.4M box witnesses from `n5_far.py` and running a compiled fixed-point interval tree checker via `by native_decide` (as done in the Flyspeck/Kepler formalization).
+   - **Shrinking (`N5Shrink.lean`, `N5Optimal.lean`):** a packing with a smaller edge cosine can be shrunk to one at $-1/8$ whose triangles do not touch (`exists_shrink`), so uniqueness at $-1/8$ gives the bound (`no_packing_below`).
+   - **From the $6^\circ$ collar to the optimum (`lean/N5Pilot`):** about 830 modules of interval and Taylor-model certificates, checked by the kernel with `decide`.
+2. **What Lean proves using `native_decide` (`lean/N5Native`):**
+   - The global search: every packing at $\cos a = -1/8$ lies within $6^\circ$ of the optimum in the first seven center coordinates (`far_root`). The search box is covered by one half-box and $8{,}107$ cells. For each cell a floating-point planner proposes splits and pruning rules, and a checker on 64-bit integer intervals (`lean/N5F64`), whose soundness is proved in Lean, accepts or rejects them. Each cell is a theorem proved by `native_decide`, and the kernel checks that the cells cover the box. The cells took about 556 core-hours.
+   - The results: `n5_unique`, `n5_no_packing_below`, `n5_optimal`, `n5_hRed` and `n5_nonempty_iff` (a packing with edge cosine $c$ exists if and only if $-1/8 \le c < 1$). Their axioms are the three standard ones and the $8{,}108$ auxiliary axioms that `native_decide` creates. Such an axiom trusts the Lean compiler, the C compiler and the hardware to evaluate a Boolean function correctly.
 
 ---
 
@@ -127,28 +130,30 @@ Here is why:
 
 ## Q5. Why did previous branch-and-bound searches get stuck at $\sim 10^{12}$ boxes, and how did `n5_far.py` finish in $1.3 \times 10^7$ boxes?
 
-A naive branch-and-bound search over 5 triangles on $S^2$ has **12 continuous degrees of freedom** (after fixing $T_0$ at the North Pole): 4 triangle centres $(\theta_i, \phi_i) \in S^2$ (8 dimensions) plus 4 spin angles $\gamma_i \in [0, 2\pi/3)$ (4 dimensions).
+*(`n5_far.py` has been removed: one of its pruning cuts was unsound, so its box count is not a proof. The spin elimination described here is still the main idea; the Lean search in `lean/N5Native` uses its own split tree and checker.)*
+
+A naive branch-and-bound search over 5 triangles on $S^2$ has **12 continuous degrees of freedom** (after fixing $T_0$ at the North Pole): 4 triangle centers $(\theta_i, \phi_i) \in S^2$ (8 dimensions) plus 4 spin angles $\gamma_i \in [0, 2\pi/3)$ (4 dimensions).
 - In 12 dimensions, splitting every coordinate just 10 times creates $2^{120} \approx 10^{36}$ boxes. Even pruning most of them leaves $\sim 10^{12}$ boxes near kissing configurations.
 
-`n5_far.py` reduces the search from **12 dimensions to 8 dimensions** by eliminating all 4 spin angles $(\gamma_1, \gamma_2, \gamma_3, \gamma_4)$ analytically on every 8-D centre box using **AC-3 arc consistency (`Constraint Satisfaction`) + geodesic parallel transport**:
+`n5_far.py` reduces the search from **12 dimensions to 8 dimensions** by eliminating all 4 spin angles $(\gamma_1, \gamma_2, \gamma_3, \gamma_4)$ analytically on every 8-D center box using **AC-3 arc consistency (`Constraint Satisfaction`) + geodesic parallel transport**:
 1. Instead of branching on the 4 spin angles, we discretize each triangle's spin circle $[0, 120^\circ)$ into $M$ bins ($M = 36 \to 108 \to 216 \to 648$, stored as 64-bit integer bitmasks).
-2. For each of the $\binom{5}{2} = 10$ pairs of triangles $(i, j)$, whether spin bin $s_i$ of triangle $i$ can coexist with spin bin $s_j$ of triangle $j$ depends **only on the geodesic distance $d_{ij}$ between their centres** (up to a known parallel-transport angle offset $\alpha_{ij}, \alpha_{ji}$)!
+2. For each of the $\binom{5}{2} = 10$ pairs of triangles $(i, j)$, whether spin bin $s_i$ of triangle $i$ can coexist with spin bin $s_j$ of triangle $j$ depends **only on the geodesic distance $d_{ij}$ between their centers** (up to a known parallel-transport angle offset $\alpha_{ij}, \alpha_{ji}$)!
 3. Therefore, `n5_far.py` precomputes a 1-D lookup table of valid relative spin bitmasks as a function of the single distance parameter $d_{ij} \in [0, 120^\circ]$.
-4. On any 8-D centre box, checking all $648^2 \approx 420{,}000$ spin pairs for all 10 triangle pairs takes **no trigonometry at all**—just bit-shifts and bitwise `AND`/`OR` operations on 64-bit words, followed by AC-3 domain propagation (`ac3_empty_domain_infeasible` in `GlobalCertificate.lean`). Whenever any one of the 5 triangles has its 648-bit spin mask reduced to `0`, the entire 4-dimensional spin torus $[0, 120^\circ)^4$ is eliminated at once!
+4. On any 8-D center box, checking all $648^2 \approx 420{,}000$ spin pairs for all 10 triangle pairs takes **no trigonometry at all**—just bit-shifts and bitwise `AND`/`OR` operations on 64-bit words, followed by AC-3 domain propagation (`ac3_empty_domain_infeasible` in `GlobalCertificate.lean`). Whenever any one of the 5 triangles has its 648-bit spin mask reduced to `0`, the entire 4-dimensional spin torus $[0, 120^\circ)^4$ is eliminated at once!
 
 ---
 
 ## Q6. What is the "Zero-Distortion Isometry $Q$" in the Spin Bridge?
 
-When the 8-D global search reaches the $2.62^\circ$ collar around the optimal centre positions, the 5 triangle centres are within $2.62^\circ$ of their optimal positions, **but the 4 spins $(\gamma_1, \gamma_2, \gamma_3, \gamma_4)$ could a priori be anywhere in $[-60^\circ, 60^\circ]^4$**.
-- Why can't `n5_far.py` eliminate spins that are $5^\circ$ away from optimal when the centres are within $2.62^\circ$? Because `n5_far.py` only tests **pairwise** compatibility $(i, j)$!
+When the 8-D global search reaches the $2.62^\circ$ collar around the optimal center positions, the 5 triangle centers are within $2.62^\circ$ of their optimal positions, **but the 4 spins $(\gamma_1, \gamma_2, \gamma_3, \gamma_4)$ could a priori be anywhere in $[-60^\circ, 60^\circ]^4$**.
+- Why can't `n5_far.py` eliminate spins that are $5^\circ$ away from optimal when the centers are within $2.62^\circ$? Because `n5_far.py` only tests **pairwise** compatibility $(i, j)$!
 - In the optimal $K_{2,3}$ bipyramid, if you tilt an equatorial triangle $E_m$ slightly northward ($b_m > 0$), its top contact with $T_N$ gets tighter ($g_m$ decreases), **while its bottom contact with $T_S$ gets looser by the exact same amount** ($g_{3+m}$ increases)!
 - In ordinary spherical coordinates $(\theta, \phi, \psi)$, the transformation between the North contact gradient and the South contact gradient is distorted by spherical curvature terms, leaving a $1.3^\circ$ dead zone where interval arithmetic cannot contract the spins.
 - By introducing the reflection-rotation isometry
   $$Q = R_z(30^\circ)\,\operatorname{diag}(1, -1, 1), \qquad Q^T = Q, \qquad \det Q = -1,$$
   which maps the North polar triangle $T_N$ **bijectively** onto the South polar triangle $T_S$ and permutes the equatorial triangles, the intrinsic right-invariant coordinates $(a_m, b_m, c_m)$ satisfy the **exact linear identity** (`stage2_combined_F0..F2_gradient` in `LocalCertificate.lean`):
-  $$\nabla\big((g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})\big)\big|_{x=0} \quad\text{has }\mathbf{zero}\text{ }(b_m, c_m)\text{ centre components!}$$
-- Adding the North and South contact inequalities cancels the unknown centre perturbations $(b_m, c_m)$ to **zero**, isolating the spin perturbation $2a_m - a_S$ and contracting the spins from $[-60^\circ, 60^\circ]^4$ into $[-2.65^\circ, 2.65^\circ]^{12}$ in 0.67 seconds (13 interval steps).
+  $$\nabla\big((g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})\big)\big|_{x=0} \quad\text{has }\mathbf{zero}\text{ }(b_m, c_m)\text{ center components!}$$
+- Adding the North and South contact inequalities cancels the unknown center perturbations $(b_m, c_m)$ to **zero**, isolating the spin perturbation $2a_m - a_S$ and contracting the spins from $[-60^\circ, 60^\circ]^4$ into $[-2.65^\circ, 2.65^\circ]^{12}$ in 0.67 seconds (13 interval steps).
 
 ---
 
@@ -157,12 +162,13 @@ When the 8-D global search reaches the $2.62^\circ$ collar around the optimal ce
 | Component | File(s) | Role in the Proof |
 | :--- | :--- | :--- |
 | **Explanatory Notes** | `notes.md`, `notes.pdf` | Plain-language FAQ and conceptual walkthrough (this document) |
-| **Main Manuscript** | `manuscript.md`, `manuscript.tex`, `manuscript.pdf` | Formal mathematical paper with theorems, tables, and figures |
-| **Interactive 3D Models** | `viewer.html`, `models/*.glb` | Self-contained WebGL viewer & watertight 2-manifold 3D models of the 3 local maxima |
+| **Main Manuscript** | `manuscripts/n5-triangles.md`, `.tex`, `.pdf` | Formal mathematical paper with theorems, tables, and figures |
+| **Interactive 3D Models** | `docs/viewer/index.html`, `figures/models/*.glb` | Self-contained WebGL viewer & watertight 2-manifold 3D models of the 3 local maxima |
 | **Exact $\mathbb{Q}(\sqrt{3})$ Feasibility** | `python/n5_exact_verify.py`, `lean/SphereTriangles/OptimalConfig.lean` | Exact symbolic verification of $K_{2,3}$ at $\cos\theta^* = -1/7$ (Layer 1) |
 | **Local Positivstellensatz & Spin Bridge** | `python/n5_local.py`, `lean/SphereTriangles/LocalCertificate.lean` | Exact $\mathbb{Q}(\sqrt{3})$ multiplier $K_0$, flex cancellation, and 13-step spin bridge (Layer 2) |
-| **Global 8-D Branch-and-Bound** | `python/n5_far.py`, `lean/SphereTriangles/GlobalCertificate.lean` | Global 8-D centre search + AC-3 spin bitmask elimination outside $2.62^\circ$ collar (Layer 3) |
-| **Top-Level Lean 4 Theorem** | `lean/SphereTriangles/Theorem.lean` | Combines Layers 1–3 into `n5_equilateral_spherical_triangles_sharp_bound` |
+| **Global 8-D Branch-and-Bound** | `lean/N5Native`, `lean/N5F64`, `lean/N5Far`, `n5native/` (formerly `python/n5_far.py`, removed) | Global 8-D center search outside the $6^\circ$ collar, run inside Lean with `native_decide` |
+| **Collar to Local Cube** | `lean/N5Pilot` | Kernel-checked certificates from the $6^\circ$ collar to the optimum |
+| **Top-Level Lean 4 Theorems** | `lean/SphereTriangles/Theorem.lean`, `lean/N5Native/Optimal.lean` | `n5_equilateral_spherical_triangles_sharp_bound` (from `hRed`) and `n5_optimal` (the full theorem) |
 
 ---
 
@@ -266,7 +272,7 @@ When does equality $c = -1/3$ ($\theta = 120^\circ$) hold in the Lune Theorem? E
 
 Because the 3 triangles are decoupled across the 3 lunes once the meridian walls are fixed, there are **$2^3 = 8$ discrete optimal states $(\epsilon_0, \epsilon_1, \epsilon_2) \in \{+, -\}^3$**, which partition into **two distinct non-isometric global maximum classes modulo $\mathrm{O}(3) \times S_3$**:
 
-| Global Maximum Class | Lune States ($2^3=8$) | Point Group | Centre Cosines $\langle c_i, c_j \rangle$ | Centre Distances $d(c_i, c_j)$ | Boundary Contacts at $\theta^* = 120^\circ$ | Multi-Start Convergence ($995$ runs) |
+| Global Maximum Class | Lune States ($2^3=8$) | Point Group | Center Cosines $\langle c_i, c_j \rangle$ | Center Distances $d(c_i, c_j)$ | Boundary Contacts at $\theta^* = 120^\circ$ | Multi-Start Convergence ($995$ runs) |
 | :--- | :---: | :---: | :---: | :---: | :--- | :---: |
 | **Class I: 3-Face Regular Tetrahedron $(F_0^+, F_1^+, F_2^+)$** (`n3TetrahedralPacking`) | $2/8$ ($25\%$) $(+,+,+), (-,-,-)$ | $C_{3v}$ (order 6) | $(-\frac{1}{3}, -\frac{1}{3}, -\frac{1}{3})$ | $(109.47^\circ, 109.47^\circ, 109.47^\circ)$ | 3 full shared edges meeting at $+V_0$ | $254 / 995$ ($25.53\%$) |
 | **Class II: Antipodal-Lune Packing $(F_0^+, F_1^+, F_2^-)$** (`n3FlippedLunePacking`) | $6/8$ ($75\%$) $(+,+,-)$, etc. | $C_s$ (order 2) | $(-\frac{1}{3}, -\frac{5}{9}, -\frac{5}{9})$ | $(109.47^\circ, 123.75^\circ, 123.75^\circ)$ | 1 full edge $(F_0^+, F_1^+)$ + 2 partial meridian edges of length $2a^* - \pi = \arccos(7/9) \approx 38.94^\circ$ (4 interior vertex-on-edge contacts $W_2 = \frac{2}{3}V_0 + V_3$, etc.) | $741 / 995$ ($74.47\%$) |
@@ -277,7 +283,7 @@ In $\mathbb{Q}(\sqrt{3})$, with $V_0 = \frac{\sqrt{3}}{3}(1,1,1),\, V_1 = \frac{
 - **Why both Class I and Class II require a 2nd-order Positivstellensatz certificate (not 1st-order Farkas):** Because the three meridian normals satisfy $n_{01} + n_{12} + n_{20} = 0$, the 6-D relative rotation space $\mathrm{SO}(3)^2$ (parameterized by $R_1 = R_z(x_0)R_y(x_1)R_x(x_2)$, $R_2 = R_z(x_3)R_y(x_4)R_x(x_5)$) has a **rank-5 Jacobian** at both Class I and Class II, with the exact same 1-D first-order tangential edge-sliding flex $d = (-1, 0, 1, -1, 1, 0)^T \in \ker J_{\text{I}} = \ker J_{\text{II}}$ (where $\omega_1 - \omega_0 = \frac{3}{2}n_{01}$, $\omega_2 - \omega_1 = \frac{3}{2}n_{12}$, $\omega_0 - \omega_2 = \frac{3}{2}n_{20}$). At second order, rotating a vertex $P$ around its own edge normal curves it into the forbidden hemisphere:
   * **Class I Certificate:** Evaluating each shared edge at $t_1 = 5/8, t_2 = 7/8$ gives $\lambda_{\text{I}} = (1,1,1,1,1,1)^T > 0$, $\lambda_{\text{I}}^T J_{\text{I}} = 0$, shape slope $-\lambda_{\text{I}} \cdot \partial g/\partial\tau = 16\sqrt{3} > 0$, and strict negative second-order flex curvature **$d^T L_{xx}^{\text{I}} d = -\frac{4\sqrt{3}}{3} \approx -2.309401 < 0$**.
   * **Class II Certificate:** Using $t_1 = 5/8, t_2 = 7/8$ on edge $(F_0^+, F_1^+)$ and the 4 interior vertex-on-edge contacts $(V_3, W_2, V_1, W_1)$ gives $\lambda_{\text{II}} = (4,4,3,3,3,3)^T > 0$, $\lambda_{\text{II}}^T J_{\text{II}} = 0$, and **$d^T L_{xx}^{\text{II}} d = -\frac{16\sqrt{3}}{3} \approx -9.237604 < 0$**.
-- **Global 3-D Branch-and-Bound Exclusion (`python/n3_proof.py`):** Outside collars of radius $R_{\text{collar}} = 0.08\text{ rad}$ around $\text{PT}_{\text{I}} = (109.47^\circ, 109.47^\circ, 120^\circ)$ and $\text{PT}_{\text{II}} = (109.47^\circ, 123.75^\circ, 160.89^\circ)$ in the reduced 3-D centre space $(\beta_1, \beta_2, \gamma_2)$, our vectorized branch-and-bound with precomputed vertex-normal separation table $S_{\text{tab}}$ ($128 \times 144 \times 144$, built in $1.46\text{ s}$), 3-cycle AC-3, and $6\times$ sub-bin spin refinement ($M_{\text{eff}} = 864$) **prunes 100% of boxes at Depth 21 after visiting just 5,453 boxes in 34.78 seconds**!
+- **Global 3-D Branch-and-Bound Exclusion (`python/n3_proof.py`):** Outside collars of radius $R_{\text{collar}} = 0.08\text{ rad}$ around $\text{PT}_{\text{I}} = (109.47^\circ, 109.47^\circ, 120^\circ)$ and $\text{PT}_{\text{II}} = (109.47^\circ, 123.75^\circ, 160.89^\circ)$ in the reduced 3-D center space $(\beta_1, \beta_2, \gamma_2)$, our vectorized branch-and-bound with precomputed vertex-normal separation table $S_{\text{tab}}$ ($128 \times 144 \times 144$, built in $1.46\text{ s}$), 3-cycle AC-3, and $6\times$ sub-bin spin refinement ($M_{\text{eff}} = 864$) **prunes 100% of boxes at Depth 21 after visiting just 5,453 boxes in 34.78 seconds**!
 
 ### 4. Are There Any Strict Local Maxima Below $120^\circ$ for $N = 3$? (No—Only Exact Algebraic Saddle Points!)
 Unlike $N = 5$ (which has two strict local maxima below $\theta^*(5)$ because 5-triangle contact graphs with 12 incidences can jam asymmetrically), **$N = 3$ has NO strict local maxima with $\theta < 120^\circ$**: across 1,000 random multi-start SLSQP optimizations (995 feasible starts), **100% converged to $\theta = 120^\circ$** ($25.53\%$ to Class I and $74.47\%$ to Class II, matching the exact $1:3$ ratio of lune sign states). Because any 3 triangles are separated by 3 great circles forming 3 spherical lunes, any configuration with $\theta < 120^\circ$ can continuously widen its lunes to $120^\circ$ while each triangle slides freely along its lune meridian to either $+V_0$ or $-V_0$. However, when $T_2$ crosses the equator ($\beta_2 = 90^\circ$) along a transition path between Class I $(+,+,+)$ and Class II $(+,+,-)$, or under symmetry constraints ($C_s, C_{3h}, C_{2v}, D_{3h}$), there are **four exact algebraic saddle / mountain-pass configurations**:
@@ -293,14 +299,14 @@ Unlike $N = 5$ (which has two strict local maxima below $\theta^*(5)$ because 5-
 ### 5. What Does "Saddle Point" or "Anti-Optimal (Jamming Minimum)" Mean When Triangles Can Always Shrink?
 **The puzzle.** Optimality of a configuration means any perturbation would overlap or force $\theta$ to decrease. But no configuration can be *minimal* in $\theta$: one can always shrink the triangles into empty slack space and reduce $\theta$ (down to $60^\circ$). So what can "anti-optimal" or "saddle" mean?
 
-**The resolution: eliminate the shrinking freedom.** On the raw feasible set $\{(q,\theta)\}$, $\theta$ has no non-trivial minimum. Instead, fix the arrangement $q \in \mathrm{SO}(3)^N$ (triangle centres and spins) and inflate all $N$ triangles simultaneously until the first pair collides. This defines the *contact (first-collision) angle*
+**The resolution: eliminate the shrinking freedom.** On the raw feasible set $\{(q,\theta)\}$, $\theta$ has no non-trivial minimum. Instead, fix the arrangement $q \in \mathrm{SO}(3)^N$ (triangle centers and spins) and inflate all $N$ triangles simultaneously until the first pair collides. This defines the *contact (first-collision) angle*
 $$\theta_{\max}(q) := \sup\bigl\{\theta \in (\pi/3,\pi) : T_1(q_1,\theta),\dots,T_N(q_N,\theta)\ \text{have pairwise disjoint interiors}\bigr\}.$$
 The packing problem is $\theta^*(N) = \max_q \theta_{\max}(q)$, and $\theta_{\max}$ is a genuine function with maxima, saddles, and minima:
 - **Local maximum (optimal contact configuration):** every small perturbation of positions/spins makes the triangles collide *earlier*, $\theta_{\max}(q) \le \theta_{\max}(q^*)$. (Class I and Class II at $120^\circ$.)
 - **Saddle point of $\theta_{\max}$:** some perturbations cause earlier collision, others open clearance so the triangles can expand further before colliding. (Tilted Equatorial: best spin on the equatorial slice, but can escape upward off the equator toward $120^\circ$.)
 - **Anti-optimal (jamming minimum / worst-spin contact):** on a slice of arrangements (e.g. circumcentres on the equator, $\delta = 0$), *every* perturbation of the orientation on that slice opens clearance and lets the triangles expand to a *strictly larger* contact angle. It is the worst spin there, the one that jams earliest.
 
-**Concrete example: the 1-D equatorial contact curve $\theta_{\max}(\psi)$.** Put three triangles with circumcentres $120^\circ$ apart on the equator with common spin $\psi$, and inflate until neighbours touch across the $120^\circ$ lune boundaries:
+**Concrete example: the 1-D equatorial contact curve $\theta_{\max}(\psi)$.** Put three triangles with circumcentres $120^\circ$ apart on the equator with common spin $\psi$, and inflate until neighbors touch across the $120^\circ$ lune boundaries:
 - $\psi = 0^\circ$ (Tilted): narrowest in longitude, jams last at $\theta_{\max} = \arccos\!\bigl(-\tfrac{1+\sqrt{33}}{16}\bigr) \approx 114.93^\circ$ — **best equatorial spin** (a maximum along the curve, but a saddle of the full landscape).
 - $\psi = \pm 90^\circ$ (Upright): the two wide vertices stick out sideways, the width $W = 2\arctan(\frac{\sqrt3}{2}\tan R)$ is largest, and the triangles jam earliest at $\theta_{\max} = \arccos(-1/4) \approx 104.48^\circ$ — **worst equatorial spin**, the jamming minimum.
 

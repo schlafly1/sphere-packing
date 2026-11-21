@@ -18,7 +18,7 @@ Manuscript: `manuscripts/n5-triangles.md` and `manuscripts/n5-triangles.tex`.
 
 - Lean, unconditional: the \(C_{3h}/K_{2,3}\) packing exists at edge cosine \(-1/8\), i.e. \(\cos\theta=-1/7\), with coordinates in \(\mathbb{Q}(\sqrt{3})\) (`n5_existence_at_optimal_angle`). The local Positivstellensatz and the soundness lemmas for the pruning rules are also unconditional.
 - Lean, modulo `native_decide` (8,108 compiled checks): every packing at edge cosine \(-1/8\) is congruent, by an orthogonal map and a relabeling, to the \(C_{3h}/K_{2,3}\) packing (`N5Native.FullR1.n5_unique`, with the pose-level form `n5`). Axioms: `propext`, `Classical.choice`, `Quot.sound`, and one auxiliary axiom per `native_decide` call. The soundness of the checkers is proved in the kernel; the trust is that the compiled code evaluated the 8,108 checks correctly. The proof is the non-default Lean library `N5NativeProof` (about 556 core-hours; we ran it on five machines in about 26 hours). See `n5native/README.md`.
-- Not formalized: the strict bound (no packing with edge cosine \(<-1/8\)). It follows from uniqueness by shrinking the triangles of a larger packing (the shrunk packing would have no touching triangles, but the unique packing at \(-1/8\) does). In the default build, `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle` and `n5_equilateral_spherical_triangles_sharp_bound` still assume `hRed : GlobalToLocalReduction`; the native proof is a separate development (with a copy of the basic definitions) and is not connected to `hRed` in Lean.
+- Lean, modulo `native_decide`: the strict bound, no packing with edge cosine \(<-1/8\) (`N5Native.FullR1.n5_no_packing_below`), and the whole theorem in the `SphereTriangles` form (`n5_optimal`: existence, the bound, and `CongruentPacking P optimalK23Packing` for every packing at \(-1/8\)). The bound follows from uniqueness by shrinking the triangles of a larger packing (`SphereTriangles.N5Shrink.exists_shrink`, standard axioms only): the shrunk packing would have no touching triangles, but the unique packing at \(-1/8\) does. The native proof now uses the `SphereTriangles` definitions, and `n5_hRed` proves the hypothesis `hRed : GlobalToLocalReduction` of the default-build theorems `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle` and `n5_equilateral_spherical_triangles_sharp_bound` (`n5_main` is the last one applied to it).
 - The Python far search that used to be cited as the instance of `hRed` (`n5_far.py`, summary `results/n5/n5_far.json`) had a soundness bug in one pruning cut, found on November 11, 2026, so its archived run did not certify the far region. It was removed; see `docs/HISTORY.md`. `programs/n5/n5_local.py` (the spin bridge into the \(2.65^\circ\) cube) and `programs/n5/n5_exact_verify.py` are kept.
 
 The natural-number fields `far_boxes_verified` and `peel_boxes_verified` on the Lean structure `GlobalBranchAndBoundCertificate` are default values. They are not a proof that those boxes were searched.
@@ -66,9 +66,9 @@ The outline said the \(N=6\) far search had 0 survivors, and it said the \(N=4\)
 
 ## Left for a later paper
 
-1. Formalize the strict \(N=5\) bound from `n5_unique`, and connect the native proof to the `SphereTriangles` statements (or discharge `hRed` with it).
+1. Replay the \(N=5\) cell modules with `lean4checker` (or rebuild them on one machine), so that no `.olean` built elsewhere is trusted.
 2. Finish a global search for six triangles at the candidate angle.
-3. Prove \(R_{\mathrm{opt}}(4)=R^*\) for squares, or prove that the gap \(R^*<R<R_T\) outside the local neighbourhood is empty.
+3. Prove \(R_{\mathrm{opt}}(4)=R^*\) for squares, or prove that the gap \(R^*<R<R_T\) outside the local neighborhood is empty.
 4. The three-square spin is the Lean theorem `SquaresN3.n3_squares_forced_axis`, recorded in `manuscripts/squares.md`.
 5. The eight-triangle classification is the Lean pair `N8.n8_classification` and `N8.n8_corner_to_corner_octahedron`. The argument is `docs/N8_CLASSIFICATION.md`.
 6. Choose a journal. The repository is under the Apache License 2.0 (`LICENSE`).

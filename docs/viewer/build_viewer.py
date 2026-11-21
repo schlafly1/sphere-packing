@@ -147,7 +147,7 @@ def packings():
          "Lean: the unique optimal packing at 120 degrees, as a vertex set.",
          tetra(), "triangle"),
         ("n5-triangles", "N=5 triangles, K2,3",
-         "Lean proves this packing exists at cos theta = -1/7. The upper bound assumes the search hypothesis hRed.",
+         "Lean proves this packing is optimal at cos theta = -1/7 and unique up to O(3); the bound and uniqueness use native_decide.",
          locs[0]["vertices"], "triangle"),
         ("n5-triangles-local-a", "N=5 triangles, numerical local A",
          "A numerical local maximum near 97.628 degrees from results/n5/n5_best.json. Not a certified optimum.",

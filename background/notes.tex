@@ -93,7 +93,7 @@
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
-\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
@@ -109,12 +109,22 @@
 In this repository the Lean project is the folder \texttt{lean/}, and
 the programs are under \texttt{programs/}. Where these notes say
 \texttt{python/}, read \texttt{programs/}.
+
+\textbf{Update (November 21, 2026).} These notes were written when the
+global step of the proof was the Python search \texttt{n5\_far.py}. That
+program had an unsound pruning cut and has been removed
+(\texttt{docs/HISTORY.md}). The global step is now a search run inside
+Lean with \texttt{native\_decide} (\texttt{lean/N5Native},
+\texttt{n5native/README.md}), and the whole theorem is the Lean theorem
+\texttt{N5Native.FullR1.n5\_optimal}. Q1 is rewritten for this. Q5, Q6
+and the toy example still describe \texttt{n5\_far.py} because they
+explain the ideas behind such a search; its box counts are not part of
+the proof.
 \end{quote}
 
-\hypertarget{companion-explanatory-notes-how-the-n-5-spherical-triangle-proof-actually-works}{%
 \section{\texorpdfstring{Companion Explanatory Notes: How the \(N = 5\)
 Spherical Triangle Proof Actually
-Works}{Companion Explanatory Notes: How the N = 5 Spherical Triangle Proof Actually Works}}\label{companion-explanatory-notes-how-the-n-5-spherical-triangle-proof-actually-works}}
+Works}{Companion Explanatory Notes: How the N = 5 Spherical Triangle Proof Actually Works}}\label{companion-explanatory-notes-how-the-n-5-spherical-triangle-proof-actually-works}
 
 This companion document explains the intuition, mechanics, and division
 of labor behind the proof that five congruent non-overlapping
@@ -122,26 +132,19 @@ equilateral spherical triangles on the unit sphere \(S^2\) have maximum
 vertex angle
 \[\theta^*(5) = \arccos\!\left(-\frac{1}{7}\right) \approx 98.2132107^\circ.\]
 It is organized around the exact questions a skeptical mathematician or
-computer scientist should ask when reading \texttt{manuscript.pdf}, the
-Python scripts (\texttt{python/}), and the Lean 4 formalization
-(\texttt{lean/}).
+computer scientist should ask when reading
+\texttt{manuscripts/n5-triangles.pdf}, the Python scripts
+(\texttt{python/}), and the Lean 4 formalization (\texttt{lean/}).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q1.-if-n5_far.py-searched-over-13-million-boxes-why-is-the-lean-4-formalization-only-2000-lines}{%
-\subsection{\texorpdfstring{Q1. If \texttt{n5\_far.py} searched over 13
-million boxes, why is the Lean 4 formalization only \textasciitilde2,000
-lines?}{Q1. If n5\_far.py searched over 13 million boxes, why is the Lean 4 formalization only \textasciitilde2,000 lines?}}\label{q1.-if-n5_far.py-searched-over-13-million-boxes-why-is-the-lean-4-formalization-only-2000-lines}}
+\subsection{Q1. How does Lean check the global
+search?}\label{q1.-how-does-lean-check-the-global-search}
 
-Because the current Lean 4 formalization
-(\texttt{lean/SphereTriangles/}) verifies \textbf{the algebraic
-certificates and the logical soundness of the pruning rules}, rather
-than re-running the 13.4-million-box numerical tree search inside Lean's
-kernel.
-
-Specifically, look at
-\texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound} in
-\texttt{lean/SphereTriangles/Theorem.lean}:
+In two ways. The first version of the Lean formalization
+(\texttt{lean/SphereTriangles/}) verified \textbf{the algebraic
+certificates and the logical soundness of the pruning rules}, and left
+the search itself as a hypothesis:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -150,59 +153,122 @@ Specifically, look at
 \end{Highlighting}
 \end{Shaded}
 
-Notice the hypothesis \texttt{(hRed\ :\ GlobalToLocalReduction)}: 1.
-\textbf{What Lean 4 proves unconditionally right now (with zero
-\texttt{sorry}s and zero custom axioms):} - \textbf{Layer 1
-(\texttt{Basic.lean}, \texttt{OptimalConfig.lean}):} The exact
-\(\mathbb{Q}(\sqrt{3})\) construction of the \(C_{3h} / K_{2,3}\)
-bipyramid configuration at \(\cos\theta^* = -1/7\)
-(\(\cos a^* = -1/8\)), the 3D Cramer/Lagrange separating-plane lemma
-(\texttt{disjoint\_of\_edge\_separates}), and the proof that all
-\(\binom{5}{2} = 10\) pairs of triangles have disjoint open interiors
-(\texttt{n5\_existence\_at\_optimal\_angle}). - \textbf{Layer 2
-(\texttt{LocalCertificate.lean}):} The exact symbolic algebra in
-\(\mathbb{Q}(\sqrt{3})\) at the \(K_{2,3}\) optimum: - the
-\(12 \times 12\) Jacobian \(J\), its right nullvector \(d \in \ker J\),
-and its positive left nullvector
-\(\lambda = (1,1,1,1,1,1,6,6,6,6,6,6)^T \in \ker(J^T)\); - the exact
-12-variable polynomial identity
-(\texttt{positivstellensatz\_quadratic\_identity})
-\[\frac{1}{2} x^T L_{xx} x - (J x)^T (K_0 x) = -\frac{105\sqrt{3}}{88}\left(s_x^2 + \frac{11}{5}\|e_\perp(x)\|_2^2\right);\]
-- the exact cubic flex cancellation
-(\texttt{cubic\_flex\_cancellation}); - the positivity of the multiplier
-\(\Lambda(x) = \lambda - K_0 x \ge 0.055536 > 0\) on
-\([-3^\circ, 3^\circ]^{12}\) and positive definiteness of the
-\(2 \times 2\) comparison matrix \(M\) (\texttt{det2\_M\_3deg\_pos}); -
-the Stage-2 North+South paired gradient cancellation identities
-(\texttt{stage2\_combined\_F0..F2\_gradient}). - \textbf{Layer 3
-(\texttt{GlobalCertificate.lean}):} The \textbf{meta-theorems} proving
-that the pruning rules used by \texttt{n5\_far.py} are mathematically
-valid: - if a box midpoint has interior penetration exceeding the
-Lipschitz bound \(D_{\text{lip}}\), no disjoint configuration exists in
-that box (\texttt{lipschitz\_box\_overlap\_sound}); - if a bilinear
-function is positive at all 4 corners of a rectangle, it is positive on
-the whole rectangle (\texttt{bilinear\_four\_corner\_gt}); - if AC-3 arc
-consistency empties a triangle's spin bitmask, no compatible 5-tuple of
-spins exists (\texttt{ac3\_empty\_domain\_infeasible}). 2. \textbf{What
-is packaged inside the \texttt{hRed\ :\ GlobalToLocalReduction}
-hypothesis (and verified in Python by \texttt{n5\_far.py} and
-\texttt{n5\_local.py}):} - Executing the \(13{,}235{,}121\) far-search
-box evaluations and \(160{,}542\) collar-peel box evaluations
-(\texttt{n5\_far.py}), plus the \(125 \times 41\) Stage-1 spin boxes and
-13 Stage-2 interval contraction steps (\texttt{n5\_local.py}), and the
-4th-order Taylor remainder bound on \([-3^\circ, 3^\circ]^{12}\). - To
-eliminate the \texttt{hRed} hypothesis inside Lean 4 itself would
-require exporting a \textasciitilde80 MB binary log of the 13.4M box
-witnesses from \texttt{n5\_far.py} and running a compiled fixed-point
-interval tree checker via \texttt{by\ native\_decide} (as done in the
-Flyspeck/Kepler formalization).
+The hypothesis \texttt{hRed\ :\ GlobalToLocalReduction} says that every
+packing at the optimal angle, written in suitable coordinates, lands in
+the \(2.65^\circ\) cube around the optimum and satisfies the local
+certificate inequalities. It used to be supplied by the Python searches.
+It is now a Lean theorem, \texttt{N5Native.FullR1.n5\_hRed}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{What Lean proves with only the standard axioms
+  (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Layer 1 (\texttt{Basic.lean}, \texttt{OptimalConfig.lean}):}
+    The exact \(\mathbb{Q}(\sqrt{3})\) construction of the
+    \(C_{3h} / K_{2,3}\) bipyramid configuration at
+    \(\cos\theta^* = -1/7\) (\(\cos a^* = -1/8\)), the 3D
+    Cramer/Lagrange separating-plane lemma
+    (\texttt{disjoint\_of\_edge\_separates}), and the proof that all
+    \(\binom{5}{2} = 10\) pairs of triangles have disjoint open
+    interiors (\texttt{n5\_existence\_at\_optimal\_angle}).
+  \item
+    \textbf{Layer 2 (\texttt{LocalCertificate.lean}):} The exact
+    symbolic algebra in \(\mathbb{Q}(\sqrt{3})\) at the \(K_{2,3}\)
+    optimum:
+
+    \begin{itemize}
+    \tightlist
+    \item
+      the \(12 \times 12\) Jacobian \(J\), its right nullvector
+      \(d \in \ker J\), and its positive left nullvector
+      \(\lambda = (1,1,1,1,1,1,6,6,6,6,6,6)^T \in \ker(J^T)\);
+    \item
+      the exact 12-variable polynomial identity
+      (\texttt{positivstellensatz\_quadratic\_identity})
+      \[\frac{1}{2} x^T L_{xx} x - (J x)^T (K_0 x) = -\frac{105\sqrt{3}}{88}\left(s_x^2 + \frac{11}{5}\|e_\perp(x)\|_2^2\right);\]
+    \item
+      the exact cubic flex cancellation
+      (\texttt{cubic\_flex\_cancellation});
+    \item
+      the positivity of the multiplier
+      \(\Lambda(x) = \lambda - K_0 x \ge 0.055536 > 0\) on
+      \([-3^\circ, 3^\circ]^{12}\) and positive definiteness of the
+      \(2 \times 2\) comparison matrix \(M\)
+      (\texttt{det2\_M\_3deg\_pos});
+    \item
+      the Stage-2 North+South paired gradient cancellation identities
+      (\texttt{stage2\_combined\_F0..F2\_gradient}).
+    \end{itemize}
+  \item
+    \textbf{Layer 3 (\texttt{GlobalCertificate.lean}):} Soundness lemmas
+    for pruning rules of the kind a box search uses:
+
+    \begin{itemize}
+    \tightlist
+    \item
+      if a box midpoint has interior penetration exceeding the Lipschitz
+      bound \(D_{\text{lip}}\), no disjoint configuration exists in that
+      box (\texttt{lipschitz\_box\_overlap\_sound});
+    \item
+      if a bilinear function is positive at all 4 corners of a
+      rectangle, it is positive on the whole rectangle
+      (\texttt{bilinear\_four\_corner\_gt});
+    \item
+      if AC-3 arc consistency empties a triangle's spin bitmask, no
+      compatible 5-tuple of spins exists
+      (\texttt{ac3\_empty\_domain\_infeasible}).
+    \end{itemize}
+  \item
+    \textbf{Shrinking (\texttt{N5Shrink.lean},
+    \texttt{N5Optimal.lean}):} a packing with a smaller edge cosine can
+    be shrunk to one at \(-1/8\) whose triangles do not touch
+    (\texttt{exists\_shrink}), so uniqueness at \(-1/8\) gives the bound
+    (\texttt{no\_packing\_below}).
+  \item
+    \textbf{From the \(6^\circ\) collar to the optimum
+    (\texttt{lean/N5Pilot}):} about 830 modules of interval and
+    Taylor-model certificates, checked by the kernel with
+    \texttt{decide}.
+  \end{itemize}
+\item
+  \textbf{What Lean proves using \texttt{native\_decide}
+  (\texttt{lean/N5Native}):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    The global search: every packing at \(\cos a = -1/8\) lies within
+    \(6^\circ\) of the optimum in the first seven center coordinates
+    (\texttt{far\_root}). The search box is covered by one half-box and
+    \(8{,}107\) cells. For each cell a floating-point planner proposes
+    splits and pruning rules, and a checker on 64-bit integer intervals
+    (\texttt{lean/N5F64}), whose soundness is proved in Lean, accepts or
+    rejects them. Each cell is a theorem proved by
+    \texttt{native\_decide}, and the kernel checks that the cells cover
+    the box. The cells took about 556 core-hours.
+  \item
+    The results: \texttt{n5\_unique}, \texttt{n5\_no\_packing\_below},
+    \texttt{n5\_optimal}, \texttt{n5\_hRed} and
+    \texttt{n5\_nonempty\_iff} (a packing with edge cosine \(c\) exists
+    if and only if \(-1/8 \le c < 1\)). Their axioms are the three
+    standard ones and the \(8{,}108\) auxiliary axioms that
+    \texttt{native\_decide} creates. Such an axiom trusts the Lean
+    compiler, the C compiler and the hardware to evaluate a Boolean
+    function correctly.
+  \end{itemize}
+\end{enumerate}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q2.-how-can-a-floating-point-or-interval-computation-prove-a-sharp-inequality-theta-le-arccos-17}{%
 \subsection{\texorpdfstring{Q2. How can a floating-point or interval
 computation prove a \emph{sharp} inequality
-(\(\theta \le \arccos(-1/7)\))?}{Q2. How can a floating-point or interval computation prove a sharp inequality (\textbackslash theta \textbackslash le \textbackslash arccos(-1/7))?}}\label{q2.-how-can-a-floating-point-or-interval-computation-prove-a-sharp-inequality-theta-le-arccos-17}}
+(\(\theta \le \arccos(-1/7)\))?}{Q2. How can a floating-point or interval computation prove a sharp inequality (\textbackslash theta \textbackslash le \textbackslash arccos(-1/7))?}}\label{q2.-how-can-a-floating-point-or-interval-computation-prove-a-sharp-inequality-theta-le-arccos-17}
 
 At first glance, this seems impossible: floating-point numbers have
 roundoff error, and interval arithmetic always widens intervals
@@ -304,9 +370,8 @@ optimum, and interval arithmetic only has to certify strict positivity
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q3.-what-is-a-positivstellensatz-and-why-do-we-need-one-here}{%
 \subsection{Q3. What is a ``Positivstellensatz'', and why do we need one
-here?}\label{q3.-what-is-a-positivstellensatz-and-why-do-we-need-one-here}}
+here?}\label{q3.-what-is-a-positivstellensatz-and-why-do-we-need-one-here}
 
 In real algebraic geometry, a \textbf{Positivstellensatz}
 (``positive-locus theorem'', due to Krivine, Stengle, Schmüdgen, and
@@ -414,11 +479,10 @@ to nonlinear polynomial/smooth inequalities.
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q4.-what-is-the-4th-order-leibniz-bound-c_4-sqrt332-and-did-we-really-compute-4th-derivatives-of-a-12-variable-function}{%
 \subsection{\texorpdfstring{Q4. What is the ``4th-order Leibniz bound''
 (\(c_4 = \sqrt{3}/32\)), and did we really compute 4th derivatives of a
 12-variable
-function?}{Q4. What is the ``4th-order Leibniz bound'' (c\_4 = \textbackslash sqrt\{3\}/32), and did we really compute 4th derivatives of a 12-variable function?}}\label{q4.-what-is-the-4th-order-leibniz-bound-c_4-sqrt332-and-did-we-really-compute-4th-derivatives-of-a-12-variable-function}}
+function?}{Q4. What is the ``4th-order Leibniz bound'' (c\_4 = \textbackslash sqrt\{3\}/32), and did we really compute 4th derivatives of a 12-variable function?}}\label{q4.-what-is-the-4th-order-leibniz-bound-c_4-sqrt332-and-did-we-really-compute-4th-derivatives-of-a-12-variable-function}
 
 We \textbf{did} bound all \(12^4 = 20{,}736\) fourth partial derivatives
 \(\frac{\partial^4 g_k}{\partial x_p \partial x_q \partial x_r \partial x_s}\)
@@ -496,15 +560,19 @@ bounded by
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q5.-why-did-previous-branch-and-bound-searches-get-stuck-at-sim-1012-boxes-and-how-did-n5_far.py-finish-in-1.3-times-107-boxes}{%
 \subsection{\texorpdfstring{Q5. Why did previous branch-and-bound
 searches get stuck at \(\sim 10^{12}\) boxes, and how did
 \texttt{n5\_far.py} finish in \(1.3 \times 10^7\)
-boxes?}{Q5. Why did previous branch-and-bound searches get stuck at \textbackslash sim 10\^{}\{12\} boxes, and how did n5\_far.py finish in 1.3 \textbackslash times 10\^{}7 boxes?}}\label{q5.-why-did-previous-branch-and-bound-searches-get-stuck-at-sim-1012-boxes-and-how-did-n5_far.py-finish-in-1.3-times-107-boxes}}
+boxes?}{Q5. Why did previous branch-and-bound searches get stuck at \textbackslash sim 10\^{}\{12\} boxes, and how did n5\_far.py finish in 1.3 \textbackslash times 10\^{}7 boxes?}}\label{q5.-why-did-previous-branch-and-bound-searches-get-stuck-at-sim-1012-boxes-and-how-did-n5_far.py-finish-in-1.3-times-107-boxes}
+
+\emph{(\texttt{n5\_far.py} has been removed: one of its pruning cuts was
+unsound, so its box count is not a proof. The spin elimination described
+here is still the main idea; the Lean search in \texttt{lean/N5Native}
+uses its own split tree and checker.)}
 
 A naive branch-and-bound search over 5 triangles on \(S^2\) has
 \textbf{12 continuous degrees of freedom} (after fixing \(T_0\) at the
-North Pole): 4 triangle centres \((\theta_i, \phi_i) \in S^2\) (8
+North Pole): 4 triangle centers \((\theta_i, \phi_i) \in S^2\) (8
 dimensions) plus 4 spin angles \(\gamma_i \in [0, 2\pi/3)\) (4
 dimensions). - In 12 dimensions, splitting every coordinate just 10
 times creates \(2^{120} \approx 10^{36}\) boxes. Even pruning most of
@@ -513,7 +581,7 @@ them leaves \(\sim 10^{12}\) boxes near kissing configurations.
 \texttt{n5\_far.py} reduces the search from \textbf{12 dimensions to 8
 dimensions} by eliminating all 4 spin angles
 \((\gamma_1, \gamma_2, \gamma_3, \gamma_4)\) analytically on every 8-D
-centre box using \textbf{AC-3 arc consistency
+center box using \textbf{AC-3 arc consistency
 (\texttt{Constraint\ Satisfaction}) + geodesic parallel transport}: 1.
 Instead of branching on the 4 spin angles, we discretize each triangle's
 spin circle \([0, 120^\circ)\) into \(M\) bins
@@ -521,11 +589,11 @@ spin circle \([0, 120^\circ)\) into \(M\) bins
 2. For each of the \(\binom{5}{2} = 10\) pairs of triangles \((i, j)\),
 whether spin bin \(s_i\) of triangle \(i\) can coexist with spin bin
 \(s_j\) of triangle \(j\) depends \textbf{only on the geodesic distance
-\(d_{ij}\) between their centres} (up to a known parallel-transport
+\(d_{ij}\) between their centers} (up to a known parallel-transport
 angle offset \(\alpha_{ij}, \alpha_{ji}\))! 3. Therefore,
 \texttt{n5\_far.py} precomputes a 1-D lookup table of valid relative
 spin bitmasks as a function of the single distance parameter
-\(d_{ij} \in [0, 120^\circ]\). 4. On any 8-D centre box, checking all
+\(d_{ij} \in [0, 120^\circ]\). 4. On any 8-D center box, checking all
 \(648^2 \approx 420{,}000\) spin pairs for all 10 triangle pairs takes
 \textbf{no trigonometry at all}---just bit-shifts and bitwise
 \texttt{AND}/\texttt{OR} operations on 64-bit words, followed by AC-3
@@ -536,17 +604,16 @@ has its 648-bit spin mask reduced to \texttt{0}, the entire
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q6.-what-is-the-zero-distortion-isometry-q-in-the-spin-bridge}{%
 \subsection{\texorpdfstring{Q6. What is the ``Zero-Distortion Isometry
 \(Q\)'' in the Spin
-Bridge?}{Q6. What is the ``Zero-Distortion Isometry Q'' in the Spin Bridge?}}\label{q6.-what-is-the-zero-distortion-isometry-q-in-the-spin-bridge}}
+Bridge?}{Q6. What is the ``Zero-Distortion Isometry Q'' in the Spin Bridge?}}\label{q6.-what-is-the-zero-distortion-isometry-q-in-the-spin-bridge}
 
 When the 8-D global search reaches the \(2.62^\circ\) collar around the
-optimal centre positions, the 5 triangle centres are within
+optimal center positions, the 5 triangle centers are within
 \(2.62^\circ\) of their optimal positions, \textbf{but the 4 spins
 \((\gamma_1, \gamma_2, \gamma_3, \gamma_4)\) could a priori be anywhere
 in \([-60^\circ, 60^\circ]^4\)}. - Why can't \texttt{n5\_far.py}
-eliminate spins that are \(5^\circ\) away from optimal when the centres
+eliminate spins that are \(5^\circ\) away from optimal when the centers
 are within \(2.62^\circ\)? Because \texttt{n5\_far.py} only tests
 \textbf{pairwise} compatibility \((i, j)\)! - In the optimal \(K_{2,3}\)
 bipyramid, if you tilt an equatorial triangle \(E_m\) slightly northward
@@ -565,18 +632,17 @@ the intrinsic right-invariant coordinates \((a_m, b_m, c_m)\) satisfy
 the \textbf{exact linear identity}
 (\texttt{stage2\_combined\_F0..F2\_gradient} in
 \texttt{LocalCertificate.lean}):
-\[\nabla\big((g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})\big)\big|_{x=0} \quad\text{has }\mathbf{zero}\text{ }(b_m, c_m)\text{ centre components!}\]
+\[\nabla\big((g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})\big)\big|_{x=0} \quad\text{has }\mathbf{zero}\text{ }(b_m, c_m)\text{ center components!}\]
 - Adding the North and South contact inequalities cancels the unknown
-centre perturbations \((b_m, c_m)\) to \textbf{zero}, isolating the spin
+center perturbations \((b_m, c_m)\) to \textbf{zero}, isolating the spin
 perturbation \(2a_m - a_S\) and contracting the spins from
 \([-60^\circ, 60^\circ]^4\) into \([-2.65^\circ, 2.65^\circ]^{12}\) in
 0.67 seconds (13 interval steps).
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q7.-where-is-each-piece-located-in-the-folder}{%
 \subsection{Q7. Where is each piece located in the
-folder?}\label{q7.-where-is-each-piece-located-in-the-folder}}
+folder?}\label{q7.-where-is-each-piece-located-in-the-folder}
 
 \begin{longtable}[]{@{}
   >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
@@ -596,12 +662,12 @@ Role in the Proof
 \endlastfoot
 \textbf{Explanatory Notes} & \texttt{notes.md}, \texttt{notes.pdf} &
 Plain-language FAQ and conceptual walkthrough (this document) \\
-\textbf{Main Manuscript} & \texttt{manuscript.md},
-\texttt{manuscript.tex}, \texttt{manuscript.pdf} & Formal mathematical
-paper with theorems, tables, and figures \\
-\textbf{Interactive 3D Models} & \texttt{viewer.html},
-\texttt{models/*.glb} & Self-contained WebGL viewer \& watertight
-2-manifold 3D models of the 3 local maxima \\
+\textbf{Main Manuscript} & \texttt{manuscripts/n5-triangles.md},
+\texttt{.tex}, \texttt{.pdf} & Formal mathematical paper with theorems,
+tables, and figures \\
+\textbf{Interactive 3D Models} & \texttt{docs/viewer/index.html},
+\texttt{figures/models/*.glb} & Self-contained WebGL viewer \&
+watertight 2-manifold 3D models of the 3 local maxima \\
 \textbf{Exact \(\mathbb{Q}(\sqrt{3})\) Feasibility} &
 \texttt{python/n5\_exact\_verify.py},
 \texttt{lean/SphereTriangles/OptimalConfig.lean} & Exact symbolic
@@ -611,21 +677,24 @@ verification of \(K_{2,3}\) at \(\cos\theta^* = -1/7\) (Layer 1) \\
 \texttt{lean/SphereTriangles/LocalCertificate.lean} & Exact
 \(\mathbb{Q}(\sqrt{3})\) multiplier \(K_0\), flex cancellation, and
 13-step spin bridge (Layer 2) \\
-\textbf{Global 8-D Branch-and-Bound} & \texttt{python/n5\_far.py},
-\texttt{lean/SphereTriangles/GlobalCertificate.lean} & Global 8-D centre
-search + AC-3 spin bitmask elimination outside \(2.62^\circ\) collar
-(Layer 3) \\
-\textbf{Top-Level Lean 4 Theorem} &
-\texttt{lean/SphereTriangles/Theorem.lean} & Combines Layers 1--3 into
-\texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound} \\
+\textbf{Global 8-D Branch-and-Bound} & \texttt{lean/N5Native},
+\texttt{lean/N5F64}, \texttt{lean/N5Far}, \texttt{n5native/} (formerly
+\texttt{python/n5\_far.py}, removed) & Global 8-D center search outside
+the \(6^\circ\) collar, run inside Lean with \texttt{native\_decide} \\
+\textbf{Collar to Local Cube} & \texttt{lean/N5Pilot} & Kernel-checked
+certificates from the \(6^\circ\) collar to the optimum \\
+\textbf{Top-Level Lean 4 Theorems} &
+\texttt{lean/SphereTriangles/Theorem.lean},
+\texttt{lean/N5Native/Optimal.lean} &
+\texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound} (from
+\texttt{hRed}) and \texttt{n5\_optimal} (the full theorem) \\
 \end{longtable}
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q7.-a-worked-toy-example-proving-the-global-minimum-of-yx-x---120.1-x-12}{%
 \subsection{\texorpdfstring{Q7. A Worked Toy Example: Proving the Global
 Minimum of
-\(y(x) = (x - 1)^2(0.1 + (x + 1)^2)\)}{Q7. A Worked Toy Example: Proving the Global Minimum of y(x) = (x - 1)\^{}2(0.1 + (x + 1)\^{}2)}}\label{q7.-a-worked-toy-example-proving-the-global-minimum-of-yx-x---120.1-x-12}}
+\(y(x) = (x - 1)^2(0.1 + (x + 1)^2)\)}{Q7. A Worked Toy Example: Proving the Global Minimum of y(x) = (x - 1)\^{}2(0.1 + (x + 1)\^{}2)}}\label{q7.-a-worked-toy-example-proving-the-global-minimum-of-yx-x---120.1-x-12}
 
 Suppose someone hands you the expanded 4th-degree polynomial
 \[y(x) = x^4 - 1.9\,x^2 - 0.2\,x + 1.1\] (without telling you how it
@@ -640,10 +709,9 @@ Here is how the exact same \textbf{box-search + local-certificate}
 pipeline proves this sharp inequality, and why neither pure box
 subdivision nor a single local Taylor expansion can do it alone.
 
-\hypertarget{step-1-why-pure-interval-box-subdivision-fails-at-x-1}{%
 \subsubsection{\texorpdfstring{Step 1: Why pure interval box subdivision
 fails at
-\(x = 1\)}{Step 1: Why pure interval box subdivision fails at x = 1}}\label{step-1-why-pure-interval-box-subdivision-fails-at-x-1}}
+\(x = 1\)}{Step 1: Why pure interval box subdivision fails at x = 1}}\label{step-1-why-pure-interval-box-subdivision-fails-at-x-1}
 
 If you evaluate \(y(X) = X^4 - 1.9\,X^2 - 0.2\,X + 1.1\) using naive
 interval arithmetic on a small box \(X = [1 - \delta, 1 + \delta]\)
@@ -660,10 +728,9 @@ you have \(y(1) = 0\), so \(0 - L\cdot\delta < 0\) for every
 \(\delta > 0\). \textbf{Pure box subdivision can never eliminate a box
 containing the true global minimum!}
 
-\hypertarget{step-2-global-box-search-outside-the-collar-0.5-1.5-analog-of-n5_far.py}{%
 \subsubsection{\texorpdfstring{Step 2: Global box search outside the
 collar \([0.5, 1.5]\) (analog of
-\texttt{n5\_far.py})}{Step 2: Global box search outside the collar {[}0.5, 1.5{]} (analog of n5\_far.py)}}\label{step-2-global-box-search-outside-the-collar-0.5-1.5-analog-of-n5_far.py}}
+\texttt{n5\_far.py})}{Step 2: Global box search outside the collar {[}0.5, 1.5{]} (analog of n5\_far.py)}}\label{step-2-global-box-search-outside-the-collar-0.5-1.5-analog-of-n5_far.py}
 
 Excise the collar \([0.5, 1.5]\) around \(x = 1\). On the remaining
 domain \([-2, 0.5] \cup [1.5, 2.0]\) (which includes the false local
@@ -713,10 +780,9 @@ our \(97.628^\circ\) and \(97.625^\circ\) local maxima on \(S^2\)
 require finer subdivision in \texttt{n5\_far.py}, before all 15 boxes
 are rigorously eliminated.
 
-\hypertarget{step-3-local-taylor-remainder-certificate-inside-the-collar-x-in-0.5-1.5-analog-of-n5_local.py}{%
 \subsubsection{\texorpdfstring{Step 3: Local Taylor + Remainder
 certificate inside the collar \(x \in [0.5, 1.5]\) (analog of
-\texttt{n5\_local.py})}{Step 3: Local Taylor + Remainder certificate inside the collar x \textbackslash in {[}0.5, 1.5{]} (analog of n5\_local.py)}}\label{step-3-local-taylor-remainder-certificate-inside-the-collar-x-in-0.5-1.5-analog-of-n5_local.py}}
+\texttt{n5\_local.py})}{Step 3: Local Taylor + Remainder certificate inside the collar x \textbackslash in {[}0.5, 1.5{]} (analog of n5\_local.py)}}\label{step-3-local-taylor-remainder-certificate-inside-the-collar-x-in-0.5-1.5-analog-of-n5_local.py}
 
 Inside the collar \(x \in [0.5, 1.5]\), set
 \(u = x - 1 \in [-0.5, 0.5]\) and expand \(y(1 + u)\) in its Taylor
@@ -738,10 +804,9 @@ gives the exact global sum-of-squares Positivstellensatz identity
 \(y(1+u) = u^2((u+2)^2 + 0.1) \ge 0.1 u^2\) everywhere on
 \(\mathbb{R}\).)}
 
-\hypertarget{step-4-two-variable-constrained-toy-example-showing-the-multiplier-lambdauv-lambda---k_0uv}{%
 \subsubsection{\texorpdfstring{Step 4: Two-Variable Constrained Toy
 Example Showing the Multiplier
-\(\Lambda(u,v) = \lambda - K_0(u,v)\)}{Step 4: Two-Variable Constrained Toy Example Showing the Multiplier \textbackslash Lambda(u,v) = \textbackslash lambda - K\_0(u,v)}}\label{step-4-two-variable-constrained-toy-example-showing-the-multiplier-lambdauv-lambda---k_0uv}}
+\(\Lambda(u,v) = \lambda - K_0(u,v)\)}{Step 4: Two-Variable Constrained Toy Example Showing the Multiplier \textbackslash Lambda(u,v) = \textbackslash lambda - K\_0(u,v)}}\label{step-4-two-variable-constrained-toy-example-showing-the-multiplier-lambdauv-lambda---k_0uv}
 
 In our 1-D quartic example, \(y''(1) = 8.2 > 0\) was already positive
 definite in one variable. To see why our \(N = 5\) proof needed the
@@ -781,10 +846,9 @@ form \(-(u^2 + v^2)\)! That is the exact mechanism of
 
 \begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
 
-\hypertarget{q8.-what-about-n-2-and-n-3-can-we-prove-theta3-120circ-rigorously-and-what-are-its-local-maxima}{%
 \subsection{\texorpdfstring{Q8. What about \(N = 2\) and \(N = 3\)? Can
 we prove \(\theta^*(3) = 120^\circ\) rigorously, and what are its local
-maxima?}{Q8. What about N = 2 and N = 3? Can we prove \textbackslash theta\^{}*(3) = 120\^{}\textbackslash circ rigorously, and what are its local maxima?}}\label{q8.-what-about-n-2-and-n-3-can-we-prove-theta3-120circ-rigorously-and-what-are-its-local-maxima}}
+maxima?}{Q8. What about N = 2 and N = 3? Can we prove \textbackslash theta\^{}*(3) = 120\^{}\textbackslash circ rigorously, and what are its local maxima?}}\label{q8.-what-about-n-2-and-n-3-can-we-prove-theta3-120circ-rigorously-and-what-are-its-local-maxima}
 
 As noted in the problem setup, the exact regular tilings of \(S^2\) by
 congruent equilateral spherical triangles are: - \textbf{\(N = 2\)
@@ -818,10 +882,9 @@ landscape classification} (\texttt{python/n3\_proof.py} \&
 \texttt{results/n3\_proof.json}), which revealed a remarkable surprise
 about the global and local maxima at \(N = 3\):
 
-\hypertarget{exact-division-free-polynomial-proof-of-theta3-120circ-the-dual-cone-lune-theorem}{%
 \subsubsection{\texorpdfstring{1. Exact Division-Free Polynomial Proof
 of \(\theta^*(3) = 120^\circ\) (``The Dual-Cone / Lune
-Theorem'')}{1. Exact Division-Free Polynomial Proof of \textbackslash theta\^{}*(3) = 120\^{}\textbackslash circ (``The Dual-Cone / Lune Theorem'')}}\label{exact-division-free-polynomial-proof-of-theta3-120circ-the-dual-cone-lune-theorem}}
+Theorem'')}{1. Exact Division-Free Polynomial Proof of \textbackslash theta\^{}*(3) = 120\^{}\textbackslash circ (``The Dual-Cone / Lune Theorem'')}}\label{exact-division-free-polynomial-proof-of-theta3-120circ-the-dual-cone-lune-theorem}
 
 Let \(T = (v_0, v_1, v_2)\) be an equilateral spherical triangle with
 unit vertices and pairwise edge cosine \(c = \cos a \in (-1/2, 0]\)
@@ -864,10 +927,9 @@ summing over all 3 triangles gives:
 which immediately proves
 \textbf{\(c = \cos a \ge -1/3 \iff \cos\theta \ge -1/2 \iff \theta \le 120^\circ\)}!
 
-\hypertarget{discovery-of-two-non-isometric-global-maxima-at-theta3-120circ-class-i-and-class-ii--}{%
 \subsubsection{\texorpdfstring{2. Discovery of TWO Non-Isometric Global
 Maxima at \(\theta^*(3) = 120^\circ\): Class I \((+,+,+)\) and Class II
-\((+,+,-)\)}{2. Discovery of TWO Non-Isometric Global Maxima at \textbackslash theta\^{}*(3) = 120\^{}\textbackslash circ: Class I (+,+,+) and Class II (+,+,-)}}\label{discovery-of-two-non-isometric-global-maxima-at-theta3-120circ-class-i-and-class-ii--}}
+\((+,+,-)\)}{2. Discovery of TWO Non-Isometric Global Maxima at \textbackslash theta\^{}*(3) = 120\^{}\textbackslash circ: Class I (+,+,+) and Class II (+,+,-)}}\label{discovery-of-two-non-isometric-global-maxima-at-theta3-120circ-class-i-and-class-ii--}
 
 When does equality \(c = -1/3\) (\(\theta = 120^\circ\)) hold in the
 Lune Theorem? Exactly when \(u_{01} + u_{12} + u_{20} = 0\) and
@@ -903,9 +965,9 @@ Lune States (\(2^3=8\))
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
 Point Group
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Centre Cosines \(\langle c_i, c_j \rangle\)
+Center Cosines \(\langle c_i, c_j \rangle\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
-Centre Distances \(d(c_i, c_j)\)
+Center Distances \(d(c_i, c_j)\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
 Boundary Contacts at \(\theta^* = 120^\circ\)
 \end{minipage} & \begin{minipage}[b]{\linewidth}\centering
@@ -940,10 +1002,9 @@ the flipped face \(F_2^-\) has exact unit vertices
 \texttt{n3TetrahedralPacking} and \texttt{n3FlippedLunePacking} are
 formally verified in \texttt{lean/SphereTriangles/N3Optimal.lean}.
 
-\hypertarget{local-certificates-second-order-positivstellensatz-global-3-d-branch-and-bound-pythonn3_proof.py}{%
 \subsubsection{\texorpdfstring{3. Local Certificates (Second-Order
 Positivstellensatz) \& Global 3-D Branch-and-Bound
-(\texttt{python/n3\_proof.py})}{3. Local Certificates (Second-Order Positivstellensatz) \& Global 3-D Branch-and-Bound (python/n3\_proof.py)}}\label{local-certificates-second-order-positivstellensatz-global-3-d-branch-and-bound-pythonn3_proof.py}}
+(\texttt{python/n3\_proof.py})}{3. Local Certificates (Second-Order Positivstellensatz) \& Global 3-D Branch-and-Bound (python/n3\_proof.py)}}\label{local-certificates-second-order-positivstellensatz-global-3-d-branch-and-bound-pythonn3_proof.py}
 
 \begin{itemize}
 \tightlist
@@ -987,7 +1048,7 @@ Positivstellensatz) \& Global 3-D Branch-and-Bound
   \(R_{\text{collar}} = 0.08\text{ rad}\) around
   \(\text{PT}_{\text{I}} = (109.47^\circ, 109.47^\circ, 120^\circ)\) and
   \(\text{PT}_{\text{II}} = (109.47^\circ, 123.75^\circ, 160.89^\circ)\)
-  in the reduced 3-D centre space \((\beta_1, \beta_2, \gamma_2)\), our
+  in the reduced 3-D center space \((\beta_1, \beta_2, \gamma_2)\), our
   vectorized branch-and-bound with precomputed vertex-normal separation
   table \(S_{\text{tab}}\) (\(128 \times 144 \times 144\), built in
   \(1.46\text{ s}\)), 3-cycle AC-3, and \(6\times\) sub-bin spin
@@ -995,10 +1056,9 @@ Positivstellensatz) \& Global 3-D Branch-and-Bound
   Depth 21 after visiting just 5,453 boxes in 34.78 seconds}!
 \end{itemize}
 
-\hypertarget{are-there-any-strict-local-maxima-below-120circ-for-n-3-noonly-exact-algebraic-saddle-points}{%
 \subsubsection{\texorpdfstring{4. Are There Any Strict Local Maxima
 Below \(120^\circ\) for \(N = 3\)? (No---Only Exact Algebraic Saddle
-Points!)}{4. Are There Any Strict Local Maxima Below 120\^{}\textbackslash circ for N = 3? (No---Only Exact Algebraic Saddle Points!)}}\label{are-there-any-strict-local-maxima-below-120circ-for-n-3-noonly-exact-algebraic-saddle-points}}
+Points!)}{4. Are There Any Strict Local Maxima Below 120\^{}\textbackslash circ for N = 3? (No---Only Exact Algebraic Saddle Points!)}}\label{are-there-any-strict-local-maxima-below-120circ-for-n-3-noonly-exact-algebraic-saddle-points}
 
 Unlike \(N = 5\) (which has two strict local maxima below
 \(\theta^*(5)\) because 5-triangle contact graphs with 12 incidences can
@@ -1055,10 +1115,9 @@ Class II)} & \(C_s\) &
 & \(-\frac{1}{4} = -0.25000000\) & \textbf{\(104.47751219^\circ\)} \\
 \end{longtable}
 
-\hypertarget{what-does-saddle-point-or-anti-optimal-jamming-minimum-mean-when-triangles-can-always-shrink}{%
 \subsubsection{5. What Does ``Saddle Point'' or ``Anti-Optimal (Jamming
 Minimum)'' Mean When Triangles Can Always
-Shrink?}\label{what-does-saddle-point-or-anti-optimal-jamming-minimum-mean-when-triangles-can-always-shrink}}
+Shrink?}\label{what-does-saddle-point-or-anti-optimal-jamming-minimum-mean-when-triangles-can-always-shrink}
 
 \textbf{The puzzle.} Optimality of a configuration means any
 perturbation would overlap or force \(\theta\) to decrease. But no
@@ -1069,7 +1128,7 @@ the triangles into empty slack space and reduce \(\theta\) (down to
 \textbf{The resolution: eliminate the shrinking freedom.} On the raw
 feasible set \(\{(q,\theta)\}\), \(\theta\) has no non-trivial minimum.
 Instead, fix the arrangement \(q \in \mathrm{SO}(3)^N\) (triangle
-centres and spins) and inflate all \(N\) triangles simultaneously until
+centers and spins) and inflate all \(N\) triangles simultaneously until
 the first pair collides. This defines the \emph{contact
 (first-collision) angle}
 \[\theta_{\max}(q) := \sup\bigl\{\theta \in (\pi/3,\pi) : T_1(q_1,\theta),\dots,T_N(q_N,\theta)\ \text{have pairwise disjoint interiors}\bigr\}.\]
@@ -1092,7 +1151,7 @@ the worst spin there, the one that jams earliest.
 \textbf{Concrete example: the 1-D equatorial contact curve
 \(\theta_{\max}(\psi)\).} Put three triangles with circumcentres
 \(120^\circ\) apart on the equator with common spin \(\psi\), and
-inflate until neighbours touch across the \(120^\circ\) lune boundaries:
+inflate until neighbors touch across the \(120^\circ\) lune boundaries:
 - \(\psi = 0^\circ\) (Tilted): narrowest in longitude, jams last at
 \(\theta_{\max} = \arccos\!\bigl(-\tfrac{1+\sqrt{33}}{16}\bigr) \approx 114.93^\circ\)
 --- \textbf{best equatorial spin} (a maximum along the curve, but a

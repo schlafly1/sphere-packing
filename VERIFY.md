@@ -20,7 +20,8 @@ proof in the default build. Three things are worth checking beyond that:
 
 A theorem can also carry a *hypothesis*. For example, the N = 5 bound in `SphereTriangles/Theorem.lean`
 takes `hRed : GlobalToLocalReduction` as an argument. `#print axioms` does not list hypotheses, so the table
-below says which results are conditional.
+below says which results are conditional. (For N = 5 the hypothesis is now proved, modulo `native_decide`, by
+`N5Native.FullR1.n5_hRed`.)
 
 ## Prerequisites
 
@@ -72,8 +73,8 @@ AXIOM CHECK OK: 150 theorems, each uses at most propext, Classical.choice, Quot.
 ```
 
 It exits with an error if any listed theorem uses another axiom (for example `Lean.ofReduceBool` from
-`native_decide`, or `sorryAx` from `sorry`). The script runs Lean twice, because the N = 5 libraries (below) carry
-their own copy of the basic definitions and cannot be imported in the same file as `SphereTriangles`.
+`native_decide`, or `sorryAx` from `sorry`). The script runs Lean twice; the second run imports the N = 5 checker libraries
+(below).
 
 **Greps.** From the repository root:
 
@@ -95,8 +96,8 @@ grep -rn -E '^\s*axiom ' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F
 Status key:
 
 - **unconditional**: a Lean theorem with no extra hypothesis, standard axioms only.
-- **modulo hRed**: a Lean theorem that assumes `hRed : GlobalToLocalReduction`, a statement backed by a Python
-  interval search (`results/n5/`), not by Lean.
+- **modulo hRed**: a Lean theorem that assumes `hRed : GlobalToLocalReduction`. For N = 5 that hypothesis is
+  proved modulo `native_decide` (`N5Native.FullR1.n5_hRed`).
 - **modulo `native_decide`**: a Lean theorem whose proof uses `native_decide`; see the N = 5 section.
 - **numerical**: a floating-point or interval computation, not Lean.
 - **paper only**: a written proof, not Lean.
@@ -111,8 +112,10 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 4 triangles: θ ≤ 120°, the tetrahedron, unique | `n4_packing_cos_edge_ge`, `n4_uniqueness` | unconditional |
 | N = 5 triangles: the K₂,₃ packing exists at cos θ = −1/7 | `n5_existence_at_optimal_angle` | unconditional |
 | N = 5 triangles: every packing at cos a = −1/8 is congruent to the K₂,₃ packing (unique) | `N5Native.FullR1.n5_unique`, `N5Native.FullR1.n5` | modulo `native_decide` (8,108 uses), not in the default build; see below |
-| N = 5 triangles: nothing better (no packing with cos a < −1/8) | `n5_sharp_upper_bound` | modulo hRed. It also follows from `n5_unique` by a short argument that is not formalized |
-| N = 5 triangles: uniqueness and bound in the `SphereTriangles` statements | `n5_uniqueness_at_optimal_angle`, `n5_equilateral_spherical_triangles_sharp_bound` | modulo hRed (not connected to `n5_unique` in Lean) |
+| N = 5 triangles: nothing better (no packing with cos a < −1/8), and the full theorem | `N5Native.FullR1.n5_no_packing_below`, `N5Native.FullR1.n5_optimal`, `N5Native.FullR1.n5_nonempty_iff` | modulo `native_decide`, not in the default build; see below |
+| N = 5 triangles: the `hRed` hypothesis | `N5Native.FullR1.n5_hRed` (and `n5_main`, the theorem below applied to it) | modulo `native_decide` |
+| N = 5 triangles: uniqueness and bound in the original `SphereTriangles` statements | `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`, `n5_equilateral_spherical_triangles_sharp_bound` | modulo hRed |
+| N = 5 triangles: shrinking, and optimality from rigid uniqueness | `N5Shrink.exists_shrink`, `N5Opt.no_packing_below`, `N5Opt.sharp_bound_of_rigid`, `N5Opt.globalToLocalReduction_of_rigid` | unconditional |
 | N = 5 triangles: soundness of the checkers used by the N = 5 proof | `N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc` | unconditional |
 | N = 5 triangles: local uniqueness near the optimum | `local_uniqueness_from_positivstellensatz` | unconditional (about a small cube) |
 | N = 6 triangles: D₃ local certificate | — | numerical |
@@ -149,8 +152,22 @@ theorem N5Native.FullR1.n5_unique (P : FiveTrianglePacking (-1 / 8)) :
 ```
 
 Every packing of five triangles with edge cosine −1/8 is congruent (by an orthogonal map, with relabeling) to the
-explicit K₂,₃ configuration `vtx`. Axioms: `propext`, `Classical.choice`, `Quot.sound`, and 8,108 `native_decide`
-axioms (`n5native/results/axioms_n5.txt`).
+explicit K₂,₃ configuration `vtx`. With the shrinking argument (`lean/N5Native/Optimal.lean`):
+
+```lean
+theorem N5Native.FullR1.n5_no_packing_below (c : ℝ) (hc : c < -1 / 8) :
+    IsEmpty (FiveTrianglePacking c)
+
+theorem N5Native.FullR1.n5_optimal :
+    Nonempty (FiveTrianglePacking optimalCosEdge) ∧
+    (∀ (cos_a : ℝ), cos_a < optimalCosEdge → IsEmpty (FiveTrianglePacking cos_a)) ∧
+    (∀ (P : FiveTrianglePacking optimalCosEdge), CongruentPacking P optimalK23Packing)
+
+theorem N5Native.FullR1.n5_hRed : GlobalToLocalReduction
+```
+
+Axioms: `propext`, `Classical.choice`, `Quot.sound`, and 8,108 `native_decide` axioms
+(`n5native/results/axioms_n5.txt`, `axioms_optimal.txt`).
 
 **What it trusts beyond the kernel:** that compiled code evaluated each of the 8,108 checks correctly (the Lean
 compiler, the C compiler, the Lean runtime, and the hardware). The floating-point planner inside `genAndChk` is
@@ -168,7 +185,7 @@ cd lean && lake build N5NativeProof
 
 This builds the N5Pilot chain (about 830 modules; several hours, one module needs about 14.5 GB of RAM) and the
 600 cell modules (up to 2.3 CPU-hours and 0.85 GB each; they can run in parallel). `N5.lean` prints the axioms of
-`n5` and `n5_unique` at the end. We built the cells on five machines in about 26 hours of wall time; the scripts
+`n5` and `n5_unique` at the end, and `Optimal.lean` those of the optimality theorems. We built the cells on five machines in about 26 hours of wall time; the scripts
 are in `n5native/dist/`.
 
 **Level 3 — a sample, under an hour.** Build a few cell modules on their own, for example
@@ -183,10 +200,9 @@ cd lean && lake build N5Native.RootData N5Native.FullR1.C118
 Each cell module ends in theorems `ok_i : genAndChk c_i = true := by native_decide`; a cell that failed would stop
 the build with "native_decide evaluated that the proposition … is false".
 
-**Scope.** The theorem is uniqueness at the optimal size. The strict bound (`n5_sharp_upper_bound`, no packing
-with edge cosine < −1/8) follows by shrinking the triangles, but that step is not formalized, and the
-`SphereTriangles` versions of the N = 5 theorems still assume `hRed`. The statement uses a copy of the basic
-definitions (`lean/N5Pilot/SP/Basic.lean`); see `n5native/README.md`.
+**Scope.** The statements use the definitions of `lean/SphereTriangles/Basic.lean` (`N5Pilot/SP/Basic.lean`
+imports them). The shrinking argument and the step from uniqueness to optimality use only the standard axioms;
+see `n5native/README.md`.
 
 Earlier routes to N = 5 (a Python far search with a known soundness bug, and a compiled certificate checker) were
 removed; see [`docs/HISTORY.md`](docs/HISTORY.md).

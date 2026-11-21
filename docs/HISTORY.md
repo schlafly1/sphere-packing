@@ -24,8 +24,10 @@ repository. The far run was not redone with the fix: the Lean proof below replac
 Removed: `programs/n5/n5_far.py`, `n5_bnb.py`, `n5_stage.py`, `n5_pair.py`, `results/n5/n5_far.json`. Kept:
 `programs/n5/n5_exact_verify.py` (exact check of the optimal packing) and `programs/n5/n5_local.py` (the local
 Positivstellensatz and spin bridge), which do not depend on the far search. `hRed` and the theorems that assume it
-are still in `SphereTriangles`; they are now superseded for N = 5 by `N5Native.FullR1.n5_unique`, but the two
-developments are not connected in Lean.
+are still in `SphereTriangles`; `N5Native.FullR1.n5_hRed` now proves `hRed` (modulo `native_decide`), and
+`N5Native.FullR1.n5_optimal` states the whole theorem. Until November 21, 2026, `lean/N5Pilot/SP` carried a copy
+of the `SphereTriangles` definitions, so the two developments could not be imported together; the copy was
+replaced by imports.
 
 ## The compiled far checker (`lean/n5check`, `n5far/`)
 

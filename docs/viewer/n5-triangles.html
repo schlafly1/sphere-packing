@@ -32,7 +32,7 @@
 <canvas id="c" width="920" height="680"></canvas>
 <footer>Drag to rotate. Scroll to zoom. Vertices are embedded in this file. No model file is loaded.</footer>
 <script>
-const PACKINGS = [{"id": "n5-triangles", "title": "N=5 triangles, K2,3", "blurb": "Lean proves this packing exists at cos theta = -1/7. The upper bound assumes the search hypothesis hRed.", "faces": [[[0.75, 0.4330127018922193, 0.5], [-0.75, 0.4330127018922193, 0.5], [0.0, -0.8660254037844386, 0.5]], [[0.75, 0.4330127018922193, -0.5], [-0.75, 0.4330127018922193, -0.5], [0.0, -0.8660254037844386, -0.5]], [[0.5, 0.8660254037844386, 0.0], [0.5, -0.4330127018922193, 0.75], [0.5, -0.4330127018922193, -0.75]], [[-1.0, 0.0, 0.0], [0.125, 0.649519052838329, 0.75], [0.125, 0.649519052838329, -0.75]], [[0.5, -0.8660254037844386, 0.0], [-0.625, -0.21650635094610965, 0.75], [-0.625, -0.21650635094610965, -0.75]]], "kind": "triangle"}];
+const PACKINGS = [{"id": "n5-triangles", "title": "N=5 triangles, K2,3", "blurb": "Lean proves this packing is optimal at cos theta = -1/7 and unique up to O(3); the bound and uniqueness use native_decide.", "faces": [[[0.75, 0.4330127018922193, 0.5], [-0.75, 0.4330127018922193, 0.5], [0.0, -0.8660254037844386, 0.5]], [[0.75, 0.4330127018922193, -0.5], [-0.75, 0.4330127018922193, -0.5], [0.0, -0.8660254037844386, -0.5]], [[0.5, 0.8660254037844386, 0.0], [0.5, -0.4330127018922193, 0.75], [0.5, -0.4330127018922193, -0.75]], [[-1.0, 0.0, 0.0], [0.125, 0.649519052838329, 0.75], [0.125, 0.649519052838329, -0.75]], [[0.5, -0.8660254037844386, 0.0], [-0.625, -0.21650635094610965, 0.75], [-0.625, -0.21650635094610965, -0.75]]], "kind": "triangle"}];
 const ONLY = "n5-triangles";
 const canvas = document.getElementById("c");
 const ctx = canvas.getContext("2d");

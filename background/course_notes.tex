@@ -83,7 +83,7 @@
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
-\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
 \hypersetup{
@@ -101,13 +101,11 @@ the programs are under \texttt{programs/}. Where these notes say
 \texttt{python/}, read \texttt{programs/}.
 \end{quote}
 
-\hypertarget{course-overview-prerequisites-and-syllabus-roadmap}{%
 \section{Course Overview, Prerequisites, and Syllabus
-Roadmap}\label{course-overview-prerequisites-and-syllabus-roadmap}}
+Roadmap}\label{course-overview-prerequisites-and-syllabus-roadmap}
 
-\hypertarget{course-description-and-pedagogical-goal}{%
 \subsection{Course Description and Pedagogical
-Goal}\label{course-description-and-pedagogical-goal}}
+Goal}\label{course-description-and-pedagogical-goal}
 
 How do we prove a sharp inequality in geometry when the configuration
 space is 12-dimensional, nonlinear, nonconvex, and plagued by degenerate
@@ -131,8 +129,7 @@ and 2-D warmup examples, applied directly to the \(N = 2, 3, 4, 5\)
 packing problems, implemented in concise Python and Lean~4 code, and
 reinforced through forty-five end-of-unit problems with target answers.
 
-\hypertarget{prerequisites}{%
-\subsection{Prerequisites}\label{prerequisites}}
+\subsection{Prerequisites}\label{prerequisites}
 
 Students entering this course are assumed to know only:
 
@@ -156,14 +153,13 @@ Students entering this course are assumed to know only:
 linear algebra, abstract algebra, convex optimization, interval
 analysis, or formal theorem proving.
 
-\hypertarget{software-environment-setup}{%
 \subsection{Software Environment
-Setup}\label{software-environment-setup}}
+Setup}\label{software-environment-setup}
 
 All computational examples and homework assignments run in Python~3.11+
-and Lean~4 (\texttt{v4.14.0} with \texttt{mathlib4}). Students can
-install the complete Python scientific stack in a virtual environment
-via:
+and Lean~4 (\texttt{v4.35.0-rc2} with Mathlib \texttt{v4.35.0-rc2}).
+Students can install the complete Python scientific stack in a virtual
+environment via:
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -179,8 +175,9 @@ complementary roles:
 \item
   \texttt{numpy} and \texttt{numba}: Fast vectorized floating-point
   array operations and JIT-compiled C-speed loops for global
-  branch-and-bound tree search (\texttt{n5\_far.py},
-  \texttt{n3\_proof.py}).
+  branch-and-bound tree search (\texttt{n3\_proof.py}; also the former
+  \(N = 5\) search \texttt{n5\_far.py}, now replaced by a search run
+  inside Lean).
 \item
   \texttt{scipy}: Multi-start nonlinear optimization
   (\texttt{scipy.optimize.minimize} with \texttt{SLSQP} and
@@ -209,9 +206,8 @@ complementary roles:
   (\texttt{lean/SphereTriangles/}).
 \end{itemize}
 
-\hypertarget{unit-syllabus-roadmap-11-core-topics-5-bridge-topics}{%
 \subsection{11-Unit Syllabus Roadmap (11 Core Topics + 5 Bridge
-Topics)}\label{unit-syllabus-roadmap-11-core-topics-5-bridge-topics}}
+Topics)}\label{unit-syllabus-roadmap-11-core-topics-5-bridge-topics}
 
 Table~{[}tab:syllabus{]} maps the 14-week semester schedule across the
 eleven lecture units, showing how the five bridge topics (B1: Applied
@@ -220,14 +216,12 @@ Higher-Order Flexes, B4: Global Branch-and-Bound \& Collar Peeling, B5:
 Scientific Visualization \& 3D Meshes) interlock with the core
 mathematical and verification topics.
 
-\hypertarget{unit-1-spherical-geometry-polar-dual-cones-and-3d-rotations-mathrmso3}{%
 \section{\texorpdfstring{Unit 1: Spherical Geometry, Polar Dual Cones,
 and 3D Rotations
-(\(\mathrm{SO}(3)\))}{Unit 1: Spherical Geometry, Polar Dual Cones, and 3D Rotations (\textbackslash mathrm\{SO\}(3))}}\label{unit-1-spherical-geometry-polar-dual-cones-and-3d-rotations-mathrmso3}}
+(\(\mathrm{SO}(3)\))}{Unit 1: Spherical Geometry, Polar Dual Cones, and 3D Rotations (\textbackslash mathrm\{SO\}(3))}}\label{unit-1-spherical-geometry-polar-dual-cones-and-3d-rotations-mathrmso3}
 
-\hypertarget{vector-algebra-on-the-unit-sphere-s2-subset-mathbbr3}{%
 \subsection{\texorpdfstring{Vector Algebra on the Unit Sphere
-\(S^2 \subset \mathbb{R}^3\)}{Vector Algebra on the Unit Sphere S\^{}2 \textbackslash subset \textbackslash mathbb\{R\}\^{}3}}\label{vector-algebra-on-the-unit-sphere-s2-subset-mathbbr3}}
+\(S^2 \subset \mathbb{R}^3\)}{Vector Algebra on the Unit Sphere S\^{}2 \textbackslash subset \textbackslash mathbb\{R\}\^{}3}}\label{vector-algebra-on-the-unit-sphere-s2-subset-mathbbr3}
 
 We work in three-dimensional Euclidean space \(\mathbb{R}^3\) equipped
 with the standard inner (dot) product
@@ -258,7 +252,7 @@ and only if \(\det(u, v, w) > 0\).
 Two algebraic identities of 3D vector algebra form the foundation of
 division-free geometric proofs in both Python and Lean~4.
 
-\leavevmode\vadjust pre{\hypertarget{lem:lagrange_cramer}{}}%
+\phantomsection\label{lem:lagrange_cramer}
 \textbf{Lemma 1} (Lagrange's Identity and the Vector Cramer Rule).
 \emph{For any vectors \(a, b, c, d \in \mathbb{R}^3\) and any triple
 \(v_0, v_1, v_2 \in \mathbb{R}^3\) with inward edge normals
@@ -295,9 +289,8 @@ which agrees with the left-hand side on the spanning set
 \(\{v_0, v_1, v_2\}\) (and by polynomial continuity even when
 \(\det(v_0, v_1, v_2) = 0\)).~ (end of proof)
 
-\hypertarget{spherical-trigonometry-and-girards-spherical-excess-theorem}{%
 \subsection{Spherical Trigonometry and Girard's Spherical Excess
-Theorem}\label{spherical-trigonometry-and-girards-spherical-excess-theorem}}
+Theorem}\label{spherical-trigonometry-and-girards-spherical-excess-theorem}
 
 Let \(T \subset S^2\) be a geodesically convex spherical triangle with
 unit vertices \(v_0, v_1, v_2 \in S^2\) in counterclockwise order
@@ -334,13 +327,13 @@ Now specialize to an \textbf{equilateral spherical triangle}
 \(\theta_0 = \theta_1 = \theta_2 = \theta \in (\pi/3, \pi)\), and set
 \(c := \cos\theta \in (-1, 1/2)\).
 
-\leavevmode\vadjust pre{\hypertarget{prop:unit1_equilateral}{}}%
+\phantomsection\label{prop:unit1_equilateral}
 \textbf{Proposition 2} (Fundamental Identities of Equilateral Spherical
 Triangles). \emph{For an equilateral spherical triangle
 \(T(\theta) \subset S^2\) with interior vertex angle
 \(\theta \in (\pi/3, \pi)\), let \(c = \cos\theta\), let
 \(a \in (0, \pi)\) be its side length, let \(R \in (0, \pi/2)\) be its
-circumradius (geodesic distance from the centre \(C \in S^2\) to each
+circumradius (geodesic distance from the center \(C \in S^2\) to each
 vertex \(v_k\)), let \(r \in (0, \pi/2)\) be its inradius (geodesic
 distance from \(C\) to each edge midpoint), and set
 \(t := \tan R \in (0, \infty)\). Then: \[\label{eq:unit1_all_trig}
@@ -394,12 +387,11 @@ note that two antipodal meridians meeting at angle \(\theta_k\) form a
 (producing an excess of
 \(2\operatorname{Area}(T) + 2\operatorname{Area}(-T) = 4\operatorname{Area}(T)\)).
 Hence
-\[4(\theta_0 + \theta_1 + \theta_2) = \operatorname{Area}(S^2) + 4\operatorname{Area}(T) = 4\pi + 4\operatorname{Area}(T) \implies \operatorname{Area}(T) = \theta_0 + \theta_1 + \theta_2 - \pi = 3\theta - \pi. \]~
+\[4(\theta_0 + \theta_1 + \theta_2) = \operatorname{Area}(S^2) + 4\operatorname{Area}(T) = 4\pi + 4\operatorname{Area}(T) \implies \operatorname{Area}(T) = \theta_0 + \theta_1 + \theta_2 - \pi = 3\theta - \pi.\]~
 (end of proof)
 
-\hypertarget{polar-dual-cones-separating-planes-and-the-dual-cone-inequality}{%
 \subsection{Polar Dual Cones, Separating Planes, and the Dual-Cone
-Inequality}\label{polar-dual-cones-separating-planes-and-the-dual-cone-inequality}}
+Inequality}\label{polar-dual-cones-separating-planes-and-the-dual-cone-inequality}
 
 Whenever \(\theta \in (\pi/3, \pi)\), the circumradius satisfies
 \(R < \pi/2\), so \(T\) lies strictly inside an open hemisphere. Thus
@@ -420,7 +412,7 @@ if and only if their convex cones in \(\mathbb{R}^3\) can be separated
 by a plane through the origin with unit normal \(w \in S^2\), meaning
 \(w \in T_A^*\) and \(-w \in T_B^*\).
 
-\leavevmode\vadjust pre{\hypertarget{thm:unit1_dual_cone_ineq}{}}%
+\phantomsection\label{thm:unit1_dual_cone_ineq}
 \textbf{Theorem 3} (The Dual-Cone Inequality). \emph{Let
 \(T \subset S^2\) be an equilateral spherical triangle with interior
 angle \(\theta \in [\pi/2, \pi)\) (so
@@ -455,17 +447,16 @@ yields the exact polynomial identity
 which avoids all square roots and divisions and proves
 \((1 + \cos a)\langle n_1, n_2\rangle \ge -\cos a\).~ (end of proof)
 
-\hypertarget{complete-exact-proofs-for-n-2-n-4-and-n-3}{%
 \subsection{\texorpdfstring{Complete Exact Proofs for \(N = 2\),
 \(N = 4\), and
-\(N = 3\)}{Complete Exact Proofs for N = 2, N = 4, and N = 3}}\label{complete-exact-proofs-for-n-2-n-4-and-n-3}}
+\(N = 3\)}{Complete Exact Proofs for N = 2, N = 4, and N = 3}}\label{complete-exact-proofs-for-n-2-n-4-and-n-3}
 
 With Proposition~2 and Theorem~3 in hand, we can completely solve the
 packing problem
 \(\theta^*(N) := \sup\{\theta \in (\pi/3, \pi) : N(\theta) \ge N\}\) for
 \(N = 2, 4, 3\).
 
-\leavevmode\vadjust pre{\hypertarget{thm:unit1_n234}{}}%
+\phantomsection\label{thm:unit1_n234}
 \textbf{Theorem 4} (Exact Solutions for \(N = 2, 4, 3\)). \emph{Let
 \(\theta^*(N)\) denote the maximum interior vertex angle of \(N\)
 congruent equilateral spherical triangles on \(S^2\) with pairwise
@@ -510,10 +501,9 @@ disjoint open interiors.}
   \((+,+,-)\) (\(75\%\)).}
 \end{enumerate}
 
-\hypertarget{parametrizing-mathrmso3-and-gauge-fixing-rigid-body-freedom}{%
 \subsection{\texorpdfstring{Parametrizing \(\mathrm{SO}(3)\) and
 Gauge-Fixing Rigid-Body
-Freedom}{Parametrizing \textbackslash mathrm\{SO\}(3) and Gauge-Fixing Rigid-Body Freedom}}\label{parametrizing-mathrmso3-and-gauge-fixing-rigid-body-freedom}}
+Freedom}{Parametrizing \textbackslash mathrm\{SO\}(3) and Gauge-Fixing Rigid-Body Freedom}}\label{parametrizing-mathrmso3-and-gauge-fixing-rigid-body-freedom}
 
 To optimize or search over configurations of \(N\) triangles on \(S^2\),
 we represent the position and orientation of each triangle by a rotation
@@ -546,17 +536,16 @@ redundant rigid-body motions:
   \(\phi_0 = 0\), \(\psi_0 = 0\)), removing \(3\) degrees of freedom
   (for \(N = 5\), this reduces \(3 \times 5 = 15\) variables to \(12\)).
 \item
-  Alternatively, if only the centres \(c_0, c_1, \dots, c_{N-1}\) are
+  Alternatively, if only the centers \(c_0, c_1, \dots, c_{N-1}\) are
   fixed FIRST, fixing \(c_0 = (0,0,1)\) (2 DOF) and constraining \(c_1\)
   to lie on the prime meridian \(\phi_1 = 0\) (1 DOF) removes the 3
   rigid-body degrees of freedom without singularities whenever
   \(c_1 \ne \pm c_0\).
 \end{itemize}
 
-\hypertarget{worked-python-code-spherical-trigonometry-and-n-3-lune-verification}{%
 \subsection{\texorpdfstring{Worked Python Code: Spherical Trigonometry
 and \(N = 3\) Lune
-Verification}{Worked Python Code: Spherical Trigonometry and N = 3 Lune Verification}}\label{worked-python-code-spherical-trigonometry-and-n-3-lune-verification}}
+Verification}{Worked Python Code: Spherical Trigonometry and N = 3 Lune Verification}}\label{worked-python-code-spherical-trigonometry-and-n-3-lune-verification}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -582,8 +571,7 @@ Verification}{Worked Python Code: Spherical Trigonometry and N = 3 Lune Verifica
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-1}{%
-\subsection{Problem Set 1}\label{problem-set-1}}
+\subsection{Problem Set 1}\label{problem-set-1}
 
 \textbf{Problem 1} (Lagrange and Vector Cramer Verification). Let
 \(v_0 = (1, 0, 0)^\top\), \(v_1 = (0, 1, 0)^\top\), and
@@ -643,13 +631,11 @@ Class~I and Class~II \(N = 3\) packings at \(\theta = 120^\circ\).
 triangles have exact separating edge normals with minimum dot products
 \(\ge 0\).
 
-\hypertarget{unit-2-applied-linear-algebra-for-constrained-optimization}{%
 \section{Unit 2: Applied Linear Algebra for Constrained
-Optimization}\label{unit-2-applied-linear-algebra-for-constrained-optimization}}
+Optimization}\label{unit-2-applied-linear-algebra-for-constrained-optimization}
 
-\hypertarget{symmetric-matrices-quadratic-forms-and-the-spectral-theorem}{%
 \subsection{Symmetric Matrices, Quadratic Forms, and the Spectral
-Theorem}\label{symmetric-matrices-quadratic-forms-and-the-spectral-theorem}}
+Theorem}\label{symmetric-matrices-quadratic-forms-and-the-spectral-theorem}
 
 In multivariable calculus, the second-order Taylor approximation of a
 smooth function \(f : \mathbb{R}^d \to \mathbb{R}\) around a point
@@ -672,10 +658,9 @@ From~{[}eq:spectral\_thm{]}, Rayleigh's quotient bounds the quadratic
 form on every vector \(x \in \mathbb{R}^d\):
 \[\mu_{\min}(Q) \|x\|_2^2 \le x^\top Q x \le \mu_{\max}(Q) \|x\|_2^2.\]
 
-\hypertarget{positive-definiteness-sylvesters-criterion-cholesky-and-rational-ldltop}{%
 \subsection{\texorpdfstring{Positive Definiteness, Sylvester's
 Criterion, Cholesky, and Rational
-\(LDL^\top\)}{Positive Definiteness, Sylvester's Criterion, Cholesky, and Rational LDL\^{}\textbackslash top}}\label{positive-definiteness-sylvesters-criterion-cholesky-and-rational-ldltop}}
+\(LDL^\top\)}{Positive Definiteness, Sylvester's Criterion, Cholesky, and Rational LDL\^{}\textbackslash top}}\label{positive-definiteness-sylvesters-criterion-cholesky-and-rational-ldltop}
 
 \textbf{Definition 5} (Definiteness of Symmetric Matrices). A symmetric
 matrix \(Q \in \mathbb{R}^{d \times d}\) is:
@@ -740,10 +725,9 @@ corresponds to the rational \(LDL^\top\) factorization
 \[\begin{pmatrix} 4 & -6 \\ -6 & 11 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ -3/2 & 1 \end{pmatrix} \begin{pmatrix} 4 & 0 \\ 0 & 2 \end{pmatrix} \begin{pmatrix} 1 & -3/2 \\ 0 & 1 \end{pmatrix},\]
 with positive rational pivots \(d_1 = 4 > 0\) and \(d_2 = 2 > 0\).
 
-\hypertarget{gram-matrices-rank-3-embeddings-and-non-isometry-of-n-3-optima}{%
 \subsection{\texorpdfstring{Gram Matrices, Rank-3 Embeddings, and
 Non-Isometry of \(N = 3\)
-Optima}{Gram Matrices, Rank-3 Embeddings, and Non-Isometry of N = 3 Optima}}\label{gram-matrices-rank-3-embeddings-and-non-isometry-of-n-3-optima}}
+Optima}{Gram Matrices, Rank-3 Embeddings, and Non-Isometry of N = 3 Optima}}\label{gram-matrices-rank-3-embeddings-and-non-isometry-of-n-3-optima}
 
 Given \(m\) vectors \(v_1, \dots, v_m \in \mathbb{R}^3\), assembled as
 columns of \(V = [v_1 \cdots v_m] \in \mathbb{R}^{3 \times m}\), their
@@ -751,7 +735,7 @@ columns of \(V = [v_1 \cdots v_m] \in \mathbb{R}^{3 \times m}\), their
 products:
 \[G := V^\top V \in \mathbb{R}^{m \times m}, \qquad G_{ij} = v_i \cdot v_j.\]
 
-\leavevmode\vadjust pre{\hypertarget{thm:gram}{}}%
+\phantomsection\label{thm:gram}
 \textbf{Theorem 7} (Fundamental Theorem of Gram Matrices). \emph{Let
 \(G \in \mathbb{R}^{m \times m}\) be a symmetric matrix.}
 
@@ -769,7 +753,7 @@ products:
   \(W^\top W = V^\top V\).}
 \end{enumerate}
 
-\leavevmode\vadjust pre{\hypertarget{ex:unit2_n3_gram}{}}%
+\phantomsection\label{ex:unit2_n3_gram}
 \textbf{Example 8} (Proving Class I and Class II in \(N = 3\) are
 Non-Isometric). In Theorem~4(3), we found two families of \(N = 3\)
 global optima at \(\theta^*(3) = 120^\circ\):
@@ -782,7 +766,7 @@ global optima at \(\theta^*(3) = 120^\circ\):
   \[G_{\mathrm{I}} = \begin{pmatrix} 1 & -1/3 & -1/3 \\ -1/3 & 1 & -1/3 \\ -1/3 & -1/3 & 1 \end{pmatrix}.\]
 \item
   In \textbf{Class~II} \((F_0^+, F_1^+, F_2^-)\), reflecting \(F_2^+\)
-  to the antipodal lune face \(F_2^-\) changes its centre dot products
+  to the antipodal lune face \(F_2^-\) changes its center dot products
   with \(F_0^+, F_1^+\) from \(-1/3\) to \(-5/9\), giving the
   \(3 \times 3\) Gram matrix
   \[G_{\mathrm{II}} = \begin{pmatrix} 1 & -1/3 & -5/9 \\ -1/3 & 1 & -5/9 \\ -5/9 & -5/9 & 1 \end{pmatrix}.\]
@@ -795,10 +779,9 @@ the multiset of off-diagonal entries of \(P^\top G_{\mathrm{I}} P\) is
 is \(\{-1/3, -5/9, -5/9\}\). By Theorem~7(2), Class~I and Class~II are
 strictly non-isometric!
 
-\hypertarget{the-four-fundamental-subspaces-of-a-constraint-jacobian-j-in-mathbbrm-times-d}{%
 \subsection{\texorpdfstring{The Four Fundamental Subspaces of a
 Constraint Jacobian
-\(J \in \mathbb{R}^{m \times d}\)}{The Four Fundamental Subspaces of a Constraint Jacobian J \textbackslash in \textbackslash mathbb\{R\}\^{}\{m \textbackslash times d\}}}\label{the-four-fundamental-subspaces-of-a-constraint-jacobian-j-in-mathbbrm-times-d}}
+\(J \in \mathbb{R}^{m \times d}\)}{The Four Fundamental Subspaces of a Constraint Jacobian J \textbackslash in \textbackslash mathbb\{R\}\^{}\{m \textbackslash times d\}}}\label{the-four-fundamental-subspaces-of-a-constraint-jacobian-j-in-mathbbrm-times-d}
 
 Suppose a configuration \(x \in \mathbb{R}^d\) (with \(x^* = 0\) at our
 reference equilibrium) is subject to \(m\) active contact constraints
@@ -870,10 +853,9 @@ simultaneously via the \textbf{Singular Value Decomposition (SVD)}
 Decomposition} \(J = Q R\), while symbolically we compute exact
 rational/algebraic bases using \texttt{SymPy}'s \texttt{.nullspace()}.
 
-\hypertarget{worked-python-code-exact-rational-ldltop-and-nullspaces}{%
 \subsection{\texorpdfstring{Worked Python Code: Exact Rational
 \(LDL^\top\) and
-Nullspaces}{Worked Python Code: Exact Rational LDL\^{}\textbackslash top and Nullspaces}}\label{worked-python-code-exact-rational-ldltop-and-nullspaces}}
+Nullspaces}{Worked Python Code: Exact Rational LDL\^{}\textbackslash top and Nullspaces}}\label{worked-python-code-exact-rational-ldltop-and-nullspaces}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -899,8 +881,7 @@ Nullspaces}{Worked Python Code: Exact Rational LDL\^{}\textbackslash top and Nul
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-2}{%
-\subsection{Problem Set 2}\label{problem-set-2}}
+\subsection{Problem Set 2}\label{problem-set-2}
 
 \textbf{Problem 6} (Exact Rational \(LDL^\top\) Completion of the
 Square). Compute the exact rational \(LDL^\top\) factorization of
@@ -964,14 +945,12 @@ over \(\mathbb{Q}(\sqrt{3})\) in \texttt{SymPy}. Verify that
 \(P_\perp^2 - P_\perp = 0_{12\times 12}\), and
 \(\operatorname{tr}(P_\perp) = 12 - 1 = 11\).
 
-\hypertarget{unit-3-symbolic-algebra-number-fields-and-automatic-differentiation}{%
 \section{Unit 3: Symbolic Algebra, Number Fields, and Automatic
-Differentiation}\label{unit-3-symbolic-algebra-number-fields-and-automatic-differentiation}}
+Differentiation}\label{unit-3-symbolic-algebra-number-fields-and-automatic-differentiation}
 
-\hypertarget{symbolic-expression-trees-mathbbq-and-algebraic-number-fields-mathbbqsqrt3}{%
 \subsection{\texorpdfstring{Symbolic Expression Trees, \(\mathbb{Q}\),
 and Algebraic Number Fields
-\(\mathbb{Q}(\sqrt{3})\)}{Symbolic Expression Trees, \textbackslash mathbb\{Q\}, and Algebraic Number Fields \textbackslash mathbb\{Q\}(\textbackslash sqrt\{3\})}}\label{symbolic-expression-trees-mathbbq-and-algebraic-number-fields-mathbbqsqrt3}}
+\(\mathbb{Q}(\sqrt{3})\)}{Symbolic Expression Trees, \textbackslash mathbb\{Q\}, and Algebraic Number Fields \textbackslash mathbb\{Q\}(\textbackslash sqrt\{3\})}}\label{symbolic-expression-trees-mathbbq-and-algebraic-number-fields-mathbbqsqrt3}
 
 Unlike floating-point arithmetic (\texttt{float64}), which approximates
 every real number by a 53-bit binary fraction and accumulates rounding
@@ -1015,10 +994,9 @@ In \texttt{SymPy}, given a vector of symbolic expressions
 series jets are computed by applying the sum, product, and chain rules
 directly to the expression tree and substituting \(x = 0\).
 
-\hypertarget{eliminating-trigonometric-variables-weierstrass-substitution-resultants-and-groebner-bases}{%
 \subsection{Eliminating Trigonometric Variables: Weierstrass
 Substitution, Resultants, and Groebner
-Bases}\label{eliminating-trigonometric-variables-weierstrass-substitution-resultants-and-groebner-bases}}
+Bases}\label{eliminating-trigonometric-variables-weierstrass-substitution-resultants-and-groebner-bases}
 
 Equilibrium conditions in spherical geometry initially appear as
 transcendental equations involving \(\sin, \cos\), and \(\arctan\). How
@@ -1063,7 +1041,7 @@ do we convert them into exact single-variable polynomials over
   intermediate variables \(y_1, \dots, y_r\).
 \end{enumerate}
 
-\leavevmode\vadjust pre{\hypertarget{ex:unit3_n3_polys}{}}%
+\phantomsection\label{ex:unit3_n3_polys}
 \textbf{Example 9} (Worked Derivation of the Exact Minimal Polynomials
 for \(N = 3\) Saddle 1 and Anti-Optimum 3). Let us derive the exact
 degree-4 and degree-3 polynomials in Unit~1 and Example~9 from first
@@ -1100,10 +1078,9 @@ principles:
   \(9u^3 + u^2 + 7u - 1 = 0\).
 \end{itemize}
 
-\hypertarget{automatic-differentiation-ad-dual-numbers-and-truncated-taylor-jets}{%
 \subsection{Automatic Differentiation (AD): Dual Numbers and Truncated
 Taylor
-Jets}\label{automatic-differentiation-ad-dual-numbers-and-truncated-taylor-jets}}
+Jets}\label{automatic-differentiation-ad-dual-numbers-and-truncated-taylor-jets}
 
 Why not always use symbolic differentiation? For deeply nested functions
 (such as a composition of 5 Euler rotation matrices and 12 cross/dot
@@ -1132,10 +1109,9 @@ Notice how a single evaluation of \(f(x_0 + d\,\varepsilon)\) in
 \(\mathbb{T}_4\) extracts the exact directional derivatives up to 4th
 order along the flex direction \(d\)!
 
-\hypertarget{worked-python-code-groebner-elimination-and-degree-4-taylor-jet-ad}{%
 \subsection{Worked Python Code: Groebner Elimination and Degree-4 Taylor
 Jet
-AD}\label{worked-python-code-groebner-elimination-and-degree-4-taylor-jet-ad}}
+AD}\label{worked-python-code-groebner-elimination-and-degree-4-taylor-jet-ad}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1183,8 +1159,7 @@ AD}\label{worked-python-code-groebner-elimination-and-degree-4-taylor-jet-ad}}
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-3}{%
-\subsection{Problem Set 3}\label{problem-set-3}}
+\subsection{Problem Set 3}\label{problem-set-3}
 
 \textbf{Problem 11} (Exact Arithmetic in \(\mathbb{Q}(\sqrt{3})\)). By
 hand (and checking in \texttt{SymPy}), compute the multiplicative
@@ -1251,14 +1226,12 @@ recovered via the polarization identity
 \((e_i \pm e_j)^\top H (e_i \pm e_j) = H_{ii} \pm 2H_{ij} + H_{jj}\) and
 subtract.
 
-\hypertarget{unit-4-continuous-optimization-linear-nonlinear-and-sequential-quadratic-programming-sqp}{%
 \section{Unit 4: Continuous Optimization --- Linear, Nonlinear, and
 Sequential Quadratic Programming
-(SQP)}\label{unit-4-continuous-optimization-linear-nonlinear-and-sequential-quadratic-programming-sqp}}
+(SQP)}\label{unit-4-continuous-optimization-linear-nonlinear-and-sequential-quadratic-programming-sqp}
 
-\hypertarget{linear-programming-lp-polyhedral-geometry-and-farkas-lemma}{%
 \subsection{Linear Programming (LP), Polyhedral Geometry, and Farkas'
-Lemma}\label{linear-programming-lp-polyhedral-geometry-and-farkas-lemma}}
+Lemma}\label{linear-programming-lp-polyhedral-geometry-and-farkas-lemma}
 
 Before tackling nonconvex optimization on \(\mathrm{SO}(3)^N\), we study
 its linear building block. A \textbf{Linear Program (LP)} optimizes a
@@ -1295,7 +1268,7 @@ constraint Jacobian \(J \in \mathbb{R}^{m \times d}\) where
 (\(J d < 0\), i.e.~every component \((Jd)_i < 0\))? The complete answer
 is given by \textbf{Farkas' Lemma} (the Theorem of the Alternative).
 
-\leavevmode\vadjust pre{\hypertarget{thm:farkas}{}}%
+\phantomsection\label{thm:farkas}
 \textbf{Theorem 10} (Farkas' Lemma / Gordan's Theorem of the
 Alternative). \emph{For any matrix \(J \in \mathbb{R}^{m \times d}\),
 exactly one of the following two systems has a solution:}
@@ -1329,10 +1302,9 @@ separation theorem there exists a nonzero normal vector
 \(s > 0\), which forces \(J^\top \lambda = 0\) and \(\lambda \ge 0\).~
 (end of proof)
 
-\hypertarget{unconstrained-optimization-steepest-descent-newton-bfgs-and-line-search}{%
 \subsection{Unconstrained Optimization: Steepest Descent, Newton, BFGS,
 and Line
-Search}\label{unconstrained-optimization-steepest-descent-newton-bfgs-and-line-search}}
+Search}\label{unconstrained-optimization-steepest-descent-newton-bfgs-and-line-search}
 
 To minimize a smooth unconstrained function
 \(f : \mathbb{R}^d \to \mathbb{R}\) iteratively via
@@ -1379,10 +1351,9 @@ To minimize a smooth unconstrained function
   \(y_k^\top s_k > 0\) for BFGS).
 \end{enumerate}
 
-\hypertarget{formulating-triangle-packing-contact-function-theta_maxq-vs.-smooth-slack-lifting}{%
 \subsection{\texorpdfstring{Formulating Triangle Packing: Contact
 Function \(\theta_{\max}(q)\) vs.~Smooth Slack
-Lifting}{Formulating Triangle Packing: Contact Function \textbackslash theta\_\{\textbackslash max\}(q) vs.~Smooth Slack Lifting}}\label{formulating-triangle-packing-contact-function-theta_maxq-vs.-smooth-slack-lifting}}
+Lifting}{Formulating Triangle Packing: Contact Function \textbackslash theta\_\{\textbackslash max\}(q) vs.~Smooth Slack Lifting}}\label{formulating-triangle-packing-contact-function-theta_maxq-vs.-smooth-slack-lifting}
 
 For \(N\) equilateral spherical triangles with configuration
 \(q = (q_1, \dots, q_N) \in \mathrm{SO}(3)^N\), let
@@ -1411,9 +1382,8 @@ and \(g_k(q, \theta) = 0\) means contact \(k\) is touching).
   (\(C^\infty\))!
 \end{itemize}
 
-\hypertarget{sequential-quadratic-programming-sqp-and-multi-start-basin-hopping}{%
 \subsection{Sequential Quadratic Programming (SQP) and Multi-Start
-Basin-Hopping}\label{sequential-quadratic-programming-sqp-and-multi-start-basin-hopping}}
+Basin-Hopping}\label{sequential-quadratic-programming-sqp-and-multi-start-basin-hopping}
 
 How does
 \texttt{scipy.optimize.minimize(...,\ method=\textquotesingle{}SLSQP\textquotesingle{})}
@@ -1456,13 +1426,12 @@ Taylor linearizations: \[\label{eq:sqp_qp}
   multiple local maxima (such as the 3 jammed local maxima in Unit~4 for
   \(N = 5\)), we draw hundreds of random initial configurations
   \(q^{(0)} \in \mathrm{SO}(3)^N\) uniformly (via Haar measure or
-  uniform spherical centres + spins) and run SLSQP from each start to
+  uniform spherical centers + spins) and run SLSQP from each start to
   map out all attraction basins.
 \end{enumerate}
 
-\hypertarget{worked-python-code-farkas-lp-rigidity-test-and-slsqp-discovery}{%
 \subsection{Worked Python Code: Farkas LP Rigidity Test and SLSQP
-Discovery}\label{worked-python-code-farkas-lp-rigidity-test-and-slsqp-discovery}}
+Discovery}\label{worked-python-code-farkas-lp-rigidity-test-and-slsqp-discovery}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1514,8 +1483,7 @@ Discovery}\label{worked-python-code-farkas-lp-rigidity-test-and-slsqp-discovery}
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-4}{%
-\subsection{Problem Set 4}\label{problem-set-4}}
+\subsection{Problem Set 4}\label{problem-set-4}
 
 \textbf{Problem 16} (Farkas' Lemma by Hand and by LP). Consider three
 contact gradients in \(\mathbb{R}^2\): \(\nabla g_1 = (1, 0)^\top\),
@@ -1580,23 +1548,21 @@ term and is unbounded along the tangent line \(x_2 = 1\)!
 (fixing \(T_0\) and optimizing the 6 Euler angles of \(T_1, T_2\) plus
 \(\theta\)), and classify each converged run with
 \(\theta \approx 120^\circ\) as Class~I or Class~II by computing the
-sorted pairwise dot products of the three triangle centres
+sorted pairwise dot products of the three triangle centers
 \(C_0, C_1, C_2\).
 
 \emph{Target Answer:} \(100\%\) of feasible converged runs reach
-\(\theta = 120^\circ\), with approximately \(25\%\) having centre dot
+\(\theta = 120^\circ\), with approximately \(25\%\) having center dot
 products \((-1/3, -1/3, -1/3)\) (Class~I) and \(75\%\) having
 \((-1/3, -5/9, -5/9)\) (Class~II).
 
-\hypertarget{unit-5-high-precision-arithmetic-and-closed-form-formula-recognition-lll-pslq}{%
 \section{Unit 5: High-Precision Arithmetic and Closed-Form Formula
 Recognition (LLL \&
-PSLQ)}\label{unit-5-high-precision-arithmetic-and-closed-form-formula-recognition-lll-pslq}}
+PSLQ)}\label{unit-5-high-precision-arithmetic-and-closed-form-formula-recognition-lll-pslq}
 
-\hypertarget{why-ieee-754-float64-limits-optimization-accuracy-to-sim-10-8}{%
 \subsection{\texorpdfstring{Why IEEE-754 \texttt{float64} Limits
 Optimization Accuracy to
-\(\sim 10^{-8}\)}{Why IEEE-754 float64 Limits Optimization Accuracy to \textbackslash sim 10\^{}\{-8\}}}\label{why-ieee-754-float64-limits-optimization-accuracy-to-sim-10-8}}
+\(\sim 10^{-8}\)}{Why IEEE-754 float64 Limits Optimization Accuracy to \textbackslash sim 10\^{}\{-8\}}}\label{why-ieee-754-float64-limits-optimization-accuracy-to-sim-10-8}
 
 A standard double-precision floating-point number (\texttt{float64} in C
 and \texttt{numpy}) uses 64 bits: 1 sign bit, 11 exponent bits, and 52
@@ -1637,10 +1603,9 @@ insufficient} to reliably reconstruct a degree-4 algebraic number or the
 exact \(\mathbb{Q}(\sqrt{3})\) entries of a \(12 \times 12\) multiplier
 matrix without spurious integer relations.
 
-\hypertarget{arbitrary-precision-damped-newton-polishing-in-mpmath}{%
 \subsection{\texorpdfstring{Arbitrary-Precision Damped Newton Polishing
 in
-\texttt{mpmath}}{Arbitrary-Precision Damped Newton Polishing in mpmath}}\label{arbitrary-precision-damped-newton-polishing-in-mpmath}}
+\texttt{mpmath}}{Arbitrary-Precision Damped Newton Polishing in mpmath}}\label{arbitrary-precision-damped-newton-polishing-in-mpmath}
 
 How do we leap from \(8\) digits of \texttt{SLSQP} output to \(100+\)
 exact decimal digits? Once \texttt{SLSQP} identifies which contact
@@ -1665,9 +1630,8 @@ Newton's method is quadratically convergent, starting from an 8-digit
 \texttt{1e-32}, \texttt{1e-64}, and \texttt{1e-100} in just \textbf{4
 Newton iterations}!
 
-\hypertarget{recognizing-exact-constants-continued-fractions-lll-and-pslq}{%
 \subsection{Recognizing Exact Constants: Continued Fractions, LLL, and
-PSLQ}\label{recognizing-exact-constants-continued-fractions-lll-and-pslq}}
+PSLQ}\label{recognizing-exact-constants-continued-fractions-lll-and-pslq}
 
 Given a 100-digit numerical constant \(\alpha \in \mathbb{R}\) polished
 by \texttt{mpmath}, how do we discover its exact closed form?
@@ -1735,10 +1699,9 @@ by \texttt{mpmath}, how do we discover its exact closed form?
   emerges.
 \end{enumerate}
 
-\hypertarget{solving-degree-2-degree-3-cardano-pell-and-degree-4-ferrari-polynomials-in-radicals}{%
 \subsection{Solving Degree-2, Degree-3 (Cardano + Pell), and Degree-4
 (Ferrari) Polynomials in
-Radicals}\label{solving-degree-2-degree-3-cardano-pell-and-degree-4-ferrari-polynomials-in-radicals}}
+Radicals}\label{solving-degree-2-degree-3-cardano-pell-and-degree-4-ferrari-polynomials-in-radicals}
 
 Once \texttt{mpmath.findpoly} (or symbolic resultant elimination in
 Unit~3) yields the minimal polynomial of \(c = \cos\theta\), we solve it
@@ -1783,9 +1746,8 @@ in closed-form radicals:
   and\[\label{eq:saddle1_radicals}\cos\theta_1 = \frac{1 - S - \sqrt{1 - S^2 + 1/S}}{2} \approx -0.4734826641.\]
 \end{enumerate}
 
-\hypertarget{worked-python-code-100-digit-newton-polishing-and-pslq-recognition}{%
 \subsection{Worked Python Code: 100-Digit Newton Polishing and PSLQ
-Recognition}\label{worked-python-code-100-digit-newton-polishing-and-pslq-recognition}}
+Recognition}\label{worked-python-code-100-digit-newton-polishing-and-pslq-recognition}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -1810,8 +1772,7 @@ Recognition}\label{worked-python-code-100-digit-newton-polishing-and-pslq-recogn
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-5}{%
-\subsection{Problem Set 5}\label{problem-set-5}}
+\subsection{Problem Set 5}\label{problem-set-5}
 
 \textbf{Problem 21} (Demonstrating the
 \(\sqrt{\varepsilon_{\mathrm{mach}}}\) Floating-Point Barrier). In
@@ -1870,15 +1831,13 @@ form~{[}eq:saddle1\_radicals{]} matches the numerical root of
 \emph{Target Answer:} Both give
 \(c_1 = -0.47348266414420146582022923732896959326072681538641\dots\).
 
-\hypertarget{unit-6-optimality-conditions-kkt-theory-saddles-jamming-minima-and-higher-order-flexes}{%
 \section{Unit 6: Optimality Conditions, KKT Theory, Saddles, Jamming
 Minima, and Higher-Order
-Flexes}\label{unit-6-optimality-conditions-kkt-theory-saddles-jamming-minima-and-higher-order-flexes}}
+Flexes}\label{unit-6-optimality-conditions-kkt-theory-saddles-jamming-minima-and-higher-order-flexes}
 
-\hypertarget{the-contact-angle-function-theta_maxq-maxima-saddles-and-jamming-minima}{%
 \subsection{\texorpdfstring{The Contact Angle Function
 \(\theta_{\max}(q)\): Maxima, Saddles, and Jamming
-Minima}{The Contact Angle Function \textbackslash theta\_\{\textbackslash max\}(q): Maxima, Saddles, and Jamming Minima}}\label{the-contact-angle-function-theta_maxq-maxima-saddles-and-jamming-minima}}
+Minima}{The Contact Angle Function \textbackslash theta\_\{\textbackslash max\}(q): Maxima, Saddles, and Jamming Minima}}\label{the-contact-angle-function-theta_maxq-maxima-saddles-and-jamming-minima}
 
 Why can we speak meaningfully of \emph{local maxima}, \emph{saddle
 points}, and \emph{jamming minima (anti-optimal configurations)} in a
@@ -1886,7 +1845,7 @@ triangle-packing problem when triangles can always shrink freely into
 empty slack space (\(\theta \downarrow 60^\circ\))? As established in
 equation~{[}eq:unit6\_theta\_max{]}, we eliminate the trivial shrinking
 degree of freedom by fixing the arrangement
-\(q = (q_1, \dots, q_N) \in \mathrm{SO}(3)^N\) of triangle centres and
+\(q = (q_1, \dots, q_N) \in \mathrm{SO}(3)^N\) of triangle centers and
 spins and inflating all \(N\) triangles simultaneously until the first
 pair collides: \[\label{eq:unit6_theta_max}
 \theta_{\max}(q) := \sup\bigl\{\theta \in (\pi/3, \pi) : g_k(q, \theta) \le 0 \text{ for all } k = 1, \dots, m\bigr\}.\]
@@ -1921,10 +1880,9 @@ classify all equilibrium contact arrangements:
   (\(\psi = \pm 90^\circ\), Anti-Optima 3 and 4).
 \end{enumerate}
 
-\hypertarget{first-order-kkt-conditions-clarke-subdifferentials-and-v-shaped-rigidity}{%
 \subsection{First-Order KKT Conditions, Clarke Subdifferentials, and
 V-Shaped
-Rigidity}\label{first-order-kkt-conditions-clarke-subdifferentials-and-v-shaped-rigidity}}
+Rigidity}\label{first-order-kkt-conditions-clarke-subdifferentials-and-v-shaped-rigidity}
 
 When \(m\) active contact branches
 \(g_1(q, \theta), \dots, g_m(q, \theta)\) tie at \((q^*, \theta^*)\)
@@ -1963,10 +1921,9 @@ The directional derivative of \(W\) in any direction
   strict V-shaped local maximum of \(\theta_{\max}\))!
 \end{itemize}
 
-\hypertarget{second-order-conditions-on-the-critical-cone-the-n-3-tilted-saddle-and-upright-jamming-minimum}{%
 \subsection{\texorpdfstring{Second-Order Conditions on the Critical
 Cone: The \(N = 3\) Tilted Saddle and Upright Jamming
-Minimum}{Second-Order Conditions on the Critical Cone: The N = 3 Tilted Saddle and Upright Jamming Minimum}}\label{second-order-conditions-on-the-critical-cone-the-n-3-tilted-saddle-and-upright-jamming-minimum}}
+Minimum}{Second-Order Conditions on the Critical Cone: The N = 3 Tilted Saddle and Upright Jamming Minimum}}\label{second-order-conditions-on-the-critical-cone-the-n-3-tilted-saddle-and-upright-jamming-minimum}
 
 What happens when \(0 \in \partial W(q^*)\) with \(\lambda_i > 0\), so
 first-order stationarity holds, \emph{but} there is a non-trivial
@@ -1994,7 +1951,7 @@ to \(d \in \mathcal{C}(q^*)\):
   minimax saddle point}!
 \end{itemize}
 
-\leavevmode\vadjust pre{\hypertarget{thm:tilted_saddle}{}}%
+\phantomsection\label{thm:tilted_saddle}
 \textbf{Example 11} (Complete Analysis of the \(N = 3\) Tilted Saddle
 (\(\psi = 0^\circ\)) and Upright Jamming Minimum
 (\(\psi = \pm 90^\circ\))). In Theorem~11 and Theorem~11, we analyzed
@@ -2035,10 +1992,9 @@ the longitudinal width \(W(\delta, \psi, t)\) of an equatorial triangle
   anti-optimum).
 \end{enumerate}
 
-\hypertarget{higher-order-degeneracy-4th-order-flex-analysis-for-n-5}{%
 \subsection{\texorpdfstring{Higher-Order Degeneracy: 4th-Order Flex
 Analysis for
-\(N = 5\)}{Higher-Order Degeneracy: 4th-Order Flex Analysis for N = 5}}\label{higher-order-degeneracy-4th-order-flex-analysis-for-n-5}}
+\(N = 5\)}{Higher-Order Degeneracy: 4th-Order Flex Analysis for N = 5}}\label{higher-order-degeneracy-4th-order-flex-analysis-for-n-5}
 
 What happens when the critical cone \(\mathcal{C} = \ker(J)\) is
 1-dimensional, spanned by a kinematic flex
@@ -2084,10 +2040,9 @@ univariate power series in \(s\) gives
   on \([-3^\circ, 3^\circ]^{12}\).
 \end{itemize}
 
-\hypertarget{worked-python-code-verifying-the-n-3-crease-taylor-expansion}{%
 \subsection{\texorpdfstring{Worked Python Code: Verifying the \(N = 3\)
 Crease Taylor
-Expansion}{Worked Python Code: Verifying the N = 3 Crease Taylor Expansion}}\label{worked-python-code-verifying-the-n-3-crease-taylor-expansion}}
+Expansion}{Worked Python Code: Verifying the N = 3 Crease Taylor Expansion}}\label{worked-python-code-verifying-the-n-3-crease-taylor-expansion}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2114,8 +2069,7 @@ Expansion}{Worked Python Code: Verifying the N = 3 Crease Taylor Expansion}}\lab
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-6}{%
-\subsection{Problem Set 6}\label{problem-set-6}}
+\subsection{Problem Set 6}\label{problem-set-6}
 
 \textbf{Problem 26} (Clarke Subdifferential and Crease Direction of a
 2-Branch Maximum). Let
@@ -2201,13 +2155,11 @@ vs.~\(\frac{4\sqrt{3}/3}{16\sqrt{3}} = \frac{1}{12}\) because the
 flipped triangle \(F_2^-\) meets \(F_0^+, F_1^+\) at shorter
 \(38.94^\circ\) partial-edge segments with higher lever-arm ratio.
 
-\hypertarget{unit-7-positivstellensatz-certificates-and-state-dependent-multipliers}{%
 \section{Unit 7: Positivstellensatz Certificates and State-Dependent
-Multipliers}\label{unit-7-positivstellensatz-certificates-and-state-dependent-multipliers}}
+Multipliers}\label{unit-7-positivstellensatz-certificates-and-state-dependent-multipliers}
 
-\hypertarget{sum-of-squares-sos-polynomials-and-stengles-positivstellensatz}{%
 \subsection{Sum-of-Squares (SOS) Polynomials and Stengle's
-Positivstellensatz}\label{sum-of-squares-sos-polynomials-and-stengles-positivstellensatz}}
+Positivstellensatz}\label{sum-of-squares-sos-polynomials-and-stengles-positivstellensatz}
 
 How can we prove with \(100\%\) mathematical certainty that a system of
 nonlinear polynomial or analytic inequalities
@@ -2246,10 +2198,9 @@ sub-boxes,~{[}eq:positivstellensatz\_general{]} proves both
 \(\Delta\rho \le 0\) (optimality of \(\theta^*\)) and \(x = 0\) (local
 uniqueness of the packing)!
 
-\hypertarget{why-constant-lagrange-multipliers-lambda_0-fail-when-l_xx-is-indefinite}{%
 \subsection{\texorpdfstring{Why Constant Lagrange Multipliers
 \(\lambda_0\) Fail When \(L_{xx}\) is
-Indefinite}{Why Constant Lagrange Multipliers \textbackslash lambda\_0 Fail When L\_\{xx\} is Indefinite}}\label{why-constant-lagrange-multipliers-lambda_0-fail-when-l_xx-is-indefinite}}
+Indefinite}{Why Constant Lagrange Multipliers \textbackslash lambda\_0 Fail When L\_\{xx\} is Indefinite}}\label{why-constant-lagrange-multipliers-lambda_0-fail-when-l_xx-is-indefinite}
 
 Why can't we simply use the constant KKT Lagrange multiplier vector
 \(\lambda_0 \in \ker(J^\top)\) (\(\lambda_0 > 0\),
@@ -2274,9 +2225,8 @@ restoring forces \(J e_\perp \ne 0\)}
 (\(\lambda_0^\top J e_\perp = 0\)), leaving behind only the indefinite
 second-order curvature \(\frac{1}{2} e_\perp^\top L_{xx} e_\perp\)!
 
-\hypertarget{the-state-dependent-multiplier-trick-lambdax-lambda_0---k_0-x}{%
 \subsection{\texorpdfstring{The State-Dependent Multiplier Trick
-\(\Lambda(x) = \lambda_0 - K_0 x\)}{The State-Dependent Multiplier Trick \textbackslash Lambda(x) = \textbackslash lambda\_0 - K\_0 x}}\label{the-state-dependent-multiplier-trick-lambdax-lambda_0---k_0-x}}
+\(\Lambda(x) = \lambda_0 - K_0 x\)}{The State-Dependent Multiplier Trick \textbackslash Lambda(x) = \textbackslash lambda\_0 - K\_0 x}}\label{the-state-dependent-multiplier-trick-lambdax-lambda_0---k_0-x}
 
 How do we bring the first-order restoring forces \(J e_\perp \ne 0\)
 back into the second-order quadratic form? Instead of a constant
@@ -2300,9 +2250,8 @@ the term \(-x^\top J^\top K_0 x = -(J x)^\top (K_0 x)\) lets us
 \textbf{freely sculpt every entry of the quadratic form that involves
 \(e_\perp \in d^\perp\)}!
 
-\hypertarget{pedagogical-derivation-1-the-2-variable-constrained-model}{%
 \subsubsection{Pedagogical Derivation 1: The 2-Variable Constrained
-Model}\label{pedagogical-derivation-1-the-2-variable-constrained-model}}
+Model}\label{pedagogical-derivation-1-the-2-variable-constrained-model}
 
 Recall from Section~Q7.4 of \texttt{notes.pdf} the 2-variable system
 \(g_1(u, v, \Delta\rho) = -\Delta\rho + v - u^2 \ge 0\) and
@@ -2333,10 +2282,9 @@ Recall from Section~Q7.4 of \texttt{notes.pdf} the 2-variable system
   \(-v^2\)!
 \end{itemize}
 
-\hypertarget{pedagogical-derivation-2-the-12-variable-n-5-k_23-identity-over-mathbbqsqrt3}{%
 \subsubsection{\texorpdfstring{Pedagogical Derivation 2: The 12-Variable
 \(N = 5\) \(K_{2,3}\) Identity over
-\(\mathbb{Q}(\sqrt{3})\)}{Pedagogical Derivation 2: The 12-Variable N = 5 K\_\{2,3\} Identity over \textbackslash mathbb\{Q\}(\textbackslash sqrt\{3\})}}\label{pedagogical-derivation-2-the-12-variable-n-5-k_23-identity-over-mathbbqsqrt3}}
+\(\mathbb{Q}(\sqrt{3})\)}{Pedagogical Derivation 2: The 12-Variable N = 5 K\_\{2,3\} Identity over \textbackslash mathbb\{Q\}(\textbackslash sqrt\{3\})}}\label{pedagogical-derivation-2-the-12-variable-n-5-k_23-identity-over-mathbbqsqrt3}
 
 At the \(N = 5\) \(K_{2,3}\) bipyramid (\(d = 12\), \(m = 12\),
 \(\operatorname{rank}(J) = 11\)), decompose any perturbation
@@ -2389,9 +2337,8 @@ that:
   \texttt{LocalCertificate.lean})!
 \end{enumerate}
 
-\hypertarget{worked-python-code-symbolic-construction-of-lambdax-lambda_0---k_0-x}{%
 \subsection{\texorpdfstring{Worked Python Code: Symbolic Construction of
-\(\Lambda(x) = \lambda_0 - K_0 x\)}{Worked Python Code: Symbolic Construction of \textbackslash Lambda(x) = \textbackslash lambda\_0 - K\_0 x}}\label{worked-python-code-symbolic-construction-of-lambdax-lambda_0---k_0-x}}
+\(\Lambda(x) = \lambda_0 - K_0 x\)}{Worked Python Code: Symbolic Construction of \textbackslash Lambda(x) = \textbackslash lambda\_0 - K\_0 x}}\label{worked-python-code-symbolic-construction-of-lambdax-lambda_0---k_0-x}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2419,8 +2366,7 @@ that:
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-7}{%
-\subsection{Problem Set 7}\label{problem-set-7}}
+\subsection{Problem Set 7}\label{problem-set-7}
 
 \textbf{Problem 31} (Sum-of-Squares Certificate for the Toy Quartic).
 For the quartic \(y(x) = x^4 - 1.9x^2 - 0.2x + 1.1\), let \(u = x - 1\).
@@ -2490,15 +2436,13 @@ equality if and only if \(s_x = 0\) and \(e_\perp = 0\) (\(x = 0\)).
 \emph{Target Answer:}
 \(v^\top M v = M_{11}\left(|s_x| - \frac{|M_{12}|}{M_{11}}\|e_\perp\|_2\right)^2 + \frac{M_{11}M_{22} - M_{12}^2}{M_{11}}\|e_\perp\|_2^2 \ge 0.07767\,\|e_\perp\|_2^2 \ge 0\).
 
-\hypertarget{unit-8-rigorous-interval-arithmetic-taylor-models-and-krawczyk-theory}{%
 \section{Unit 8: Rigorous Interval Arithmetic, Taylor Models, and
 Krawczyk
-Theory}\label{unit-8-rigorous-interval-arithmetic-taylor-models-and-krawczyk-theory}}
+Theory}\label{unit-8-rigorous-interval-arithmetic-taylor-models-and-krawczyk-theory}
 
-\hypertarget{outward-rounded-interval-arithmetic-and-ball-arithmetic-mpmath.iv-flint.arb}{%
 \subsection{\texorpdfstring{Outward-Rounded Interval Arithmetic and Ball
 Arithmetic (\texttt{mpmath.iv} \&
-\texttt{flint.arb})}{Outward-Rounded Interval Arithmetic and Ball Arithmetic (mpmath.iv \& flint.arb)}}\label{outward-rounded-interval-arithmetic-and-ball-arithmetic-mpmath.iv-flint.arb}}
+\texttt{flint.arb})}{Outward-Rounded Interval Arithmetic and Ball Arithmetic (mpmath.iv \& flint.arb)}}\label{outward-rounded-interval-arithmetic-and-ball-arithmetic-mpmath.iv-flint.arb}
 
 To turn a floating-point calculation into a rigorous mathematical proof,
 we replace approximate numbers \(x \in \mathbb{R}\) with compact
@@ -2526,9 +2470,8 @@ implements high-speed C ball arithmetic \((m, r)\) where \(m\) is an
 arbitrary-precision floating-point midpoint and \(r\) is a 30-bit
 upward-rounded radius.
 
-\hypertarget{the-dependency-problem-centered-forms-and-mean-value-enclosures}{%
 \subsection{The Dependency Problem, Centered Forms, and Mean-Value
-Enclosures}\label{the-dependency-problem-centered-forms-and-mean-value-enclosures}}
+Enclosures}\label{the-dependency-problem-centered-forms-and-mean-value-enclosures}
 
 A naive student might expect that evaluating a polynomial \(f(X)\) in
 interval arithmetic computes the exact range \(\{f(x) : x \in X\}\). It
@@ -2578,10 +2521,9 @@ How do we reduce the dependency effect?
   interval arithmetic reduces the overestimation to \textbf{\(O(r^k)\)}!
 \end{enumerate}
 
-\hypertarget{using-higher-derivatives-for-strict-bounds-the-4th-order-leibniz-rule-in-n-5}{%
 \subsection{\texorpdfstring{Using Higher Derivatives for Strict Bounds:
 The 4th-Order Leibniz Rule in
-\(N = 5\)}{Using Higher Derivatives for Strict Bounds: The 4th-Order Leibniz Rule in N = 5}}\label{using-higher-derivatives-for-strict-bounds-the-4th-order-leibniz-rule-in-n-5}}
+\(N = 5\)}{Using Higher Derivatives for Strict Bounds: The 4th-Order Leibniz Rule in N = 5}}\label{using-higher-derivatives-for-strict-bounds-the-4th-order-leibniz-rule-in-n-5}
 
 Let us see how Taylor's theorem with 4th-order Lagrange remainder
 certifies the \(N = 5\) local uniqueness cube
@@ -2626,10 +2568,9 @@ In our \(N = 5\) Positivstellensatz certificate:
   \(x = 0\) on the entire \(3^\circ\) cube!
 \end{itemize}
 
-\hypertarget{krawczyk-contraction-theory-proving-existence-and-uniqueness-of-roots}{%
 \subsection{Krawczyk Contraction Theory: Proving Existence and
 Uniqueness of
-Roots}\label{krawczyk-contraction-theory-proving-existence-and-uniqueness-of-roots}}
+Roots}\label{krawczyk-contraction-theory-proving-existence-and-uniqueness-of-roots}
 
 When a local maximum or saddle point is \emph{not} given in closed form
 (such as the two asymmetric \(N = 5\) local maxima at \(97.6284^\circ\)
@@ -2649,7 +2590,7 @@ Form~{[}eq:mean\_value\_form{]} to \(T(X)\) around
 \[\label{eq:krawczyk_op}
 K(X) := m - Y F(m) + \bigl(I_d - Y\, DF(X)\bigr)(X - m).\]
 
-\leavevmode\vadjust pre{\hypertarget{thm:krawczyk}{}}%
+\phantomsection\label{thm:krawczyk}
 \textbf{Theorem 12} (Krawczyk Existence, Uniqueness, and Nonsingularity
 Theorem). \emph{Let \(F : X \subset \mathbb{R}^d \to \mathbb{R}^d\) be
 \(C^1\) on a compact interval box \(X\) with midpoint
@@ -2688,10 +2629,9 @@ mapping (\(\|T(x) - T(y)\|_{\infty,r} \le \rho \|x - y\|_{\infty,r}\)),
 proving uniqueness of \(x^* \in K(X)\) by the Banach Contraction Mapping
 Principle!~ (end of proof)
 
-\hypertarget{worked-python-code-taylor-collar-certificate-and-krawczyk-verification-in-mpmath.iv}{%
 \subsection{\texorpdfstring{Worked Python Code: Taylor Collar
 Certificate and Krawczyk Verification in
-\texttt{mpmath.iv}}{Worked Python Code: Taylor Collar Certificate and Krawczyk Verification in mpmath.iv}}\label{worked-python-code-taylor-collar-certificate-and-krawczyk-verification-in-mpmath.iv}}
+\texttt{mpmath.iv}}{Worked Python Code: Taylor Collar Certificate and Krawczyk Verification in mpmath.iv}}\label{worked-python-code-taylor-collar-certificate-and-krawczyk-verification-in-mpmath.iv}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -2720,8 +2660,7 @@ Certificate and Krawczyk Verification in
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-8}{%
-\subsection{Problem Set 8}\label{problem-set-8}}
+\subsection{Problem Set 8}\label{problem-set-8}
 
 \textbf{Problem 36} (Dependency Problem vs.~Mean-Value Form vs.~Square
 Completion). For \(f(x) = x^2 - 2x + 1 = (x - 1)^2\) on the interval
@@ -2790,15 +2729,13 @@ minimum of a smooth function \(y(x)\) instead?
 \(g(x) = y'(x) = 0\) (where \(y''(1) > 0\) is simple and nonsingular),
 or use the Taylor-model square-completion certificate of Unit~7!
 
-\hypertarget{unit-9-global-branch-and-bound-algorithms-symmetry-reduction-collar-peeling-and-box-certificates}{%
 \section{Unit 9: Global Branch-and-Bound Algorithms, Symmetry Reduction,
 Collar Peeling, and Box
-Certificates}\label{unit-9-global-branch-and-bound-algorithms-symmetry-reduction-collar-peeling-and-box-certificates}}
+Certificates}\label{unit-9-global-branch-and-bound-algorithms-symmetry-reduction-collar-peeling-and-box-certificates}
 
-\hypertarget{branch-and-bound-tree-traversal-and-vectorized-evaluation-numpy-numba}{%
 \subsection{\texorpdfstring{Branch-and-Bound Tree Traversal and
 Vectorized Evaluation (\texttt{NumPy} /
-\texttt{Numba})}{Branch-and-Bound Tree Traversal and Vectorized Evaluation (NumPy / Numba)}}\label{branch-and-bound-tree-traversal-and-vectorized-evaluation-numpy-numba}}
+\texttt{Numba})}{Branch-and-Bound Tree Traversal and Vectorized Evaluation (NumPy / Numba)}}\label{branch-and-bound-tree-traversal-and-vectorized-evaluation-numpy-numba}
 
 Our Positivstellensatz + Taylor certificate (Units~7--8) proves that no
 packing exceeds \(\theta^*\) inside the local neighborhood
@@ -2836,15 +2773,14 @@ configuration space \(\Omega \setminus B_{\mathrm{loc}}\)? By
 \end{enumerate}
 
 In Python, evaluating millions of boxes one at a time in a pure Python
-loop is slow; in \texttt{n5\_far.py} and \texttt{n3\_proof.py}, we batch
-thousands of boxes into contiguous 2-D \texttt{NumPy} arrays and compile
-the inner bitwise/trigonometric pruning kernels to native machine code
-using \texttt{@numba.njit}.
+loop is slow; in \texttt{n3\_proof.py} (and in the former
+\texttt{n5\_far.py}), we batch thousands of boxes into contiguous 2-D
+\texttt{NumPy} arrays and compile the inner bitwise/trigonometric
+pruning kernels to native machine code using \texttt{@numba.njit}.
 
-\hypertarget{beating-the-curse-of-dimensionality-symmetry-breaking-and-ac-3-spin-elimination}{%
 \subsection{Beating the Curse of Dimensionality: Symmetry Breaking and
 AC-3 Spin
-Elimination}\label{beating-the-curse-of-dimensionality-symmetry-breaking-and-ac-3-spin-elimination}}
+Elimination}\label{beating-the-curse-of-dimensionality-symmetry-breaking-and-ac-3-spin-elimination}
 
 A naive branch-and-bound search over 5 triangles in \(\mathrm{SO}(3)^5\)
 has \(15\) coordinates. Even after \(\mathrm{SO}(3)\) gauge fixing
@@ -2865,8 +2801,8 @@ at \(\sim 10^{12}\) boxes! Three structural reductions in
 \item
   \textbf{Permutation Symmetry Breaking (\(4! = 24\times\) reduction):}
   Since the 4 remaining triangles \(T_1, T_2, T_3, T_4\) are congruent,
-  any packing can be relabelled so their polar colatitudes from the
-  North Pole are sorted: \[\label{eq:perm_sym_break}
+  any packing can be relabeled so their polar colatitudes from the North
+  Pole are sorted: \[\label{eq:perm_sym_break}
   \theta_1 \le \theta_2 \le \theta_3 \le \theta_4.\] Any box \(B\) with
   \(\overline{\theta}_{i} < \underline{\theta}_{i-1}\) is immediately
   pruned!
@@ -2875,8 +2811,8 @@ at \(\sim 10^{12}\) boxes! Three structural reductions in
   (\(12\text{-D} \to 8\text{-D}\)):} Instead of branching on the 4 spin
   angles
   \((\gamma_1, \gamma_2, \gamma_3, \gamma_4) \in [0, 120^\circ)^4\), we
-  branch \textbf{only on the 8-D triangle centres}
-  \((\theta_i, \phi_i)_{i=1}^4\)! On each 8-D centre box, we discretize
+  branch \textbf{only on the 8-D triangle centers}
+  \((\theta_i, \phi_i)_{i=1}^4\)! On each 8-D center box, we discretize
   each triangle's spin circle \([0, 120^\circ)\) into \(M\) bins
   (\(M = 36 \to 108 \to 216 \to 648\), stored as bitmasks). In the
   geodesic parallel-transport frame along the great circle connecting
@@ -2892,38 +2828,51 @@ at \(\sim 10^{12}\) boxes! Three structural reductions in
   eliminated at once!
 \end{enumerate}
 
-\hypertarget{collar-peeling-and-the-two-stage-spin-bridge}{%
 \subsection{Collar Peeling and the Two-Stage Spin
-Bridge}\label{collar-peeling-and-the-two-stage-spin-bridge}}
+Bridge}\label{collar-peeling-and-the-two-stage-spin-bridge}
 
 As our branch-and-bound tree approaches the optimal configuration
 \(x^* = 0\), the maximum penetration depth \(\max_{i<j} p_{ij}(x)\)
 approaches \(0\). As demonstrated on the toy quartic in Section~Q7.1 of
 \texttt{notes.pdf}, pure box subdivision can \textbf{never} eliminate a
-box containing \(x^* = 0\)! To seamlessly connect the global search
-(\texttt{n5\_far.py}) to the local Positivstellensatz cube
-\([-3.00^\circ, 3.00^\circ]^{12}\) (\texttt{n5\_local.py}), we use
-\textbf{Collar Peeling} and the \textbf{Two-Stage Spin Bridge}:
+box containing \(x^* = 0\)! To connect the global search to the local
+Positivstellensatz cube \([-3.00^\circ, 3.00^\circ]^{12}\)
+(\texttt{n5\_local.py}), the original Python proof used \textbf{Collar
+Peeling} and the \textbf{Two-Stage Spin Bridge}, described below.
+
+\begin{quote}
+\textbf{Update (November 21, 2026).} The Python global search
+\texttt{n5\_far.py} (items 1 and 2 below) had an unsound pruning cut and
+has been removed from the repository (\texttt{docs/HISTORY.md}); its box
+counts are not part of the proof. In the Lean proof the global search
+outside the \(6^\circ\) collar is run inside Lean with
+\texttt{native\_decide} (\texttt{lean/N5Native}, about 556 core-hours,
+\(8{,}107\) cells and one half-box), and the steps from the \(6^\circ\)
+collar to the optimum are kernel-checked certificates in
+\texttt{lean/N5Pilot}. The items below still illustrate the method.
+\end{quote}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  \textbf{Far Search outside \(6.0^\circ\) Collar:} In Stage~A of
-  \texttt{n5\_far.py}, any 8-D centre box whose midpoint lies within
-  \(6.0^\circ\) of any permutation/symmetry image of the \(K_{2,3}\)
-  centres is set aside into a collar list (\(55{,}129\) collar boxes out
-  of \(13{,}235{,}121\) boxes; \(0\) non-collar survivors).
+  \textbf{Far Search outside \(6.0^\circ\) Collar:} In Stage A of the
+  former \texttt{n5\_far.py}, any 8-D center box whose midpoint lies
+  within \(6.0^\circ\) of any permutation/symmetry image of the
+  \(K_{2,3}\) centers is set aside into a collar list (\(55{,}129\)
+  collar boxes out of \(13{,}235{,}121\) boxes; \(0\) non-collar
+  survivors).
 \item
-  \textbf{Collar Peeling (\(6.0^\circ \to 2.62^\circ\)):} In Stage~B of
-  \texttt{n5\_far.py}, we take the annular shell between \(2.62^\circ\)
-  and \(6.0^\circ\) around the canonical \(K_{2,3}\) centre arrangement
-  and refine it using \(M = 648\) spin bins, pruning \(100\%\) of the
-  annulus in \(160{,}542\) boxes (\(110.54\text{ s}\), \(0\) survivors).
-  Thus every feasible packing at \(\theta^*\) has its 5 triangle centres
-  within \textbf{\(2.62^\circ < 2.65^\circ\)} of \(K_{2,3}\)!
+  \textbf{Collar Peeling (\(6.0^\circ \to 2.62^\circ\)):} In Stage B of
+  the former \texttt{n5\_far.py}, we take the annular shell between
+  \(2.62^\circ\) and \(6.0^\circ\) around the canonical \(K_{2,3}\)
+  center arrangement and refine it using \(M = 648\) spin bins, pruning
+  \(100\%\) of the annulus in \(160{,}542\) boxes (\(110.54\text{ s}\),
+  \(0\) survivors). Thus every feasible packing at \(\theta^*\) has its
+  5 triangle centers within \textbf{\(2.62^\circ < 2.65^\circ\)} of
+  \(K_{2,3}\)!
 \item
   \textbf{Two-Stage Spin Bridge (\texttt{n5\_local.py}):} On the
-  \(2.65^\circ\) centre collar, the 4 spins could still a priori lie
+  \(2.65^\circ\) center collar, the 4 spins could still a priori lie
   anywhere in \([-60^\circ, 60^\circ]^4\). Stage~1 uses 1-D interval
   sweeps to contract \([-60^\circ, 60^\circ]^4\) down to
   \([-8.8^\circ, 8.8^\circ]^4\). Stage~2 uses the reflection-rotation
@@ -2931,16 +2880,15 @@ box containing \(x^* = 0\)! To seamlessly connect the global search
   exact \textbf{North+South paired gradient cancellation}
   (\texttt{stage2\_combined\_F0..F2\_gradient} in
   \texttt{LocalCertificate.lean}): adding the North and South contact
-  inequalities cancels the unknown centre perturbations \((b_m, c_m)\)
+  inequalities cancels the unknown center perturbations \((b_m, c_m)\)
   to zero at first order, isolating the spin perturbation \(2a_m - a_S\)
   and contracting the spins into
   \([-2.65^\circ, 2.65^\circ]^{12} \subset [-3.00^\circ, 3.00^\circ]^{12}\)
   in 13 interval steps (\(0.67\text{ s}\))!
 \end{enumerate}
 
-\hypertarget{designing-an-auditable-box-certificate}{%
 \subsection{Designing an Auditable Box
-Certificate}\label{designing-an-auditable-box-certificate}}
+Certificate}\label{designing-an-auditable-box-certificate}
 
 How do we make a branch-and-bound proof independently auditable without
 trusting the search heuristics?
@@ -2966,15 +2914,17 @@ trusting the search heuristics?
   \textbf{Witness Logging:} Each leaf box \(B_i\) records its witness
   rule (e.g.~which triangle pair \((r, s)\) overlaps via Lipschitz
   midpoint penetration, or the sequence of AC-3 arc deletions emptying
-  spin domain \(r\)), allowing a lightweight verifier (or Lean~4's
+  spin domain \(r\)), allowing a lightweight verifier (or Lean 4's
   \texttt{native\_decide}) to check every leaf independently in linear
-  time.
+  time. The Lean search for \(N = 5\) (\texttt{lean/N5Native}) works
+  this way: a fixed tree of splits is checked by the kernel, and each
+  leaf is a \texttt{native\_decide} theorem that runs a verified
+  interval checker.
 \end{itemize}
 
-\hypertarget{worked-python-code-collar-peeling-branch-and-bound-with-auditable-dyadic-certificate}{%
 \subsection{Worked Python Code: Collar-Peeling Branch-and-Bound with
 Auditable Dyadic
-Certificate}\label{worked-python-code-collar-peeling-branch-and-bound-with-auditable-dyadic-certificate}}
+Certificate}\label{worked-python-code-collar-peeling-branch-and-bound-with-auditable-dyadic-certificate}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3017,15 +2967,14 @@ Certificate}\label{worked-python-code-collar-peeling-branch-and-bound-with-audit
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-9}{%
-\subsection{Problem Set 9}\label{problem-set-9}}
+\subsection{Problem Set 9}\label{problem-set-9}
 
 \textbf{Problem 41} (Curse of Dimensionality vs.~Spin Elimination).
 Suppose bisecting each coordinate to angular resolution
 \(\Delta = 1.5^\circ\) over a \(90^\circ\) range requires
 \(60 \approx 2^6\) intervals per coordinate. Compare the worst-case
-number of boxes \(2^{6d}\) for \(d = 12\) (branching on centres + spins)
-versus \(d = 8\) (branching on centres only and eliminating the 4 spins
+number of boxes \(2^{6d}\) for \(d = 12\) (branching on centers + spins)
+versus \(d = 8\) (branching on centers only and eliminating the 4 spins
 via AC-3 bitmasks). By what factor does \(12\text{-D} \to 8\text{-D}\)
 reduce the grid size?
 
@@ -3067,11 +3016,11 @@ deleted (\(D_2 \to \{2\}\)), which forces
 Contacts). For an equatorial triangle \(E_m\) in the \(N = 5\)
 \(K_{2,3}\) configuration, let \(g_m(x)\) be a North--Equatorial contact
 and \(g_{3+m}(x)\) be the mirror-paired South--Equatorial contact.
-Explain geometrically and algebraically why tilting \(E_m\)'s centre
+Explain geometrically and algebraically why tilting \(E_m\)'s center
 northward (\(\delta b_m > 0\)) has opposite first-order effects on
 \(g_m\) and \(g_{3+m}\), so that the sum
 \(F_m = (g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})\) has \textbf{zero}
-gradient with respect to the centre coordinates \((b_m, c_m)\) at
+gradient with respect to the center coordinates \((b_m, c_m)\) at
 \(x = 0\).
 
 \emph{Target Answer:} By the \(z \mapsto -z\) reflection-rotation
@@ -3092,15 +3041,13 @@ that no two boxes overlap in their interiors.
 \emph{Target Answer:} Your function should return \texttt{True} on the
 output of \texttt{verify\_toy\_quartic\_global()} in \(< 1\text{ ms}\).
 
-\hypertarget{unit-10-drawing-publication-figures-and-interactive-3d-models-in-python}{%
 \section{Unit 10: Drawing Publication Figures and Interactive 3D Models
 in
-Python}\label{unit-10-drawing-publication-figures-and-interactive-3d-models-in-python}}
+Python}\label{unit-10-drawing-publication-figures-and-interactive-3d-models-in-python}
 
-\hypertarget{orthographic-spherical-projection-geodesic-slerp-and-horizon-splitting}{%
 \subsection{Orthographic Spherical Projection, Geodesic Slerp, and
 Horizon
-Splitting}\label{orthographic-spherical-projection-geodesic-slerp-and-horizon-splitting}}
+Splitting}\label{orthographic-spherical-projection-geodesic-slerp-and-horizon-splitting}
 
 How do we turn a 3D spherical triangle packing
 \((V^{(0)}, \dots, V^{(N-1)}) \subset (S^2)^{N \times 3}\) into a
@@ -3151,10 +3098,9 @@ publication-quality 2D vector graphic (\texttt{figures/*.pdf}) in
   (\(Z \ge 0\)) and a dashed back-hemisphere arc (\(Z \le 0\))!
 \end{enumerate}
 
-\hypertarget{watertight-2-manifold-extruded-spherical-meshes-and-binary-gltf-.glb-packing}{%
 \subsection{\texorpdfstring{Watertight 2-Manifold Extruded Spherical
 Meshes and Binary glTF (\texttt{.glb})
-Packing}{Watertight 2-Manifold Extruded Spherical Meshes and Binary glTF (.glb) Packing}}\label{watertight-2-manifold-extruded-spherical-meshes-and-binary-gltf-.glb-packing}}
+Packing}{Watertight 2-Manifold Extruded Spherical Meshes and Binary glTF (.glb) Packing}}\label{watertight-2-manifold-extruded-spherical-meshes-and-binary-gltf-.glb-packing}
 
 For interactive 3D inspection in a web browser (\texttt{viewer.html}
 using \texttt{\textless{}model-viewer\textgreater{}} or Three.js), we
@@ -3211,10 +3157,9 @@ export each packing as a self-contained binary glTF 2.0 file
   library dependencies!
 \end{enumerate}
 
-\hypertarget{worked-python-code-slerp-horizon-splitter-and-pure-python-.glb-exporter}{%
 \subsection{\texorpdfstring{Worked Python Code: Slerp Horizon Splitter
 and Pure-Python \texttt{.glb}
-Exporter}{Worked Python Code: Slerp Horizon Splitter and Pure-Python .glb Exporter}}\label{worked-python-code-slerp-horizon-splitter-and-pure-python-.glb-exporter}}
+Exporter}{Worked Python Code: Slerp Horizon Splitter and Pure-Python .glb Exporter}}\label{worked-python-code-slerp-horizon-splitter-and-pure-python-.glb-exporter}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3278,8 +3223,7 @@ Exporter}{Worked Python Code: Slerp Horizon Splitter and Pure-Python .glb Export
 \end{Highlighting}
 \end{Shaded}
 
-\hypertarget{problem-set-10}{%
-\subsection{Problem Set 10}\label{problem-set-10}}
+\subsection{Problem Set 10}\label{problem-set-10}
 
 \textbf{Problem 46} (Constant-Speed Property of Spherical Slerp). Prove
 that the Slerp curve
@@ -3342,15 +3286,13 @@ magic bytes \texttt{b\textquotesingle{}glTF\textquotesingle{}} and valid
 \emph{Target Answer:} The file size is a multiple of 4 bytes and opens
 directly in \texttt{viewer.html}.
 
-\hypertarget{unit-11-formal-verification-in-lean-4-converting-a-computation-into-a-machine-checked-proof}{%
 \section{Unit 11: Formal Verification in Lean 4 --- Converting a
 Computation into a Machine-Checked
-Proof}\label{unit-11-formal-verification-in-lean-4-converting-a-computation-into-a-machine-checked-proof}}
+Proof}\label{unit-11-formal-verification-in-lean-4-converting-a-computation-into-a-machine-checked-proof}
 
-\hypertarget{why-formal-verification-lean-4-dependent-types-and-print-axioms}{%
 \subsection{\texorpdfstring{Why Formal Verification? Lean 4, Dependent
 Types, and
-\texttt{\#print\ axioms}}{Why Formal Verification? Lean 4, Dependent Types, and \#print axioms}}\label{why-formal-verification-lean-4-dependent-types-and-print-axioms}}
+\texttt{\#print\ axioms}}{Why Formal Verification? Lean 4, Dependent Types, and \#print axioms}}\label{why-formal-verification-lean-4-dependent-types-and-print-axioms}
 
 Even when a computer-assisted proof uses exact symbolic algebra
 (\texttt{SymPy}) and rigorous interval arithmetic (\texttt{mpmath.iv}),
@@ -3398,9 +3340,8 @@ inequalities, we work with the positive cone generated by the vertices
 which reduces every geometric separation proof to division-free linear
 and polynomial inequalities over \(\mathbb{R}\)!
 
-\hypertarget{core-proof-tactics-in-lean-4-and-mathlib4}{%
 \subsection{Core Proof Tactics in Lean 4 and
-Mathlib4}\label{core-proof-tactics-in-lean-4-and-mathlib4}}
+Mathlib4}\label{core-proof-tactics-in-lean-4-and-mathlib4}
 
 To prove exact algebraic and trigonometric identities over
 \(\mathbb{Q}(\sqrt{3}, \sqrt{5}, \sqrt{33})\) in
@@ -3459,9 +3400,8 @@ To prove exact algebraic and trigonometric identities over
   spin-domain pruner \texttt{ac3Prune}) directly inside Lean!
 \end{enumerate}
 
-\hypertarget{the-3-layer-formalization-architecture}{%
 \subsection{The 3-Layer Formalization
-Architecture}\label{the-3-layer-formalization-architecture}}
+Architecture}\label{the-3-layer-formalization-architecture}
 
 Our Lean~4 formalization (\texttt{lean/SphereTriangles/}) is organized
 into a modular \textbf{3-Layer Architecture} that mirrors the
@@ -3503,13 +3443,22 @@ mathematical structure of the proofs:
   elimination soundness (\texttt{ac3\_empty\_domain\_infeasible}), the
   collar hierarchy \(2.62^\circ < 2.65^\circ < 3.00^\circ\), and the
   top-level master theorem
-  \texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound}.
+  \texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound}, which
+  assumes the hypothesis \texttt{hRed\ :\ GlobalToLocalReduction}.
+\item
+  \textbf{Beyond the three layers (\texttt{lean/N5Pilot},
+  \texttt{lean/N5F64}, \texttt{lean/N5Native}, \texttt{N5Shrink.lean},
+  \texttt{N5Optimal.lean}).} The global search and the collar-to-cube
+  step for \(N = 5\) are now in Lean as well.
+  \texttt{N5Native.FullR1.n5\_hRed} proves \texttt{hRed}, and
+  \texttt{N5Native.FullR1.n5\_optimal} is the full theorem: the bound,
+  existence, and uniqueness. Besides the standard axioms it depends on
+  the \(8{,}108\) \texttt{native\_decide} computations of the search.
 \end{itemize}
 
-\hypertarget{automated-code-generation-translating-sympy-certificates-into-lean-4}{%
 \subsection{\texorpdfstring{Automated Code Generation: Translating
 \texttt{SymPy} Certificates into Lean
-4}{Automated Code Generation: Translating SymPy Certificates into Lean 4}}\label{automated-code-generation-translating-sympy-certificates-into-lean-4}}
+4}{Automated Code Generation: Translating SymPy Certificates into Lean 4}}\label{automated-code-generation-translating-sympy-certificates-into-lean-4}
 
 Writing a 12-variable polynomial identity over \(\mathbb{Q}(\sqrt{3})\)
 by hand in Lean~4 would be tedious and error-prone. Instead, we write a
@@ -3535,10 +3484,9 @@ by hand in Lean~4 would be tedious and error-prone. Instead, we write a
   \(L(x, s) - R(x, s)\) identically!
 \end{enumerate}
 
-\hypertarget{worked-lean-4-and-python-code-linear_combination-certificate-generator}{%
 \subsection{\texorpdfstring{Worked Lean 4 and Python Code:
 \texttt{linear\_combination} Certificate
-Generator}{Worked Lean 4 and Python Code: linear\_combination Certificate Generator}}\label{worked-lean-4-and-python-code-linear_combination-certificate-generator}}
+Generator}{Worked Lean 4 and Python Code: linear\_combination Certificate Generator}}\label{worked-lean-4-and-python-code-linear_combination-certificate-generator}
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -3590,8 +3538,7 @@ theorem sum_three_unit_vectors_dot_ge_neg_three_halves (u01 u12 u20 : Vec3)
   linarith
 \end{verbatim}
 
-\hypertarget{problem-set-11}{%
-\subsection{Problem Set 11}\label{problem-set-11}}
+\subsection{Problem Set 11}\label{problem-set-11}
 
 \textbf{Problem 51} (Quotient Polynomial Calculation for
 \texttt{linear\_combination}). Suppose \(s \in \mathbb{R}\) satisfies
@@ -3650,8 +3597,8 @@ of \texttt{generate\_lean4\_sqrt\_proof} to write a Python snippet that
 emits a self-contained Lean~4 theorem proving the 2-variable
 state-dependent multiplier identity
 \[(1 - v)(-drho + v - u^2 + u^3) + (1 + 2u + v)(-drho - v + 2uv + v^2 + u^3) = -2(1 + u)\,drho - (u^2 + v^2) + 3uv^2 + v^3 + 2u^4\]
-via \texttt{by\ ring}, and verify it with \texttt{lean} in
-\texttt{/workspace/math\_repo/sphere-triangles/lean/}.
+via \texttt{by\ ring}, and verify it with \texttt{lean} in the
+repository's \texttt{lean/} directory.
 
 \emph{Target Answer:} Because all coefficients are rational,
 \texttt{by\ ring} discharges the identity in Lean~4 with zero

@@ -14,14 +14,14 @@
 
 \title[Packing Five Equilateral Spherical Triangles on $S^2$]{A Sharp Bound for Packing Five Congruent Equilateral Spherical Triangles on the Unit Sphere}
 \author{R.~Schlafly}
-\date{October 2026}
+\date{November 2026}
 
 \begin{document}
 \sloppy
 
 \begin{abstract}
-We determine the exact maximum size of five congruent non-overlapping equilateral spherical triangles that can be packed on the unit sphere $S^2$. Specifically, let $T_0, T_1, T_2, T_3, T_4 \subset S^2$ be five congruent equilateral spherical triangles with interior vertex angle $\theta \in (\pi/3, 2\pi/3)$, spherical edge length $a$, and circumradius $R$, whose open interiors are pairwise disjoint. We prove a three-part sharp theorem: (1) $-\cos\theta \le 1/7$, i.e., $\theta \le \theta^*(5) = \arccos(-1/7) = 2\arctan(2/\sqrt{3}) \approx 98.2132107017^\circ$, with $a \le \arccos(-1/8) \approx 97.18075578^\circ$, $R \le 60^\circ$, and surface coverage $\le 79.610856\%$; (2) equality $-\cos\theta = 1/7$ is achieved by an explicit closed-form triangular bipyramid configuration of point group symmetry $C_{3h}$ and contact graph $K_{2,3}$ over $\mathbb{Q}(\sqrt{3})$; and (3) any configuration achieving equality differs from this configuration by an orthogonal transformation in $\mathrm{O}(3)$, up to triangle and vertex relabelling.
-Existence is unconditional in Lean. The bound and uniqueness are Lean theorems assuming \texttt{GlobalToLocalReduction}; the searches that supply that hypothesis are not checked inside Lean.
+We determine the exact maximum size of five congruent non-overlapping equilateral spherical triangles that can be packed on the unit sphere $S^2$. Specifically, let $T_0, T_1, T_2, T_3, T_4 \subset S^2$ be five congruent equilateral spherical triangles with interior vertex angle $\theta \in (\pi/3, 2\pi/3)$, spherical edge length $a$, and circumradius $R$, whose open interiors are pairwise disjoint. We prove a three-part sharp theorem: (1) $-\cos\theta \le 1/7$, i.e., $\theta \le \theta^*(5) = \arccos(-1/7) = 2\arctan(2/\sqrt{3}) \approx 98.2132107017^\circ$, with $a \le \arccos(-1/8) \approx 97.18075578^\circ$, $R \le 60^\circ$, and surface coverage $\le 79.610856\%$; (2) equality $-\cos\theta = 1/7$ is achieved by an explicit closed-form triangular bipyramid configuration of point group symmetry $C_{3h}$ and contact graph $K_{2,3}$ over $\mathbb{Q}(\sqrt{3})$; and (3) any configuration achieving equality differs from this configuration by an orthogonal transformation in $\mathrm{O}(3)$, up to triangle and vertex relabeling.
+All three parts are Lean theorems. Existence uses only the standard axioms. The bound and uniqueness rest, in addition, on $8{,}108$ computations certified with \texttt{native\_decide}: a branch-and-bound search over the positions of the triangle centers, run as compiled Lean code (about $556$ core-hours).
 \end{abstract}
 
 \maketitle
@@ -29,7 +29,7 @@ Existence is unconditional in Lean. The bound and uniqueness are Lean theorems a
 \section{Introduction}
 
 \subsection{Problem Formulation and Spherical Trigonometry}
-Let $T \subset S^2 = \{x \in \mathbb{R}^3 : \|x\|_2 = 1\}$ be a geodesically convex equilateral spherical triangle with side length $a \in (0, \pi)$ and interior vertex angle $\theta \in (\pi/3, 2\pi/3)$. By the spherical law of cosines and Napier's rules for the right spherical triangle formed by the centre $c$, a vertex $v_k$, and an adjacent edge midpoint, the side length $a$, circumradius $R$, and inradius $r$ satisfy
+Let $T \subset S^2 = \{x \in \mathbb{R}^3 : \|x\|_2 = 1\}$ be a geodesically convex equilateral spherical triangle with side length $a \in (0, \pi)$ and interior vertex angle $\theta \in (\pi/3, 2\pi/3)$. By the spherical law of cosines and Napier's rules for the right spherical triangle formed by the center $c$, a vertex $v_k$, and an adjacent edge midpoint, the side length $a$, circumradius $R$, and inradius $r$ satisfy
 \begin{equation}
 \cos a = \frac{\cos\theta}{1 - \cos\theta}, \quad
 \cos^2 R = \frac{1 + \cos\theta}{3(1 - \cos\theta)} = \frac{1 + 2\cos a}{3}, \quad
@@ -41,7 +41,7 @@ Whenever $\theta < 2\pi/3$ ($R < \pi/2$), $T$ is the intersection of $S^2$ with 
 The cases $N=4,8,20$ are the tetrahedral, octahedral, and icosahedral angles. For $N=8$ every optimal packing is a twisted octahedron, and the corner-to-corner ones are the regular octahedron; see \texttt{docs/N8\_CLASSIFICATION.md}. The Lean theorems are \texttt{N8.n8\_classification} and \texttt{N8.n8\_corner\_to\_corner\_octahedron}. For $N=2$ the angle $\theta^*=180^\circ$ is attained by degenerate hemispheres; see the companion paper and \texttt{TrianglesN2.lean}. For $N=3$ the bound $\theta\le 120^\circ$, attainment, and the classification into two non-isometric classes are Lean theorems (\texttt{n3\_packing\_cos\_edge\_ge}, \texttt{n3\_classification}, \texttt{classI\_not\_map\_classII}). The case $N=5$ is the first whose optimal angle is not a Platonic tiling angle. Classical geometric arguments give two loose upper bounds:
 \begin{enumerate}
 \item \textbf{Girard Area Bound}: $5(3\theta - \pi) \le 4\pi \implies \theta \le 108^\circ$ ($-\cos\theta \le \frac{\sqrt{5}-1}{4} \approx 0.309017$).
-\item \textbf{Tammes / Inscribed-Cap Bound}: By the $N = 5$ Tammes theorem \cite{SchutteVdW1951,FejesToth1953}, at least two centres lie within geodesic distance $90^\circ$, so $r(\theta) \le 45^\circ$, giving $\cos(\theta/2) = \frac{\sqrt{3}}{2}\cos r \ge \frac{\sqrt{6}}{4}$ and $\theta \le \arccos(-1/4) \approx 104.477512^\circ$.
+\item \textbf{Tammes / Inscribed-Cap Bound}: By the $N = 5$ Tammes theorem \cite{SchutteVdW1951,FejesToth1953}, at least two centers lie within geodesic distance $90^\circ$, so $r(\theta) \le 45^\circ$, giving $\cos(\theta/2) = \frac{\sqrt{3}}{2}\cos r \ge \frac{\sqrt{6}}{4}$ and $\theta \le \arccos(-1/4) \approx 104.477512^\circ$.
 \end{enumerate}
 
 \begin{theorem}[Main Theorem]\label{thm:main}
@@ -54,7 +54,7 @@ Let $T_0, T_1, T_2, T_3, T_4 \subset S^2$ be five congruent equilateral spherica
 \end{theorem}
 
 \begin{remark}[Logical status]
-Part (2) of Theorem~\ref{thm:main}, existence at $\cos a=-1/8$, is the Lean theorem \texttt{n5\_existence\_at\_optimal\_angle}, with no extra hypothesis. Parts (1) and (3) are the Lean theorems \texttt{n5\_sharp\_upper\_bound} and \texttt{n5\_uniqueness\_at\_optimal\_angle}, which assume \texttt{hRed : GlobalToLocalReduction}. Lean proves the local Positivstellensatz and the soundness of the pruning rules. Lean does not check the search boxes. The instance of \texttt{hRed} is the Python interval search in Section~\ref{sec:compute} below. The natural-number fields recording box counts on \texttt{GlobalBranchAndBoundCertificate} are structure defaults, not a kernel check of those boxes.
+Part (2) of Theorem~\ref{thm:main}, existence at $\cos a=-1/8$, is the Lean theorem \texttt{n5\_existence\_at\_optimal\_angle}; its axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The whole theorem is the Lean theorem \texttt{N5Native.FullR1.n5\_optimal} (in \texttt{lean/N5Native/Optimal.lean}); part (1) alone is \texttt{n5\_no\_packing\_below}. Their axioms are the three standard ones and the $8{,}108$ auxiliary axioms that Lean creates for the $8{,}108$ uses of \texttt{native\_decide} in the global search (Section~\ref{sec:compute}). The proof also discharges the hypothesis \texttt{hRed : GlobalToLocalReduction} of the earlier statements \texttt{n5\_sharp\_upper\_bound} and \texttt{n5\_uniqueness\_at\_optimal\_angle} (\texttt{N5Native.FullR1.n5\_hRed}), so \texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound} applies unconditionally, modulo \texttt{native\_decide}. A \texttt{native\_decide} step trusts that compiled code evaluated a Boolean function correctly: the Lean compiler, the C compiler, the runtime and the hardware. Everything else is checked by the Lean kernel.
 \end{remark}
 
 \section{The Optimal Configuration and Apparent Local Maxima}\label{sec:optimal}
@@ -77,7 +77,7 @@ Rank & Configuration & Angle $\theta$ & $-\cos\theta$ & Symmetry & Contact Topol
 }
 \end{table}
 
-At $\cos\theta^* = -1/7$ ($R^* = 60^\circ$, $\cos a^* = -1/8$), the optimal $C_{3h}$ configuration consists of two polar triangles $T_N, T_S$ with vertices $(\frac{\sqrt{3}}{2}\cos\frac{2\pi k}{3}, \pm\frac{\sqrt{3}}{2}\sin\frac{2\pi k}{3}, \pm\frac{1}{2})$ and three equatorial triangles $E_m = R_z(2\pi m/3) E_0$ ($m \in \{0,1,2\}$) where $E_0$ has centre $(\frac{\sqrt{3}}{2}, -\frac{1}{2}, 0)$ and exact vertices in $\mathbb{Q}(\sqrt{3})^3$:
+At $\cos\theta^* = -1/7$ ($R^* = 60^\circ$, $\cos a^* = -1/8$), the optimal $C_{3h}$ configuration consists of two polar triangles $T_N, T_S$ with vertices $(\frac{\sqrt{3}}{2}\cos\frac{2\pi k}{3}, \pm\frac{\sqrt{3}}{2}\sin\frac{2\pi k}{3}, \pm\frac{1}{2})$ and three equatorial triangles $E_m = R_z(2\pi m/3) E_0$ ($m \in \{0,1,2\}$) where $E_0$ has center $(\frac{\sqrt{3}}{2}, -\frac{1}{2}, 0)$ and exact vertices in $\mathbb{Q}(\sqrt{3})^3$:
 \begin{equation}
 v_{E_0,0} = \left(\frac{\sqrt{3}}{4}, -\frac{1}{4}, -\frac{\sqrt{3}}{2}\right), \quad
 v_{E_0,1} = \left(\frac{3\sqrt{3}}{8}, -\frac{5}{8}, \frac{\sqrt{3}}{4}\right), \quad
@@ -99,12 +99,12 @@ Every polar--equatorial pair $(P, E_m) \in \{T_N, T_S\} \times \{E_0, E_1, E_2\}
 
 \section{High-Level Sketch of the Proof}
 
-By concentric monotonicity, shrinking $\theta \ge \theta^*$ down to $\theta^*$ at fixed triangle centres and spins shrinks each triangle concentrically inside itself. Thus proving that $K_{2,3}$ is the unique feasible packing at $\theta = \theta^*$ establishes all three claims of Theorem~\ref{thm:main}. The proof divides the 12-dimensional configuration space into four overlapping stages (Figure~\ref{fig:arch}):
+By concentric monotonicity, shrinking $\theta \ge \theta^*$ down to $\theta^*$ at fixed triangle centers and spins shrinks each triangle concentrically inside itself. A packing with $\cos a < -1/8$ would therefore give a packing at $\cos a = -1/8$ whose closed triangles are pairwise disjoint; the optimal packing has touching triangles, so uniqueness at $\theta = \theta^*$ gives all three claims of Theorem~\ref{thm:main}. In Lean this is \texttt{SphereTriangles.N5Shrink.exists\_shrink} and \texttt{SphereTriangles.N5Opt.no\_packing\_below}. The original plan divided the 12-dimensional configuration space into four overlapping stages (Figure~\ref{fig:arch}); the Lean proof follows the same outline, with the global stage replaced by a search run inside Lean (Section~\ref{sec:compute}):
 \begin{enumerate}
 \item \textbf{Exact symbolic feasibility (\texttt{programs/n5/n5\_exact\_verify.py})}: Verifies all 10 pairwise separating planes in exact $\mathbb{Q}(\sqrt{3})$ arithmetic.
 \item \textbf{Exact $\mathbb{Q}(\sqrt{3})$ Positivstellensatz certificate on $[-3.00^\circ, 3.00^\circ]^{12}$ (\texttt{programs/n5/n5\_local.py})}: Resolves the rank-11 Jacobian and its 1-D $C_3$ twisting flex $d \in \ker J$ via an explicit linear multiplier $\Lambda(x) = \lambda - K_0 x$ that cancels both the cross-term and cubic flex $d^T C^{(j)} d = 0$.
 \item \textbf{Two-stage spin bridge (\texttt{programs/n5/n5\_local.py})}: Uses the exact zero-distortion isometry $Q = R_z(30^\circ)\operatorname{diag}(1,-1,1)$ and paired North+South gradient cancellation to contract $[-60^\circ, 60^\circ]^4$ spins on the $2.65^\circ$ collar into $[-2.65^\circ, 2.65^\circ]^{12}$ in 13 steps ($0.67\text{ s}$, 0 survivors).
-\item \textbf{Global 8-D centre-space branch-and-bound (\texttt{programs/n5/n5\_far.py})}: Eliminates spins via geodesic parallel-transport frames and $O(1)$-shift AC-3 tables ($M = 36, 108, 216, 648$), clearing the complement of the $6.0^\circ$ collar in $13{,}235{,}121$ boxes with $0$ survivors. The collar record in \texttt{results/n5/n5\_far.json} has $160{,}542$ boxes processed, $0$ survivors outside $2.62^\circ$, $75{,}323$ boxes inside that ball, and $17{,}671$ pending. It is a summary, not a per-leaf certificate, and the shipped script has no \texttt{--peel-collar} flag.
+\item \textbf{Global 8-D center-space branch-and-bound (Lean, \texttt{native\_decide})}: In normalized coordinates of the four other triangle centers (colatitude and azimuth relative to $T_0$), every packing at $\cos a=-1/8$ lies within $6^\circ$ of the optimum in each of the first seven coordinates (\texttt{FarSearchClaimRoot}, proved as \texttt{N5Native.FullR1.far\_root}). The search box is covered by one half-box and $8{,}107$ cells, each certified by \texttt{native\_decide}; see Section~\ref{sec:compute}. A Python version of this search (\texttt{n5\_far.py}) was used first; it has been removed from the repository (\texttt{docs/HISTORY.md}).
 \end{enumerate}
 
 \begin{figure}[ht]
@@ -121,21 +121,27 @@ In intrinsic coordinates $x = (a_S, b_S, c_S, a_0, b_0, c_0, a_1, b_1, c_1, a_2,
 Solving $J^T K_0 = P_\perp L_{xx} \hat{d}\hat{d}^T + \frac{1}{2}(P_\perp L_{xx} P_\perp + \frac{11}{5}\kappa P_\perp)$ over $\mathbb{Q}(\sqrt{3})$ and shifting each column of $K_0$ along $\lambda \in \ker(J^T)$ so that $d^T C^{(j)} d = 0$ identically for $j = 0,\dots,11$, 120-bit interval arithmetic (\texttt{mpmath.iv}) with the exact 4th-order Leibniz bound $c_4 = \sqrt{3}/32$ certifies $\Lambda(x)^T g(x) \le -\frac{1}{2}\,v^T M v < 0$ for $v = (|s_x|, \|e_\perp\|_2)^T$ for all $x \ne 0$ on $[-2.65^\circ, 2.65^\circ]^{12}$ ($\Lambda_{\min} = 0.1657 > 0$, $\det_2 M = 1.9316 > 0$) and on $[-3.00^\circ, 3.00^\circ]^{12}$ ($\Lambda_{\min} = 0.0555 > 0$, $\det_2 M = 0.2760 > 0$).
 
 \subsection{Two-Stage Spin Bridge and Global Search Summary}
-Stage~1 of \texttt{programs/n5/n5\_local.py} contracts the fundamental spin domain $[-60^\circ, 60^\circ]^4$ on the $2.65^\circ$ collar to $125$ $S$-boxes and $41$ $E$-boxes and verifies that all 24 non-touching edge determinants are $\le -0.274780 < 0$. Stage~2 sums the paired North+South combinations $g_m + g_{3+m}$, $g_{6+2m} + g_{7+2m}$, $g_m + g_{7+2m}$, $g_{6+2m} + g_{3+m}$, and $F_m = (g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})$ to cancel the opposing $(b_m, c_m)$ gradients, eliminating all boxes outside $[-2.65^\circ, 2.65^\circ]^{12}$ in 13 steps ($0.67\text{ s}$). Combined with the $13{,}235{,}121$ far boxes and $160{,}542$ collar-peel boxes of \texttt{programs/n5/n5\_far.py} (Table~\ref{tab:runs}), this completes the proof.
+Stage~1 of \texttt{programs/n5/n5\_local.py} contracts the fundamental spin domain $[-60^\circ, 60^\circ]^4$ on the $2.65^\circ$ collar to $125$ $S$-boxes and $41$ $E$-boxes and verifies that all 24 non-touching edge determinants are $\le -0.274780 < 0$. Stage~2 sums the paired North+South combinations $g_m + g_{3+m}$, $g_{6+2m} + g_{7+2m}$, $g_m + g_{7+2m}$, $g_{6+2m} + g_{3+m}$, and $F_m = (g_m + g_{3+m}) + 6(g_{6+2m} + g_{7+2m})$ to cancel the opposing $(b_m, c_m)$ gradients, eliminating all boxes outside $[-2.65^\circ, 2.65^\circ]^{12}$ in 13 steps ($0.67\text{ s}$). These two stages are the floating-point computations of \texttt{programs/n5/n5\_local.py}. In the Lean proof the corresponding steps, from the $6^\circ$ collar to the cube $[-2.65^\circ,2.65^\circ]^{12}$ and from the cube to $x=0$, are about $830$ modules of \texttt{lean/N5Pilot} (Taylor-model and slab certificates checked by the kernel with \texttt{decide}).
+
+\subsection{The global search in Lean}
+The far-search claim is proved by computation inside Lean. Its root box is split at $t_4 = 120^\circ$. The half $t_4 \le 120^\circ$ is one \texttt{native\_decide} (\texttt{r0\_ok}). The other half is cut by an explicit binary tree of box splits into $8{,}107$ cells, and each cell $c$ is a theorem \texttt{genAndChk c = true} proved by \texttt{native\_decide}.
+\begin{itemize}
+\item \textbf{Planner and checker.} \texttt{genAndChk} runs a planner and a checker. The planner uses floating point (a small linear program over the edge normals and \texttt{sin}/\texttt{cos} from the C library) to propose how to split a box or which pruning rule to try. The checker re-decides every proposal with interval arithmetic on 64-bit integers (\texttt{lean/N5F64}); a rejected proposal falls back to a split. Its soundness, \texttt{gc\_sound} and \texttt{genAndChk\_acc}, is proved in Lean. So the result does not depend on the floating-point planner, only on the faithful evaluation of the compiled code.
+\item \textbf{Second-chance checker.} In 19 of the 600 modules into which the cells are packed, the first checker returned \texttt{false} on some cell. Those modules were rerun with \texttt{genAndChk2} (\texttt{gc2}), which adds arc consistency and splits below the planner's minimum box size; all passed. That gives $7{,}841$ cells checked by \texttt{gc}, $266$ by \texttt{gc2}, and the half-box \texttt{r0\_ok}: $8{,}108$ uses of \texttt{native\_decide}.
+\item \textbf{Composition.} The tree of splits is checked by the kernel (\texttt{decide}) in 37 part modules and a root module, giving \texttt{acc\_r1}, then \texttt{far\_root}, \texttt{n5\_unique} and, with the shrinking argument, \texttt{n5\_optimal}.
+\item \textbf{Cost.} The cell modules took about $556$ core-hours ($540$ measured, about $17$ estimated for 18 modules whose timing was lost), at most $2.3$ CPU-hours and $0.85$~GB of RAM per module. They were built on five Linux hosts (x86-64 and ARM64) between November 20 and 21, 2026 (about $25.6$ hours of wall time). Per-module data are in \texttt{n5native/results/cells.csv}.
+\end{itemize}
 
 \begin{table}[ht]
 \centering
-\caption{Summary of computational verification runs across all stages.}\label{tab:runs}
+\caption{Summary of computational runs. The \texttt{n5\_local.py} rows are floating-point runs outside Lean; the corresponding steps of the Lean proof are kernel-checked.}\label{tab:runs}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{llcccc}
 \toprule
 Stage / Script & Domain & Boxes & Collar & Survivors & Wall Time \\
 \midrule
-\texttt{n5\_far.py} ($104.0^\circ$) & Global, no collar & $1{,}255$ & $0$ & $0$ & $0.44\text{ s}$ \\
-\texttt{n5\_far.py} ($102.0^\circ$) & Global, no collar & $10{,}645$ & $0$ & $0$ & $0.75\text{ s}$ \\
-\texttt{n5\_far.py} ($100.0^\circ$) & Global, no collar & $86{,}269$ & $0$ & $0$ & $6.43\text{ s}$ \\
-\texttt{n5\_far.py} ($\theta^*$, far) & Outside $6.0^\circ$ collar & $13{,}235{,}121$ & $55{,}129$ & $0$ & $19{,}052.58\text{ s}$ \\
-\texttt{n5\_far.json} collar record & $6.0^\circ$ down to $2.62^\circ$ & $160{,}542$ & $75{,}323$ inside & $0$ outside; $17{,}671$ pending & $110.54\text{ s}$ \\
+Lean \texttt{native\_decide} search & Root box, south half $t_4 \ge 120^\circ$ & $8{,}107$ cells & $6.0^\circ$ & $0$ & $\approx 556$ core-h \\
+Lean \texttt{native\_decide} (\texttt{r0\_ok}) & Root box, $t_4 \le 120^\circ$ & $1$ & --- & $0$ & --- \\
 \texttt{n5\_local.py} ($\theta^*$, bridge) & $\le 2.65^\circ$ collar $\to [-2.65^\circ, 2.65^\circ]^{12}$ & $125 \times 41 + 13$ steps & $0$ & $0$ & $0.67\text{ s}$ \\
 \texttt{n5\_local.py} ($\theta^*$, Positiv.) & $[-3.00^\circ, 3.00^\circ]^{12}$ cube & $1$ unsplit cube & $0$ & $1$ ($K_{2,3}$) & $10.61\text{ s}$ \\
 \bottomrule
@@ -145,14 +151,14 @@ Stage / Script & Domain & Boxes & Collar & Survivors & Wall Time \\
 
 \section{Formal Verification in Lean 4}
 
-The development in \texttt{lean/} uses Lean~4 \texttt{v4.14.0} and Mathlib \texttt{v4.14.0} (manifest revision \texttt{4bbdccd9c5f862bf90ff12f0a9e2c8be032b9a84}). See \texttt{docs/LEAN.md} for the declaration table and the axiom check.
+The development in \texttt{lean/} uses Lean~4 \texttt{v4.35.0-rc2} and Mathlib \texttt{v4.35.0-rc2}. See \texttt{docs/LEAN.md} for the declaration table and the axiom check, and \texttt{n5native/README.md} for the global search.
 \begin{enumerate}
 \item \textbf{Unconditional.} \texttt{n5\_existence\_at\_optimal\_angle} produces \texttt{optimalK23Packing : FiveTrianglePacking} at edge cosine $-1/8$, over $\mathbb{Q}(\sqrt{3})$. \texttt{LocalCertificate.lean} proves the exact Positivstellensatz identity, multiplier positivity on $[-3.00^\circ,3.00^\circ]^{12}$ and $[-2.65^\circ,2.65^\circ]^{12}$, and \texttt{local\_uniqueness\_from\_positivstellensatz}. \texttt{GlobalCertificate.lean} proves monotonicity, overlap and four-corner soundness, AC-3 soundness, \texttt{branch\_and\_bound\_cover\_sound}, and the numerical collar comparison $2.62^\circ<2.65^\circ<3.00^\circ$.
-\item \textbf{Conditional on \texttt{hRed}.} \texttt{n5\_sharp\_upper\_bound}, \texttt{n5\_uniqueness\_at\_optimal\_angle}, and \texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound} assume \texttt{hRed : GlobalToLocalReduction}.
-\item \textbf{Outside Lean.} The instance of \texttt{hRed} is the interval search of Section~\ref{sec:compute}. No leaf log of the $13{,}235{,}121$ far boxes is included, and those boxes are not checked by the Lean kernel. A single example, \texttt{example\_ac3\_certificate\_verified}, is proved by \texttt{native\_decide}. The main theorems do not refer to it.
+\item \textbf{Modulo \texttt{native\_decide}.} \texttt{N5Native.FullR1.n5\_unique} (every packing at $-1/8$ is carried onto the explicit configuration by a map preserving inner products), \texttt{n5\_no\_packing\_below}, \texttt{n5\_optimal} (Theorem~\ref{thm:main}), \texttt{n5\_hRed}, \texttt{n5\_main} (\texttt{n5\_equilateral\_spherical\_triangles\_sharp\_bound} applied to \texttt{n5\_hRed}) and \texttt{n5\_nonempty\_iff} (a packing with edge cosine $c$ exists if and only if $-1/8 \le c < 1$). Axioms: the three standard ones and $8{,}108$ \texttt{native\_decide} axioms.
+\item \textbf{What is not machine-checked.} The \texttt{native\_decide} evaluations rely on the Lean compiler, the C compiler and the hardware. The cell modules were built on several machines and their \texttt{.olean} files were imported without a kernel replay (\texttt{lean4checker} has not been run on them). The floating-point runs of \texttt{n5\_local.py} in Table~\ref{tab:runs} are not part of the Lean proof.
 \end{enumerate}
 
-The counts in Table~\ref{tab:runs} are taken from \texttt{results/n5/n5\_far.json}. The same file records complete zero-survivor runs at $99.5^\circ$, $99^\circ$, and $98.5^\circ$, and an incomplete run at $98.3^\circ$. The shipped \texttt{programs/n5/n5\_far.py} accepts \texttt{--angles}, \texttt{--collar-deg}, \texttt{--max-sec}, and \texttt{--workers}. It does not expose a \texttt{--peel-collar} flag; the collar statistics are the \texttt{collar\_peel\_theta\_star} object in the log.
+The Lean statements use the definitions of \texttt{lean/SphereTriangles/Basic.lean} throughout: the global-search library imports them rather than carrying a copy.
 
 \begin{thebibliography}{9}
 \bibitem{Tammes1930} P.~M.~L. Tammes, \emph{On the origin of number and arrangement of the places of exit on the surface of pollen-grains}, Recueil des travaux botaniques n\'eerlandais \textbf{27} (1930), 1--84.

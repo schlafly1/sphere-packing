@@ -53,7 +53,9 @@ configurations of triangles. Through the Tammes problem for circles, five square
 packed by the cube and the dodecahedron with one face removed, and these packings are unique. For nineteen triangles, the icosahedron with one face removed ($\theta=72\dg$) is
 not optimal: an exact packing with $\theta\approx72.02\dg$ is checked in Lean. For each statement we say whether it is a theorem checked in the Lean proof
 assistant, a result that rests on a computer search not yet checked in Lean, or a conjecture. Some proofs are
-Lean-verified; the five-triangle and six-triangle optimality claims are not yet established.
+Lean-verified. For five triangles the largest interior angle is $\arccos(-1/7)$, attained by a unique packing; this is
+a Lean theorem whose proof includes a branch-and-bound search run as compiled code inside Lean. The six-triangle
+optimality claim is not yet established.
 \end{abstract}
 
 \section{Introduction}
@@ -118,7 +120,8 @@ for three regular $n$-gons for every $n\ge3$ (Section~\ref{sec:ngon3}), and for 
 Three kinds of claims appear, and we keep them apart throughout. A \emph{Lean theorem} has been checked
 in the Lean~4 proof assistant with no unproved steps; a \emph{conditional} Lean theorem is checked in Lean
 from a named hypothesis; a \emph{search result} rests on a computer branch-and-bound search that Lean has not
-replayed. Anything else is a conjecture. Section~\ref{sec:rp2} treats packings of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}). The full arguments are in the technical manuscripts
+replayed. Anything else is a conjecture. One Lean theorem, for $N=5$, also trusts computations that Lean compiled
+and ran (\code{native\_decide}); we say so where it appears. Section~\ref{sec:rp2} treats packings of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}). The full arguments are in the technical manuscripts
 \cite{ManN234,ManN5,ManSquares} and in the repository described in Section~\ref{sec:tools}.
 
 \begin{table}[p]
@@ -138,7 +141,7 @@ triangles, $N=3$ & $\theta^*=120\dg$ & Class I and Class II & Lean, unconditiona
 \quad saddles & $118.2606\dg$, $114.9315\dg$ & $C_s$ pass, $C_{3h}$ turbine & Lean, at the level of packings and contacts (Thm.~\ref{thm:saddles}) \\
 \quad anti-optima & $114.6950\dg$, $104.4775\dg$ & $C_{2v}$ pass, $D_{3h}$ belt & closed forms Lean; $D_{3h}$ packing Lean; anti-optimality a paper proof whose algebra Lean checks \\
 triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & Lean, unconditional \\
-triangles, $N=5$ & conjectured $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & existence Lean; bound and uniqueness Lean \emph{assuming} \code{hRed}; \code{hRed} rests on a search that is not finished (Sec.~\ref{sec:n5}) \\
+triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & existence Lean; bound and uniqueness Lean, modulo \code{native\_decide} (a search run inside Lean; Sec.~\ref{sec:n5}) \\
 triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & local certificate (floating point with explicit margins); global search must be rerun \\
 triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & conjecture \\
 triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & Lean, unconditional \\
@@ -1054,10 +1057,10 @@ pair of centers, shrink the space before the search starts.
 A proof assistant checks every logical step of a proof down to the axioms, using a small trusted kernel. We use
 Lean~4 with the Mathlib library. Lean checks the exact packings (that the pieces are congruent and have disjoint
 interiors), the algebra of the certificates, and the implication from a precisely stated reduction hypothesis (the
-output of the searches) to the sharp bound and uniqueness. The goal is to check the search itself as well, by
-replaying each leaf of the tree in Lean. This step matters in practice: the Lean replay of the $N=5$ far-search
-leaves found a sign error in one pruning rule of the Python program, which had discarded boxes that should have
-been kept (Section~\ref{sec:n5}). Step~4 is the standard we aim for, not one we have reached for every result. The
+output of the searches) to the sharp bound and uniqueness. The goal is to check the search itself as well. This
+step matters in practice: a Lean replay of the $N=5$ search leaves found a sign error in one pruning rule of the
+Python program, which had discarded boxes that should have been kept (Section~\ref{sec:n5}). For $N=5$ the search is
+now run inside Lean. Step~4 is the standard we aim for, not one we have reached for every result. The
 following sections say exactly which statements are Lean theorems, which are Lean theorems from a named hypothesis,
 and which still rest on a computer search; Table~\ref{tab:summary} summarizes this.
 
@@ -1284,27 +1287,33 @@ Each polar triangle touches each equatorial triangle along part of an edge, so t
 bipartite graph $K_{2,3}$ (6 touching pairs, 12 vertex-on-edge contacts). The equatorial triangles do not touch one
 another (gaps of about $19.1\dg$), and the two polar triangles are $60\dg$ apart.
 
-\begin{conjecture}[$N=5$]\label{conj:n5}
+\begin{theorem}[$N=5$]\label{conj:n5}
 Any packing of $5$ congruent equilateral triangles on $S^2$ has $\theta\le\theta_5=\arccos(-1/7)=2\arctan(2/\sqrt3)
 \approx98.2132107017\dg$, and equality holds only for the packing of Definition~\ref{def:n5}, up to an orthogonal
 transformation and relabeling.
-\end{conjecture}
+\end{theorem}
 
-We state this as a conjecture because the computer search on which it rests is not finished; the proof is
-designed as in Section~\ref{sec:method}, and its parts stand as follows.
+An earlier version of this paper stated this as a conjecture, because the computer search on which it rests was not
+finished. It is now a Lean theorem (Theorem~\ref{thm:n5lean}), proved as in Section~\ref{sec:method}, with the search
+run inside Lean.
 
 \begin{theorem}[$N=5$, Lean]\label{thm:n5lean}
 The packing of Definition~\ref{def:n5} exists: the five triangles at $\cos a=-1/8$ have pairwise disjoint interiors
-(\code{n5\_existence\_at\_optimal\_angle}, unconditional). Assuming the hypothesis \code{hRed : GlobalToLocalReduction},
-no packing has $\cos a<-1/8$ (\code{n5\_sharp\_upper\_bound}), and every packing at $\cos a=-1/8$ is congruent to this one
-up to an orthogonal transformation and relabeling (\code{n5\_uniqueness\_at\_optimal\_angle}).
+(\code{n5\_existence\_at\_optimal\_angle}, standard axioms only). No packing has $\cos a<-1/8$
+(\code{n5\_no\_packing\_below}), and every packing at $\cos a=-1/8$ is congruent to this one up to an orthogonal
+transformation and relabeling (\code{n5\_optimal}, in \code{lean/N5Native/Optimal.lean}). These two statements also
+depend on $8{,}108$ computations certified with \code{native\_decide}.
 \end{theorem}
 
-The hypothesis \code{hRed} says that every packing at $\theta\ge\theta_5$, written in suitable coordinates, has its
-displacement from the optimum inside the $2.65\dg$ cube and satisfies the certificate inequality of Step~2 of
-Section~\ref{sec:method}. Lean proves that this inequality forces displacement $0$
-(\code{local\_uniqueness\_from\_positivstellensatz}, on the $3\dg$ cube), and from that the bound and uniqueness. It does
-not prove \code{hRed}; \code{\#print axioms} does not list hypotheses, but \code{hRed} is still an assumption.
+The proof has the steps of Section~\ref{sec:method}. A global search shows that every packing at $\cos a=-1/8$,
+written in suitable coordinates, lies within $6\dg$ of the optimum; kernel-checked interval certificates take it from
+there into the $2.65\dg$ cube; and the certificate of Step~2 forces displacement $0$
+(\code{local\_uniqueness\_from\_positivstellensatz}). Shrinking the triangles of a packing with $\cos a<-1/8$ about their
+centers gives a packing at $\cos a=-1/8$ whose triangles do not touch, which the uniqueness rules out.
+\code{native\_decide} asks Lean to compile a Boolean function and run it; the theorem then trusts the Lean compiler,
+the C compiler and the hardware, in addition to the kernel. The earlier statements \code{n5\_sharp\_upper\_bound} and
+\code{n5\_uniqueness\_at\_optimal\_angle}, which assumed a hypothesis \code{hRed : GlobalToLocalReduction}, now hold
+with that hypothesis proved (\code{n5\_hRed}).
 
 \paragraph{The local certificate.}
 Near the optimum, the $12$ contacts give $12$ inequalities $g_j(x)\ge0$, where $x\in\mathbb{R}^{12}$ is the displacement
@@ -1317,27 +1326,21 @@ not affected by the error described next.
 \paragraph{The global search, and an error found by Lean.}
 An arrangement of five triangles modulo rotation is described by $12$ numbers. The search covers the space by boxes
 and discards those in which some pair must overlap, leaving a collar around the optimum and its symmetric copies.
-The search is in three parts: a far search outside a $6\dg$ collar, a ``collar peel'' that shrinks the collar from
-$6\dg$ to $2.62\dg$, and a spin bridge into the certified box. An earlier version of this paper reported all three as
-complete. That claim is withdrawn. On 11 November 2026 the Lean replay of the far-search leaves found a sign error
-in one pruning rule (the upper root of a trigonometric bound on one coordinate, in \code{n5\_far.py},
-\code{filter\_and\_tighten}), which could cut a box below the true root and so discard feasible arrangements. With the
-rule corrected:
-\begin{itemize}
-\item the \emph{far search} outside the $6\dg$ collar has been rerun and is complete: $1{,}685{,}475$ boxes, every root and
-every split accounted for, and four minimum-size boxes at the edge of the collar that were removed on refinement to
-$0.02\dg$;
-\item the \emph{collar band} from $2.62\dg$ to $6\dg$ is being rerun with a new step that subdivides the spins as well as
-the centers. At the time of writing that run is in progress on five machines, with no surviving minimum-size box so
-far, but it is not finished.
-\end{itemize}
-So \code{hRed} is not yet established, and neither is Conjecture~\ref{conj:n5}. If the collar run closes, the bound and
-uniqueness follow from Theorem~\ref{thm:n5lean} together with the search; a full Lean replay of the search is a
-further step that is not done.
+An earlier version of this paper reported a Python search of this kind as complete. That claim was withdrawn: on
+11 November 2026 a Lean replay of its leaves found a sign error in one pruning rule (the upper root of a
+trigonometric bound on one coordinate), which could cut a box below the true root and so discard feasible
+arrangements. The Python search has since been removed from the repository.
+
+The search is now part of the Lean proof. Its root box over the four other triangle centers is split once; one half
+is a single computation, and the other is cut by an explicit tree of splits into $8{,}107$ cells. For each cell a
+floating-point planner proposes splits and pruning rules, and a checker using interval arithmetic on $64$-bit
+integers, whose soundness is proved in Lean, accepts or rejects each proposal. The planner is not trusted. Each cell
+is a \code{native\_decide} theorem, and the kernel checks that the cells cover the box. The cell computations took
+about $556$ core-hours on five machines, about $25.6$ hours of wall time.
 
 \paragraph{Two other local optima.}
 Numerical optimization from hundreds of random starts converged to only three arrangements
-(Figure~\ref{fig:n5}). Besides the conjectured optimum (about $73\%$ of the runs), there are two asymmetric arrangements
+(Figure~\ref{fig:n5}). Besides the optimum (about $73\%$ of the runs), there are two asymmetric arrangements
 (symmetry group $C_1$), each with $12$ vertex-on-edge contacts:
 \begin{itemize}
 \item \textbf{local optimum A}, $\theta\approx97.6283722\dg$, a ``$4+1$ band'' with $7$ touching pairs;
@@ -1345,7 +1348,7 @@ Numerical optimization from hundreds of random starts converged to only three ar
 ($8$ touching pairs).
 \end{itemize}
 These are numerical local maxima of the contact angle; we have not certified them. They are only about
-$0.6\dg$ below the conjectured optimum, which is one reason the global proof needs a careful computer search.
+$0.6\dg$ below the optimum, which is one reason the global proof needs a careful computer search.
 
 \begin{figure}[htbp]
 \centering
@@ -1747,21 +1750,20 @@ the optimum stays at the $N=4$ value but becomes flexible, and we do not know wh
 The numerical optimizations and the branch-and-bound searches were written in Python, using NumPy for the searches,
 \code{mpmath} interval arithmetic for rigorous enclosures, and SymPy for exact algebra in number fields such as
 $\mathbb{Q}(\sqrt3)$ and $\mathbb{Q}(\sqrt2,\sqrt\tau)$. Long searches were split into shards and run in parallel on
-several workstations; the recent runs record the hashes of their code and inputs. The formal proofs use the Lean~4 proof
-assistant with the Mathlib library (Lean $4.14.0$ in the repository's main branch; Lean and Mathlib
-$4.35.0$-rc2 in its Palomar-preparation branch). The packing theorems depend only on Lean's standard axioms
-\code{propext}, \code{Classical.choice}, and \code{Quot.sound}, and there is no \code{sorry} in the proof files.
+several workstations; the recent runs record the hashes of their code and inputs. The $N=5$ global search was written
+in Lean and run with \code{native\_decide}. The formal proofs use the Lean~4 proof assistant with the Mathlib library
+(Lean and Mathlib $4.35.0$-rc2). The packing theorems depend only on Lean's standard axioms \code{propext},
+\code{Classical.choice}, and \code{Quot.sound}, except that the $N=5$ bound and uniqueness also depend on the
+\code{native\_decide} computations of Section~\ref{sec:n5}; there is no \code{sorry} in the proof files.
 
 Details, including the programs, the search logs, the Lean sources, a table of Lean declarations with their axioms,
 and the technical manuscripts \cite{ManN234,ManN5,ManSquares}, are in the GitHub repository
-\url{https://github.com/schlafly1/sphere-packing/}. The $N=3$ saddle theorems of Section~\ref{sec:saddles}
-(\code{N3Saddles.lean}), the corrected $N=5$ search code, and the results of the reruns described in Section~\ref{sec:n5}
-postdate that repository's last update and are not yet in its main branch. The Lean proofs of
-Theorem~\ref{thm:pent3} on three pentagons (\code{PentagonN3}) and Theorem~\ref{thm:ngon3} on three regular
-$n$-gons (\code{NGonN3}) are in the repository's Palomar-preparation branch, not yet in its main branch. The Lean proofs for $\RP$ in Section~\ref{sec:rp2} (directory \code{lean/RP2}) for five squares
-(\code{lean/SphereTriangles/SquaresN5.lean}, Theorem~\ref{thm:sq5}), and for nineteen triangles
-(\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}) are on the repository's \code{rp2-viewer} branch,
-built on the Palomar-preparation branch, and are not yet in its main branch.
+\url{https://github.com/schlafly1/sphere-packing/}. The Lean proofs of Theorem~\ref{thm:pent3} on three pentagons
+(\code{PentagonN3}), Theorem~\ref{thm:ngon3} on three regular $n$-gons (\code{NGonN3}), the results for $\RP$ in
+Section~\ref{sec:rp2} (directory \code{lean/RP2}), five squares (\code{lean/SphereTriangles/SquaresN5.lean},
+Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}), and the
+$N=5$ global search (\code{lean/N5Native}) are in that repository. The $N=3$ saddle theorems of
+Section~\ref{sec:saddles} (\code{N3Saddles.lean}) are not yet in it.
 
 \begin{thebibliography}{9}
 \bibitem{Tammes1930}
@@ -1803,8 +1805,7 @@ spherical triangles on $S^2$}, manuscript, October 2026 (\code{manuscripts/n234-
 
 \bibitem{ManN5}
 R.~Schlafly, \emph{A sharp bound for packing five congruent equilateral spherical triangles on the unit sphere},
-manuscript, October 2026 (\code{manuscripts/n5-triangles.tex}); its global search is being redone, see
-Section~\ref{sec:n5}.
+manuscript, November 2026 (\code{manuscripts/n5-triangles.tex}).
 
 \bibitem{TarnaiGaspar}
 T.~Tarnai and Zs.~G\'asp\'ar, \emph{Packing of equal regular pentagons on a sphere}, R. Soc. Lond. Proc. Ser. A Math.
