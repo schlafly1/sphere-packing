@@ -163,7 +163,7 @@ When the 8-D global search reaches the $2.62^\circ$ collar around the optimal ce
 | :--- | :--- | :--- |
 | **Explanatory Notes** | `notes.md`, `notes.pdf` | Plain-language FAQ and conceptual walkthrough (this document) |
 | **Main Manuscript** | `manuscripts/n5-triangles.md`, `.tex`, `.pdf` | Formal mathematical paper with theorems, tables, and figures |
-| **Interactive 3D Models** | `docs/viewer/index.html`, `figures/models/*.glb` | Self-contained WebGL viewer & watertight 2-manifold 3D models of the 3 local maxima |
+| **Interactive 3D Models** | `docs/viewer/index.html`, `docs/viewer/models/*.glb` | Self-contained WebGL viewer & watertight 2-manifold 3D models of the 3 local maxima |
 | **Exact $\mathbb{Q}(\sqrt{3})$ Feasibility** | `python/n5_exact_verify.py`, `lean/SphereTriangles/OptimalConfig.lean` | Exact symbolic verification of $K_{2,3}$ at $\cos\theta^* = -1/7$ (Layer 1) |
 | **Local Positivstellensatz & Spin Bridge** | `python/n5_local.py`, `lean/SphereTriangles/LocalCertificate.lean` | Exact $\mathbb{Q}(\sqrt{3})$ multiplier $K_0$, flex cancellation, and 13-step spin bridge (Layer 2) |
 | **Global 8-D Branch-and-Bound** | `lean/N5Native`, `lean/N5F64`, `lean/N5Far`, `n5native/` (formerly `python/n5_far.py`, removed) | Global 8-D center search outside the $6^\circ$ collar, run inside Lean with `native_decide` |

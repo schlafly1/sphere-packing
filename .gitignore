@@ -38,3 +38,7 @@ summary/*.toc
 summary/*.fls
 summary/*.fdb_latexmk
 summary/*.synctex.gz
+
+background/*.aux
+background/*.log
+background/*.out
