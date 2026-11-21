@@ -14,8 +14,8 @@ global 8-D centre-space branch-and-bound and AC-3 spin-domain elimination (`n5_f
   3. Soundness of 4-corner bilinear/quasiconvex box pruning (`bilinear_four_corner_gt`).
   4. Soundness of AC-3 arc-consistency spin-domain pruning (`ac3PruneArc_sound`,
      `ac3PruneSchedule_sound`, `ac3_empty_domain_infeasible`) and the executable boolean
-     AC-3 propagator (`ac3BoolCertificate_sound`); a toy instance checked by compiled evaluation is in
-     `Experimental/AC3Example.lean`.
+     AC-3 propagator (`ac3BoolCertificate_sound`); a toy instance checked by compiled evaluation was in
+     `Experimental/AC3Example.lean` (removed; see `docs/HISTORY.md`).
   5. Soundness of branch-and-bound tree partitioning (`branch_and_bound_cover_sound`)
      and collar inclusion (`2.62° < 2.65° < 3.00°`, `inCube_mono`).
 -/
@@ -393,7 +393,7 @@ theorem ac3BoolCertificate_sound {M : Nat}
   contradiction
 
 /- The toy AC-3 example (`example_ac3_certificate_verified`, `example_ac3_infeasible`), which used
-compiled evaluation, is in `Experimental/AC3Example.lean` (non-default library `Experimental`). -/
+compiled evaluation, was in `Experimental/AC3Example.lean` (removed; see `docs/HISTORY.md`). -/
 
 /-! ### 6. Branch-and-Bound Tree Partition Soundness & Collar Inclusion (`2.62° < 2.65° < 3.00°`) -/
 

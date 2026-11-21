@@ -207,6 +207,6 @@ theorem eta_close {ψi ti φi ψj tj φj A D B η : ℚ}
   · rw [comp_app', zyzInv_app, zyz_app]; simp only [appL, LRel, Rat.cast_neg, Bool.false_eq_true, ↓reduceIte]
   · rw [zyz_app]; simp only [appL, LZ, Bool.false_eq_true, ↓reduceIte]
 
--- The smoke test (checked by compiled evaluation) is in `Experimental/FarEtaCertExample.lean`.
+-- A smoke test (checked by compiled evaluation) was in `Experimental/FarEtaCertExample.lean` (removed).
 
 end SphereTriangles.Far.G1
