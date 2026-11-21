@@ -1,0 +1,14 @@
+{
+  "box": {
+    "wdir": "/path/to/sphere-packing/n5native/dist",
+    "jobs": 4,
+    "enabled": true
+  },
+  "example-host": {
+    "wdir": "/path/to/worker",
+    "jobs": 8,
+    "enabled": false,
+    "ssh": "example-host",
+    "wsl": false
+  }
+}

@@ -22,3 +22,19 @@ programs/n5/results/
 programs/n6/n6_local_out.json
 programs/squares/n3_certificate.json
 programs/squares/n4_local_iv.json
+
+# LaTeX intermediate files (keep the committed PDFs)
+manuscripts/**/*.aux
+manuscripts/**/*.log
+manuscripts/**/*.out
+manuscripts/**/*.toc
+manuscripts/**/*.fls
+manuscripts/**/*.fdb_latexmk
+manuscripts/**/*.synctex.gz
+summary/*.aux
+summary/*.log
+summary/*.out
+summary/*.toc
+summary/*.fls
+summary/*.fdb_latexmk
+summary/*.synctex.gz
