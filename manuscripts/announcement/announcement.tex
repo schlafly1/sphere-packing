@@ -1242,9 +1242,9 @@ Those packing-level statements have Lean names
 \code{saddle1\_farkas\_no\_first\_order\_increase}, \code{saddle2\_farkas\_no\_first\_order\_increase},
 \code{saddle1\_linContact\_hasDerivAt}, \code{saddle2\_linContact\_hasDerivAt}, \code{saddle1\_not\_local\_max\_nearby},
 \code{saddle2\_not\_local\_max\_nearby}, \code{saddle1\_not\_local\_min\_family}, and \code{saddle2\_not\_local\_min\_family}.
-They were formalized in Lean~4 with no \code{sorry} and only the standard axioms, but that formalization is not in
-this repository: it was written for Lean~$4.14$ and has not been ported to Lean and Mathlib $4.35.0$-rc2, which this
-repository uses. One ingredient of (a) is not in Lean: that the listed contacts are \emph{all} the tight contacts.
+They are formalized in this repository in \code{lean/SphereTriangles/N3Saddles.lean}
+(Lean and Mathlib $4.35.0$-rc2, no \code{sorry}, only the standard axioms).
+One ingredient of (a) is not in Lean: that the listed contacts are \emph{all} the tight contacts.
 That was checked by an exact SymPy computation over every vertex-edge pair. The reduced two-variable identities
 behind the minimax picture are Lean theorems in \code{lean/SphereTriangles/N3Optimal.lean}
 (\code{tilted\_opposite\_gradients\_and\_kkt}, \code{tilted\_first\_order\_V\_pos},
@@ -1768,7 +1768,8 @@ Section~\ref{sec:rp2} (directory \code{lean/RP2}), five squares (\code{lean/Sphe
 Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}), and the
 $N=5$ global search (\code{lean/N5Native}) are in that repository. The reduced-slice $N=3$ saddle identities of
 Section~\ref{sec:saddles} are in \code{lean/SphereTriangles/N3Optimal.lean}. The packing-level saddle theorems of
-that section are not in this repository (they have not been ported to Lean~$4.35$).
+that section are in \code{lean/SphereTriangles/N3Saddles.lean}; contact completeness of the listed tight contacts
+is still a SymPy check, not a Lean theorem.
 
 \begin{thebibliography}{9}
 \bibitem{Tammes1930}

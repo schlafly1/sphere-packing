@@ -50,6 +50,7 @@ import SphereTriangles.SquaresN6Unique
 import SphereTriangles.SquaresN5
 import SphereTriangles.N19
 import SphereTriangles.GlobalCertificate
+import SphereTriangles.N3Saddles
 import NGonN3
 import PentagonN3
 import RP2.N1
@@ -78,6 +79,29 @@ import RP2.Pairwise
 #print axioms SphereTriangles.n3_classification
 #print axioms SphereTriangles.classI_not_map_classII
 #print axioms SphereTriangles.n3_rigidity
+#print axioms SphereTriangles.saddle2_not_local_min
+#print axioms SphereTriangles.saddle2_yaw_not_feasible
+#print axioms SphereTriangles.saddle2_not_local_min_family
+#print axioms SphereTriangles.saddle2_not_local_max
+#print axioms SphereTriangles.saddle2_not_local_max_neg_three_sevenths
+#print axioms SphereTriangles.saddle2_not_local_max_family
+#print axioms SphereTriangles.saddle2_not_local_max_nearby
+#print axioms SphereTriangles.saddle2_farkas_identity
+#print axioms SphereTriangles.saddle2_farkas_no_first_order_increase
+#print axioms SphereTriangles.saddle2_linContact_hasDerivAt
+#print axioms SphereTriangles.saddle1_root_exists
+#print axioms SphereTriangles.saddle1_root_unique
+#print axioms SphereTriangles.saddle1_root_existsUnique
+#print axioms SphereTriangles.saddle1_yaw_not_feasible
+#print axioms SphereTriangles.saddle1_not_local_min
+#print axioms SphereTriangles.saddle1_not_local_min_family
+#print axioms SphereTriangles.saddle1_not_local_max
+#print axioms SphereTriangles.saddle1_not_local_max_neg_twelve_twentyfifths
+#print axioms SphereTriangles.saddle1_not_local_max_family
+#print axioms SphereTriangles.saddle1_not_local_max_nearby
+#print axioms SphereTriangles.saddle1_farkas_identity
+#print axioms SphereTriangles.saddle1_farkas_no_first_order_increase
+#print axioms SphereTriangles.saddle1_linContact_hasDerivAt
 #print axioms SphereTriangles.n4_uniqueness
 #print axioms SphereTriangles.N8.n8_packing_cos_edge_nonneg
 #print axioms SphereTriangles.N8.n8_sharp_bound

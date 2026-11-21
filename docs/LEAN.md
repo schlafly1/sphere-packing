@@ -73,6 +73,7 @@ The conditional \(N=5\) theorems in `SphereTriangles` depend only on those three
 | \(N=3\) classification | `n3_classification` | `SphereTriangles/N3Classify.lean` | unconditional |
 | Class I is not the image of Class II | `classI_not_map_classII` | `SphereTriangles/N3Distinct.lean` | unconditional |
 | \(N=3\) rigidity given separators and poles | `n3_rigidity` | `SphereTriangles/N3Rigidity.lean` | unconditional |
+| $N=3$ packing-level saddles (Farkas stationarity, first-order contact derivatives, not-a-local-max/min families) | `saddle1_farkas_no_first_order_increase`, `saddle2_farkas_no_first_order_increase`, `saddle1_linContact_hasDerivAt`, `saddle2_linContact_hasDerivAt`, `saddle1_not_local_max_nearby`, `saddle2_not_local_max_nearby`, `saddle1_not_local_min_family`, `saddle2_not_local_min_family` | `SphereTriangles/N3Saddles.lean` | unconditional, standard axioms. Contact completeness of the listed tight contacts is a SymPy check, not a Lean theorem |
 | \(N=4\) uniqueness | `n4_uniqueness` | `SphereTriangles/N4Unique.lean` | unconditional |
 | \(N=2\) triangles, edge cosine \(\ge -1/2\) | `equilateral_edge_cos_ge_neg_half` | `SphereTriangles/TrianglesN2.lean` | unconditional |
 | \(N=2\) triangles, nondegenerate edge cosine \(> -1/2\) | `n2_nondegenerate_edge_cos_gt` | `SphereTriangles/TrianglesN2.lean` | unconditional |
