@@ -14,9 +14,12 @@ project:
     with every optimal packing a twisted octahedron and the corner-to-corner
     ones the regular octahedron). For N=5 it proves existence of the
     C_{3h}/K_{2,3} packing at edge cosine -1/8 and a local Positivstellensatz
-    uniqueness certificate on a coordinate cube; it does not prove the sharp
-    global bound or global uniqueness, both of which still assume an
-    unproved global-to-local reduction. For squares it proves the N=2
+    uniqueness certificate on a coordinate cube. Global uniqueness at edge
+    cosine -1/8 is proved in a separate, non-default library
+    (N5NativeProof) whose proof uses native_decide 8,108 times, so it also
+    trusts the Lean compiler; the strict global bound is not formalized,
+    and the default-build N=5 bound and uniqueness statements still assume
+    an unproved global-to-local reduction. For squares it proves the N=2
     hemisphere theorem, the N=3 bound cos^2 R at least 1/7 together with
     attainment, equality of centers, and the forced spin axis, and the N=6
     cube theorem (bound, attainment, and uniqueness up to an orthogonal map
@@ -61,10 +64,12 @@ sources:
     note: >-
       Unpublished working manuscript. It states a sharp global bound and
       uniqueness theorem for N=5. Lean proves existence at edge cosine -1/8
-      and a local Positivstellensatz certificate. The manuscript's sharp
-      global bound and uniqueness are formalized only under the hypothesis
-      GlobalToLocalReduction, which is not proved in Lean, and those
-      conditional theorems are not part of the Palomar comparison.
+      and a local Positivstellensatz certificate, and (modulo native_decide,
+      in the non-default library N5NativeProof, not part of the Palomar
+      comparison) uniqueness at edge cosine -1/8. The manuscript's sharp
+      global bound is formalized only under the hypothesis
+      GlobalToLocalReduction, which is not proved in Lean. The manuscript
+      still describes an earlier Python far search, since removed.
     author_endorsement: "participated"
   - title: "Congruent regular spherical squares"
     authors:
@@ -113,9 +118,11 @@ status:
     (bound, attainment, twisted-octahedron classification, and the
     corner-to-corner octahedron). Squares N=2, N=3 (bound, attainment,
     equality centers, forced axis), and N=6 (bound, attainment, cube
-    classification, uniqueness up to an orthogonal map). Not formalized as
-    unconditional theorems: N=5 sharp global bound and uniqueness (they
-    assume GlobalToLocalReduction), N=6 triangle global optimality, N=7
+    classification, uniqueness up to an orthogonal map). Proved modulo
+    native_decide (non-default library N5NativeProof): N=5 uniqueness at
+    edge cosine -1/8 (N5Native.FullR1.n5_unique). Not formalized as
+    unconditional theorems: the N=5 sharp global bound, and the N=5
+    statements in SphereTriangles (they assume GlobalToLocalReduction), N=6 triangle global optimality, N=7
     triangles, N=5 squares, N=4 squares exact optimality, N=3 square
     uniqueness up to congruence, and N=3 triangle saddles. Three regular
     spherical n-gons for every n at least 3 (bound for 0 < R < pi/2,
@@ -148,9 +155,11 @@ automation:
 
 fidelity:
   divergences: >-
-    The N=5 manuscript claims a sharp global bound and uniqueness. Lean
-    proves existence and a local certificate only; the global statements
-    remain conditional on GlobalToLocalReduction. The squares manuscript
+    The N=5 manuscript claims a sharp global bound and uniqueness. In the
+    default build Lean proves existence and a local certificate only; the
+    global statements there remain conditional on GlobalToLocalReduction.
+    Uniqueness at edge cosine -1/8 is proved modulo native_decide in the
+    non-default library N5NativeProof; the strict bound is not formalized. The squares manuscript
     describes the N=3 packing as the prism up to an orthogonal
     transformation; Lean proves the bound, attainment, centers, and forced
     axis, not that final congruence. N=6 square uniqueness is up to an

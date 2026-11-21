@@ -2,11 +2,11 @@
 
 This directory is a Lean 4 formalization (`leanprover/lean4:v4.35.0-rc2`, Mathlib tag `v4.35.0-rc2`) of packing congruent equilateral spherical triangles and congruent regular spherical squares on the unit sphere $S^2$. The proof files have no `sorry` and no custom `axiom`. `lake build` may still print linter warnings.
 
-For five triangles, Lean proves existence of the $C_{3h}/K_{2,3}$ packing at edge cosine $-1/8$ (`n5_existence_at_optimal_angle`) and a local Positivstellensatz certificate (`local_uniqueness_from_positivstellensatz`). It does **not** prove the sharp global bound or global uniqueness. The statements `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`, and `n5_equilateral_spherical_triangles_sharp_bound` assume `hRed : GlobalToLocalReduction`, and that hypothesis is not proved in Lean. The manuscript value
+For five triangles, `SphereTriangles` proves existence of the $C_{3h}/K_{2,3}$ packing at edge cosine $-1/8$ (`n5_existence_at_optimal_angle`) and a local Positivstellensatz certificate (`local_uniqueness_from_positivstellensatz`); its statements `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`, and `n5_equilateral_spherical_triangles_sharp_bound` assume `hRed : GlobalToLocalReduction`, which is not proved in Lean. Global uniqueness at $-1/8$ is proved separately, modulo `native_decide`, by `N5Native.FullR1.n5_unique` (libraries `N5Pilot`, `N5Far`, `N5F64`, `N5Native`; the full proof is the non-default target `N5NativeProof`, see `../n5native/README.md`). The strict bound (no packing with edge cosine $< -1/8$) follows from that uniqueness by a short argument that is not formalized. The manuscript value
 
 $$\arccos\!\left(-\frac{1}{7}\right) = 2\arctan\!\left(\frac{2}{\sqrt{3}}\right)$$
 
-is the angle of the existing packing. It is not an unconditional Lean upper bound.
+is the angle of the existing packing. It is not an unconditional Lean upper bound in the default build.
 
 Unconditional Lean results also include triangles for $N=2$, $N=3$ (bound, classification, and Class I distinct from Class II), $N=4$ (bound, tetrahedron, uniqueness), and $N=8$ (bound and twisted-octahedron classification, including the corner-to-corner octahedron), and squares for $N=2$, $N=3$ (bound, attainment, centers, and forced axis, not a final congruence), and $N=6$ (the cube, up to an orthogonal map). The declaration table is in `../docs/LEAN.md`.
 

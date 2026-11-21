@@ -4,7 +4,8 @@ These files are small summaries. They are not per-leaf certificates.
 
 ## `n5/`
 
-- `n5_far.json` — far-search summary, including the completed run at \(\theta^*=\arccos(-1/7)\) outside a \(6^\circ\) collar (\(13{,}235{,}121\) boxes, \(0\) survivors) and the object `collar_peel_theta_star` (\(0\) survivors outside \(2.62^\circ\), \(75{,}323\) inside, `boxes_pending` \(17{,}671\)). No leaf log was kept by `n5_far.py`.
+The far-search summary `n5_far.json` was removed with the far search (`docs/HISTORY.md`). The \(N=5\) proof's own timings and axiom listing are in `n5native/results/`.
+
 - `n5_local.json` — Positivstellensatz and spin-bridge summary from the development run.
 - `n5_best.json` — coordinates used by `figures/generate_figures.py`, including the two numerical local maxima, which are not certified.
 
@@ -24,4 +25,4 @@ The three chain files below are the bookkeeping input of `programs/squares/n4_ve
 - `n6_far.json` — the candidate-angle search is `"complete": false`. Finished zero-survivor runs in this file are at \(99^\circ\), \(98^\circ\), \(97^\circ\), and \(96.5^\circ\), outside a collar. They are not a proof that the candidate is optimal.
 - `n6_best.json` — numerical coordinates of the candidate.
 
-Missing on purpose: multi-hundred-megabyte checkpoints, the \(N=5\) leaf log (never written), and per-leaf kill certificates for the \(N=4\) interval search (not stored; the verifier checks the tree of boxes only).
+Missing on purpose: multi-hundred-megabyte checkpoints and per-leaf kill certificates for the \(N=4\) interval search (not stored; the verifier checks the tree of boxes only).

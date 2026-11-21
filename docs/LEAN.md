@@ -1,6 +1,6 @@
 # Checking the Lean proofs
 
-A step-by-step guide for readers new to Lean, including the N = 5 checker, is [`VERIFY.md`](../VERIFY.md).
+A step-by-step guide for readers new to Lean, including the N = 5 proof, is [`VERIFY.md`](../VERIFY.md).
 
 The project in `lean/` is the Lean 4 tree from the authors' development repository, copied without edits to the proof files. It is the package `sphere-triangles`. There is no separate Lean development for squares: `SphereTriangles/SquaresN3.lean` is the \(N=3\) squares proof.
 
@@ -25,9 +25,9 @@ lake build
 
 ## Sorry, admit, axiom
 
-In the default build (the libraries `SphereTriangles`, `RP2`, `NGonN3`, `PentagonN3`, `N5Pilot`, `N5Far`, `Solution`, `SolutionNGon`), `sorry` and `admit` occur only in comments. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state the theorems for Comparator, and `Solution.lean` / `SolutionNGon.lean` prove them. There is no `axiom` declaration.
+In the default build (the libraries `SphereTriangles`, `RP2`, `NGonN3`, `PentagonN3`, `N5Comp`, `N5Far`, `N5F64`, `N5NativeSound`, `Solution`, `SolutionNGon`, and the `N5Pilot` modules they import) and in the N = 5 proof (`N5Pilot`, `N5NativeCode`, `N5NativeProof`), `sorry` and `admit` occur only in comments. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state the theorems for Comparator, and `Solution.lean` / `SolutionNGon.lean` prove them. There is no `axiom` declaration.
 
-`native_decide` does not occur in the default build (not even in comments). The files that use it were moved on 18 November 2026 to the non-default library `Experimental` (`lean/Experimental/`): the pilot certificate files `Certs/` (formerly `SphereTriangles/Certs/`), `EtaTest/`, `TableRows`, `CTDecode`, the toy AC-3 example from `GlobalCertificate.lean` (now `Experimental/AC3Example.lean`), and the smoke test from `FarEtaCert.lean` (now `Experimental/FarEtaCertExample.lean`). No default module imports them. They never discharged `hRed`. `lake build Experimental` builds them.
+`native_decide` does not occur in the default build except in comments. It is used only by the N = 5 proof, in the non-default library `N5NativeProof`: `N5Native/RootData.lean` (`r0_ok`) and the 600 generated cell modules `N5Native/FullR1/C*.lean`, `G*.lean`. See [`../n5native/README.md`](../n5native/README.md). The earlier pilot library `Experimental` was removed on 21 November 2026 ([`HISTORY.md`](HISTORY.md)).
 
 ```bash
 # comments included; inspect hits by hand
@@ -42,15 +42,15 @@ grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean'
 pwsh -File docs/print_axioms.ps1
 ```
 
-Both scripts print one line per theorem and then check them. On 18 November 2026, after a full `lake build` of the default targets, `docs/print_axioms.sh` exited 0 and ended with
+Both scripts print one line per theorem and then check them. On 21 November 2026, after a full `lake build` of the default targets, `docs/print_axioms.sh` exited 0 and ended with
 
 ```
-AXIOM CHECK OK: 138 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 150 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
-The 138 names are the ones in the scripts. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and `N5Far.farSearchClaimRoot_of_chk`. The script runs Lean twice, because `N5Far` and `N5Pilot` carry their own copy of the basic definitions (`N5Pilot/SP`) and cannot be imported in the same file as `SphereTriangles`. The toy AC-3 example, whose axioms include `Lean.ofReduceBool` (the axiom introduced by `native_decide`), is no longer in the default build or in the scripts. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
+The 150 names are the ones in the scripts. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and the soundness theorems of the N = 5 checkers (`N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.gc_sound`, `genAndChk_acc`, `gc2_sound`, `genAndChk2_acc`, …). The script runs Lean twice, because the N = 5 libraries carry their own copy of the basic definitions (`N5Pilot/SP`) and cannot be imported in the same file as `SphereTriangles`. The N = 5 theorems `N5Native.FullR1.n5` and `n5_unique` are not in the scripts: their axioms include 8,108 `native_decide` axioms, listed in `n5native/results/axioms_n5.txt`. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
 
-The conditional \(N=5\) theorems depend only on those three standard axioms **and** on their hypothesis `hRed`. `#print axioms` does not list hypotheses. `hRed` is still an assumption. The fields `far_boxes_verified` and `peel_boxes_verified` on `GlobalBranchAndBoundCertificate` are default natural numbers in a structure, not theorems.
+The conditional \(N=5\) theorems in `SphereTriangles` depend only on those three standard axioms **and** on their hypothesis `hRed`. `#print axioms` does not list hypotheses. `hRed` is still an assumption. The fields `far_boxes_verified` and `peel_boxes_verified` on `GlobalBranchAndBoundCertificate` are default natural numbers in a structure, not theorems.
 
 ## Theorem index
 
@@ -61,7 +61,9 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 | \(N=5\) no packing with \(\cos a<-1/8\) | `n5_sharp_upper_bound` | `SphereTriangles/Theorem.lean` | modulo `hRed : GlobalToLocalReduction` |
 | \(N=5\) uniqueness at \(\cos a=-1/8\) | `n5_uniqueness_at_optimal_angle` | `SphereTriangles/Theorem.lean` | modulo `hRed` |
 | \(N=5\) existence, bound, and uniqueness together | `n5_equilateral_spherical_triangles_sharp_bound` | `SphereTriangles/Theorem.lean` | modulo `hRed` |
-| The Python search checked 13,235,121 boxes | — | — | not in Lean. Those counts are defaults on `GlobalBranchAndBoundCertificate` and a summary in `results/n5/n5_far.json` |
+| \(N=5\) uniqueness at \(\cos a=-1/8\): every packing is congruent to the \(K_{2,3}\) packing `vtx` | `N5Native.FullR1.n5_unique`, `N5Native.FullR1.n5` | `N5Native/FullR1/N5.lean` | modulo `native_decide` (8,108 uses); non-default library `N5NativeProof`; see `n5native/README.md` |
+| \(N=5\) checker soundness | `N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc` | `N5Far/Main.lean`, `N5F64/Proof/Main.lean`, `N5Native/Sound.lean`, `N5Native/Sound2.lean` | unconditional |
+| The Python far search (13,235,121 boxes) | — | — | removed: a pruning cut was unsound (`docs/HISTORY.md`). The box counts on `GlobalBranchAndBoundCertificate` are default values, not theorems |
 | \(N=3\) triangles, \(\cos a\ge -1/3\) | `n3_packing_cos_edge_ge` | `SphereTriangles/SeparationBound.lean` | unconditional |
 | \(N=4\) triangles, \(\cos a\ge -1/3\) | `n4_packing_cos_edge_ge` | `SphereTriangles/SeparationBound.lean` | unconditional (no Girard hypothesis) |
 | \(N=3\) and \(N=4\) bound and attainment | `n3_n4_sharp_bound` | `SphereTriangles/SeparationBound.lean` | unconditional |
@@ -95,10 +97,8 @@ The conditional \(N=5\) theorems depend only on those three standard axioms **an
 | \(N=3\) squares, prism attains the bound | `SquaresN3.n3_squares_attained` | `SphereTriangles/SquaresN3.lean` | unconditional |
 | \(N=3\) squares, spin forced by the neighbouring cap | `SquaresN3.n3_squares_forced_axis` | `SphereTriangles/SquaresN3Spin.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
 | \(N=4\) squares, \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) | — | — | not in Lean. Interval search in `results/squares/` |
-| Toy AC-3 certificate | `example_ac3_certificate_verified` | `Experimental/AC3Example.lean` | non-default library `Experimental`; proved by `native_decide`, axioms include `Lean.ofReduceBool` |
-| \(N=5\) far search: an accepted certificate tree implies the far-search claim | `N5Far.farSearchClaimRoot_of_chk` | `N5Far/Main.lean` | unconditional; the compiled run that would supply `chk T = true` is in progress (see `VERIFY.md`) |
 
-Names are in the namespace `SphereTriangles` unless the table already shows `N8.`, `SquaresN3.`, `SquaresN2.`, or `SquaresN6.`.
+Names are in the namespace `SphereTriangles` unless the table already shows `N8.`, `SquaresN3.`, `SquaresN2.`, `SquaresN6.`, or an `N5…` namespace.
 
 The \(N=2\) theorems, `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `six_frame`, `spin_forced`, `n6_squares_cube`, and `n6_squares_unique` were checked with `#print axioms` after `lake build SphereTriangles.SquaresN6Unique`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list was run to completion on 18 November 2026 (see Axiom check).
 
@@ -133,6 +133,6 @@ The polygon statements are in a separate configuration because one Lean module c
 
 ## lean4checker and blueprint
 
-`lean4checker` was not run. Building it against Lean 4.14.0 and replaying every Mathlib olean is a separate project, and this environment did not have the checker installed. The kernel check that was run is `lake build` together with `#print axioms`.
+`lean4checker` was not run. Replaying every Mathlib olean is a separate project, and this environment did not have the checker installed. The kernel check that was run is `lake build` together with `#print axioms`.
 
 `leanblueprint` and Verso are optional ways to present the manuscripts next to the Lean names. They are not required to check the proofs, and this repository does not set them up.

@@ -117,8 +117,8 @@ Success: the build ends without errors, and `N5.lean` prints the two `#print axi
 **Note.** The sources here are the files of our run, byte for byte except for comment updates in
 `N5Far/Comp.lean`, `N5Far/Main.lean` and `N5Native/Final.lean`. The run was built in a separate Lake project with
 the same toolchain (`leanprover/lean4:v4.35.0-rc2`) and Mathlib pin. The full `lake build N5NativeProof` has not
-yet been rerun inside this repository's project. Its default build, the precompiled checker library and individual
-cell modules have been (see `VERIFY.md`).
+yet been rerun inside this repository's project. Its default build (with the checkers' soundness proofs), the
+precompiled checker library, `N5Native.RootData` (`r0_ok`) and the cell module `C118` have been, on November 21, 2026.
 
 ### Our distributed run
 

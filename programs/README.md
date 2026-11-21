@@ -17,7 +17,6 @@ python3 programs/n5/n5_exact_verify.py
 python3 programs/squares/n4_upper_exact.py
 python3 programs/squares/n4_verify_chain.py results/squares
 python3 programs/n5/n5_local.py
-python3 programs/n5/n5_far.py --angles 104.0 --max-sec 120 --workers 2 --out /tmp/n5_far_104.json
 ```
 
 Expected endings:
@@ -26,26 +25,12 @@ Expected endings:
 - `n4_upper_exact.py` prints `PACKING AT R* VERIFIED (exact)`.
 - `n4_verify_chain.py` prints `CHAIN OK` on NumPy 2.4.1. It checks partitions and survivor nesting. It does not replay geometric kills.
 - `n5_local.py` prints a collar bridge with 0 survivors outside \([-2.65^\circ,2.65^\circ]^{12}\) and a certified Positivstellensatz on the \(3^\circ\) cube. A rerun here took well under a minute and reported the bridge in \(0.66\) seconds. The script writes `programs/n5/results/n5_local.json` because it does not live in a directory named `python`.
-- The \(104^\circ\) far run is a smoke test, not the proof. A rerun here with `--workers 2` finished with \(1{,}167\) boxes, \(0\) survivors, and `search_s` \(8.76\). The archived log's \(104^\circ\) row is \(1{,}255\) boxes and `search_s` \(0.44\) on 24 workers. The `method` string written by the shipped script is shorter than the `method` string stored in `results/n5/n5_far.json`. The log is the record cited by the manuscript. This rerun shows that the shipped script still returns \(0\) survivors at \(104^\circ\); it does not reproduce the log's box count.
 
 `programs/squares/n3_proof.py` checks the \(N=3\) square identities at 50 decimals and a Monte Carlo sample. It imports `sq.py`. Its uniqueness status line is the statement proved by `SquaresN3.n3_squares_forced_axis`. The script writes `n3_certificate.json` in the working directory.
 
-## The \(N=5\) search that supplies `hRed`
+## \(N=5\)
 
-`programs/n5/n5_far.py` accepts `--angles`, `--collar-deg`, `--max-sec`, `--workers`, `--cache-dir`, `--ckpt-dir`, and `--out`. It does **not** accept `--peel-collar`. Collar clipping is inside the solver. The peel statistics are the `collar_peel_theta_star` object already stored in `results/n5/n5_far.json`.
-
-The published far run, which this repository does not repeat:
-
-```bash
-python3 programs/n5/n5_far.py \
-  --angles 98.2132107017382 --collar-deg 6.0 \
-  --max-sec 100000 --workers 24 \
-  --out results/n5/n5_far_rerun.json
-```
-
-The archived log reports `search_s` \(19052.58\) on 24 workers, \(13{,}235{,}121\) boxes, \(0\) survivors, and \(55{,}129\) collar boxes. There is no per-leaf certificate. `n5_bnb.py`, `n5_stage.py`, and `n5_pair.py` are imported by `n5_far.py`.
-
-`n5_exact_verify.py` and `n5_local.py` are the exact packing check and the spin bridge. Together with the far log they are the computational side of `GlobalToLocalReduction`. Lean does not read them.
+`n5_exact_verify.py` and `n5_local.py` are the exact packing check and the spin bridge into the \(2.65^\circ\) cube. Lean does not read them. The global step of the \(N=5\) proof is now the Lean proof described in `n5native/README.md`. The Python far search `n5_far.py` (and `n5_bnb.py`, `n5_stage.py`, `n5_pair.py`), which was cited as the instance of `hRed`, was removed: one of its pruning cuts was unsound, so its archived run did not certify the far region. See `docs/HISTORY.md`.
 
 ## The \(N=4\) squares chain
 

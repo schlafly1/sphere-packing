@@ -14,10 +14,11 @@ proof in the default build. Three things are worth checking beyond that:
 2. **No `sorry`.** `sorry` is Lean's placeholder for a missing proof. The default build has none outside the
    `Challenge*.lean` statement files (see below).
 3. **No `native_decide`.** `native_decide` asks the compiled Lean program, not the kernel, to evaluate a check.
-   It trusts the compiler and adds the axiom `Lean.ofReduceBool`. The default build does not use it. The few
-   files that do are in the separate library `Experimental` (last section).
+   It trusts the compiler and adds an axiom (in this Lean version, one auxiliary axiom
+   `…_native.native_decide.ax_1_1` per use). The default build does not use it. The one result that does, the
+   N = 5 theorem, is the separate, non-default library `N5NativeProof` (section "N = 5" below).
 
-A theorem can also carry a *hypothesis*. For example, the main N = 5 bound in `SphereTriangles/Theorem.lean`
+A theorem can also carry a *hypothesis*. For example, the N = 5 bound in `SphereTriangles/Theorem.lean`
 takes `hRed : GlobalToLocalReduction` as an argument. `#print axioms` does not list hypotheses, so the table
 below says which results are conditional.
 
@@ -43,14 +44,14 @@ bash ../docs/print_axioms.sh
 # Windows PowerShell:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
-**Expected time.** `lake exe cache get` is limited by your network (minutes). On our 8-core build machine,
-`lake build` rebuilt 150 of the project's modules in about 8 minutes of wall time (about 19 CPU-minutes). A
-build from scratch on a laptop should take well under an hour.
+**Expected time.** `lake exe cache get` is limited by your network (minutes). A build of the project's own
+modules from scratch should take well under an hour on a laptop; a full rebuild of the project's
+modules on our 8-core build machine, with Mathlib already downloaded, took about 15 minutes of wall time.
 
 **What success looks like.** `lake build` ends with
 
 ```
-Build completed successfully (9121 jobs).
+Build completed successfully (9160 jobs).
 ```
 
 (the job count can differ slightly). The log also has linter warnings (unused variables, deprecated tactic
@@ -67,25 +68,26 @@ names). Warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` give 
 and ends with
 
 ```
-AXIOM CHECK OK: 138 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 150 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
 It exits with an error if any listed theorem uses another axiom (for example `Lean.ofReduceBool` from
-`native_decide`, or `sorryAx` from `sorry`). The script runs Lean twice, because `N5Far` (below) carries its own
-copy of the basic definitions and cannot be imported in the same file as `SphereTriangles`.
+`native_decide`, or `sorryAx` from `sorry`). The script runs Lean twice, because the N = 5 libraries (below) carry
+their own copy of the basic definitions and cannot be imported in the same file as `SphereTriangles`.
 
 **Greps.** From the repository root:
 
 ```bash
 cd lean
 # native_decide in the default build: expect no output
-grep -rn native_decide SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far \
-  Solution.lean SolutionNGon.lean NGonN3.lean PentagonN3.lean
+grep -rn native_decide SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F64 \
+  N5Native/LP.lean N5Native/Gen.lean N5Native/GenAndChk.lean N5Native/GenAndChk2.lean \
+  N5Native/Sound2.lean Solution.lean SolutionNGon.lean NGonN3.lean PentagonN3.lean | grep -v -E ':\s*(--|/-|\*)|`native_decide`'
 # sorry/admit in the default build outside comments: expect no output
-grep -rnw -E 'sorry|admit' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far \
+grep -rnw -E 'sorry|admit' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F64 N5Native \
   Solution.lean SolutionNGon.lean NGonN3.lean PentagonN3.lean | grep -v -E ':\s*(--|/-|\*)|zero `sorry`'
 # axiom declarations: expect no output
-grep -rn -E '^\s*axiom ' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far
+grep -rn -E '^\s*axiom ' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F64 N5Native
 ```
 
 ## Main results
@@ -95,7 +97,7 @@ Status key:
 - **unconditional**: a Lean theorem with no extra hypothesis, standard axioms only.
 - **modulo hRed**: a Lean theorem that assumes `hRed : GlobalToLocalReduction`, a statement backed by a Python
   interval search (`results/n5/`), not by Lean.
-- **modulo compiled run**: see the N = 5 section.
+- **modulo `native_decide`**: a Lean theorem whose proof uses `native_decide`; see the N = 5 section.
 - **numerical**: a floating-point or interval computation, not Lean.
 - **paper only**: a written proof, not Lean.
 
@@ -108,8 +110,10 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 3 triangles: exactly two classes (I, II) | `n3_classification`, `classI_not_map_classII` | unconditional |
 | N = 4 triangles: θ ≤ 120°, the tetrahedron, unique | `n4_packing_cos_edge_ge`, `n4_uniqueness` | unconditional |
 | N = 5 triangles: the K₂,₃ packing exists at cos θ = −1/7 | `n5_existence_at_optimal_angle` | unconditional |
-| N = 5 triangles: nothing better, and unique | `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`, `n5_equilateral_spherical_triangles_sharp_bound` | modulo hRed |
-| N = 5 triangles: an accepted certificate tree implies the far-search claim | `N5Far.farSearchClaimRoot_of_chk` | unconditional (the run itself: modulo compiled run, see below) |
+| N = 5 triangles: every packing at cos a = −1/8 is congruent to the K₂,₃ packing (unique) | `N5Native.FullR1.n5_unique`, `N5Native.FullR1.n5` | modulo `native_decide` (8,108 uses), not in the default build; see below |
+| N = 5 triangles: nothing better (no packing with cos a < −1/8) | `n5_sharp_upper_bound` | modulo hRed. It also follows from `n5_unique` by a short argument that is not formalized |
+| N = 5 triangles: uniqueness and bound in the `SphereTriangles` statements | `n5_uniqueness_at_optimal_angle`, `n5_equilateral_spherical_triangles_sharp_bound` | modulo hRed (not connected to `n5_unique` in Lean) |
+| N = 5 triangles: soundness of the checkers used by the N = 5 proof | `N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc` | unconditional |
 | N = 5 triangles: local uniqueness near the optimum | `local_uniqueness_from_positivstellensatz` | unconditional (about a small cube) |
 | N = 6 triangles: D₃ local certificate | — | numerical |
 | N = 7 triangles: octahedron minus a face | — | conjecture |
@@ -124,82 +128,65 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | Three regular pentagons: R* = arctan 2, two classes | `PentagonN3.n3_regular_pentagon_sharp`, `PentagonN3.n3_equality_classification` | unconditional |
 | RP², N = 1, 2, 3, 4, 10: sharp bounds; N = 2, 3 classifications; N = 4 octahedron | `RP2.rp2_n1`, `RP2.rp2_n2_sharp_bound`, `RP2.rp2_n2_classification`, `RP2.rp2_n3_sharp_bound`, `RP2.rp2_n3_classification`, `RP2.rp2_n4_sharp_bound`, `RP2.rp2_n4_octahedron`, `RP2.rp2_n10_sharp_bound` | unconditional |
 
-The full list of 138 checked names is in `docs/print_axioms.sh`. More detail per theorem is in
+The full list of 150 checked names is in `docs/print_axioms.sh`. More detail per theorem is in
 [`docs/LEAN.md`](docs/LEAN.md).
 
-## N = 5: what does the reader have to do?
+## N = 5: the `native_decide` proof
 
-The N = 5 upper bound and uniqueness rest on a large computer search. Lean checks the search in two parts: a
-small *proof* that a check function is correct, and a large *run* of that check function on the search's
-certificate. You can verify at three levels.
+The N = 5 theorem rests on a large computation that Lean runs itself: 8,108 checks of the form
+`genAndChk c = true := by native_decide`, one per cell of a partition of the far region. A small, kernel-checked
+proof says that the check function is sound; the computation says that it accepts every cell; the kernel checks
+that the cells cover the whole region and composes everything into one theorem. Full details:
+[`n5native/README.md`](n5native/README.md).
 
-**Status today (November 18, 2026): the run is in progress (about 80% of units done, 0 failures). We do not yet
-claim the N = 5 theorem from it.** Until the run finishes and assembles, the N = 5 bound and uniqueness are
-"modulo hRed" as in the table above.
+**What is proved** (`lean/N5Native/FullR1/N5.lean`):
 
-**Level 1 — minutes, part of `lake build`.** The kernel checks
-`N5Far.farSearchClaimRoot_of_chk : chk T = true → FarSearchClaimRoot`: if the check function `chk` accepts a
-certificate tree `T`, the far-search claim holds (every N = 5 packing at θ* lies in a small collar around the
-optimum). Nothing to do beyond `lake build`; `docs/print_axioms.sh` shows it uses only the standard axioms.
-The remaining step, from `FarSearchClaimRoot` to "every optimal packing is congruent to the K₂,₃ packing"
-(`n5_of_chk` in `n5far/N5FarFinal.lean`, through `N5Pilot.AC.n5_from_far_root`), is proved in the separate
-N5Pilot project. That project is about 800 Lean modules (54 MB, mostly generated local certificates; one part
-needs about 14.5 GB of RAM) and is not in this repository yet. Only the 37 N5Pilot modules that Level 1 needs
-are in `lean/N5Pilot/`.
-
-**Level 2 — the full run, about 150 to 850 core-days.** This checks that `chk T = true` for the actual tree.
-
-1. Download the certificate data: 36,415 units, about 522 GiB as `.xz` files (7 to 10 TB uncompressed; the
-   checker streams them and never stores them uncompressed). *Where it will be hosted (GitHub release, Zenodo,
-   or a NAS) is not decided yet.*
-2. Build the checker: `cd lean/n5check && lake build`. The binary is `lean/n5check/.lake/build/bin/n5check`. It
-   is compiled from the same Lean definitions (`lean/N5Far/Comp.lean`) that Level 1 is about. Our build of it
-   has SHA-256 `0f647f8f8eb89364353552dcbc393459dc6a84fae9cfffa95dd94336e8408cad`, the same binary as in our run.
-3. Run it on every unit. One unit: `xz -dc UNIT.cert.xz | n5check --maxfix 10` prints one JSON line with
-   `"ok":true`. To run a directory: put `n5far/dist/run_n5check.py` next to the binary and run
-   `python3 run_n5check.py run --certs CERT_DIR -j JOBS` (resumable; `status` reports progress).
-   To use several machines, give each one a disjoint subset of the units; collect all `out/` directories.
-4. Assemble: `python3 n5far/dist/assemble.py UNITS_JSON_DIR OUT_DIR [OUT_DIR ...]`. It checks that every unit
-   was accepted and that the units fit together into one tree rooted at Lean's root box. Success is exit code
-   0 and a report with `"units_expected": 36415`, and `"missing"`, `"not_ok"`, `"unreached"`, and
-   `"shape_errors"` all `0`. `UNITS_JSON_DIR` is the unit metadata (`*.json`, about 39 MiB) that comes with the
-   certificate download.
-
-**Cost.** The search that produced the certificates took 571.5 core-hours. The checker is slower: on our
-hosts, which were also running other jobs, a unit took 24 to 57 times its search time (wall time); on a less
-loaded machine, 7.6 times. Measured so far: 108.6 core-days of wall time for about 29,000 units. At those
-rates the whole run is about 850 core-days on loaded machines, or about 180 core-days on quiet ones.
-
-**Trust.** Level 2 has the trust level of `native_decide`: it trusts the Lean compiler and its big-number
-library (GMP), the certificate reader in `lean/n5check/N5Check.lean` (which turns certificate text into Lean
-trees, splits failing leaves, and reports where subtrees attach), and `assemble.py` (which checks that the
-pieces form the whole tree). It does not trust the original C++ search.
-
-**Level 3 — spot check, about 1 hour.** Re-check random pieces with the Lean *kernel*, independently of the
-compiled run:
-
-```bash
-n5far/spot/spot_check.sh CERT_DIR 6 20      # 6 random units, 20 kernel theorems each
+```lean
+theorem N5Native.FullR1.n5_unique (P : FiveTrianglePacking (-1 / 8)) :
+    ∃ P' : FiveTrianglePacking (-1 / 8), Congr P P' ∧
+      ∃ σ : Fin 5 → Fin 5, Function.Injective σ ∧
+        ∀ (n : Fin 5) (p : Fin 3), (P'.triangles (σ n)).v p = toVec (vtx n p)
 ```
 
-Each piece becomes a theorem `chkWith … = true := by decide +kernel` that the kernel evaluates itself. The
-script ends with `SPOT_DONE units=6 rejected=0` on success. Some pieces need up to 12 GB of RAM. Our own spot
-check used 40 random units and 1,545 pieces. It took 6.9 hours on one core, and the kernel rejected none
-(`n5far/spot/results.txt`; seven pieces first hit Lean's default time limit and passed when rerun without
-it). A spot check does not prove the theorem. It tests that the compiled run and the kernel agree.
+Every packing of five triangles with edge cosine −1/8 is congruent (by an orthogonal map, with relabeling) to the
+explicit K₂,₃ configuration `vtx`. Axioms: `propext`, `Classical.choice`, `Quot.sound`, and 8,108 `native_decide`
+axioms (`n5native/results/axioms_n5.txt`).
 
-Sources: `lean/N5Far/` (the checker and its proofs), `lean/N5Pilot/` (definitions), `lean/n5check/` (the
-compiled checker), `n5far/` (design notes `DESIGN.md`, driver, assembly, spot check).
+**What it trusts beyond the kernel:** that compiled code evaluated each of the 8,108 checks correctly (the Lean
+compiler, the C compiler, the Lean runtime, and the hardware). The floating-point planner inside `genAndChk` is
+not trusted: every step it proposes is re-checked by proved integer code.
 
-## The `Experimental` library
+**Level 1 — part of `lake build`, minutes.** The kernel checks the soundness of the checkers
+(`N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc`, `N5F64.farSearchClaimRoot_of_chk`,
+`N5Far.farSearchClaimRoot_of_chk`); `docs/print_axioms.sh` shows they use only the standard axioms.
 
-`lean/Experimental/` holds pilot and toy files that use `native_decide`: the first attempts to load search
-data into Lean (`Experimental/Certs/`, `EtaTest/`, `TableRows`, `CTDecode`), the toy AC-3 example
-(`AC3Example`), and a smoke test for `FarEtaCert` (`FarEtaCertExample`). It is not built by `lake build` and
-nothing in the default build imports it. None of the results above depend on it. To build it anyway:
+**Level 2 — the whole proof, about 556 core-hours.**
 
 ```bash
-cd lean && lake build Experimental
+cd lean && lake build N5NativeProof
 ```
 
-Its theorems depend on the extra axiom `Lean.ofReduceBool`.
+This builds the N5Pilot chain (about 830 modules; several hours, one module needs about 14.5 GB of RAM) and the
+600 cell modules (up to 2.3 CPU-hours and 0.85 GB each; they can run in parallel). `N5.lean` prints the axioms of
+`n5` and `n5_unique` at the end. We built the cells on five machines in about 26 hours of wall time; the scripts
+are in `n5native/dist/`.
+
+**Level 3 — a sample, under an hour.** Build a few cell modules on their own, for example
+
+```bash
+cd lean && lake build N5Native.RootData N5Native.FullR1.C118
+```
+
+(`C118`, 14 cells, took about 16 CPU-minutes in our run and 15 minutes when rebuilt in this repository on November
+21, 2026; `n5native/results/cells.csv` lists every module.)
+
+Each cell module ends in theorems `ok_i : genAndChk c_i = true := by native_decide`; a cell that failed would stop
+the build with "native_decide evaluated that the proposition … is false".
+
+**Scope.** The theorem is uniqueness at the optimal size. The strict bound (`n5_sharp_upper_bound`, no packing
+with edge cosine < −1/8) follows by shrinking the triangles, but that step is not formalized, and the
+`SphereTriangles` versions of the N = 5 theorems still assume `hRed`. The statement uses a copy of the basic
+definitions (`lean/N5Pilot/SP/Basic.lean`); see `n5native/README.md`.
+
+Earlier routes to N = 5 (a Python far search with a known soundness bug, and a compiled certificate checker) were
+removed; see [`docs/HISTORY.md`](docs/HISTORY.md).

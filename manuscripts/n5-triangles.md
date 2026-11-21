@@ -2,6 +2,11 @@
 
 **R. Schlafly**
 
+> **Status note (November 21, 2026).** This draft predates the Lean proof of N = 5. Its global step, the Python
+> far search `n5_far.py`, had an unsound pruning cut and has been removed from the repository
+> (`docs/HISTORY.md`). The global step is now the Lean proof `N5Native.FullR1.n5_unique` (modulo `native_decide`),
+> described in `n5native/README.md`. The text below, and `n5-triangles.tex` / `.pdf`, have not yet been revised.
+
 ---
 
 ## Abstract
