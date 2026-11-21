@@ -195,11 +195,26 @@ import RP2.Pairwise
 '@
 $src2 = @'
 import N5Far.Main
+import N5F64.Proof.Main
+import N5Native.Sound2
+import N5Native.TopTree
 
 #print axioms N5Far.farSearchClaimRoot_of_chk
 #print axioms N5Far.chk_sound
 #print axioms N5Pilot.AC.claimDom_of_root
 #print axioms N5Pilot.AC.root_facts
+#print axioms N5F64.farSearchClaimRoot_of_chk
+#print axioms N5F64.killOKd_eq
+#print axioms N5F64.runStepsK_ok
+#print axioms N5Native.gc_sound
+#print axioms N5Native.genAndChk_sound
+#print axioms N5Native.genAndChk_acc
+#print axioms N5Native.gcD_sound
+#print axioms N5Native.shard_acc
+#print axioms N5Native.farSearchClaimRoot_of_gc
+#print axioms N5Native.farSearchClaimRoot_of_halves
+#print axioms N5Native.gc2_sound
+#print axioms N5Native.genAndChk2_acc
 '@
 $out = (Invoke-LeanStdin $src1) + (Invoke-LeanStdin $src2)
 Write-Output $out

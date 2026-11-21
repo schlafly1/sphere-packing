@@ -1,0 +1,10 @@
+asm/
+dist/state.json
+dist/progress.json
+dist/dispatch.log
+dist/dispatch.out
+dist/dispatch.pid
+dist/hosts.json
+dist/results/
+dist/fetch_tmp_*/
+dist/STOP

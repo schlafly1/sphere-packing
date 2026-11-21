@@ -1,0 +1,9 @@
+import N5Native.Assemble
+import N5Native.FullR1.C244
+set_option maxRecDepth 1000000
+namespace N5Native.FullR1
+open N5Native N5F64
+def pu_3 : UnitB := ⟨true, [⟨102858523105948069, 113187804032455045⟩, ⟨0, 75458536021636697⟩, ⟨102858523105948069, 174946346511936183⟩, ⟨47985991626552290, 452751216129820178⟩, ⟨102858523105948069, 174946346511936183⟩, ⟨0, 28296951008113761⟩, ⟨150917072043273376, 226375608064910089⟩, ⟨0, 452751216129820178⟩]⟩
+def pt_3 : TopT := (.leaf c_3)
+theorem acc_p3 : Acc pu_3 := topT_acc pu_3 pt_3 (by decide) ⟨genAndChk_acc _ ok_3, trivial⟩
+end N5Native.FullR1

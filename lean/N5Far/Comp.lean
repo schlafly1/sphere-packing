@@ -2,8 +2,8 @@
 # Computational core of the far-search checker (no Mathlib)
 
 Every definition the checker evaluates lives here, importing only Lean core, so the very same constants are
-(a) reasoned about in the proof modules (which import this file) and (b) compiled into the `n5check`
-executable. Proofs are in `Iv`, `Trig`, `Cell`, `Ball`, `Tree`, `Main`.
+(a) reasoned about in the proof modules (which import this file) and (b) compiled (the 64-bit version
+`N5F64.Comp` builds on it, and runs under `native_decide` in the N = 5 proof). Proofs are in `Iv`, `Trig`, `Cell`, `Ball`, `Tree`, `Main`.
 -/
 namespace N5Far
 

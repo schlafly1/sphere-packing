@@ -8,8 +8,8 @@ import N5Pilot.AC.Root
   `π/3`, `π`, `2π` are rounded outward, `2r` and `r` via certified cosines checked by the kernel).
 * `inCollar`, `killOK`: the collar test and the spin-free kills (order, pairdist, pin, far1), with soundness lemmas.
 * **`farSearchClaimRoot_of_chk`**: if `chk T = true` then `FarSearchClaimRoot`.
-* `n5_of_chk` (with the chain `n5_from_far_root`, the N = 5 conclusion) is in `n5far/N5FarFinal.lean`;
-  it needs the full N5Pilot project, which is not in this repository.
+* The N = 5 conclusion composes this with `N5Pilot.AC.n5_from_far_root`; the proof that uses it is
+  `N5Native.FullR1.n5` (through `N5F64.farSearchClaimRoot_of_chk`).
 -/
 namespace N5Far
 open Real SphereTriangles Iv N5Pilot.AC
@@ -274,9 +274,8 @@ theorem farSearchClaimRoot_of_chk (T : Tree) (h : chk T = true) : FarSearchClaim
   exact chk_sound (geo_of_adm hA) (spin_of_adm hA) (fun box hb hc => collar_of_box hb hc)
     (fun box r a b hb hk => killOK_sound hA hb hk) T false rootBox dom0s φs h (mem_rootBox hA) hs (domOK_dom0s hr)
 
-/- `n5_of_chk` (the N = 5 conclusion from an accepted tree) composes `farSearchClaimRoot_of_chk` with
-`N5Pilot.AC.n5_from_far_root` from the full N5Pilot project (the local chain, about 800 modules and 54 MB of
-generated certificates, not in this repository). Its source is `n5far/N5FarFinal.lean` (repository root). -/
+/- The N = 5 conclusion from the far-search claim is `N5Pilot.AC.n5_from_far_root` (the local chain, about
+800 modules of generated certificates, library `N5Pilot`); `N5Native/Final.lean` applies it. -/
 
 end N5Far
 

@@ -2,8 +2,10 @@
 # Print the kernel axioms of the main theorems (see VERIFY.md and docs/LEAN.md), then check that every
 # theorem listed uses only the three standard axioms propext, Classical.choice, Quot.sound.
 # Run from anywhere. Requires the lean/ toolchain and a built project (`cd lean && lake build`).
-# Two separate Lean runs: N5Far (with its N5Pilot copy of the basic definitions) cannot be imported in the
-# same file as SphereTriangles, because N5Pilot/SP repeats some SphereTriangles declarations.
+# Two separate Lean runs: N5Far / N5F64 / N5Native (with the N5Pilot copy of the basic definitions) cannot be
+# imported in the same file as SphereTriangles, because N5Pilot/SP repeats some SphereTriangles declarations.
+# The N = 5 theorems N5Native.FullR1.n5 / n5_unique use native_decide and are not in the default build; their
+# axioms are listed in n5native/results/axioms_n5.txt (see n5native/README.md).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT/lean"
@@ -179,11 +181,26 @@ import RP2.Pairwise
 EOF
 lake env lean --stdin << 'EOF' | tee -a "$OUT"
 import N5Far.Main
+import N5F64.Proof.Main
+import N5Native.Sound2
+import N5Native.TopTree
 
 #print axioms N5Far.farSearchClaimRoot_of_chk
 #print axioms N5Far.chk_sound
 #print axioms N5Pilot.AC.claimDom_of_root
 #print axioms N5Pilot.AC.root_facts
+#print axioms N5F64.farSearchClaimRoot_of_chk
+#print axioms N5F64.killOKd_eq
+#print axioms N5F64.runStepsK_ok
+#print axioms N5Native.gc_sound
+#print axioms N5Native.genAndChk_sound
+#print axioms N5Native.genAndChk_acc
+#print axioms N5Native.gcD_sound
+#print axioms N5Native.shard_acc
+#print axioms N5Native.farSearchClaimRoot_of_gc
+#print axioms N5Native.farSearchClaimRoot_of_halves
+#print axioms N5Native.gc2_sound
+#print axioms N5Native.genAndChk2_acc
 EOF
 J="$(mktemp)"; awk '/^ /{sub(/^ +/," "); printf "%s", $0; next} NR>1{print ""} {printf "%s", $0} END{print ""}' "$OUT" > "$J"; mv "$J" "$OUT"
 n=$(grep -c "depends on axioms\|does not depend on any axioms" "$OUT" || true)

@@ -45,18 +45,57 @@ lean_lib PentagonN3 where
 lean_lib RP2 where
   globs := #[.submodules `RP2]
 
-/-- N = 5 far search: `N5Far.farSearchClaimRoot_of_chk` (an accepted certificate tree implies the far
-search's claim). `N5Pilot` holds the 37 modules of the N5Pilot project that this needs (definitions and
-the root-box lemmas; `N5Pilot/SP` copies the sphere-packing definitions). -/
-@[default_target]
+/-! ## N = 5 triangles (see `../n5native/README.md`)
+
+`N5Pilot`: definitions, the local certificate chain and `N5Pilot.AC.n5_from_far_root` /
+`n5_unique_from_far_root` (about 830 modules, mostly generated; not a default target, because the full chain
+takes hours and one module needs about 14.5 GB of RAM). The default build compiles only the part of it that the
+default `N5Far` / `N5F64` / `N5NativeSound` libraries import. -/
 lean_lib N5Pilot where
   globs := #[.submodules `N5Pilot]
 
+/-- The checker definitions in core Lean (no Mathlib): `N5Far.Comp` (the interval checker `chk`) and `N5F64.Comp`
+(the same checker on native 64-bit fixed point). A separate library because `N5NativeCode` is precompiled and
+loads the shared library of each library it imports; keeping Mathlib out of this one keeps that small. -/
+@[default_target]
+lean_lib N5Comp where
+  roots := #[`N5Far.Comp, `N5F64.Comp]
+
+/-- Proofs about `N5Far.Comp`, ending in `N5Far.farSearchClaimRoot_of_chk` (an accepted certificate tree implies
+the far-search claim). -/
 @[default_target]
 lean_lib N5Far where
-  globs := #[.submodules `N5Far]
+  roots := #[`N5Far.Iv, `N5Far.Trig, `N5Far.Geo, `N5Far.Geo2, `N5Far.Cell, `N5Far.Ball, `N5Far.Q2, `N5Far.QChk,
+    `N5Far.Tree, `N5Far.Main]
 
-/-- Pilot and toy files that use `native_decide` (they trust the Lean compiler). Not a default target:
-build with `lake build Experimental`. Nothing in the default targets imports these modules. -/
-lean_lib Experimental where
-  globs := #[.submodules `Experimental]
+/-- Soundness of the 64-bit checker `N5F64.Comp`, ending in `N5F64.farSearchClaimRoot_of_chk`. -/
+@[default_target]
+lean_lib N5F64 where
+  globs := #[.submodules `N5F64.Proof]
+
+/-- The fused planner + checker `genAndChk` and the second-chance checker `genAndChk2` (core Lean, no Mathlib).
+The planner (`LP`, `Gen`) is untrusted: every proposal is re-decided by the proved `N5F64` checks.
+Precompiled, so that `native_decide` runs native code. -/
+lean_lib N5NativeCode where
+  roots := #[`N5Native.LP, `N5Native.Gen, `N5Native.GenAndChk, `N5Native.GenAndChk2]
+  precompileModules := true
+
+/-- Soundness of `genAndChk` / `genAndChk2` and the top-tree composition (kernel-checked, standard axioms). -/
+@[default_target]
+lean_lib N5NativeSound where
+  roots := #[`N5Native.Sound, `N5Native.Sound2, `N5Native.TopTree]
+
+/-- **The N = 5 proof** (not a default target): `N5Native.FullR1.n5` and `n5_unique`. Builds the full N5Pilot chain
+and the 600 cell modules `N5Native.FullR1.C<k>` / `G<k>`, each `genAndChk … = true` by `native_decide`
+(about 540 core-hours in total). Build with `lake build N5NativeProof`; see `../n5native/README.md`. -/
+lean_lib N5NativeProof where
+  globs := #[.one `N5Native.RootData, .one `N5Native.Assemble, .one `N5Native.Final,
+    .one `N5Native.FinalUnique, .submodules `N5Native.FullR1]
+
+/-- Untrusted tooling: unit-file parsing and the `n5shard` planner dry run used by `n5native/tools/refine.py`. -/
+lean_lib N5NativeTools where
+  roots := #[`N5Native.UnitFile]
+
+lean_exe n5shard where
+  root := `N5Native.Shard
+  moreLinkArgs := #["-O3"]

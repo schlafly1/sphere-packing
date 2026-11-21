@@ -1,0 +1,8 @@
+import N5Pilot.Slab_p6.P2_3
+set_option maxRecDepth 100000
+namespace N5Pilot.Slab_p6
+open N5Pilot
+theorem part2_0_ok : checkPart blocks2_0 [] [] [] H2_0 = true := by
+  decide +kernel
+theorem part2_0_deg : degOK blocks2_0 [] = true := by decide +kernel
+end N5Pilot.Slab_p6
