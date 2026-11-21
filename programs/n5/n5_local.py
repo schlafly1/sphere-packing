@@ -1,8 +1,17 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
 """
 n5_local.py - strict local maximality of theta at the exact C3h / K_{2,3}
-configuration (theta* = arccos(-1/7)), with an explicit certified neighbourhood
-and an exact collar-to-local bridge covering the entire 2.62 deg collar of
-n5_far.py.
+configuration (theta* = arccos(-1/7)), with an explicit certified neighborhood
+and a collar-to-local bridge from a 2.65 deg collar of the optimum.
+
+This is a floating-point interval computation and is not part of the Lean proof.
+The 2.62 deg collar that fed it came from the removed Python global search
+n5_far.py (see docs/HISTORY.md). In the Lean proof the global step is the
+native_decide search in lean/N5Native (n5native/README.md), which yields a
+6 deg collar, and the steps from that collar to x = 0 are the kernel-checked
+modules of lean/N5Pilot; the Positivstellensatz identity is also proved in
+lean/SphereTriangles/LocalCertificate.lean.
 
 Variables (intrinsic 3-fold symmetric frame).
 Triangle N is fixed at the North Pole to remove global SO(3) rotation.
@@ -14,17 +23,18 @@ is parameterized in its intrinsic 120*m deg-rotated frame:
 where
     R_{E_m}(a_m, b_m, c_m) = Rz(Psi_m) Rz(a_m) Ry(b_m) Rx(c_m) Rz(-Psi_m).
 Under the exact orthogonal isometry Q = Rz(30 deg) diag(1, -1, 1) between
-n5_far.py and n5_local.py, the identity
+the global-search frame (T_0 at the North Pole, centers T_1..T_4 in colatitude
+and azimuth) and the frame used here, the identity
     Q Rz(psi) Ry(t) Rz(phi) Q^T = Rz(30 deg - psi) Ry(t) Rz(-phi - 30 deg)
 and Ry(pi/2 + dt) Rz(-dphi) Ry(-pi/2) = Ry(dt) Rx(-dphi) give the EXACT
 algebraic correspondence (with zero nonlinear coordinate distortion) for all
 three equatorial triangles m = 0, 1, 2 (corresponding to T_1, T_3, T_2 in
-n5_far.py):
+the global-search frame):
     a_m = -dpsi_{pi(m)},   b_m = dt_{pi(m)},   c_m = -dphi_{pi(m)},
 and for the South-Pole triangle S (corresponding to T_4 at colatitude pi - dt_4):
     cos(b_S) cos(c_S) = cos(dt_4)  ==>  max(|b_S|, |c_S|) <= dt_4.
-Thus every configuration inside the 2.62 deg centre collar around C_SYM[:7] in
-n5_far.py satisfies
+Thus every configuration whose first seven global-search center coordinates
+are within 2.62 deg of their optimal values satisfies
     |b_S|, |c_S|, |a_0|, |b_0|, |a_1|, |b_1|, |a_2|, |b_2| <= 2.62 deg,
 while the 4 spin coordinates (a_S, c_0, c_1, c_2) lie in the canonical Z_3
 fundamental domain [-60 deg, 60 deg]^4.
@@ -43,7 +53,7 @@ Proof architecture (3 steps, all verified in ~12 seconds):
        first-order gradients in b_m and c_m cancel identically) to prune to 0
        every box in the 2.65 deg collar with max(|a_S|, |c_0|, |c_1|, |c_2|) >= 2.65 deg.
   2. Exact Q(sqrt(3)) Positivstellensatz Certificate on [-3.00 deg, 3.00 deg]^12
-     (and on the anisotropic box centre <= 2.65 deg, spin <= 3.60 deg):
+     (and on the anisotropic box center <= 2.65 deg, spin <= 3.60 deg):
      - Defines the linear multiplier vector Lambda(x) = lam - K0 * x in Q(sqrt(3))[x]
        where J^T K0 = P_perp L_xx dhat dhat^T + 1/2 (P_perp L_xx P_perp + gamma P_perp)
        with gamma = (11/5) kappa and shifts each column of K0 along lam so the cubic

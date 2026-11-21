@@ -1,5 +1,10 @@
 /-
-  Gap 4, part 1: the combinatorial skeleton of the far-region leaf log (`python/n5_leaflog.py`).
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
+  Gap 4, part 1: the combinatorial skeleton of the far-region leaf log (of the former
+  Python far search; see docs/HISTORY.md).
   A shard is a binary tree of boxes in the 8 B&B coordinates. Lines: K (killed input box),
   S (tightened box split on coordinate k at m), C (collar leaf), V (small leaf), P (collar peel).
   `LT.check` checks that the tree is consistent: the logged input boxes match, and the children are

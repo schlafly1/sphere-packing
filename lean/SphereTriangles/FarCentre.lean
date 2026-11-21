@@ -1,9 +1,13 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   Gap 4 (cont.): `CentreBound` from the box data. For a box t ∈ [tlo, thi], |ψ − ψm| ≤ wp, the
   replay bounds the distance from cen t ψ to the reference centre C = cen tm ψm by
   Dc = arccos g_min, g_min = min(g tlo, g thi), g s = cos tm cos s + cos(min wp π) sin tm sin s
   (used only when g_min ≥ 0), or by the south-pole cap Dc = π − tlo with C = −N
-  (`filter_and_tighten`, n5_far.py ~1200/1767). Reference centres are exact reals here.
+  (`filter_and_tighten` of the former Python far search `n5_far.py`; see docs/HISTORY.md). Reference centres are exact reals here.
   Not covered: the `hypot(wt, max_sin·wp)` branch taken when g_min < 0.
 -/
 module

@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Bridge6
 import N5Pilot.SP.Labeling2
 /-! Far -> Euler bridge, part 7: the D₃ reduction ψ₁ ∈ [0, π/3] (rotations by 120° about N and the mirror x ↦ -x,
@@ -227,11 +231,12 @@ theorem d3_reduce {P : FiveTrianglePacking (-1 / 8)} {σ : Fin 5 → Fin 5} {t �
     · push_cast; linarith
     · push_cast; linarith
 
-/-- **The far search's claim, with its root-box domain** (Python, `n5_far.py`; not proved in Lean). For a packing at
+/-- **The far search's claim, with its root-box domain** (proved, from `FarSearchClaimRoot`, by the `native_decide` run
+`N5Native.FullR1.far_root`). For a packing at
 θ* in the model frame (= `Q`·far frame), with T_{σ 0} the N triangle (up to a cyclic relabeling) and far coordinates
 `xf` of the centres: if `xf` is canonical (`Far.Normalized`) and in the search domain (colatitudes in [0, π],
 ψ₁ ∈ [0, π/3], ψ₂, ψ₃, ψ₄ ∈ [0, 2π)), then `xf` lies in the 6° collar of `C_SYM`. The search's root box also
-uses t ≥ 2r, t₁ ≤ π/2 and t₂, t₃ ≤ π − r, which hold for every packing (argued in the manuscript; t₁ ≤ π/2 is
+uses t ≥ 2r, t₁ ≤ π/2 and t₂, t₃ ≤ π − r, which hold for every packing (proved in `N5Pilot.AC.Root`, `root_facts`; t₁ ≤ π/2 is
 `five_vectors_nonneg_dot`); they are not hypotheses here, so this claim is the search plus those root-box facts. -/
 def FarSearchClaimDom : Prop :=
   ∀ (P : FiveTrianglePacking (-1 / 8)) (σ : Fin 5 → Fin 5) (xf : Fin 8 → ℝ), Function.Injective σ →

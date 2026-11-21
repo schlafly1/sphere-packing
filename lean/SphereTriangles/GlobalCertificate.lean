@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026. All rights reserved.
-Released under Apache 2.0 license.
-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Layer 3 of the N = 5 Spherical Triangle Packing Proof:
 Formal verification of the mathematical foundations and deduction rules of the
-global 8-D centre-space branch-and-bound and AC-3 spin-domain elimination (`n5_far.py`,
-`n5_bnb.py`, `n5_pair.py`):
+global 8-D centre-space branch-and-bound and AC-3 spin-domain elimination (the former
+Python programs `n5_far.py`, `n5_bnb.py`, `n5_pair.py`; see docs/HISTORY.md):
   1. Exact spherical trigonometry identities and strict monotonicity of edge cosine,
      circumradius, and inradius around θ* = arccos(-1/7) (`cos_a* = -1/8`, `R* = 60°`).
   2. Barycentric interior-point membership and soundness of Lipschitz midpoint-penetration

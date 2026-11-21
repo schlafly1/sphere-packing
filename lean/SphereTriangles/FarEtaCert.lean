@@ -1,10 +1,14 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   BoxCover, part 20: rigorous η. For rational ZYZ references of items i, j and a rational
   target (A, D, B), `etaOK` checks by exact rational interval arithmetic (Taylor at q/2^20,
   20 double-angle steps, outward rounding to 2^-100) that the reference relative rotation
   zyzInv(ψi,ti,φi)·zyz(ψj,tj,φj) is η-close to zyz(A,D,B) (`eta_close`). Basis: every Rot is
   linear (`rot_lin`), so closeness follows from the column differences (`close_of_cols`).
-  Mirror for the generator: python/n5_eta_cert.py.
+  Mirror for the generator script `n5_eta_cert.py` (not included in the repository).
 -/
 module
 

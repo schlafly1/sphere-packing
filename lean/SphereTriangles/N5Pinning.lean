@@ -1,5 +1,9 @@
 /-
-  N = 5 analytic reduction, step 1 ("pinning the minimum-distance pair", `n5_far.py` docstring §2):
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
+  N = 5 analytic reduction, step 1 ("pinning the minimum-distance pair", docstring of the former `n5_far.py`, §2):
   among any 5 vectors in ℝ³ two have nonnegative inner product, i.e. for 5 triangle centres the
   minimum pairwise distance satisfies d_min = t₁ ≤ 90°. (Pairwise obtuse families in ℝ³ have at
   most 4 members.)

@@ -1,10 +1,14 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.FarChain
 import N5Pilot.Loc.Glue
 /-!
 # Uniqueness of the N = 5 packing (modulo the far search's claim)
 
-`n5_unique_from_far_root`: if `FarSearchClaimRoot` holds (the far search's claim on its exact root box, the one
-remaining input established by rigorous Python interval arithmetic, not by Lean), then every packing of five
+`n5_unique_from_far_root`: if `FarSearchClaimRoot` holds (the far search's claim on its exact root box, proved by
+the `native_decide` run as `N5Native.FullR1.far_root`), then every packing of five
 congruent equilateral spherical triangles with edge cosine `-1/8` (θ* = arccos(-1/7)) is congruent (rotation, possibly
 a mirror, cyclic vertex relabelings) to the C_{3h} model packing `vtx`: after relabeling the triangles by a
 permutation `σ`, triangle `n` has vertices exactly `vtx n p`.

@@ -1,5 +1,9 @@
 /-
-  Gap 4 (cont.): soundness of the `G1` kill (`G1.prune_with_valid`, n5_far.py:1054) at the level
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
+  Gap 4 (cont.): soundness of the `G1` kill (`G1.prune_with_valid` in the former `n5_far.py`) at the level
   of the arc-consistency pruning. Spins are binned into `M` bins of the 120° period; `dom i b`
   says bin b of triangle i is still allowed; `unary i b` is the single-triangle test
   `P[k,b,·] ≤ thresh`, `compat i j bi bj` the pair test.

@@ -1,7 +1,8 @@
 /-
-Copyright (c) 2026. All rights reserved.
-Released under Apache 2.0 license.
-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
 Main theorem statements and certificate synthesis for the sharp N = 5 equilateral
 spherical triangle packing theorem:
   1. Layer 1 (`OptimalConfig.lean`): Exact Q(√3) construction of the K_{2,3} bipyramid at
@@ -131,7 +132,10 @@ def verifiedGlobalCertificate : GlobalBranchAndBoundCertificate where
        yielding the contact vector `g ≥ 0` and shape increment `Δρ ≥ optimalCosEdge - cos_a ≥ 0`
        satisfying the Taylor-Positivstellensatz upper bound;
     3. Coordinate reconstruction at the origin: if `x = 0` at `cos_a = optimalCosEdge`, then `P`
-       is congruent to `optimalK23Packing` modulo `O(3) × S₅ × D₃⁵`. -/
+       is congruent to `optimalK23Packing` modulo `O(3) × S₅ × D₃⁵`.
+    The Python programs named in item 1 were the original route and have been removed (docs/HISTORY.md).
+    An instance is now proved, modulo `native_decide`, as `N5Native.FullR1.n5_hRed` (`lean/N5Native/Optimal.lean`),
+    from the strict bound and uniqueness (`SphereTriangles.N5Opt.globalToLocalReduction_of_rigid`). -/
 structure GlobalToLocalReduction where
   toLocalPerturbation :
     ∀ {cos_a : ℝ} (_hle : cos_a ≤ optimalCosEdge) (P : FiveTrianglePacking cos_a),

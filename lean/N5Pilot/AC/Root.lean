@@ -1,9 +1,14 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.AC.Bridge7
 import N5Pilot.SP.Separation
 /-!
 # The far search's root box, derived in Lean (item (2))
 
-`n5_far.py` starts from the root box `lo = (2r, 0, 2r, 0, 2r, 0, 2r, 0)`,
+The far search (first the Python program `n5_far.py`, now the `native_decide` run `N5Native.FullR1`) starts
+from the root box `lo = (2r, 0, 2r, 0, 2r, 0, 2r, 0)`,
 `hi = (π/2, π/3, π − r, 2π, π − r, 2π, π, 2π)` with `r = arccos (2/√7)` the inradius. Here:
 * `two_rIn`, `pi_sub_rIn`: `2r = arccos (1/7)` and `π − r = arccos (−2/√7)`;
 * `root_facts`: for the canonical labeling (`Far.Normalized`, `Far.FarDom`) of any packing at θ*,
@@ -18,7 +23,7 @@ open N5Pilot N5Pilot.Geom SphereTriangles
 
 noncomputable section
 
-/-- the inradius `r = arccos (2/√7)` (`n5_far.py`: `r = acos(cos(θ*/2)/sin(π/3))`, `cos θ* = −1/7`) -/
+/-- the inradius `r = arccos (2/√7)` (`r = acos(cos(θ*/2)/sin(π/3))`, `cos θ* = −1/7`) -/
 def rIn : ℝ := Real.arccos (2 / Real.sqrt 7)
 
 lemma s7_facts : 0 < Real.sqrt 7 ∧ Real.sqrt 7 ^ 2 = 7 :=
@@ -128,8 +133,8 @@ theorem root_facts (P : FiveTrianglePacking (-1 / 8)) (σ : Fin 5 → Fin 5) (xf
 
 /-- **The far search's claim on its exact root box.** For the canonical labeling (injective `σ`, gauge
 `T_{σ0}` = the model's N triangle, centres `(3/2)·Q·centre`, `Normalized`, `FarDom`) with `ψ₁ ∈ [0, π/3]`,
-`t₁ ≤ π/2`, all `tᵢ ≥ 2r`, `t₂, t₃ ≤ π − r` (so `xf` lies in `n5_far.py`'s root box and satisfies its ordering
-constraints), the far run's collar output holds. (Python, not Lean.) -/
+`t₁ ≤ π/2`, all `tᵢ ≥ 2r`, `t₂, t₃ ≤ π − r` (so `xf` lies in the far search's root box and satisfies its ordering
+constraints), the far run's collar output holds. Proved by the `native_decide` run: `N5Native.FullR1.far_root`. -/
 def FarSearchClaimRoot : Prop :=
   ∀ (P : FiveTrianglePacking (-1 / 8)) (σ : Fin 5 → Fin 5) (xf : Fin 8 → ℝ), Function.Injective σ →
     (∃ k : Fin 3, ∀ p : Fin 3, (P.triangles (σ 0)).v (p + k) = toVec (vtx 0 p)) →

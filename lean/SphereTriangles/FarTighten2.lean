@@ -1,5 +1,9 @@
 /-
-  Gap 4 (cont.): the perimeter rules of `tighten` (n5_far.py:1609–1615). For centres i ≠ j
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
+  Gap 4 (cont.): the perimeter rules of `tighten` (in the former `n5_far.py`). For centres i ≠ j
   among T₁..T₄: t₁ ≤ d(cᵢ,cⱼ) ≤ d(cᵢ,S) + d(S,cⱼ) ≤ (π − tᵢ) + (π − tⱼ), so
   tᵢ + tⱼ + t₁ ≤ 2π, which gives hiᵢ ≤ 2π − lo₀ − loⱼ and hi₀ ≤ 2π − loᵢ − loⱼ; with t₂, t₃ ≤ t₄
   it also gives t₂, t₃ ≤ π − t₁/2. (EPS slack only widens these.)

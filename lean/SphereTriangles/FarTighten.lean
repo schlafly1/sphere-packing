@@ -1,5 +1,9 @@
 /-
-  Gap 4 (cont.): soundness of the order-propagation part of `tighten` (n5_far.py:1743–1754):
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
+  Gap 4 (cont.): soundness of the order-propagation part of `tighten` (in the former `n5_far.py`):
   lo₂ ← max lo₂ lo₀, lo₄ ← max lo₄ lo₀, lo₆ ← max lo₆ (max lo₂ lo₄), hi₀ ← min hi₀ (min hi₂ hi₄),
   hi₂ ← min hi₂ hi₆, hi₄ ← min hi₄ hi₆, lo₅ ← max lo₅ lo₃, hi₃ ← min hi₃ hi₅,
   followed by the kill when some lo > hi. Not yet covered: the 2π − … perimeter rule, the

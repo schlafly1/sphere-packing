@@ -1,7 +1,11 @@
 /-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
   hRed box replay: full ε-cell pose lemma for the relative pose B = Ry(d)·Rz(σ)·T₀ (and A = Rz(β)·T₀),
   including rounding of the rational mid-pose data. This is exactly the cell radius
-  ε = hd/2 + sinR·w (+ rounding) used by `python/n5_export_atoms.py`.
+  ε = hd/2 + sinR·w (+ rounding) used by the former atom exporter `n5_export_atoms.py`.
 -/
 module
 

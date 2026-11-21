@@ -1,3 +1,7 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import N5Pilot.Step1
 /-!
 # The seam with the existing local certificate (`SphereTriangles/LocalCertificate.lean`)
@@ -7,11 +11,11 @@ The existing kernel-checked local Positivstellensatz (math repo `sphere-triangle
 n5_local coordinates (centres and spins), with `rad_2p65deg_ub = 4625123 / 100000000`. The coordinates are the same
 n5_local Euler coordinates as here (cross-checked: `crosscheck/crosscheck_n5local.py` shows that n5_local's `G0[k]`
 equals `gEuler k` exactly). The geometric input there (`g ≥ 0`, the Taylor bound, the cube membership) is the
-unproved hypothesis `GlobalToLocalReduction`.
+hypothesis `GlobalToLocalReduction`, discharged in `N5Native.Optimal` (`n5_hRed`).
 
 `n5_collar_cube`: on the Euler box, the twelve incidence inequalities put every centre coordinate strictly inside
-2.65° (Lean, from the 16 slab certificates and step 1). If in addition the four spins are at most 2.65° (n5_local
-Stage 2, still Python only), the point lies in the local certificate's cube.
+2.65° (Lean, from the 16 slab certificates and step 1). If in addition the four spins are at most 2.65° (proved later in
+this chain, see `N5Pilot.AC.FarChain`), the point lies in the local certificate's cube.
 -/
 namespace N5Pilot.Seam
 open N5Pilot N5Pilot.Geom N5Pilot.Top N5Pilot.Step1

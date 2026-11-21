@@ -1,5 +1,10 @@
 /-
-  Gap 4: meaning of the 8 far-region B&B coordinates (`python/n5_far.py`), and soundness of the
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+/-
+  Gap 4: meaning of the 8 far-region B&B coordinates (of the former Python far search
+  `n5_far.py`; see docs/HISTORY.md), and soundness of the
   `pairdist` kill.
   x = (t₁, ψ₁, t₂, ψ₂, t₃, ψ₃, t₄, ψ₄): triangle T₀ is centred at the north pole N, and Tᵢ
   (i = 1..4) at cen tᵢ ψᵢ (colatitude tᵢ, azimuth ψᵢ). `Normalized x` is the normalisation
