@@ -1,0 +1,542 @@
+/-
+  Nineteen triangles: the icosahedron minus a face is not locally optimal.
+
+  For every `ε > 0` there are 19 congruent equilateral spherical triangles with pairwise disjoint
+  interiors and edge cosine `c < 1/√5` (vertex angle above 72°) whose vertices are within `ε` of the
+  vertices of the icosahedron minus a face (`icoUnit (face19 i k)`, coordinatewise).
+
+  Construction (see `programs/n19_triangles/local/`): an explicit one-parameter family `P(s)`,
+  `0 < s ≤ 1/QQ`, with `P(0)` the icosahedron minus face 15 of `RP2.ifc`.  Every vertex coordinate
+  is a polynomial in `s` with coefficients in `ℤ[φ]` (stored as pairs `(a, b)` for `a + b φ`); the
+  unit vertex is that vector divided by its length.  Each triangle is `Cnum(t W_i) G_i Σ^k Cnum(t a/500) p0`
+  (Cayley rotations, `t = @@M@@ s`), but the proof does not use this: it only uses the stored polynomials.
+
+  Proof: polynomial arithmetic over `ℤ[φ]` with an evaluation homomorphism into `ℝ` (proved once);
+  exact polynomial identities (equal norms, equilateral, a common edge cosine) and sign conditions
+  (orientation, edge cosine below `φ/(φ+2) = 1/√5`, separation of every pair by a plane through the
+  origin whose normal is linear in `s`) are checked by a Boolean checker evaluated with
+  `decide +kernel`; the checker's soundness (a lower bound for the leading nonzero coefficient
+  minus a bound for the tail, with `φ` bracketed by rationals) is proved below.  No `native_decide`.
+-/
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import Mathlib.NumberTheory.Real.GoldenRatio
+public meta import Mathlib.NumberTheory.Real.GoldenRatio
+
+@[expose] public section
+
+namespace SphereTriangles
+namespace N19Local
+
+open SphericalTriangle Filter Topology
+
+/-! ### Polynomials in `s` over `ℤ[φ]` -/
+
+/-- `(a, b)` stands for `a + b φ`. -/
+abbrev ZP := ℤ × ℤ
+/-- Coefficient list, constant term first. -/
+abbrev Poly := List ZP
+/-- A vector of three polynomials. -/
+abbrev PV := Poly × Poly × Poly
+
+def zmul (x y : ZP) : ZP := (x.1 * y.1 + x.2 * y.2, x.1 * y.2 + x.2 * y.1 + x.2 * y.2)
+
+def padd : Poly → Poly → Poly
+  | [], q => q
+  | a :: p, [] => a :: p
+  | a :: p, b :: q => (a.1 + b.1, a.2 + b.2) :: padd p q
+
+def pscale (c : ZP) (p : Poly) : Poly := p.map (zmul c)
+
+def pneg (p : Poly) : Poly := p.map (fun x => (-x.1, -x.2))
+
+def pmul : Poly → Poly → Poly
+  | [], _ => []
+  | c :: p, q => padd (pscale c q) ((0, 0) :: pmul p q)
+
+def psub (p q : Poly) : Poly := padd p (pneg q)
+
+def pdot (u v : PV) : Poly := padd (padd (pmul u.1 v.1) (pmul u.2.1 v.2.1)) (pmul u.2.2 v.2.2)
+
+def pcross (u v : PV) : PV :=
+  (psub (pmul u.2.1 v.2.2) (pmul u.2.2 v.2.1), psub (pmul u.2.2 v.1) (pmul u.1 v.2.2),
+    psub (pmul u.1 v.2.1) (pmul u.2.1 v.1))
+
+def pnegV (u : PV) : PV := (pneg u.1, pneg u.2.1, pneg u.2.2)
+
+def isZero : Poly → Bool
+  | [] => true
+  | a :: p => a.1 == 0 && a.2 == 0 && isZero p
+
+def peq (p q : Poly) : Bool := isZero (psub p q)
+
+def headV (u : PV) : ZP × ZP × ZP := (u.1.headD (0, 0), u.2.1.headD (0, 0), u.2.2.headD (0, 0))
+
+/-! ### Positivity checker on `(0, 1/Q]` -/
+
+def DD : ℤ := @@DD@@
+def PL : ℤ := @@PL@@
+def PH : ℤ := @@PH@@
+
+/-- `DD` times a lower bound for `a + b φ`. -/
+def lbN (x : ZP) : ℤ := x.1 * DD + (if 0 ≤ x.2 then x.2 * PL else x.2 * PH)
+/-- `DD` times an upper bound for `|a + b φ|`. -/
+def ubN (x : ZP) : ℤ := |x.1| * DD + |x.2| * PH
+
+def RI (Q : ℤ) : Poly → ℤ
+  | [] => 0
+  | c :: p => ubN c * Q ^ (p.length + 1) + RI Q p
+
+def posQ (Q : ℤ) : Poly → Bool
+  | [] => false
+  | c :: p => decide (RI Q p < lbN c * Q ^ (p.length + 1))
+
+def posCheck (Q : ℤ) : Poly → Bool
+  | [] => false
+  | c :: p => if c.1 = 0 ∧ c.2 = 0 then posCheck Q p else posQ Q (c :: p)
+
+/-! ### Evaluation -/
+
+noncomputable section
+
+/-- The golden ratio, opaque to `simp`. -/
+def gp : ℝ := Real.goldenRatio
+
+lemma gp_sq : gp ^ 2 = gp + 1 := Real.goldenRatio_sq
+lemma gp_pos : 0 < gp := Real.goldenRatio_pos
+
+def evalZ (x : ZP) : ℝ := (x.1 : ℝ) + (x.2 : ℝ) * gp
+
+def evalP : Poly → ℝ → ℝ
+  | [], _ => 0
+  | c :: p, s => evalZ c + s * evalP p s
+
+def evalV (u : PV) (s : ℝ) : Vec3 := ![evalP u.1 s, evalP u.2.1 s, evalP u.2.2 s]
+
+@[simp] lemma evalP_nil (s : ℝ) : evalP [] s = 0 := rfl
+@[simp] lemma evalP_cons (c : ZP) (p : Poly) (s : ℝ) :
+    evalP (c :: p) s = evalZ c + s * evalP p s := rfl
+
+lemma evalZ_add (x y : ZP) : evalZ (x.1 + y.1, x.2 + y.2) = evalZ x + evalZ y := by
+  simp only [evalZ]; push_cast; ring
+
+lemma evalZ_mul (x y : ZP) : evalZ (zmul x y) = evalZ x * evalZ y := by
+  simp only [evalZ, zmul]; push_cast
+  linear_combination (-((x.2 : ℝ) * y.2)) * gp_sq
+
+lemma evalZ_zero : evalZ (0, 0) = 0 := by simp [evalZ]
+
+lemma evalP_padd (p q : Poly) (s : ℝ) : evalP (padd p q) s = evalP p s + evalP q s := by
+  induction p generalizing q with
+  | nil => simp [padd]
+  | cons a p ih =>
+    cases q with
+    | nil => simp [padd]
+    | cons b q => simp only [padd, evalP_cons, ih, evalZ_add]; ring
+
+lemma evalP_pscale (c : ZP) (p : Poly) (s : ℝ) : evalP (pscale c p) s = evalZ c * evalP p s := by
+  induction p with
+  | nil => simp [pscale]
+  | cons a p ih =>
+    simp only [pscale, List.map_cons] at ih ⊢
+    simp only [evalP_cons, ih, evalZ_mul]; ring
+
+lemma evalP_pneg (p : Poly) (s : ℝ) : evalP (pneg p) s = -evalP p s := by
+  induction p with
+  | nil => simp [pneg]
+  | cons a p ih =>
+    simp only [pneg, List.map_cons] at ih ⊢
+    simp only [evalP_cons, ih, evalZ]; push_cast; ring
+
+lemma evalP_pmul (p q : Poly) (s : ℝ) : evalP (pmul p q) s = evalP p s * evalP q s := by
+  induction p with
+  | nil => simp [pmul]
+  | cons c p ih => simp only [pmul, evalP_padd, evalP_pscale, evalP_cons, ih, evalZ_zero]; ring
+
+lemma evalP_psub (p q : Poly) (s : ℝ) : evalP (psub p q) s = evalP p s - evalP q s := by
+  simp only [psub, evalP_padd, evalP_pneg]; ring
+
+lemma evalP_of_isZero (p : Poly) (h : isZero p = true) (s : ℝ) : evalP p s = 0 := by
+  induction p with
+  | nil => rfl
+  | cons a p ih =>
+    simp only [isZero, Bool.and_eq_true, beq_iff_eq] at h
+    obtain ⟨⟨h1, h2⟩, h3⟩ := h
+    simp [evalZ, h1, h2, ih h3]
+
+lemma evalP_eq_of_peq {p q : Poly} (h : peq p q = true) (s : ℝ) : evalP p s = evalP q s := by
+  have := evalP_of_isZero _ h s; rw [evalP_psub] at this; linarith
+
+lemma evalP_pdot (u v : PV) (s : ℝ) : evalP (pdot u v) s = dot (evalV u s) (evalV v s) := by
+  simp [pdot, evalP_padd, evalP_pmul, dot, evalV]
+
+lemma evalV_pcross (u v : PV) (s : ℝ) :
+    evalV (pcross u v) s = cross (evalV u s) (evalV v s) := by
+  ext m; fin_cases m <;> simp [pcross, evalV, cross, evalP_psub, evalP_pmul]
+
+lemma evalV_pnegV (u : PV) (s : ℝ) : evalV (pnegV u) s = -evalV u s := by
+  ext m; fin_cases m <;> simp [pnegV, evalV, evalP_pneg]
+
+lemma evalP_zero (p : Poly) : evalP p 0 = evalZ (p.headD (0, 0)) := by
+  cases p <;> simp [evalZ]
+
+lemma continuous_evalP (p : Poly) : Continuous (evalP p) := by
+  induction p with
+  | nil =>
+    have : evalP [] = fun _ => 0 := funext fun _ => rfl
+    rw [this]; exact continuous_const
+  | cons c p ih =>
+    have : evalP (c :: p) = fun s => evalZ c + s * evalP p s := funext fun _ => rfl
+    rw [this]; exact continuous_const.add (continuous_id.mul ih)
+
+/-! ### Soundness of the checker -/
+
+lemma sqrt5_gt : (2 * PL - DD : ℝ) / DD < Real.sqrt 5 := by
+  have h : Real.sqrt (((2 * PL - DD : ℝ) / DD) ^ 2) < Real.sqrt 5 :=
+    Real.sqrt_lt_sqrt (by positivity) (by norm_num [PL, DD])
+  rwa [Real.sqrt_sq (by norm_num [PL, DD])] at h
+
+lemma sqrt5_lt : Real.sqrt 5 < (2 * PH - DD : ℝ) / DD := by
+  have h : Real.sqrt 5 < Real.sqrt (((2 * PH - DD : ℝ) / DD) ^ 2) :=
+    Real.sqrt_lt_sqrt (by norm_num) (by norm_num [PH, DD])
+  rwa [Real.sqrt_sq (by norm_num [PH, DD])] at h
+
+lemma DD_pos : (0 : ℝ) < DD := by norm_num [DD]
+
+lemma PL_lt : (PL : ℝ) < DD * gp := by
+  have h := sqrt5_gt; rw [div_lt_iff₀ DD_pos] at h
+  unfold gp Real.goldenRatio; linarith
+
+lemma PH_gt : (DD : ℝ) * gp < PH := by
+  have h := sqrt5_lt; rw [lt_div_iff₀ DD_pos] at h
+  unfold gp Real.goldenRatio; linarith
+
+lemma lbN_le (x : ZP) : (lbN x : ℝ) ≤ DD * evalZ x := by
+  unfold lbN evalZ
+  split_ifs with h
+  · have hb : (0 : ℝ) ≤ x.2 := by exact_mod_cast h
+    have := mul_le_mul_of_nonneg_left PL_lt.le hb
+    push_cast; linarith
+  · have hb : (x.2 : ℝ) ≤ 0 := by exact_mod_cast (le_of_lt (not_le.mp h))
+    have := mul_le_mul_of_nonpos_left PH_gt.le hb
+    push_cast; linarith
+
+lemma ub_le (x : ZP) : (DD : ℝ) * |evalZ x| ≤ ubN x := by
+  unfold ubN evalZ
+  push_cast [Int.cast_abs]
+  have h1 : |(x.1 : ℝ) + x.2 * gp| ≤ |(x.1 : ℝ)| + |(x.2 : ℝ)| * gp := by
+    calc |(x.1 : ℝ) + x.2 * gp| ≤ |(x.1 : ℝ)| + |(x.2 : ℝ) * gp| := abs_add_le _ _
+      _ = |(x.1 : ℝ)| + |(x.2 : ℝ)| * gp := by rw [abs_mul, abs_of_pos gp_pos]
+  have h2 := mul_le_mul_of_nonneg_left PH_gt.le (abs_nonneg (x.2 : ℝ))
+  have h3 := mul_le_mul_of_nonneg_left h1 DD_pos.le
+  nlinarith [h2, h3]
+
+lemma RI_bound (Q : ℤ) (hQ : 0 < Q) (s : ℝ) (hs : 0 ≤ s) (hsQ : s * Q ≤ 1) :
+    ∀ p : Poly, |evalP p s| * (DD * (Q : ℝ) ^ p.length) ≤ RI Q p
+  | [] => by simp [RI]
+  | c :: p => by
+    have ih := RI_bound Q hQ s hs hsQ p
+    have hQ' : (0 : ℝ) < Q := by exact_mod_cast hQ
+    have hc := ub_le c
+    simp only [RI, evalP_cons, List.length_cons]
+    push_cast
+    have hX : 0 ≤ |evalP p s| * (DD * (Q : ℝ) ^ p.length) := by
+      have := DD_pos; positivity
+    calc |evalZ c + s * evalP p s| * (DD * (Q : ℝ) ^ (p.length + 1))
+        ≤ (|evalZ c| + s * |evalP p s|) * (DD * (Q : ℝ) ^ (p.length + 1)) := by
+          apply mul_le_mul_of_nonneg_right _ (by have := DD_pos; positivity)
+          calc |evalZ c + s * evalP p s| ≤ |evalZ c| + |s * evalP p s| := abs_add_le _ _
+            _ = |evalZ c| + s * |evalP p s| := by rw [abs_mul, abs_of_nonneg hs]
+      _ = (DD * |evalZ c|) * (Q : ℝ) ^ (p.length + 1) +
+            (s * Q) * (|evalP p s| * (DD * (Q : ℝ) ^ p.length)) := by ring
+      _ ≤ (ubN c : ℝ) * (Q : ℝ) ^ (p.length + 1) + 1 * (RI Q p : ℝ) :=
+          add_le_add (mul_le_mul_of_nonneg_right hc (by positivity))
+            (mul_le_mul hsQ ih hX zero_le_one)
+      _ = (ubN c : ℝ) * (Q : ℝ) ^ (p.length + 1) + (RI Q p : ℝ) := by ring
+
+lemma posQ_sound (Q : ℤ) (hQ : 0 < Q) (c : ZP) (p : Poly) (h : posQ Q (c :: p) = true)
+    (s : ℝ) (hs : 0 ≤ s) (hsQ : s * Q ≤ 1) : 0 < evalP (c :: p) s := by
+  simp only [posQ, decide_eq_true_eq] at h
+  have h' : (RI Q p : ℝ) < (lbN c : ℝ) * (Q : ℝ) ^ (p.length + 1) := by exact_mod_cast h
+  have hb := RI_bound Q hQ s hs hsQ p
+  have hl := lbN_le c
+  have hQ' : (0 : ℝ) < Q := by exact_mod_cast hQ
+  have hD := DD_pos
+  simp only [evalP_cons]
+  set P := evalP p s
+  set n := p.length
+  have hsq : 0 ≤ s * Q := by positivity
+  have hdq : 0 ≤ (DD : ℝ) * (Q : ℝ) ^ n := by positivity
+  have t1 : (lbN c : ℝ) * (Q : ℝ) ^ (n + 1) ≤ DD * evalZ c * (Q : ℝ) ^ (n + 1) :=
+    mul_le_mul_of_nonneg_right hl (by positivity)
+  have t2 : -((s * Q) * (|P| * (DD * (Q : ℝ) ^ n))) ≤ (s * Q) * (P * (DD * (Q : ℝ) ^ n)) := by
+    have e : -|P| ≤ P := neg_abs_le P
+    have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right e hdq) hsq
+    linarith
+  have t3 : (s * Q) * (|P| * (DD * (Q : ℝ) ^ n)) ≤ RI Q p := by
+    calc (s * Q) * (|P| * (DD * (Q : ℝ) ^ n)) ≤ 1 * (|P| * (DD * (Q : ℝ) ^ n)) :=
+          mul_le_mul_of_nonneg_right hsQ (by positivity)
+      _ ≤ RI Q p := by linarith
+  have eq : (evalZ c + s * P) * (DD * (Q : ℝ) ^ (n + 1)) =
+      DD * evalZ c * (Q : ℝ) ^ (n + 1) + (s * Q) * (P * (DD * (Q : ℝ) ^ n)) := by ring
+  have key : 0 < (evalZ c + s * P) * (DD * (Q : ℝ) ^ (n + 1)) := by rw [eq]; linarith
+  have hpos : (0 : ℝ) < DD * (Q : ℝ) ^ (n + 1) := by positivity
+  exact pos_of_mul_pos_left key hpos.le
+
+theorem posCheck_sound (Q : ℤ) (hQ : 0 < Q) :
+    ∀ p : Poly, posCheck Q p = true → ∀ s : ℝ, 0 < s → s * Q ≤ 1 → 0 < evalP p s
+  | [], h => by simp [posCheck] at h
+  | c :: p, h => by
+    intro s hs hsQ
+    simp only [posCheck] at h
+    split_ifs at h with hc
+    · have ih := posCheck_sound Q hQ p h s hs hsQ
+      obtain ⟨h1, h2⟩ := hc
+      have : evalZ c = 0 := by simp [evalZ, h1, h2]
+      simp only [evalP_cons, this, zero_add]
+      exact mul_pos hs ih
+    · exact posQ_sound Q hQ c p h s hs.le hsQ
+
+end
+
+/-! ### The icosahedron minus a face -/
+
+noncomputable section
+
+/-- Unnormalized icosahedron vertices (the same table as `RP2.iv`). -/
+def icoVert : Fin 12 → Vec3 := ![@@ICOV@@]
+
+/-- Unit icosahedron vertices. -/
+def icoUnit (a : Fin 12) : Vec3 := (Real.sqrt (gp + 2))⁻¹ • icoVert a
+
+end
+
+/-- The 19 faces of the icosahedron other than face 15 = `![3, 7, 11]` of `RP2.ifc` (same table). -/
+def face19 : Fin 19 → Fin 3 → Fin 12 := ![@@FACES@@]
+
+/-- `icoVert` in `ℤ[φ]` coordinates. -/
+def ivZ : Fin 12 → ZP × ZP × ZP := ![
+    @@IVZ@@]
+
+/-! ### The family (data) -/
+
+set_option maxHeartbeats 0 in
+/-- Vertex polynomials, triangle `i`, vertex `k` at position `3 i + k`. -/
+def VL : List PV := [
+  @@VL@@]
+
+set_option maxHeartbeats 0 in
+/-- Separating normals for pairs `i < j` (positive on `i`). -/
+def NL : List PV := [
+  @@NL@@]
+
+def V (i : Fin 19) (k : Fin 3) : PV := VL.getD (3 * i.val + k.val) ([], [], [])
+
+def pairIdx (i j : ℕ) : ℕ := i * 19 - i * (i + 1) / 2 + (j - i - 1)
+
+def nrmP (i j : Fin 19) : PV :=
+  if i.val < j.val then NL.getD (pairIdx i.val j.val) ([], [], [])
+  else pnegV (NL.getD (pairIdx j.val i.val) ([], [], []))
+
+/-- Squared length (common to the three vertices of triangle `i`). -/
+def Nn (i : Fin 19) : Poly := pdot (V i 0) (V i 0)
+/-- Edge dot product of triangle `i`. -/
+def Ed (i : Fin 19) : Poly := pdot (V i 0) (V i 1)
+
+/-- The parameter range is `0 < s ≤ 1/QQ`. -/
+def QQ : ℤ := @@QQ@@
+
+/-! ### Kernel checks -/
+
+theorem chk_head : ∀ i : Fin 19, ∀ k : Fin 3, headV (V i k) = ivZ (face19 i k) := by
+  decide +kernel
+
+theorem chk_tri : ∀ i : Fin 19,
+    peq (pdot (V i 1) (V i 1)) (Nn i) = true ∧ peq (pdot (V i 2) (V i 2)) (Nn i) = true ∧
+    peq (pdot (V i 1) (V i 2)) (Ed i) = true ∧ peq (pdot (V i 2) (V i 0)) (Ed i) = true ∧
+    peq (pmul (Ed i) (Nn 0)) (pmul (Ed 0) (Nn i)) = true ∧ posCheck QQ (Nn i) = true ∧
+    posCheck QQ (pdot (pcross (V i 0) (V i 1)) (V i 2)) = true := by
+  decide +kernel
+
+theorem chk_cos : posCheck QQ (psub (pscale (0, 1) (Nn 0)) (pscale (2, 1) (Ed 0))) = true := by
+  decide +kernel
+
+theorem chk_sep : ∀ i j : Fin 19, i ≠ j → ∀ k : Fin 3,
+    posCheck QQ (pdot (nrmP i j) (V i k)) = true ∧
+    posCheck QQ (pneg (pdot (nrmP i j) (V j k))) = true := by
+  decide +kernel
+
+/-! ### Geometry -/
+
+noncomputable section
+
+lemma QQ_pos : (0 : ℤ) < QQ := by norm_num [QQ]
+
+lemma dot_smul2 (a b : ℝ) (u v : Vec3) : dot (a • u) (b • v) = a * b * dot u v := by
+  simp only [dot, Pi.smul_apply, smul_eq_mul]; ring
+
+lemma dot_smulR (a : ℝ) (u v : Vec3) : dot u (a • v) = a * dot u v := by
+  simp only [dot, Pi.smul_apply, smul_eq_mul]; ring
+
+lemma det3_smul3 (a : ℝ) (u v w : Vec3) : det3 (a • u) (a • v) (a • w) = a ^ 3 * det3 u v w := by
+  unfold det3 dot cross; simp; ring
+
+lemma icoVert_self (a : Fin 12) : dot (icoVert a) (icoVert a) = gp + 2 := by
+  have := gp_sq
+  fin_cases a <;> simp [icoVert, dot] <;> linarith
+
+lemma evalZ_ivZ (a : Fin 12) :
+    (![evalZ (ivZ a).1, evalZ (ivZ a).2.1, evalZ (ivZ a).2.2] : Vec3) = icoVert a := by
+  fin_cases a <;> ext m <;> fin_cases m <;> simp [ivZ, icoVert, evalZ]
+
+lemma evalV_zero (i : Fin 19) (k : Fin 3) : evalV (V i k) 0 = icoVert (face19 i k) := by
+  rw [← evalZ_ivZ, ← chk_head i k]
+  ext m; fin_cases m <;> simp [evalV, headV, evalP_zero]
+
+lemma Nn_zero (i : Fin 19) : evalP (Nn i) 0 = gp + 2 := by
+  rw [Nn, evalP_pdot, evalV_zero, icoVert_self]
+
+lemma Nn_pos (i : Fin 19) (s : ℝ) (hs : 0 < s) (hsQ : s * QQ ≤ 1) : 0 < evalP (Nn i) s :=
+  posCheck_sound QQ QQ_pos _ (chk_tri i).2.2.2.2.2.1 s hs hsQ
+
+lemma norm_eq (i : Fin 19) (k : Fin 3) (s : ℝ) :
+    evalP (pdot (V i k) (V i k)) s = evalP (Nn i) s := by
+  fin_cases k
+  · rfl
+  · exact evalP_eq_of_peq (chk_tri i).1 s
+  · exact evalP_eq_of_peq (chk_tri i).2.1 s
+
+/-- Unit vertex `k` of triangle `i` at parameter `s`. -/
+def vtx (i : Fin 19) (k : Fin 3) (s : ℝ) : Vec3 :=
+  (Real.sqrt (evalP (Nn i) s))⁻¹ • evalV (V i k) s
+
+/-- The common edge cosine at parameter `s`. -/
+def cfam (s : ℝ) : ℝ := evalP (Ed 0) s / evalP (Nn 0) s
+
+/-- Triangle `i` of the family at parameter `s ∈ (0, 1/QQ]`. -/
+def famTri (s : ℝ) (hs : 0 < s) (hsQ : s * QQ ≤ 1) (i : Fin 19) : SphericalTriangle where
+  v k := vtx i k s
+  unit_vertices k := by
+    have hN := Nn_pos i s hs hsQ
+    simp only [vtx]
+    rw [dot_smul2, ← evalP_pdot, norm_eq]
+    have h1 := Real.mul_self_sqrt hN.le
+    have h2 := (Real.sqrt_pos.2 hN).ne'
+    field_simp
+    linarith
+  pos_oriented := by
+    have hN := Nn_pos i s hs hsQ
+    have hd := posCheck_sound QQ QQ_pos _ (chk_tri i).2.2.2.2.2.2 s hs hsQ
+    simp only [vtx]
+    rw [det3_smul3]
+    unfold det3
+    rw [← evalV_pcross, ← evalP_pdot]
+    have := Real.sqrt_pos.2 hN
+    positivity
+
+lemma vtx_dot (s : ℝ) (hs : 0 < s) (hsQ : s * QQ ≤ 1) (i : Fin 19) (k l : Fin 3)
+    (hkl : evalP (pdot (V i k) (V i l)) s = evalP (Ed i) s) :
+    dot (vtx i k s) (vtx i l s) = cfam s := by
+  have hNi := Nn_pos i s hs hsQ
+  have hN0 := Nn_pos 0 s hs hsQ
+  have hE := evalP_eq_of_peq (chk_tri i).2.2.2.2.1 s
+  rw [evalP_pmul, evalP_pmul] at hE
+  simp only [vtx]
+  rw [dot_smul2, ← evalP_pdot, hkl, ← mul_inv, Real.mul_self_sqrt hNi.le, cfam]
+  field_simp
+  linarith
+
+theorem famTri_equi (s : ℝ) (hs : 0 < s) (hsQ : s * QQ ≤ 1) (i : Fin 19) :
+    (famTri s hs hsQ i).IsEquilateralWithEdgeCos (cfam s) :=
+  ⟨vtx_dot s hs hsQ i 0 1 rfl, vtx_dot s hs hsQ i 1 2 (evalP_eq_of_peq (chk_tri i).2.2.1 s),
+    vtx_dot s hs hsQ i 2 0 (evalP_eq_of_peq (chk_tri i).2.2.2.1 s)⟩
+
+lemma gp_ratio : gp / (gp + 2) = 1 / Real.sqrt 5 := by
+  have h5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hp : 0 < Real.sqrt 5 := by positivity
+  unfold gp Real.goldenRatio
+  rw [div_eq_div_iff (by positivity) hp.ne']
+  linear_combination (1 / 2 : ℝ) * h5
+
+theorem cfam_lt (s : ℝ) (hs : 0 < s) (hsQ : s * QQ ≤ 1) : cfam s < 1 / Real.sqrt 5 := by
+  have h := posCheck_sound QQ QQ_pos _ chk_cos s hs hsQ
+  rw [evalP_psub, evalP_pscale, evalP_pscale] at h
+  simp only [evalZ] at h
+  push_cast at h
+  have hN0 := Nn_pos 0 s hs hsQ
+  rw [← gp_ratio, cfam, div_lt_div_iff₀ hN0 (by linarith [gp_pos])]
+  linarith
+
+theorem famTri_disjoint (s : ℝ) (hs : 0 < s) (hsQ : s * QQ ≤ 1) (i j : Fin 19) (hij : i ≠ j) :
+    DisjointInteriors (famTri s hs hsQ i) (famTri s hs hsQ j) := by
+  apply disjoint_of_plane_separates _ _ (evalV (nrmP i j) s)
+  · intro k
+    have h := posCheck_sound QQ QQ_pos _ (chk_sep i j hij k).1 s hs hsQ
+    show dot _ (vtx i k s) > 0
+    simp only [vtx]
+    rw [dot_smulR, ← evalP_pdot]
+    have := Real.sqrt_pos.2 (Nn_pos i s hs hsQ)
+    positivity
+  · intro k
+    have h := posCheck_sound QQ QQ_pos _ (chk_sep i j hij k).2 s hs hsQ
+    rw [evalP_pneg] at h
+    show dot _ (vtx j k s) ≤ 0
+    simp only [vtx]
+    rw [dot_smulR, ← evalP_pdot]
+    have := Real.sqrt_pos.2 (Nn_pos j s hs hsQ)
+    exact mul_nonpos_of_nonneg_of_nonpos (by positivity) (by linarith)
+
+/-- **The family.** For every `s ∈ (0, 1/QQ]` the 19 triangles `famTri s` form a packing of
+    congruent equilateral spherical triangles with edge cosine below `1/√5` (angle above 72°). -/
+theorem ico19_family (s : ℝ) (hs : 0 < s) (hsQ : s * QQ ≤ 1) :
+    cfam s < 1 / Real.sqrt 5 ∧ (∀ i, (famTri s hs hsQ i).IsEquilateralWithEdgeCos (cfam s)) ∧
+      ∀ i j, i ≠ j → DisjointInteriors (famTri s hs hsQ i) (famTri s hs hsQ j) :=
+  ⟨cfam_lt s hs hsQ, famTri_equi s hs hsQ, famTri_disjoint s hs hsQ⟩
+
+lemma vtx_tendsto (i : Fin 19) (k : Fin 3) (m : Fin 3) :
+    Tendsto (fun s => vtx i k s m) (𝓝 0) (𝓝 (icoUnit (face19 i k) m)) := by
+  have hN0 := Nn_zero i
+  have h2 : (0 : ℝ) < gp + 2 := by linarith [gp_pos]
+  have hc : ContinuousAt (fun s => vtx i k s m) 0 := by
+    simp only [vtx, Pi.smul_apply, smul_eq_mul]
+    apply ContinuousAt.mul
+    · apply ContinuousAt.inv₀ (Real.continuous_sqrt.comp (continuous_evalP _)).continuousAt
+      simp only [Function.comp, hN0]
+      exact (Real.sqrt_pos.2 h2).ne'
+    · fin_cases m <;> simp only [evalV] <;> simp <;> exact (continuous_evalP _).continuousAt
+  have hv : vtx i k 0 m = icoUnit (face19 i k) m := by
+    simp only [vtx, icoUnit, hN0, evalV_zero]
+  rw [← hv]
+  exact hc.tendsto
+
+/-- **The icosahedron minus a face is not locally optimal.**  For every `ε > 0` there are 19
+    congruent equilateral spherical triangles with pairwise disjoint interiors and edge cosine
+    `c < 1/√5` (vertex angle above 72°) whose vertices are within `ε` (in each coordinate) of the
+    corresponding vertices of the icosahedron minus a face. -/
+theorem ico19_not_locally_optimal (ε : ℝ) (hε : 0 < ε) :
+    ∃ (c : ℝ) (T : Fin 19 → SphericalTriangle), c < 1 / Real.sqrt 5 ∧
+      (∀ i, (T i).IsEquilateralWithEdgeCos c) ∧
+      (∀ i j, i ≠ j → DisjointInteriors (T i) (T j)) ∧
+      ∀ i k m, |(T i).v k m - icoUnit (face19 i k) m| < ε := by
+  have hev : ∀ᶠ s in 𝓝 (0 : ℝ), ∀ i k m, |vtx i k s m - icoUnit (face19 i k) m| < ε := by
+    simp only [Filter.eventually_all]
+    intro i k m
+    have := Metric.tendsto_nhds.mp (vtx_tendsto i k m) ε hε
+    simpa [Real.dist_eq] using this
+  have hQr : (0 : ℝ) < QQ := by norm_num [QQ]
+  have hQ : ∀ᶠ s in 𝓝 (0 : ℝ), s * (QQ : ℝ) < 1 :=
+    (gt_mem_nhds (show (0 : ℝ) < 1 / QQ by positivity)).mono fun s hs => by
+      rwa [lt_div_iff₀ hQr] at hs
+  have h2 : ∀ᶠ s in 𝓝[>] (0 : ℝ),
+      ((∀ i k m, |vtx i k s m - icoUnit (face19 i k) m| < ε) ∧ s * (QQ : ℝ) < 1) ∧ s ∈ Set.Ioi 0 :=
+    ((hev.and hQ).filter_mono nhdsWithin_le_nhds).and eventually_mem_nhdsWithin
+  obtain ⟨s, ⟨hclose, hsQ⟩, hs⟩ := h2.exists
+  exact ⟨cfam s, famTri s hs hsQ.le, cfam_lt s hs hsQ.le, famTri_equi s hs hsQ.le,
+    famTri_disjoint s hs hsQ.le, fun i k m => hclose i k m⟩
+
+end
+
+end N19Local
+end SphereTriangles
