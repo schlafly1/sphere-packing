@@ -12,9 +12,9 @@ theta = 72.0289 deg (`ico19.txt`, `ico19_packing.json`, floating-point certifica
 - `verify_exact19.py`: independent exact check with Python fractions.
 - `gen_lean.py`: writes `lean/SphereTriangles/N19.lean` (theorem `SphereTriangles.N19.n19_exists`).
 
-Viewer (docs/viewer/n19.html): `n19geom.py` (C3-axis-up coordinates, matching to the icosahedron minus a face,
+Viewer ([`docs/viewer/n19.html`](../../docs/viewer/n19.html)): `n19geom.py` (C3-axis-up coordinates, matching to the icosahedron minus a face,
 separating-axis disjointness test, largest theta along a path), `make_n19_glb.py` (GLB/STL models, animated
-`n19_morph.glb`, `n19_data.json`), `build_n19_viewer.py` (the page), `make_n19_preview.py` (`n19_preview.png`).
+`docs/viewer/models/n19_morph.glb`, and `docs/viewer/n19_data.json`), `build_n19_viewer.py` (the page), `make_n19_preview.py` (`docs/viewer/n19_preview.png`).
 Along the slerp path from the icosahedron minus a face to Schlafly's packing the largest disjoint theta increases
 monotonically from 72 to 72.0289 deg (numerical), so the icosahedron minus a face is not even locally optimal.
 

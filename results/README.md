@@ -16,7 +16,7 @@ The three chain files below are the bookkeeping input of `programs/squares/n4_ve
 - `n4_bb_iv_ckpt_eta0.01.json`, `n4_bb_iv_result_eta0.01.json`, `n4_bb_iv_eta0.01.log`
 - `n4_bb_iv_surv_eta0.01_tail.json`, `n4_bb_iv_surv_eta0.01_tail.log`
 - `n4_bb_iv_surv_eta0.01_tail2.json`, `n4_bb_iv_surv_eta0.01_tail2.log` (0 survivors)
-- `n4_local_iv.json` — local collar, \(\rho_w=0.016169038107441098\). This is a later collar than the \(9.733\times 10^{-3}\) quoted in `N4_THEOREM.md`.
+- `n4_local_iv.json` — local collar, \(\rho_w=0.016169038107441098\). This is a later collar than an earlier development figure \(9.733\times 10^{-3}\); `manuscripts/squares.md` quotes the JSON.
 - `n3_certificate.json` — output of the numerical \(N=3\) checker. The Lean proof of the bound is `SquaresN3.lean`. The spin is `SquaresN3Spin.lean`.
 
 ## `n6/`

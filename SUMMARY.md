@@ -10,7 +10,7 @@ Manuscript: `manuscripts/n234-triangles.md` and `manuscripts/n234-triangles.tex`
 
 Lean proves the sharp bound and attainment for \(N=3\) and \(N=4\) with no extra hypothesis (`SeparationBound.lean`). The \(N=4\) bound restricts a four-triangle packing to three triangles and does not assume Girard's formula. The manuscript also gives a Girard proof of the same \(N=4\) bound. Both arguments are in the sources. Lean proves uniqueness for \(N=4\) (`n4_uniqueness`) and the classification of optimal \(N=3\) packings into two distinct classes (`n3_classification`, `classI_not_map_classII`).
 
-\(\theta^*(2)=180^\circ\) is the interior angle, attained by degenerate opposite hemispheres. That is Proposition 1.2 and the Lean file `TrianglesN2.lean`. `girard_area_bound_n2` still takes the area inequality as a hypothesis. A rotation of an arbitrary pole is not constructed. The path-component statement for the two \(N=3\) classes is not a named Lean declaration. The saddle and anti-optimum algebraic identities listed in the manuscript's Lean section are Lean theorems in `N3Optimal.lean`.
+\(\theta^*(2)=180^\circ\) is the interior angle, attained by degenerate opposite hemispheres. That is Proposition 1.2 and the Lean file `TrianglesN2.lean`. `girard_area_bound_n2` still takes the area inequality as a hypothesis. A rotation of an arbitrary pole is not constructed. The path-component statement for the two \(N=3\) classes is not a named Lean declaration. The saddle and anti-optimum algebraic identities listed in the manuscript's Lean section are Lean theorems in `N3Optimal.lean`. The packing-level $N=3$ saddle theorems (Farkas certificates, first-order contact derivatives, and the not-a-local-maximum or minimum families) are not in this repository: they were formalized in Lean 4.14 with no `sorry` and only the standard axioms, and have not been ported to Lean 4.35.
 
 ### Equilateral triangles, \(N=5\)
 
@@ -23,9 +23,7 @@ Manuscript: `manuscripts/n5-triangles.md` and `manuscripts/n5-triangles.tex`.
 
 The natural-number fields `far_boxes_verified` and `peel_boxes_verified` on the Lean structure `GlobalBranchAndBoundCertificate` are default values. They are not a proof that those boxes were searched.
 
-An earlier draft of the \(N=5\) markdown abstract gave the surface fraction as \(69.034254\%\). The value \(5(3\theta^*-\pi)/(4\pi)\) is \(79.610856\%\), which is what `manuscript.tex` already said. The markdown now matches.
-
-**The manuscripts are not yet updated for N = 5.** `manuscripts/n5-triangles.*`, `summary/summary.tex` and `manuscripts/announcement/announcement.tex` still describe the Python far search as the global step.
+An earlier draft of the \(N=5\) markdown abstract gave the surface fraction as \(69.034254\%\). The value \(5(3\theta^*-\pi)/(4\pi)\) is \(79.610856\%\), which is what `manuscripts/n5-triangles.tex` already said. The markdown now matches. The \(N=5\) manuscripts, `summary/summary.tex`, and the announcement now take the Lean `native_decide` proof as the global step; the Python far search is recorded only as a superseded, unsound route (`docs/HISTORY.md`).
 
 ### Equilateral triangles, \(N=8\)
 
@@ -35,13 +33,13 @@ The classification is `N8.n8_classification` in `N8ClassMain.lean`, with the arg
 
 ### Regular squares, \(N=3\), \(N=4\), and \(N=6\)
 
-Manuscript: `manuscripts/squares.md` and `manuscripts/squares.tex`, written from `N3_PROOF.md`, `N4_THEOREM.md`, `N4_PROOF.md`, and the Lean file `SquaresN3.lean`.
+Manuscript: `manuscripts/squares.md` and `manuscripts/squares.tex`, together with the Lean file `SquaresN3.lean`. (Development notes `N3_PROOF.md`, `N4_THEOREM.md`, and `N4_PROOF.md` were sources for the manuscript and are not in this repository.)
 
 \(N=3\) bound, attainment, center equality, and the forcing of each spin are unconditional Lean theorems. `SquaresN3.n3_squares_forced_axis` says that at equality every frame has an axis along the inward tangent of each neighbouring cap. If it does not, the contact point lies in the open square and a push into the neighbouring cap lies in both open squares. A quarter-turn of the frame does not change the square, and the two neighbours determine the same axis, so the square is the prism square once the centers are placed. The centers are the equilateral triple already given by `n3_squares_equality_centres`, so the packing is the prism up to an orthogonal map. Axioms of the spin theorem: `propext`, `Classical.choice`, `Quot.sound`. The flat estimates \(r d^2/2\) and \(r d^2/8\) are not the spherical penetration; on the unit sphere the contact point crosses the turned edge by \((\sqrt{3}/4)(1-\cos d)\).
 
 \(N=6\): `n6_squares_bound` and `n6_squares_attained` give \(\cos^2 R\ge 1/3\), attained by the cube. `n6_squares_cube` and `n6_squares_unique` in `SquaresN6Unique.lean` classify every equality packing as that cube in an orthonormal frame and compare two such packings by the orthogonal map `frameMap`. Reversing one frame vector when the determinant is \(-1\) makes the map a rotation and does not change the cube. Axioms of those four theorems: `propext`, `Classical.choice`, `Quot.sound`.
 
-\(N=4\): \(R^*=\arctan\sqrt{1+\sqrt{5}}\), so \(\cos^2 R^*=\sqrt{5}-2\). The exact packing is checked by `n4_upper_exact.py`. The interval search finished. It is not still running. The three passes in `N4_THEOREM.md` are the files in `results/squares/`:
+\(N=4\): \(R^*=\arctan\sqrt{1+\sqrt{5}}\), so \(\cos^2 R^*=\sqrt{5}-2\). The exact packing is checked by `programs/squares/n4_upper_exact.py`. The interval search finished. It is not still running. The three passes described in `manuscripts/squares.md` are the files in `results/squares/`:
 
 | Pass | Nodes | Survivors | Finished |
 |---|---:|---:|---|
@@ -53,9 +51,9 @@ Manuscript: `manuscripts/squares.md` and `manuscripts/squares.tex`, written from
 \[
 R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01=1.0734400235777521,
 \]
-with the paper lemmas (gauge, caps, Tammes for four points, motion, monotonicity, compactness) and with the `ivsmax` rounding gap recorded in `N4_THEOREM.md`. There is no per-leaf kill certificate. Exact optimality is open.
+with the paper lemmas (gauge, caps, Tammes for four points, motion, monotonicity, compactness) and with the `ivsmax` rounding gap recorded in `manuscripts/squares.md`. There is no per-leaf kill certificate. Exact optimality is open.
 
-The local collar shipped in `results/squares/n4_local_iv.json` has \(\rho_w=0.016169038107441098\). `N4_THEOREM.md` still quotes an earlier collar \(9.733\times 10^{-3}\). The JSON matches the later development entry \(1.617\times 10^{-2}\). The \(0.01\) theorem does not use the collar.
+The local collar shipped in `results/squares/n4_local_iv.json` has \(\rho_w=0.016169038107441098\). An earlier development note quoted \(9.733\times 10^{-3}\); the manuscript follows the JSON. The \(0.01\) theorem does not use the collar.
 
 ## What the old outline got wrong
 

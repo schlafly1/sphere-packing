@@ -993,7 +993,7 @@ reference="thm:upright_antioptimal"}. ◻
 # Lean 4 Formalization {#sec:lean}
 
 The algebraic core of Sections 1--5 is machine-checked in Lean 4
-(toolchain `leanprover/lean4:v4.14.0`, Mathlib `v4.14.0`) in
+(toolchain `leanprover/lean4:v4.35.0-rc2`, Mathlib `v4.35.0-rc2`) in
 `lean/SphereTriangles/N3Optimal.lean`. The check for this repository, including axioms, is `docs/LEAN.md`.
 Declarations in `N3Optimal.lean` include the following.
 `girard_area_bound_n2` assumes the area inequality as a hypothesis.
