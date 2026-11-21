@@ -161,8 +161,12 @@ come from `SphereTriangles` (above); and the new files `N5Native/Optimal.lean`, 
 N5Native.Assemble N5Native.RootData N5Far N5F64 SphereTriangles.N5Optimal` (the whole N5Pilot chain against the
 shared definitions, the checkers and their soundness proofs, and `r0_ok`), then `assemble.sh`, which elaborated
 `T0`–`T36`, `Root`, `N5` and `Optimal` against the 600 cell `.olean` files of the run. The cell modules were not
-rebuilt: their sources differ from the built ones only by the header comment. The default `lake build` of this
-repository was also run.
+rebuilt: their sources differ from the built ones only by the header comment. The other Lean sources on that
+machine were byte-identical to this repository's (checked by SHA-256). The chain build finished at 13:04 PST
+(peak RAM about 18 GB) and the assembly ran 13:10–13:13 PST; `results/axioms_optimal.txt` is its output for the
+`Optimal` theorems, and the `#print axioms` of `n5` and `n5_unique` from the same assembly match
+`results/axioms_n5.txt`. The default `lake build` and `docs/print_axioms.sh` (156 theorems, standard axioms only)
+were also run in this repository on the same day.
 
 ### Our distributed run
 
