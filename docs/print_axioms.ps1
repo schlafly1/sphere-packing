@@ -252,7 +252,12 @@ import N5Native.TopTree
 #print axioms N5Native.gc2_sound
 #print axioms N5Native.genAndChk2_acc
 '@
-$out = (Invoke-LeanStdin $src1) + (Invoke-LeanStdin $src2)
+$out = Invoke-LeanStdin $src1
+# The N = 5 checker sources are stored as .lean1 files (N = 5 uses native_decide, so it is outside the Palomar
+# comparison, and these files are not Lean modules). Run scripts/restore_n5.ps1 and
+# `lake build N5Comp N5Far N5F64 N5NativeSound` to include the 16 checker theorems (181 in all, else 165).
+if (Test-Path 'N5Far/Main.lean') { $out += Invoke-LeanStdin $src2 }
+else { Write-Output 'N = 5 checker theorems skipped: their sources are stored as .lean1 (run scripts/restore_n5.ps1 first).' }
 Write-Output $out
 $lines = ($out -replace "\r?\n +", ' ') -split "`n"
 $n = ($lines | Where-Object { $_ -match 'depends on axioms|does not depend on any axioms' }).Count

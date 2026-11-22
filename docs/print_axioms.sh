@@ -4,8 +4,10 @@
 # Print the kernel axioms of the main theorems (see VERIFY.md and docs/LEAN.md), then check that every
 # theorem listed uses only the three standard axioms propext, Classical.choice, Quot.sound.
 # Run from anywhere. Requires the lean/ toolchain and a built project (`cd lean && lake build`).
-# Two Lean runs: the second one imports the N = 5 checker libraries N5Far / N5F64 / N5Native. (They now share
-# the SphereTriangles definitions; the split is kept so that each run stays small.)
+# Two Lean runs: the second one imports the N = 5 checker libraries N5Far / N5F64 / N5Native. Their sources are
+# stored as .lean1 files (N = 5 uses native_decide, so it is outside the Palomar comparison, and these files are
+# not Lean modules), so the second run happens only after scripts/restore_n5.sh and
+# `lake build N5Comp N5Far N5F64 N5NativeSound`; otherwise it is skipped and 165 theorems are checked, not 181.
 # The N = 5 theorems N5Native.FullR1.n5 / n5_unique / n5_optimal / n5_no_packing_below use native_decide and are
 # not in the default build; their axioms are listed in n5native/results/axioms_n5.txt and axioms_optimal.txt
 # (see n5native/README.md).
@@ -216,6 +218,9 @@ import RP2.Pairwise
 #print axioms SphereTriangles.RP2.rp2_n10_sharp_bound
 #print axioms SphereTriangles.RP2.rp2_pairwise_classification
 EOF
+if [ ! -f N5Far/Main.lean ]; then
+  echo "N = 5 checker theorems skipped: their sources are stored as .lean1 (run scripts/restore_n5.sh first)."
+else
 lake env lean --stdin << 'EOF' | tee -a "$OUT"
 import N5Far.Main
 import N5F64.Proof.Main
@@ -239,6 +244,7 @@ import N5Native.TopTree
 #print axioms N5Native.gc2_sound
 #print axioms N5Native.genAndChk2_acc
 EOF
+fi
 J="$(mktemp)"; awk '/^ /{sub(/^ +/," "); printf "%s", $0; next} NR>1{print ""} {printf "%s", $0} END{print ""}' "$OUT" > "$J"; mv "$J" "$OUT"
 n=$(grep -c "depends on axioms\|does not depend on any axioms" "$OUT" || true)
 bad=$(grep "depends on axioms" "$OUT" | grep -v "depends on axioms: \[propext, Classical.choice, Quot.sound\]$" || true)

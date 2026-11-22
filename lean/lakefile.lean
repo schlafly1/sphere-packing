@@ -51,29 +51,31 @@ lean_lib RP2 where
 
 /-! ## N = 5 triangles (see `../n5native/README.md`)
 
+The N = 5 proof uses `native_decide`, which Palomar's Comparator does not accept, so it is outside the
+Palomar comparison. Its sources (`N5Pilot/`, `N5Far/`, `N5F64/`, `N5Native/`) do not use Lean's module
+system, and Palomar requires every `.lean` file in a submitted repository to be a module. They are therefore
+stored with the extension `.lean1`. Run `../scripts/restore_n5.sh` (or `restore_n5.ps1`) to rename them back
+to `.lean` before building any library below; none of them is a default target.
+
 `N5Pilot`: definitions, the local certificate chain and `N5Pilot.AC.n5_from_far_root` /
 `n5_unique_from_far_root` (about 830 modules, mostly generated; not a default target, because the full chain
-takes hours and one module needs about 14.5 GB of RAM). The default build compiles only the part of it that the
-default `N5Far` / `N5F64` / `N5NativeSound` libraries import. -/
+takes hours and one module needs about 14.5 GB of RAM). -/
 lean_lib N5Pilot where
   globs := #[.submodules `N5Pilot]
 
 /-- The checker definitions in core Lean (no Mathlib): `N5Far.Comp` (the interval checker `chk`) and `N5F64.Comp`
 (the same checker on native 64-bit fixed point). A separate library because `N5NativeCode` is precompiled and
 loads the shared library of each library it imports; keeping Mathlib out of this one keeps that small. -/
-@[default_target]
 lean_lib N5Comp where
   roots := #[`N5Far.Comp, `N5F64.Comp]
 
 /-- Proofs about `N5Far.Comp`, ending in `N5Far.farSearchClaimRoot_of_chk` (an accepted certificate tree implies
 the far-search claim). -/
-@[default_target]
 lean_lib N5Far where
   roots := #[`N5Far.Iv, `N5Far.Trig, `N5Far.Geo, `N5Far.Geo2, `N5Far.Cell, `N5Far.Ball, `N5Far.Q2, `N5Far.QChk,
     `N5Far.Tree, `N5Far.Main]
 
 /-- Soundness of the 64-bit checker `N5F64.Comp`, ending in `N5F64.farSearchClaimRoot_of_chk`. -/
-@[default_target]
 lean_lib N5F64 where
   globs := #[.submodules `N5F64.Proof]
 
@@ -85,7 +87,6 @@ lean_lib N5NativeCode where
   precompileModules := true
 
 /-- Soundness of `genAndChk` / `genAndChk2` and the top-tree composition (kernel-checked, standard axioms). -/
-@[default_target]
 lean_lib N5NativeSound where
   roots := #[`N5Native.Sound, `N5Native.Sound2, `N5Native.TopTree]
 

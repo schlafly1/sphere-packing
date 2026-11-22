@@ -70,17 +70,19 @@ bash ../docs/print_axioms.sh
 # Windows:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
-`lake build` checks every proof in the default build (it has been observed to report about 9,163 jobs; the count can differ slightly). Linter warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state theorems for the Comparator tool, and `Solution.lean` / `SolutionNGon.lean` prove the same statements.
+`lake build` checks every proof in the default build (it has been observed to report about 9,075 jobs; the count can differ slightly). Linter warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state theorems for the Comparator tool, and `Solution.lean` / `SolutionNGon.lean` prove the same statements.
 
-`docs/print_axioms.sh` runs `#print axioms` on 181 theorems in the default build and ends with
+`docs/print_axioms.sh` runs `#print axioms` on 165 theorems in the default build and ends with
 
 ```
-AXIOM CHECK OK: 181 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 165 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
-The \(N=5\) uniqueness and optimality theorems are not in that list, because they use `native_decide`. The declaration table is [`docs/LEAN.md`](docs/LEAN.md). A reader new to Lean should start with [`VERIFY.md`](VERIFY.md).
+The \(N=5\) uniqueness and optimality theorems are not in that list, because they use `native_decide`. After the \(N=5\) sources are restored (below) and `lake build N5Comp N5Far N5F64 N5NativeSound`, the same script also checks the 16 soundness theorems of the \(N=5\) checkers, 181 in all. The declaration table is [`docs/LEAN.md`](docs/LEAN.md). A reader new to Lean should start with [`VERIFY.md`](VERIFY.md).
 
-The \(N=5\) `native_decide` proof lives in `lean/N5Pilot/`, `lean/N5Far/`, `lean/N5F64/`, and `lean/N5Native/`, with documentation, generators, and build scripts in [`n5native/`](n5native). It is the only part of the project that uses `native_decide`, and it is not in the default build. To build it: `lake build N5NativeProof` (about 556 core-hours; one module needs about 14.5 GB of RAM).
+The \(N=5\) `native_decide` proof lives in `lean/N5Pilot/`, `lean/N5Far/`, `lean/N5F64/`, and `lean/N5Native/`, with documentation, generators, and build scripts in [`n5native/`](n5native). It is the only part of the project that uses `native_decide`, and it is not in the default build. Because the \(N=5\) proof uses `native_decide`, it is outside the Palomar comparison (Palomar's Comparator permits only `propext`, `Classical.choice`, and `Quot.sound`). Palomar also requires every `.lean` file in a submitted repository to use Lean's module system, and the \(N=5\) sources do not, so they are stored as `.lean1` files with unchanged contents. Run `bash scripts/restore_n5.sh` (Windows: `.\scripts\restore_n5.ps1`) to rename them back to `.lean` before building anything \(N=5\); `scripts/restore_n5.sh --undo` reverses it. To build it: `bash scripts/restore_n5.sh`, then `cd lean && lake build N5NativeProof` (about 556 core-hours; one module needs about 14.5 GB of RAM).
+
+**Palomar.** The Comparator configurations `lean/comparator.json` (triangles and squares) and `lean/comparator_ngon.json` (three regular \(n\)-gons) compare the statements in `lean/Challenge.lean` and `lean/ChallengeNGon.lean`, which import only Mathlib, with the proofs re-exported by `Solution.lean` and `SolutionNGon.lean`. Metadata for the registry is `lean/formalization.yaml`. Results recorded in [`docs/LEAN.md`](docs/LEAN.md#comparator-configurations).
 
 Python checks that finish in seconds, from an environment with NumPy 2.4.1, mpmath, sympy, and python-flint:
 
@@ -95,7 +97,7 @@ python3 programs/n5/n5_local.py
 
 ## Trust base
 
-- **Default build.** The Lean kernel, the three standard axioms, and the Mathlib pin above. No `sorry` (outside the intentional `Challenge*` statement files), no custom `axiom`, and no `native_decide`.
+- **Default build.** The Lean kernel, the three standard axioms, and the Mathlib pin above. No `sorry` (outside the intentional `Challenge*` statement files), no custom `axiom`, and no `native_decide`. The default build does not include the \(N=5\) sources (stored as `.lean1`).
 - **\(N=5\) optimality.** The same, plus the soundness of 8,108 `native_decide` evaluations (Lean compiler, C compiler, runtime, and hardware). The floating-point planner inside the checker is not trusted: every step it proposes is re-checked by proved integer code. The cell modules of the recorded build were assembled from `.olean` files produced on several hosts. On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` (the `leanchecker` binary shipped with Lean 4.35.0-rc2) replayed that module's import tree through the kernel on one machine, including the 600 cell modules and the theorems `n5` and `n5_unique`. The replay accepts each `native_decide` step as an auxiliary axiom and does not re-execute the compiled checks, so the compiler and hardware remain in the trust base; see [`n5native/results/lean4checker.txt`](n5native/results/lean4checker.txt). On 22 November 2026, `leanchecker -v --fresh N5Native.Optimal` replayed the optimality module and its whole import tree (the cell modules, `n5`, `n5_unique`, and `n5_no_packing_below`, `n5_optimal`, `n5_nonempty_iff`, `n5_hRed`) on a second machine, an ARM64 Linux host, with exit 0 (wall 2 hours 5 minutes, peak 17.59 GiB). It too accepts the `native_decide` steps as axioms.
 - **Numerical results.** The cited Python scripts, their logs under `results/`, and the interval or exact arithmetic they use. There are no per-leaf search certificates for the \(N=4\) squares run.
 
@@ -104,7 +106,8 @@ python3 programs/n5/n5_local.py
 ```text
 summary/         short announcement (summary.tex, summary.pdf)
 manuscripts/     announcement, n5-triangles, n234-triangles, squares  (.md, .tex, .pdf)
-lean/            Lean 4 project (do not treat build products as sources)
+lean/            Lean 4 project (do not treat build products as sources; N=5 sources stored as .lean1)
+scripts/         restore_n5.sh / restore_n5.ps1: rename the N=5 .lean1 sources back to .lean
 VERIFY.md        how to check the proofs, including the N=5 proof
 docs/            LEAN.md, HISTORY.md, axiom scripts, N=8 notes, docs/squares/, and the Pages viewer
 n5native/        N=5 native_decide proof: documentation, generators, build scripts, timings, axiom listing
@@ -132,7 +135,7 @@ A finished global search for six triangles, exact optimality for four squares, a
 
 ## License and citation
 
-The repository is under the Apache License 2.0. See [`LICENSE`](LICENSE). Copyright (c) 2026 Roger Schlafly.
+The repository is under the Apache License 2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE). Copyright (c) 2026 Roger Schlafly.
 
 Please cite the announcement and this repository, for example:
 

@@ -25,13 +25,15 @@ lake build
 
 ## Sorry, admit, axiom
 
-In the default build (the libraries `SphereTriangles`, `RP2`, `NGonN3`, `PentagonN3`, `N5Comp`, `N5Far`, `N5F64`, `N5NativeSound`, `Solution`, `SolutionNGon`, and the `N5Pilot` modules they import) and in the N = 5 proof (`N5Pilot`, `N5NativeCode`, `N5NativeProof`), `sorry` and `admit` occur only in comments. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state the theorems for Comparator, and `Solution.lean` / `SolutionNGon.lean` prove them. There is no `axiom` declaration.
+In the default build (the libraries `SphereTriangles`, `RP2`, `NGonN3`, `PentagonN3`, `Challenge`, `ChallengeNGon`, `Solution`, and `SolutionNGon`) and in the N = 5 sources (`N5Pilot`, `N5Comp`, `N5Far`, `N5F64`, `N5NativeCode`, `N5NativeSound`, `N5NativeProof`, stored as `.lean1` files), `sorry` and `admit` occur only in comments. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state the theorems for Comparator, and `Solution.lean` / `SolutionNGon.lean` prove them. There is no `axiom` declaration.
 
 `native_decide` does not occur in the default build except in comments. It is used only by the N = 5 proof, in the non-default library `N5NativeProof`: `N5Native/RootData.lean` (`r0_ok`) and the 600 generated cell modules `N5Native/FullR1/C*.lean`, `G*.lean`. See [`../n5native/README.md`](../n5native/README.md). The earlier pilot library `Experimental` was removed on 21 November 2026 ([`HISTORY.md`](HISTORY.md)).
 
+**Why the N = 5 sources are `.lean1` files.** Because the N = 5 proof uses `native_decide`, it is outside the Palomar comparison (Palomar's Comparator permits only `propext`, `Classical.choice`, and `Quot.sound`). Palomar also requires every `.lean` file in a submitted repository to use Lean's module system, and the N = 5 sources do not, so they are stored as `.lean1` files with unchanged contents. Run `bash scripts/restore_n5.sh` (Windows: `.\scripts\restore_n5.ps1`) to rename them back to `.lean` before building anything N = 5; `scripts/restore_n5.sh --undo` reverses it. File paths for N = 5 in this document are the restored `.lean` names.
+
 ```bash
 # comments included; inspect hits by hand
-grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean'
+grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean' --include='*.lean1'
 ```
 
 ## Axiom check
@@ -42,13 +44,15 @@ grep -n -E 'sorry|admit|^axiom ' -r lean --include='*.lean'
 pwsh -File docs/print_axioms.ps1
 ```
 
-Both scripts print one line per theorem and then check them. On 21 November 2026, after a full `lake build` of the default targets, `docs/print_axioms.sh` exited 0 and ended with
+Both scripts print one line per theorem and then check them. On 21 November 2026, after a full `lake build` of the default targets (which then included the N = 5 checker libraries), `docs/print_axioms.sh` exited 0 and ended with
 
 ```
 AXIOM CHECK OK: 181 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
-The 181 names are the ones in the scripts. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and the soundness theorems of the N = 5 checkers (`N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.gc_sound`, `genAndChk_acc`, `gc2_sound`, `genAndChk2_acc`, …). The script runs Lean twice; the second run imports the N = 5 checker libraries, which now use the `SphereTriangles` definitions (`N5Pilot/SP/Basic.lean` imports them). The N = 5 theorems `N5Native.FullR1.n5`, `n5_unique`, `n5_no_packing_below`, `n5_optimal`, `n5_hRed`, `n5_main` and `n5_nonempty_iff` are not in the scripts: their axioms include 8,108 `native_decide` axioms, listed in `n5native/results/axioms_n5.txt` and `axioms_optimal.txt`. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
+On 22 November 2026, after the N = 5 sources were renamed to `.lean1` and the default build no longer included the N = 5 checker libraries, a full `lake build` (9,075 jobs) followed by `docs/print_axioms.sh` exited 0 and ended with `AXIOM CHECK OK: 165 theorems, each uses at most propext, Classical.choice, Quot.sound`.
+
+The 181 names are the ones in the scripts; 165 of them are in the default build, and the other 16 (the N = 5 checker theorems) are checked only after `scripts/restore_n5.sh` and `lake build N5Comp N5Far N5F64 N5NativeSound`. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and the soundness theorems of the N = 5 checkers (`N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.gc_sound`, `genAndChk_acc`, `gc2_sound`, `genAndChk2_acc`, …). The script runs Lean twice; the second run, skipped while the N = 5 sources are `.lean1` files, imports the N = 5 checker libraries, which use the `SphereTriangles` definitions (`N5Pilot/SP/Basic.lean` imports them). The N = 5 theorems `N5Native.FullR1.n5`, `n5_unique`, `n5_no_packing_below`, `n5_optimal`, `n5_hRed`, `n5_main` and `n5_nonempty_iff` are not in the scripts: their axioms include 8,108 `native_decide` axioms, listed in `n5native/results/axioms_n5.txt` and `axioms_optimal.txt`. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
 
 The conditional \(N=5\) theorems in `SphereTriangles` depend only on those three standard axioms **and** on their hypothesis `hRed`. `#print axioms` does not list hypotheses. `N5Native.FullR1.n5_hRed` proves `hRed`, modulo `native_decide`. The fields `far_boxes_verified` and `peel_boxes_verified` on `GlobalBranchAndBoundCertificate` are default natural numbers in a structure, not theorems.
 
@@ -65,7 +69,7 @@ The conditional \(N=5\) theorems in `SphereTriangles` depend only on those three
 | \(N=5\) shrinking: a packing at edge cosine \(c\) gives one at any \(c'\in(c,1)\) with disjoint closed triangles | `SphereTriangles.N5Shrink.exists_shrink` | `SphereTriangles/N5Shrink.lean` | unconditional |
 | \(N=5\) optimality from rigid uniqueness at \(-1/8\) (bound, `CongruentPacking`, `hRed`, feasible range) | `SphereTriangles.N5Opt.no_packing_below`, `congruent_of_rigid`, `globalToLocalReduction_of_rigid`, `sharp_bound_of_rigid`, `nonempty_iff_of_rigid` | `SphereTriangles/N5Optimal.lean` | unconditional (from the hypothesis `RigidUniqueness`) |
 | \(N=5\) no packing with \(\cos a<-1/8\); existence, bound and uniqueness together; `hRed`; feasible range \(-1/8\le c<1\) | `N5Native.FullR1.n5_no_packing_below`, `n5_optimal`, `n5_hRed`, `n5_main`, `n5_nonempty_iff` | `N5Native/Optimal.lean` | modulo `native_decide` (8,108 uses); non-default library `N5NativeProof` |
-| \(N=5\) checker soundness | `N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc` | `N5Far/Main.lean`, `N5F64/Proof/Main.lean`, `N5Native/Sound.lean`, `N5Native/Sound2.lean` | unconditional |
+| \(N=5\) checker soundness | `N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc` | `N5Far/Main.lean`, `N5F64/Proof/Main.lean`, `N5Native/Sound.lean`, `N5Native/Sound2.lean` | unconditional; not in the default build (`.lean1` sources) |
 | The Python far search (13,235,121 boxes) | — | — | removed: a pruning cut was unsound (`docs/HISTORY.md`). The box counts on `GlobalBranchAndBoundCertificate` are default values, not theorems |
 | \(N=3\) triangles, \(\cos a\ge -1/3\) | `n3_packing_cos_edge_ge` | `SphereTriangles/SeparationBound.lean` | unconditional |
 | \(N=4\) triangles, \(\cos a\ge -1/3\) | `n4_packing_cos_edge_ge` | `SphereTriangles/SeparationBound.lean` | unconditional (no Girard hypothesis) |

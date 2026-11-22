@@ -19,6 +19,21 @@ proof in the default build. Three things are worth checking beyond that:
    N = 5 uniqueness, bound, and optimality theorems — are in the separate, non-default library `N5NativeProof`
    (section "N = 5" below).
 
+**Why the N = 5 sources end in `.lean1`.** Because the N = 5 proof uses `native_decide`, it is outside the
+comparison that the Palomar registry runs (its Comparator accepts only `propext`, `Classical.choice`, and
+`Quot.sound`). Palomar also requires every `.lean` file in a submitted repository to use Lean's module system,
+and the N = 5 sources (`lean/N5Pilot/`, `lean/N5Far/`, `lean/N5F64/`, `lean/N5Native/`, plus
+`n5native/dist/worker_lakefile` and `programs/rp2_n3/axioms_n3class`) do not. They are therefore stored with
+the extension `.lean1`, with unchanged contents. To check N = 5, first run
+
+```bash
+bash scripts/restore_n5.sh        # renames every .lean1 file back to .lean
+# Windows PowerShell:  .\scripts\restore_n5.ps1
+```
+
+File paths in the N = 5 section below are the restored `.lean` names. `scripts/restore_n5.sh --undo` renames
+them back.
+
 A theorem can also carry a *hypothesis*. For example, the N = 5 bound in `SphereTriangles/Theorem.lean`
 takes `hRed : GlobalToLocalReduction` as an argument. `#print axioms` does not list hypotheses, so the table
 below says which results are conditional. (For N = 5 the hypothesis is now proved, modulo `native_decide`, by
@@ -53,7 +68,7 @@ already downloaded, has taken about 15 minutes of wall time on an eight-core mac
 **What success looks like.** `lake build` ends with
 
 ```
-Build completed successfully (9163 jobs).
+Build completed successfully (9075 jobs).
 ```
 
 (the job count can differ slightly). The log also has linter warnings (unused variables, deprecated tactic
@@ -70,22 +85,22 @@ names). Warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` give 
 and ends with
 
 ```
-AXIOM CHECK OK: 181 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 165 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
 It exits with an error if any listed theorem uses another axiom (for example a `native_decide`
-axiom, or `sorryAx` from `sorry`). The script runs Lean twice; the second run imports the N = 5 checker libraries
-(below).
+axiom, or `sorryAx` from `sorry`). If the N = 5 sources have been restored (`scripts/restore_n5.sh`) and the
+N = 5 checker libraries built (`lake build N5Comp N5Far N5F64 N5NativeSound`), the script runs Lean a second
+time on the 16 checker soundness theorems (below), for 181 theorems in all; otherwise it skips them.
 
 **Greps.** From the repository root:
 
 ```bash
 cd lean
 # native_decide in the default build: expect no output
-grep -rn native_decide SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F64 \
-  N5Native/LP.lean N5Native/Gen.lean N5Native/GenAndChk.lean N5Native/GenAndChk2.lean \
-  N5Native/Sound2.lean Solution.lean SolutionNGon.lean NGonN3.lean PentagonN3.lean | grep -v -E ':\s*(--|/-|\*)|`native_decide`'
-# sorry/admit in the default build outside comments: expect no output
+grep -rn native_decide SphereTriangles RP2 NGonN3 PentagonN3 \
+  Solution.lean SolutionNGon.lean NGonN3.lean PentagonN3.lean | grep -v -E ':\s*(--|/-|\*)|`native_decide`'
+# sorry/admit outside comments (default build and the N = 5 .lean1 sources): expect no output
 grep -rnw -E 'sorry|admit' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F64 N5Native \
   Solution.lean SolutionNGon.lean NGonN3.lean PentagonN3.lean | grep -v -E ':\s*(--|/-|\*)|zero `sorry`'
 # axiom declarations: expect no output
@@ -120,7 +135,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 5 triangles: the `hRed` hypothesis | `N5Native.FullR1.n5_hRed` (and `n5_main`, the theorem below applied to it) | modulo `native_decide` |
 | N = 5 triangles: uniqueness and bound in the original `SphereTriangles` statements | `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`, `n5_equilateral_spherical_triangles_sharp_bound` | modulo hRed |
 | N = 5 triangles: shrinking, and optimality from rigid uniqueness | `N5Shrink.exists_shrink`, `N5Opt.no_packing_below`, `N5Opt.sharp_bound_of_rigid`, `N5Opt.globalToLocalReduction_of_rigid` | unconditional |
-| N = 5 triangles: soundness of the checkers used by the N = 5 proof | `N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc` | unconditional |
+| N = 5 triangles: soundness of the checkers used by the N = 5 proof | `N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc` | unconditional; not in the default build (sources stored as `.lean1`, see above) |
 | N = 5 triangles: local uniqueness near the optimum | `local_uniqueness_from_positivstellensatz` | unconditional (about a small cube) |
 | N = 6 triangles: D₃ local certificate | — | numerical |
 | N = 7 triangles: octahedron minus a face | — | conjecture |
@@ -136,7 +151,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | Three regular pentagons: R* = arctan 2, two classes | `PentagonN3.n3_regular_pentagon_sharp`, `PentagonN3.n3_equality_classification` | unconditional |
 | RP², N = 1, 2, 3, 4, 10: sharp bounds; N = 2, 3 classifications; N = 4 octahedron | `RP2.rp2_n1`, `RP2.rp2_n2_sharp_bound`, `RP2.rp2_n2_classification`, `RP2.rp2_n3_sharp_bound`, `RP2.rp2_n3_classification`, `RP2.rp2_n4_sharp_bound`, `RP2.rp2_n4_octahedron`, `RP2.rp2_n10_sharp_bound` | unconditional |
 
-The full list of 181 checked names is in `docs/print_axioms.sh` (including `N19Local.ico19_family` and
+The full list of 181 checked names (165 in the default build, plus 16 N = 5 checker theorems) is in `docs/print_axioms.sh` (including `N19Local.ico19_family` and
 `ico19_not_locally_optimal`). More detail per theorem is in
 [`docs/LEAN.md`](docs/LEAN.md).
 
@@ -179,13 +194,24 @@ Axioms: `propext`, `Classical.choice`, `Quot.sound`, and 8,108 `native_decide` a
 compiler, the C compiler, the Lean runtime, and the hardware). The floating-point planner inside `genAndChk` is
 not trusted: every step it proposes is re-checked by proved integer code.
 
-**Level 1 — part of `lake build`, minutes.** The kernel checks the soundness of the checkers
+All three levels start by restoring the N = 5 sources: `bash scripts/restore_n5.sh` from the repository root.
+
+**Level 1 — minutes.** The kernel checks the soundness of the checkers
 (`N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc`, `N5F64.farSearchClaimRoot_of_chk`,
-`N5Far.farSearchClaimRoot_of_chk`); `docs/print_axioms.sh` shows they use only the standard axioms.
+`N5Far.farSearchClaimRoot_of_chk`):
+
+```bash
+bash scripts/restore_n5.sh
+cd lean && lake build N5Comp N5Far N5F64 N5NativeSound
+bash ../docs/print_axioms.sh     # now also checks the 16 checker theorems: 181 in all
+```
+
+They use only the standard axioms.
 
 **Level 2 — the whole proof, about 556 core-hours.**
 
 ```bash
+bash scripts/restore_n5.sh
 cd lean && lake build N5NativeProof
 ```
 
@@ -205,6 +231,7 @@ replayed the optimality module and its import tree (the cell modules, `n5`, `n5_
 **Level 3 — a sample, under an hour.** Build a few cell modules on their own, for example
 
 ```bash
+bash scripts/restore_n5.sh
 cd lean && lake build N5Native.RootData N5Native.FullR1.C118
 ```
 

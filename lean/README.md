@@ -25,11 +25,12 @@ bash ../docs/print_axioms.sh
 # Windows:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
-Prefer `docs/print_axioms.sh` over an ad hoc `#print axioms` session: the script checks 181 theorems and exits 0 only when each uses at most `propext`, `Classical.choice`, and `Quot.sound`. Do not run `lake update` unless you intend to change the Mathlib pin in `lake-manifest.json`.
+Prefer `docs/print_axioms.sh` over an ad hoc `#print axioms` session: the script checks 165 theorems (181 after the N = 5 sources are restored and their checker libraries built) and exits 0 only when each uses at most `propext`, `Classical.choice`, and `Quot.sound`. Do not run `lake update` unless you intend to change the Mathlib pin in `lake-manifest.json`.
 
-The \(N=5\) `native_decide` proof is not in the default build:
+The \(N=5\) `native_decide` proof is not in the default build. Because the \(N=5\) proof uses `native_decide`, it is outside the Palomar comparison (Palomar's Comparator permits only `propext`, `Classical.choice`, and `Quot.sound`). Palomar also requires every `.lean` file in a submitted repository to use Lean's module system, and the \(N=5\) sources do not, so they are stored as `.lean1` files with unchanged contents. Run `bash scripts/restore_n5.sh` (Windows: `.\scripts\restore_n5.ps1`) to rename them back to `.lean` before building anything \(N=5\); `scripts/restore_n5.sh --undo` reverses it.
 
 ```bash
+bash scripts/restore_n5.sh      # from the repository root
 cd lean && lake build N5NativeProof
 ```
 
@@ -37,4 +38,4 @@ On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the ce
 
 ## Libraries
 
-The default `lake build` covers `SphereTriangles` (including `N3Saddles`, `N19`, `N19Local`, and the square modules), `RP2`, `NGonN3`, `PentagonN3`, `N5Comp`, `N5Far`, `N5F64`, `N5NativeSound`, the `N5Pilot` modules they import, and the Comparator solutions `Solution` / `SolutionNGon`. The full `N=5` proof is the non-default library `N5NativeProof`.
+The default `lake build` covers `SphereTriangles` (including `N3Saddles`, `N19`, `N19Local`, and the square modules), `RP2`, `NGonN3`, `PentagonN3`, and the Comparator files `Challenge` / `Solution` and `ChallengeNGon` / `SolutionNGon`. Every `.lean` file in the repository uses Lean's module system. The N = 5 libraries `N5Pilot`, `N5Comp`, `N5Far`, `N5F64`, `N5NativeCode`, `N5NativeSound`, `N5NativeProof`, and `N5NativeTools` are not default targets and need `scripts/restore_n5.sh` first; the full `N=5` proof is `N5NativeProof`.

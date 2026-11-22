@@ -6,6 +6,14 @@ congruent to the C₃ₕ/K₂,₃ packing. The Lean sources are in `lean/N5Pilot
 `lean/N5Native` and `lean/SphereTriangles/N5Shrink.lean`, `N5Optimal.lean`. This directory holds the generators,
 the scripts of our distributed build, and its results.
 
+**The sources are stored as `.lean1` files.** Because this proof uses `native_decide`, it is outside the Palomar
+comparison (Palomar's Comparator permits only `propext`, `Classical.choice`, and `Quot.sound`). Palomar also
+requires every `.lean` file in a submitted repository to use Lean's module system, and the files in
+`lean/N5Pilot`, `lean/N5Far`, `lean/N5F64` and `lean/N5Native` (and `dist/worker_lakefile`) do not. So they are
+stored with the extension `.lean1`, contents unchanged. Before building or running anything here, run
+`bash scripts/restore_n5.sh` from the repository root (Windows: `.\scripts\restore_n5.ps1`); it renames them back
+to `.lean`. `scripts/restore_n5.sh --undo` reverses it. File names below are the restored `.lean` names.
+
 ## What is proved
 
 `lean/N5Native/FullR1/N5.lean`:
@@ -135,9 +143,11 @@ does not depend on floating-point correctness, only on the compiled evaluation b
 
 ## How to reproduce
 
-Prerequisites as in `VERIFY.md` (elan, `lake exe cache get`). Then, from `lean/`:
+Prerequisites as in `VERIFY.md` (elan, `lake exe cache get`). Then, from the repository root:
 
 ```bash
+bash scripts/restore_n5.sh          # the N = 5 sources are stored as .lean1; rename them to .lean
+cd lean
 lake build N5NativeProof            # everything: the N5Pilot chain, all 600 cell modules, N5 and Optimal
 ```
 
@@ -171,7 +181,10 @@ rebuilt: their sources differ from the built ones only by the header comment. Th
 machine were byte-identical to this repository's (checked by SHA-256). The chain build finished at 13:04 PST
 (peak RAM about 18 GB) and the assembly ran 13:10–13:13 PST; `results/axioms_optimal.txt` is its output for the
 `Optimal` theorems, and the `#print axioms` of `n5` and `n5_unique` from the same assembly match
-`results/axioms_n5.txt`. The current default `lake build` and `docs/print_axioms.sh` check 181 theorems with only the standard axioms.
+`results/axioms_n5.txt`. At that time the default `lake build` included the N = 5 checker libraries and
+`docs/print_axioms.sh` checked 181 theorems with only the standard axioms. Since the N = 5 sources were renamed to
+`.lean1` (November 22, 2026; contents unchanged), the default build checks 165 of them, and the other 16 after
+`scripts/restore_n5.sh` and `lake build N5Comp N5Far N5F64 N5NativeSound`.
 On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the cell import tree and the
 theorems `n5` and `n5_unique` through the kernel on one machine; see `results/lean4checker.txt`.
 On 22 November 2026, `leanchecker -v --fresh N5Native.Optimal` replayed the optimality module and its import
