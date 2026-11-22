@@ -72,10 +72,11 @@ triangles, \(N=5\) & \(\theta^*=\arccos(-1/7)\approx 98.2132\dg\), unique & exis
 triangles, \(N=6\) & candidate \(\theta\approx 96.0002279\dg\) & local floating-point certificate. The global search at the candidate angle is unfinished \\
 triangles, \(N=7\) & conjectured \(\theta^*=90\dg\), octahedron minus one triangle & conjecture. Not Lean. No saved \(N=7\) search log \\
 triangles, \(N=8\) & edge cosine \(0\), every equality packing is a twisted octahedron & Lean, unconditional \\
+triangles, \(N=19\) & \(72.02\dg<\theta^*\le72.63\dg\); icosahedron minus a face not optimal and not local & Lean, unconditional: \code{n19\_exists} and \code{N19Local.ico19\_not\_locally\_optimal}. Best numerical \(72.0289\dg\). Exact optimality open \\
 squares, \(N=2\) & \(\cos^2 R=0\), opposite hemispheres & Lean, unconditional \\
 squares, \(N=3\) & \(R=\arccos(1/\sqrt{7})\), the right prism, spin included & Lean, unconditional \\
 squares, \(N=4\) & \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) & exact script plus interval search. Not Lean. Equality \(R_{\mathrm{opt}}=R^*\) is open \\
-squares, \(N=5\) & conjectured cube minus one square & conjecture. Not Lean. No saved \(N=5\) square search \\
+squares, \(N=5\) & \(\cos^2 R\ge 1/3\), cube minus one face & Lean, unconditional for the bound and attainment (\code{n5\_squares\_sharp}). Uniqueness is a paper proof, not Lean \\
 squares, \(N=6\) & cube, \(\cos^2 R=1/3\), unique up to rotation & Lean, unconditional: \code{n6\_squares\_bound}, \code{n6\_squares\_attained}, \code{n6\_squares\_cube}, \code{n6\_squares\_unique} \\
 \bottomrule
 \end{tabular}
@@ -257,7 +258,7 @@ The classification says that every optimal eight-triangle packing, not only the 
 There is no saved \(N=7\) numerical search in this repository, in \code{results/}, or in the notes under \code{background/}.
 The regular octahedron is eight congruent equilateral triangles of angle \(90\dg\), and \code{N8.n8\_sharp\_bound} places those eight with disjoint open interiors at edge cosine \(0\).
 Deleting one face leaves seven triangles at the same angle.
-The conjecture is that this packing is optimal, and that it is unique up to a rotation of the sphere which puts four of the triangles onto a tiling of one hemisphere, with the other three triangles rotates of one another in the opposite hemisphere.
+The conjecture is that this packing is optimal, and that it is unique up to a rotation of the sphere which puts four of the triangles onto a tiling of one hemisphere, with the other three triangles rotations of one another in the opposite hemisphere.
 That uniqueness is not proved, and it is not a Lean theorem.
 The right-hand picture in Figure~\ref{fig:n8} is this configuration.
 
@@ -420,17 +421,16 @@ The set of cube faces is unchanged: the six centers are still \(\{\pm b_1,\pm b_
 That sign flip is not a separate Lean declaration.
 The named uniqueness theorem is the orthogonal map together with the relabeling.
 
-Five squares are a conjecture, not a Lean theorem.
-The conjectured optimum is the cube with one face removed, unique up to rotation, at the cube's circumradius \(\cos^2 R=1/3\).
-This repository has no saved numerical search for five squares.
-Five of the six faces in \code{n6\_squares\_attained} are pairwise disjoint at that radius.
-Optimality of five squares, and uniqueness up to rotation, are not proved.
+Five squares have a Lean bound and attainment: \code{SquaresN5.n5\_squares\_bound},
+\code{n5\_squares\_attained}, and \code{n5\_squares\_sharp} give \(\cos^2 R\ge 1/3\), attained by the cube
+minus one face, using \code{no\_five\_pairwise\_neg}. Uniqueness up to rotation is a paper proof in the
+announcement, not a Lean theorem.
 Figure~\ref{fig:sqn5} is that configuration.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.58\textwidth]{fig_sq_n5.pdf}
-\caption{Five faces of the cube. The picture is the conjectured packing of five squares. Optimality is not proved.}
+\caption{Five faces of the cube, the optimal packing of five squares. The bound and attainment are Lean theorems; uniqueness is a paper proof, not Lean.}
 \label{fig:sqn5}
 \end{figure}
 

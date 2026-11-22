@@ -15,8 +15,8 @@ $$\label{eq:halfspace_def}
 T(U) = \left\{x \in S^2 : u_i \cdot x \ge 0 \text{ for } i = 1, 2, 3\right\}.$$
 Let $c := \cos\theta \in (-1, 1/2)$ denote the interior-angle cosine. By
 the spherical law of cosines for angles and sides and Napier's rules for
-the right spherical triangle formed by the spherical circumcentre (and
-incentre) $C \in S^2$, a vertex $V_k \in S^2$, and an adjacent edge
+the right spherical triangle formed by the spherical circumcenter (and
+incenter) $C \in S^2$, a vertex $V_k \in S^2$, and an adjacent edge
 midpoint, the spherical side length $a \in (0, \pi)$, circumradius
 $R \in (0, \pi/2)$, inradius $r \in (0, \pi/2)$, tangent parameter
 $t := \tan R \in (0, \infty)$, and spherical surface area
@@ -115,7 +115,7 @@ hemispheres separated by a great circle of area $2\pi$.*
 :::
 
 ::: proof
-*Proof.* For any $\theta \in (\pi/3, \pi)$, place $T_1$ centred at the
+*Proof.* For any $\theta \in (\pi/3, \pi)$, place $T_1$ centered at the
 North Pole $P_+ = (0,0,1)$ with circumradius $R(\theta) < \pi/2$. Then
 $T_1$ lies strictly in the open northern hemisphere $\{z > 0\}$, while
 its antipodal image $T_2 = -T_1$ lies strictly in the open southern
@@ -136,7 +136,7 @@ optimal angle is $\theta^*(4) = \frac{2\pi}{3} = 120^\circ$
 ($\cos\theta^*(4) = -1/2$), with $\cos a^*(4) = -1/3$
 ($a^*(4) \approx 109.47122063^\circ$). Moreover, equality
 $\theta = 120^\circ$ is uniquely realized (up to $\mathrm{O}(3)$ and
-relabelling) by the regular tetrahedral tiling $T_1, T_2, T_3, T_4$ of
+relabeling) by the regular tetrahedral tiling $T_1, T_2, T_3, T_4$ of
 $S^2$.*
 :::
 
@@ -191,7 +191,7 @@ $\theta$ has no non-trivial minimum on the raw feasible set
 $\{(q,\theta)\}$. To classify critical configurations meaningfully we
 eliminate this trivial shrinking degree of freedom. For each fixed
 arrangement $q = (q_1,\dots,q_N) \in \mathrm{SO}(3)^N$ of triangle
-centres and spin orientations, define the *contact (first-collision)
+centers and spin orientations, define the *contact (first-collision)
 angle*
 $$\theta_{\max}(q) := \sup\bigl\{\theta \in (\pi/3, \pi) : T_1(q_1, \theta), \dots, T_N(q_N, \theta)\ \text{have pairwise disjoint interiors}\bigr\},$$
 obtained by expanding all $N$ triangles simultaneously from $q$ until
@@ -210,7 +210,7 @@ and:
 
 -   An **anti-optimal (jamming minimum / worst-spin contact)
     configuration** on a slice of arrangements (such as the
-    equatorial-circumcentre slice $\delta = 0$) is an arrangement $q^*$
+    equatorial-circumcenter slice $\delta = 0$) is an arrangement $q^*$
     where *every* perturbation of the orientation parameter on that
     slice opens clearance between the colliding vertices and lets the
     triangles expand to a *strictly larger* contact angle,
@@ -231,7 +231,7 @@ $$\label{eq:lunes}
 L_0 = \{\phi \in [-60^\circ, 60^\circ]\}, \qquad
 L_1 = \{\phi \in [60^\circ, 180^\circ]\}, \qquad
 L_2 = \{\phi \in [-180^\circ, -60^\circ]\}.$$ For a triangle $T_0$ whose
-circumcentre $C_0 = (\cos\delta, 0, \sin\delta)$ lies on the prime
+circumcenter $C_0 = (\cos\delta, 0, \sin\delta)$ lies on the prime
 meridian $\phi = 0^\circ$ at latitude
 $\delta \in [-\pi/2 + R, \pi/2 - R]$ with spin angle
 $\psi \in (-\pi, \pi]$ measured counterclockwise from the due-East
@@ -327,7 +327,7 @@ and $W_2 = \frac{\sqrt{3}}{9}(-1,-1,5)$.
 
 ## Configuration Family 3 --- Tilted Equatorial ($\psi = 0^\circ$, Minimax Saddle)
 
-When a triangle has circumcentre on the equator ($\delta = 0$) and tilt
+When a triangle has circumcenter on the equator ($\delta = 0$) and tilt
 $\psi = 0^\circ$,
 formula [\[eq:phi_vertex\]](#eq:phi_vertex){reference-type="eqref"
 reference="eq:phi_vertex"} gives $\phi_0 = \arctan(t) = R$ (with $V_0$
@@ -340,7 +340,7 @@ W(0, 0, t) = \arctan(t) + \arctan\!\left(\frac{t}{2}\right) = R + r.$$
 ### Variant 3b / Saddle 2 ($C_{3h}$ Three Tilted Equatorial, $\theta_2 \approx 114.93154690^\circ$) {#variant-3b-saddle-2-c_3h-three-tilted-equatorial-theta_2-approx-114.93154690circ .unnumbered}
 
 Three tilted equatorial triangles ($\delta_k = 0$, $\psi_k = 0^\circ$)
-with circumcentres at longitudes $0^\circ, 120^\circ, 240^\circ$ touch
+with circumcenters at longitudes $0^\circ, 120^\circ, 240^\circ$ touch
 cyclically in 3D---each equatorial vertex $V_{k,0}$ ($z = 0$) lying at
 the midpoint ($z = 0$) of the next triangle's vertical meridian edge
 $V_{k+1,1}V_{k+1,2}$---if and only if $$\label{eq:saddle2_width}
@@ -392,7 +392,7 @@ change of $\psi$ on the slice opens clearance and strictly increases the
 contact angle (whereas the Tilted spin $\psi = 0^\circ$ is the best
 equatorial spin).
 
-When a triangle has its circumcentre on the equator ($\delta = 0$) and
+When a triangle has its circumcenter on the equator ($\delta = 0$) and
 sits upright ($\psi = -90^\circ$ with $V_0$ pointing due South, or
 $\psi = +90^\circ$ with $V_0$ pointing due North), its two wide vertices
 $V_1, V_2$ have azimuths $\alpha_1 = \pi/6$ and $\alpha_2 = 5\pi/6$ (for
@@ -405,7 +405,7 @@ W_{\mathrm{up}}(0, 0, t) = 2\arctan\!\left(\frac{\sqrt{3}}{2}\,t\right).$$
 ### Variant 4b / Anti-Optimum 4 ($D_{3h}$ Three Upright Equatorial, $\theta_4 \approx 104.47751219^\circ$) {#variant-4b-anti-optimum-4-d_3h-three-upright-equatorial-theta_4-approx-104.47751219circ .unnumbered}
 
 Three upright equatorial triangles ($\delta_k = 0$,
-$\psi_k = -90^\circ$) with circumcentres at longitudes
+$\psi_k = -90^\circ$) with circumcenters at longitudes
 $0^\circ, 120^\circ, 240^\circ$ touch pairwise at their upper vertices
 $V_{k,1}, V_{k,2}$ on the bounding meridians
 $\phi = \pm 60^\circ, 180^\circ$ in 3D if and only if
@@ -584,7 +584,7 @@ $(\delta, \psi) = (0, 0)$ (Configuration Family 3, comprising Variant 3a
 Saddle 2 at $\theta_2 \approx 114.93154690^\circ$) and prove that it is
 a piecewise-smooth minimax saddle point.
 
-For $(\delta, \psi)$ in a neighbourhood of $(0, 0)$ and
+For $(\delta, \psi)$ in a neighborhood of $(0, 0)$ and
 $\theta \in (\pi/2, 2\pi/3)$ (so
 $t = \tan R \in (\sqrt{2}, 2\sqrt{2})$), vertex $V_0$
 ($\alpha_0 = \psi$) is the unique easternmost vertex of $T_0$, while
@@ -864,14 +864,14 @@ function $W_{\mathrm{up}}(\delta, \Delta\psi, t)$ satisfies:*
     $$\label{eq:W_up_grad_hess_origin}
     \frac{\partial W_{\mathrm{up}}}{\partial\delta}(0, 0, t) = \frac{2\sqrt{3}\,t^2}{3t^2 + 4} > 0, \qquad
     \nabla^2_{(\delta, \Delta\psi)} W_{\mathrm{up}}(0, 0, t) = \frac{4\sqrt{3}\,t(5t^2 + 4)}{(3t^2 + 4)^2}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.$$
-    Thus shifting the circumcentre $C_0$ toward the apex ($\delta < 0$
+    Thus shifting the circumcenter $C_0$ toward the apex ($\delta < 0$
     for $\psi = -90^\circ$, or $\delta > 0$ for $\psi = +90^\circ$)
     decreases $W_{\mathrm{up}}$ to first order, so
     $(\delta, \Delta\psi) = (0, 0)$ is stabilized at $\delta = 0$ only
     when equatorial reflection symmetry $z \mapsto -z$ is imposed, or in
     Variant 4b ($\theta_4 = \arccos(-1/4) \approx 104.4775^\circ$) when
     the three upright triangles alternate orientations
-    $(+90^\circ, -90^\circ, \dots)$ or have their circumcentres
+    $(+90^\circ, -90^\circ, \dots)$ or have their circumcenters
     constrained to the equator.*
 
 3.  ***Unconstrained Morse saddle at $\delta^* = -\arctan(t/2)$ and
@@ -1049,7 +1049,7 @@ The bound $\theta\le 120^\circ$ for $N=3$ and $N=4$ is `n3_packing_cos_edge_ge`,
 The $N=4$ bound is the $N=3$ bound applied to three of the four triangles.
 It does not assume Girard's formula. Attainment is `n3_existence_at_optimal_angle`
 and `n4_existence_at_optimal_angle`. Classification of optimal $N=3$ packings,
-as vertex sets after one cyclic relabelling and one orthogonal map, is
+as vertex sets after one cyclic relabeling and one orthogonal map, is
 `n3_classification` in `N3Classify.lean`. Class I and Class II are distinct
 by `classI_not_map_classII` in `N3Distinct.lean`. Rigidity given the separating
 lunes and a pole sign is `n3_rigidity`. Uniqueness for $N=4$, as vertex sets

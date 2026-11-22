@@ -66,17 +66,17 @@ with equality precisely when $e$ is the inward unit tangent of the cap at $P_{ij
 If no frame axis is that tangent, $P_{ij}$ lies in the open square, and $P_{ij}+\varepsilon c_j$ lies in both open squares for every sufficiently small $\varepsilon>0$.
 \code{n3\_squares\_forced\_axis} is this statement for every ordered pair.
 It is not a small-angle expansion: the same strict inequality rules out every spin that is not a symmetry of the square.
-A quarter-turn of the frame leaves the square unchanged, and the two neighbouring tangents are opposite because the centers sum to zero, so the second frame axis is the orthogonal line in the tangent plane.
+A quarter-turn of the frame leaves the square unchanged, and the two neighboring tangents are opposite because the centers sum to zero, so the second frame axis is the orthogonal line in the tangent plane.
 The edge through $P_{ij}$ is then the common tangent great circle, which is the prism edge once the centers have been placed.
 
-A Euclidean model of radius $r$ suggests that a turn by an angle $d$ crosses the common tangent by about $r d^2/2$, while the neighbouring circle recedes by about $r d^2/8$.
+A Euclidean model of radius $r$ suggests that a turn by an angle $d$ crosses the common tangent by about $r d^2/2$, while the neighboring circle recedes by about $r d^2/8$.
 On the unit sphere the contact-point penetration of the turned edge is
 \[
 n(d)\cdot P=\sin r\cos r\,(1-\cos d)=\frac{\sqrt{3}}{4}(1-\cos d),
 \]
 whose leading term is $(\sqrt{3}/8)\,d^2$, and the cap leaves its tangent geodesic at rate $\cot r/2=1/(2\sqrt{3})$.
 The flat coefficients are not these.
-The intersection itself uses only that $P$ has become an interior point of the square, hence meets the open neighbouring cap.
+The intersection itself uses only that $P$ has become an interior point of the square, hence meets the open neighboring cap.
 
 \code{programs/squares/n3\_proof.py} rechecks the closed forms.
 Its uniqueness line records this theorem.
@@ -165,9 +165,9 @@ The interval library \code{mpmath.iv} is trusted.
 
 \section{Local collar}
 \code{results/squares/n4\_local\_iv.json} reports $\rho_w=0.016169038107441098$ at $\beta=0.45$ and $Z=0.07606658935546874$.
-The development history describes this as an interval certificate that no packing with $R>R^*$ lies in the corresponding neighbourhood.
+The development history describes this as an interval certificate that no packing with $R>R^*$ lies in the corresponding neighborhood.
 Theorem~\ref{thm:n4} does not use the collar.
-The file \code{N4\_THEOREM.md} in the development tree quotes an earlier collar $9.733\times 10^{-3}$.
+The file \code{docs/squares/N4\_THEOREM.md} quotes an earlier collar $9.733\times 10^{-3}$.
 The shipped JSON matches the later value $1.617\times 10^{-2}$.
 
 \section{Two squares}
@@ -189,7 +189,7 @@ Optimality and uniqueness up to rotation are not proved.
 \begin{theorem}[Lean]
 Six congruent regular squares with pairwise disjoint open interiors satisfy $t^2\ge 1/2$, hence $\cos^2 R=t^2/(1+s^2)\ge 1/3$.
 The bound is attained by the cube, with $s=t=\sqrt{2}/2$ and centers $\pm e_i$.
-Every packing at $\cos^2 R=1/3$ is that cube in some orthonormal frame, and any two such packings differ by a rotation and a relabelling.
+Every packing at $\cos^2 R=1/3$ is that cube in some orthonormal frame, and any two such packings differ by a rotation and a relabeling.
 \end{theorem}
 The bound is \code{n6\_squares\_bound} and the cube is \code{n6\_squares\_attained}.
 The classification is \code{n6\_squares\_cube} and the comparison of two packings is \code{n6\_squares\_unique}, both in \code{SquaresN6Unique.lean}.
@@ -246,10 +246,10 @@ It carries the square centered at $\varepsilon a_k$ onto the square centered at 
 If $\det R=-1$, replace $b_3$ by $-b_3$.
 The new map is a rotation, and the cube is unchanged, because its six centers are still $\{\pm b_1,\pm b_2,\pm b_3\}$.
 The sign flip is not a separate Lean declaration.
-\code{n6\_squares\_unique} is the orthogonal map and the relabelling.
+\code{n6\_squares\_unique} is the orthogonal map and the relabeling.
 
 \section{What is open}
-Exact optimality $R_{\mathrm{opt}}(4)=R^*$ is open: the remaining region is $R^*<R<R_T$ outside the local neighbourhood.
+Exact optimality $R_{\mathrm{opt}}(4)=R^*$ is open: the remaining region is $R^*<R<R_T$ outside the local neighborhood.
 For $N=3$, the bound, the attainment, the centers, and the forcing of each spin are Lean theorems.
 No $N=4$ statement in this paper has been formalized in Lean.
 

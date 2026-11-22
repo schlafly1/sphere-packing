@@ -704,6 +704,11 @@ positions, and from $12$ random packings, all $49$ runs ended at $\theta\le72\dg
 minus a face, and we conjectured $\theta^*(19)=72\dg$. That conjecture is false. In the icosahedron minus a face no
 single triangle can move while the others stay fixed (a first-order check), so the better packing is reached only
 by moving many triangles at once, far from the icosahedron.
+Lean also proves that the configuration is not a local maximum: for every $\varepsilon>0$ there is a packing of
+$19$ congruent equilateral triangles with pairwise disjoint interiors, edge cosine strictly below $1/\sqrt5$, and
+every vertex within $\varepsilon$ of the icosahedron minus a face
+(\code{SphereTriangles.N19Local.ico19\_not\_locally\_optimal} in \code{lean/SphereTriangles/N19Local.lean};
+standard axioms, integer checks by \code{decide +kernel}). The improving family moves many triangles at once.
 
 The question for $\RP$ with $N=9$ (Section~\ref{sec:rp2}) is different: an antipodally symmetric packing has an
 even number of triangles on $S^2$, and the new packing has no antipodal symmetry.
@@ -880,8 +885,8 @@ decimals, and marks it as having the largest possible number of pentagons of tha
 number of pentagons of a given size; it does not bound the radius of three pentagons.
 
 The pentagon formalization is the Lean library \code{PentagonN3}; it has no \code{sorry} and uses only
-Lean's standard axioms. It was completed on 12 November 2026. It is in the Palomar-preparation branch of the
-repository of Section~\ref{sec:tools}, not yet in its main branch.
+Lean's standard axioms. It was completed on 12 November 2026 and is in the repository of
+Section~\ref{sec:tools}.
 
 \subsection{Three regular $n$-gons}\label{sec:ngon3}
 
@@ -992,13 +997,13 @@ separating great circles are derived in Lean from disjointness of the interiors 
 are not assumed. The proof is fully analytic and fully checked in Lean: it has no \code{sorry}, uses only Lean's
 standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, and involves no computer search
 and no floating-point computation. Like \code{PentagonN3}, it was completed on 12 November 2026 and is in the
-Palomar-preparation branch of the repository of Section~\ref{sec:tools}, not yet in its main branch. There the
+repository of Section~\ref{sec:tools}. The
 bound, attainment, and classification are also restated, with $R^*(n)$ written out, in a short statement file
 (\code{ChallengeNGon.lean}) for mechanical comparison with the proofs.
 
 \section{Optimize, Positivstellensatz, branch, and bound}\label{sec:method}
 
-The remaining sharp results are proved, or are being proved, by one method used repeatedly. We describe it here
+The remaining sharp results that rest on a computer search are proved by one method used repeatedly. We describe it here
 for a reader who is not a specialist in computational geometry and who doubts that a computer can prove a sharp
 bound. The doubt is reasonable: at an optimum the inequality to be proved becomes an equality, and a computer that
 only compares floating-point numbers cannot decide an equality. The method is arranged so that the computer is
@@ -1508,7 +1513,7 @@ $N=2$ & $\theta^*_{\RP}=90\dg$ & two octants in adjacent quarter-lunes; shared o
 $N=3$ & $\theta^*_{\RP}=90\dg$ & fans, hybrids, and pinwheels; not unique & Lean: bound, pairwise characterization and converse, classification into the three types, each type attained (Thms.~\ref{thm:rp2n3}, \ref{thm:rp2n3class}); dimensions of the families numerical \\
 $N=4$ & $\theta^*_{\RP}=90\dg$ & regular octahedron, unique & Lean (Thm.~\ref{thm:rp2n4}) \\
 $N=9$ & conjectured $72\dg$ & icosahedron minus one antipodal pair of faces & conjecture; the area bound gives only $11\pi/27\approx73.33\dg$ \\
-$N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron & Lean: bound and attainment (Thm.~\ref{thm:rp2n10}); uniqueness conjectured, in progress \\
+$N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron & Lean: bound and attainment (Thm.~\ref{thm:rp2n10}); uniqueness conjectured, not Lean \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1737,7 +1742,7 @@ Every optimal $\RP$ packing of ten triangles is the regular icosahedron.
 \end{conjecture}
 
 Equality in the bound forces the $20$ lifts to tile $S^2$, so we expect the conjecture to follow from a uniqueness argument
-for such tilings, as for $N=4$. This has not been written out or checked in Lean; a Lean proof is in progress.
+for such tilings, as for $N=4$. This has not been written out or checked in Lean.
 
 \paragraph{Nine triangles.}
 Removing one antipodal pair of faces from the icosahedron gives an $\RP$ packing of nine triangles with $\theta=72\dg$.
@@ -1765,7 +1770,7 @@ and the technical manuscripts \cite{ManN234,ManN5,ManSquares}, are in the GitHub
 \url{https://github.com/schlafly1/sphere-packing/}. The Lean proofs of Theorem~\ref{thm:pent3} on three pentagons
 (\code{PentagonN3}), Theorem~\ref{thm:ngon3} on three regular $n$-gons (\code{NGonN3}), the results for $\RP$ in
 Section~\ref{sec:rp2} (directory \code{lean/RP2}), five squares (\code{lean/SphereTriangles/SquaresN5.lean},
-Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}), and the
+Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}; local non-optimality in \code{N19Local.lean}), and the
 $N=5$ global search (\code{lean/N5Native}) are in that repository. The reduced-slice $N=3$ saddle identities of
 Section~\ref{sec:saddles} are in \code{lean/SphereTriangles/N3Optimal.lean}. The packing-level saddle theorems of
 that section are in \code{lean/SphereTriangles/N3Saddles.lean}; contact completeness of the listed tight contacts
