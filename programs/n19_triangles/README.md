@@ -3,6 +3,8 @@
 **Update, 18 November 2026: the icosahedron minus a face is not optimal.** R. Schlafly found a packing with
 theta = 72.0289 deg (`ico19.txt`, `ico19_packing.json`, floating-point certificate `verify_ico19.py`).
 
+Lean also proves that the icosahedron minus a face is not a local maximum (`SphereTriangles.N19Local.ico19_not_locally_optimal` in `lean/SphereTriangles/N19Local.lean`, standard axioms). See [`local/README.md`](local/README.md).
+
 - `polish_user.py`: re-polishes it with `pack.py` (theta = 72.0289377397 deg) -> `user_polished.json`.
 - `sym.py`: 3-fold rotation symmetry (C3, error about 1e-14), one triangle on the axis, six orbits of three, no mirror.
 - `build_exact.py 72.02` (with `QS=10000`): exact rational C3-symmetric packing -> `exact19.json`. Reference

@@ -1,6 +1,6 @@
 # Verification programs
 
-These are the scripts that produce the computer-assisted statements cited by the manuscripts. Unrelated experiments from the development tree are not included.
+These are the scripts that produce the computer-assisted statements cited by the manuscripts.
 
 Dependencies: NumPy **2.4.1** (the \(N=4\) chain check fails on NumPy 1.26 by one unit in the last place), mpmath, sympy, and python-flint. See `requirements.txt` and `environment.yml`.
 
