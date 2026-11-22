@@ -5,34 +5,40 @@ project:
   name: "Packing congruent equilateral spherical triangles, regular spherical squares, and three regular spherical polygons"
   description: >-
     Machine-checked Lean 4 results on packing congruent equilateral spherical
-    triangles and congruent regular spherical squares on the unit sphere S^2.
+    triangles and congruent regular spherical polygons on the unit sphere S^2.
     For triangles, the development proves the sharp edge-cosine bounds and
-    attainment for N=2 (degenerate hemispheres at angle cosine -1), N=3
-    (edge cosine at least -1/3, with two incongruent optimal classes), N=4
-    (the same bound, attained by the regular tetrahedron and unique up to an
-    orthogonal map), and N=8 (edge cosine at least 0, attained by the octants,
-    with every optimal packing a twisted octahedron and the corner-to-corner
-    ones the regular octahedron). For N=5 it proves existence of the
-    C_{3h}/K_{2,3} packing at edge cosine -1/8 and a local Positivstellensatz
-    uniqueness certificate on a coordinate cube. Global uniqueness at edge
-    cosine -1/8 is proved in a separate, non-default library
-    (N5NativeProof) whose proof uses native_decide 8,108 times, so it also
-    trusts the Lean compiler; the same library proves the strict bound and
-    the full optimality theorem (N5Native.FullR1.n5_optimal) and discharges
-    the global-to-local reduction assumed by the default-build N=5
-    statements (N5Native.FullR1.n5_hRed). For squares it proves the N=2
-    hemisphere theorem, the N=3 bound cos^2 R at least 1/7 together with
-    attainment, equality of centers, and the forced spin axis, and the N=6
-    cube theorem (bound, attainment, and uniqueness up to an orthogonal map
-    and relabeling). Global optimality for six triangles, seven triangles,
-    five squares, and exact optimality for four squares are not claimed.
-    For three congruent regular spherical n-gons (any n at least 3) it
-    proves the sharp bound R at most R*(n), with tan R*(n) equal to
-    sqrt(1 - 2 cos(2 pi floor(n/2)/n)) / cos(pi/n), for circumradius
-    0 < R < pi/2, together with attainment, uniqueness up to rotation for
-    even n, and exactly two congruence classes for odd n; for n = 5,
-    R* = arctan 2. Those statements are compared through a second
-    configuration, comparator_ngon.json.
+    attainment for N=2 (degenerate hemispheres at angle cosine -1), N=3 (edge
+    cosine at least -1/3, with two incongruent optimal classes, and
+    packing-level theorems about two saddle configurations), N=4 (the same
+    bound, attained by the regular tetrahedron and unique up to an orthogonal
+    map), and N=8 (edge cosine at least 0, attained by the octants, with every
+    optimal packing a twisted octahedron and the corner-to-corner ones the
+    regular octahedron). For N=5 it proves existence of the C_{3h}/K_{2,3}
+    packing at edge cosine -1/8 and a local Positivstellensatz uniqueness
+    certificate on a coordinate cube. For N=19 it exhibits a packing better
+    than the icosahedron minus a face and proves that configuration is not a
+    local maximum. For squares it proves the N=2 hemisphere theorem, the N=3
+    bound cos^2 R at least 1/7 together with attainment, equality of centers,
+    and the forced spin axis, the N=5 bound cos^2 R at least 1/3 with
+    attainment by the cube minus a face, and the N=6 cube theorem (bound,
+    attainment, and uniqueness up to an orthogonal map and relabeling). For
+    three congruent regular spherical n-gons (any n at least 3) it proves the
+    sharp bound R at most R*(n), with tan R*(n) equal to sqrt(1 - 2 cos(2 pi
+    floor(n/2)/n)) / cos(pi/n), for circumradius 0 < R < pi/2, together with
+    attainment, uniqueness up to rotation for even n, and exactly two
+    congruence classes for odd n; for n = 5, R* = arctan 2. It also proves
+    sharp bounds for equilateral triangles on the projective plane RP^2 for
+    N=1, 2, 3, 4, 10. All of these use only the standard axioms. Two
+    Comparator configurations compare a subset of them: comparator.json
+    (triangles and squares) and comparator_ngon.json (three n-gons).
+    Separately, the global N=5 theorem (no packing below edge cosine -1/8, and
+    every packing at -1/8 congruent to the K_{2,3} packing,
+    N5Native.FullR1.n5_optimal) is proved using native_decide 8,108 times, so
+    it also trusts the Lean compiler; it is outside the Palomar comparison,
+    and its sources are stored as .lean1 files (scripts/restore_n5.sh renames
+    them back). Global optimality for six and seven triangles, exact
+    optimality for four squares, and uniqueness for five squares are not
+    claimed.
   authors:
     - "R. Schlafly"
   license: "Apache-2.0"
@@ -67,7 +73,8 @@ sources:
       uniqueness theorem for N=5. Lean proves existence at edge cosine -1/8
       and a local Positivstellensatz certificate, and (modulo native_decide,
       in the non-default library N5NativeProof, not part of the Palomar
-      comparison) uniqueness at edge cosine -1/8, the sharp global bound,
+      comparison, sources stored as .lean1) uniqueness at edge cosine -1/8,
+      the sharp global bound,
       and the hypothesis GlobalToLocalReduction (N5Native.FullR1.n5_optimal,
       n5_no_packing_below, n5_hRed).
     author_endorsement: "participated"
@@ -79,11 +86,11 @@ sources:
     relationship: "adapts"
     note: >-
       Unpublished working manuscript. Lean proves the N=2 hemisphere theorem,
-      the N=3 bound, attainment, equality centers, and forced axis, and the
-      N=6 cube theorem up to an orthogonal map. The manuscript's final
-      congruence of the N=3 prism, exact optimality for N=4, and the N=5
-      conjecture are not Lean theorems. For N=6, reversing one frame vector
-      when the determinant is -1 produces a rotation and leaves the cube
+      the N=3 bound, attainment, equality centers, and forced axis, the
+      N=5 bound and attainment, and the N=6 cube theorem up to an
+      orthogonal map. The manuscript's final congruence of the N=3 prism,
+      exact optimality for N=4, and N=5 uniqueness are not Lean theorems.
+      For N=6, reversing one frame vector when the determinant is -1 produces a rotation and leaves the cube
       unchanged; that sign flip is not a separate Lean declaration.
     author_endorsement: "participated"
   - title: "Optimal Packings on the Sphere"
@@ -112,23 +119,30 @@ sources:
 
 status:
   scope: >-
-    Unconditional Lean theorems: triangles N=2, N=3 (bound, classification,
-    and Class I distinct from Class II), N=4 (bound, attainment, uniqueness),
-    N=5 existence and the local Positivstellensatz certificate, and N=8
-    (bound, attainment, twisted-octahedron classification, and the
-    corner-to-corner octahedron). Squares N=2, N=3 (bound, attainment,
-    equality centers, forced axis), and N=6 (bound, attainment, cube
-    classification, uniqueness up to an orthogonal map). Proved modulo
-    native_decide (non-default library N5NativeProof): N=5 uniqueness at
-    edge cosine -1/8, the sharp global bound, and GlobalToLocalReduction
-    (N5Native.FullR1.n5_unique, n5_optimal, n5_no_packing_below, n5_hRed).
-    Not formalized: N=6 triangle global optimality, N=7
-    triangles, N=5 squares, N=4 squares exact optimality, N=3 square
-    uniqueness up to congruence, and N=3 triangle saddles. Three regular
+    Compared through comparator.json (standard axioms only): triangles N=2,
+    N=3 (bound, classification, and Class I distinct from Class II), N=4
+    (bound, attainment, uniqueness), N=5 existence and the local
+    Positivstellensatz certificate, and N=8 (bound, attainment,
+    twisted-octahedron classification, and the corner-to-corner octahedron);
+    squares N=2, N=3 (bound, attainment, equality centers, forced axis), and
+    N=6 (bound, attainment, cube classification, uniqueness up to an
+    orthogonal map). Compared through comparator_ngon.json: three regular
     spherical n-gons for every n at least 3 (bound for 0 < R < pi/2,
-    attainment, even-n uniqueness, odd-n two classes) and three regular
-    pentagons are unconditional Lean theorems (NGonN3, PentagonN3); the
-    n-gon statements are compared via comparator_ngon.json.
+    attainment, even-n uniqueness, odd-n two classes, and R*(5) = arctan 2).
+    Lean theorems in the default build, standard axioms only, but not in a
+    Comparator configuration: the N=3 triangle saddle theorems
+    (SphereTriangles.N3Saddles; the completeness of the listed tight contacts
+    is a SymPy check, not Lean), N=19 triangles (N19.n19_exists,
+    N19Local.ico19_not_locally_optimal), N=5 squares bound and attainment
+    (SquaresN5), three regular pentagons (PentagonN3, an earlier formalization
+    of the case n=5), and RP^2 for N=1, 2, 3, 4, 10 (RP2). Proved modulo
+    native_decide, outside the Palomar comparison, in the non-default library
+    N5NativeProof whose sources are stored as .lean1 files: N=5 uniqueness at
+    edge cosine -1/8, the sharp global bound, and GlobalToLocalReduction
+    (N5Native.FullR1.n5_unique, n5_optimal, n5_no_packing_below, n5_hRed). Not
+    formalized: N=6 and N=7 triangle global optimality, N=4 squares exact
+    optimality, N=5 squares uniqueness, N=3 square uniqueness up to
+    congruence, and RP^2 N=10 uniqueness.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -155,25 +169,37 @@ automation:
 
 fidelity:
   divergences: >-
-    The N=5 manuscript claims a sharp global bound and uniqueness. In the
-    default build Lean proves existence and a local certificate only; the
-    global statements there remain conditional on GlobalToLocalReduction.
-    Uniqueness at edge cosine -1/8, the strict bound, and the reduction are
-    proved modulo native_decide in the non-default library N5NativeProof. The squares manuscript
-    describes the N=3 packing as the prism up to an orthogonal
+    The N=5 manuscript claims a sharp global bound and uniqueness. The
+    compared statements include only existence at edge cosine -1/8 and a local
+    certificate. The global statements in SphereTriangles assume
+    GlobalToLocalReduction; uniqueness at edge cosine -1/8, the strict bound,
+    and that reduction are proved modulo native_decide in the non-default
+    library N5NativeProof, outside the Palomar comparison (its sources are
+    stored as .lean1 files because they are not Lean modules). The squares
+    manuscript describes the N=3 packing as the prism up to an orthogonal
     transformation; Lean proves the bound, attainment, centers, and forced
-    axis, not that final congruence. N=6 square uniqueness is up to an
+    axis, not that final congruence. For N=5 squares Lean proves the bound and
+    attainment; uniqueness is a paper proof. N=6 square uniqueness is up to an
     orthogonal map, not a separately formalized rotation. N=2 triangle and
-    square theorems do not construct a rotation carrying an arbitrary pole
-    to a coordinate axis.
+    square theorems do not construct a rotation carrying an arbitrary pole to
+    a coordinate axis. The N=3 triangle saddle theorems in N3Saddles rely on a
+    SymPy check that the listed tight contacts are complete. The N3Saddles,
+    N19, SquaresN5, PentagonN3, and RP2 theorems are Lean theorems with the
+    standard axioms but are not compared by Comparator.
 
 review:
   status: "unchecked"
   notes: >-
-    docs/LEAN.md records an author build and #print axioms on the packing
-    theorems, which depended only on propext, Classical.choice, and
-    Quot.sound. That is an author build check, not a separate review. No
-    peer review and no Palomar review are claimed.
+    docs/LEAN.md records author builds and #print axioms checks
+    (docs/print_axioms.sh, 165 theorems in the default build, each depending
+    only on propext, Classical.choice, and Quot.sound). lake comparator from
+    Lean 4.35.0-rc2 was run by the author on both Comparator configurations
+    (results in docs/LEAN.md). For the N=5 native_decide proof, leanchecker
+    --fresh (Lean 4.35.0-rc2) replayed N5Native.FullR1.N5 (November 21, 2026,
+    exit 0) and N5Native.Optimal (November 22, 2026, exit 0) through the
+    kernel; those replays accept each native_decide step as an axiom and do
+    not re-execute the compiled code. These are author checks, not a separate
+    review. No peer review and no Palomar review are claimed.
 
 alignment:
   namespace: "SphereTriangles"
@@ -238,5 +264,30 @@ alignment:
       module: "SphereTriangles.SquaresN6Unique"
       status: "proved"
       note: "Uniqueness up to an orthogonal map and relabeling."
+    - source: "Triangles N=3, the two saddle configurations are not local minima"
+      lean: "SphereTriangles.saddle1_not_local_min, SphereTriangles.saddle2_not_local_min"
+      module: "SphereTriangles.N3Saddles"
+      status: "proved"
+      note: "Not compared. Completeness of the listed tight contacts is a SymPy check, not Lean."
+    - source: "Triangles N=19, a packing better than the icosahedron minus a face"
+      lean: "SphereTriangles.N19.n19_exists, SphereTriangles.N19Local.ico19_not_locally_optimal"
+      module: "SphereTriangles.N19, SphereTriangles.N19Local"
+      status: "proved"
+      note: "Not compared. Integer facts by decide +kernel; no native_decide."
+    - source: "Squares N=5, cos^2 R at least 1/3, attained by the cube minus a face"
+      lean: "SphereTriangles.SquaresN5.n5_squares_sharp"
+      module: "SphereTriangles.SquaresN5"
+      status: "proved"
+      note: "Not compared. Uniqueness is a paper proof only."
+    - source: "Equilateral triangles on RP^2, N=1, 2, 3, 4, 10"
+      lean: "SphereTriangles.RP2.rp2_n3_classification, SphereTriangles.RP2.rp2_n10_sharp_bound"
+      module: "RP2.N3Class, RP2.N10"
+      status: "proved"
+      note: "Not compared. The full list is in docs/print_axioms.sh. N=10 uniqueness is not formalized."
+    - source: "Triangles N=5, sharp global bound and uniqueness at edge cosine -1/8"
+      lean: "N5Native.FullR1.n5_optimal"
+      module: "N5Native.Optimal (source stored as lean/N5Native/Optimal.lean1)"
+      status: "proved modulo native_decide"
+      note: "Outside the Palomar comparison: the proof uses native_decide 8,108 times. Restore the sources with scripts/restore_n5.sh and build N5NativeProof."
 
 acknowledgements: "Mathlib and the Lean theorem prover. The manuscript texts in this repository are the mathematical sources for the statements."

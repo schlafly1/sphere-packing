@@ -5,8 +5,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 /-
   N = 5 `hRed` support: the analytic polar-spin collar lemma (manuscript §4, "cos b · cos c = cos δ
   ⇒ max(|b|,|c|) ≤ δ"). For a polar triangle at colatitude offset δ, the two tilt spins are
-  bounded by δ. This is the only purely analytic step of the collar → local reduction; the rest
-  of `GlobalToLocalReduction` is interval branch-and-bound computation (see LEAN_STATUS.md).
+  bounded by δ. The N = 5 proof uses it in `N5Pilot.AC.Bridge3`. `GlobalToLocalReduction` itself is
+  proved, modulo `native_decide`, as `N5Native.FullR1.n5_hRed` (see `VERIFY.md` and `n5native/README.md`).
 -/
 module
 

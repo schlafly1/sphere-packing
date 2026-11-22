@@ -25,9 +25,12 @@ equilateral packing of edge cosine `c` has every pairwise vertex dot product equ
 A regular spherical square is given by its center and an orthonormal tangent frame.
 
 The compared statements are the ones with proofs in `Solution`. The sharp global bound and
-uniqueness for five triangles are not stated: those Lean proofs assume a global-to-local
-reduction that is not established. Existence of a five-triangle packing at edge cosine `-1/8`,
-and a local uniqueness certificate on a coordinate cube, are unconditional. For three regular
+uniqueness for five triangles are not stated here. They are proved in this repository only modulo
+`native_decide` (the global-to-local reduction is `N5Native.FullR1.n5_hRed`, and the full theorem
+is `N5Native.FullR1.n5_optimal`), which Comparator does not permit, so they are outside this
+comparison; their sources are stored as `.lean1` files (see `VERIFY.md`). Existence of a
+five-triangle packing at edge cosine `-1/8`, and a local uniqueness certificate on a coordinate
+cube, are compared here and use only the standard axioms. For three regular
 squares the final congruence step is not a theorem of this development; the bound, its
 attainment, the equality centers, and the forced axis are.
 -/
