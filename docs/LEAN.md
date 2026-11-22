@@ -135,10 +135,20 @@ A regular spherical `n`-gon of circumradius `R` is given by an orthonormal posit
 
 There are two Challenge/Solution pairs:
 
-- `lean/comparator.json`: `Challenge` / `Solution`, the triangle and square theorems (unchanged).
+- `lean/comparator.json`: `Challenge` / `Solution`, the triangle and square theorems.
 - `lean/comparator_ngon.json`: `ChallengeNGon` / `SolutionNGon`, the five `NGonN3.ngon_*` theorems. `ChallengeNGon.lean` imports only Mathlib, restates the definitions it needs (vectors, frames, regular `n`-gons, packings, congruence) with the same names and bodies as the library, and writes \(R^*(n)\) out explicitly.
 
-The polygon statements are in a separate configuration because one Lean module cannot reproduce the names of the auxiliary proof terms (`dot._proof_1` and the like) that the library generates in several modules; Comparator would see different definitions. Comparator itself was not run against these files. A structural check written for this repository (it loads the Challenge and the Solution environments separately and compares the types of the compared theorems and the types and values of every Challenge definition they use) reports 0 mismatches for both configurations: 28 definitions for `comparator_ngon.json` and 132 for `comparator.json`.
+The polygon statements are in a separate configuration because one Lean module cannot reproduce the names of the auxiliary proof terms (`dot._proof_1` and the like) that the library generates in several modules; Comparator would see different definitions. A structural check written for this repository (it loads the Challenge and the Solution environments separately and compares the types of the compared theorems and the types and values of every Challenge definition they use) reports 0 mismatches for both configurations: 28 definitions for `comparator_ngon.json` and 132 for `comparator.json`.
+
+**Comparator runs (22 November 2026).** Comparator is built into Lake in Lean 4.35 as `lake comparator`; the toolchain `v4.35.0-rc2` also ships `leanexport` and the external kernels `nanoda_bin`, `lean4lean`, `con-leche`, `con-ron`, and `leanchecker-paranoid`. On an x86-64 Linux machine with the bubblewrap sandbox (`bwrap` 0.12.0), from `lean/` at the commit that renamed the N = 5 sources to `.lean1`:
+
+| Command | `comparator.json` | `comparator_ngon.json` |
+|---|---|---|
+| `lake comparator --config <file>` (Lean kernel) | accepted, 63 s | accepted, 42 s |
+| the same configuration plus `"enable_nanoda": true` (what Palomar runs; `nanoda_bin` from the toolchain's `bin/` on `PATH`) | nanoda and Lean kernel accept, 75 s | nanoda and Lean kernel accept, 41 s |
+| `lake comparator --paranoid --config <file>` | Lean paranoid kernel, lean4lean, nanoda, con-leche, con-ron, and the Lean kernel all accept, 191 s | all six accept, 157 s |
+
+Each run ended with `Your solution is okay!` and exit code 0. The committed configurations do not set `enable_nanoda`, because Palomar ignores that key and always runs NanoDa. To reproduce: `cd lean && lake comparator --config comparator.json` (and `comparator_ngon.json`); `lake comparator` needs `bwrap`, and on a machine without `/run/user` that directory must exist first.
 
 ## lean4checker and blueprint
 
