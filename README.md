@@ -1,46 +1,67 @@
-# Sphere packing of congruent equilateral triangles and regular squares
+# Sphere packing of congruent regular polygons
 
-This repository records what is proved, as of the development snapshot used to assemble it, about packing congruent equilateral spherical triangles and congruent regular spherical squares on the unit sphere \(S^2\). The author is R. Schlafly.
+This repository holds the manuscripts, Lean 4 proofs, computer checks, and 3D viewers for packing congruent regular spherical polygons on the unit sphere \(S^2\), and congruent equilateral triangles on the real projective plane \(\mathrm{RP}^2\). The author is R. Schlafly. Copyright (c) 2026 Roger Schlafly.
 
-The announcement of the results is [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)). Read that first. The table below is the same list, with the Lean names and the searches named separately.
+Start with the announcement [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)), or the longer paper [`manuscripts/announcement/announcement.pdf`](manuscripts/announcement/announcement.pdf). Companion notes are in [`manuscripts/`](manuscripts/) (`n234-triangles`, `n5-triangles`, `squares`). A step-by-step verification guide is [`VERIFY.md`](VERIFY.md).
+
+## Status of the results
 
 Four kinds of evidence are kept separate.
 
-- **Unconditional Lean theorems.** The Lean kernel accepts the statement with no extra hypothesis, using only the standard axioms.
-- **Lean theorems modulo `native_decide`.** The kernel accepts the proof, but some steps are evaluated by compiled code (`native_decide`), so the result also trusts the Lean compiler and runtime. This applies to the \(N=5\) uniqueness theorem only.
-- **Lean theorems modulo a named hypothesis.** The statement is a Lean theorem whose hypothesis is not discharged inside Lean.
-- **A published interval or exact computer search.** The statement rests on a Python script and a log. Lean has not checked the search boxes.
+- **Proved in Lean (standard axioms).** The Lean kernel accepts the proof. The only axioms are `propext`, `Classical.choice`, and `Quot.sound`. There is no extra hypothesis and no `native_decide`.
+- **Proved in Lean modulo `native_decide`.** The kernel accepts the proof, but some steps are evaluated by compiled code, so the result also trusts the Lean compiler, the C compiler, the runtime, and the hardware. This applies to the \(N=5\) triangle uniqueness, bound, and optimality theorems (`n5_unique`, `n5_no_packing_below`, `n5_optimal`, and the discharge `n5_hRed` of the hypothesis `hRed : GlobalToLocalReduction`). Existence of the \(N=5\) packing, the shrinking argument, and the soundness of the checkers use only the standard axioms.
+- **Numerical only.** The statement rests on a floating-point or interval computation, or on an exact Python check, that Lean has not checked.
+- **Conjectured or open.** Not proved.
 
-Nothing in this repository asserts more than those four. In particular, the \(N=6\) global search is unfinished and exact optimality for four squares is open.
+A few uniqueness statements are paper proofs, not Lean; those are marked **paper, not Lean**, and are not conjectures. In the default Lean build, the older \(N=5\) statements `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle`, and `n5_equilateral_spherical_triangles_sharp_bound` still take `hRed` as a hypothesis; that hypothesis is proved, modulo `native_decide`, by `N5Native.FullR1.n5_hRed` in the non-default library `N5NativeProof`.
 
-## Theorems
+Names without a prefix are in the namespace `SphereTriangles`.
 
-| Statement | Status |
+### Equilateral triangles on \(S^2\)
+
+| Problem | Status |
 |---|---|
-| Triangles, \(N=3\): edge cosine \(\ge -1/3\) (\(\theta\le 120^\circ\)), attained | Lean, unconditional: `n3_packing_cos_edge_ge`, `n3_n4_sharp_bound` |
-| Triangles, \(N=3\): every optimal packing is Class I or Class II up to an orthogonal map and a cyclic relabelling; the classes are distinct | Lean, unconditional: `n3_classification`, `classI_not_map_classII` |
-| Triangles, \(N=4\): the same bound, attained by the regular tetrahedron, and unique as vertex sets under an orthogonal map | Lean, unconditional: `n4_packing_cos_edge_ge`, `n4_existence_at_optimal_angle`, `n4_uniqueness`. The Lean bound does not use Girard |
-| Triangles, \(N=2\): angle \(\theta^*=180^\circ\) (angle cosine \(-1\), edge cosine \(-1/2\)), attained by opposite degenerate hemispheres | Lean, unconditional: `equilateral_edge_cos_ge_neg_half`, `n2_nondegenerate_edge_cos_gt`, `n2_hemispheres_disjoint_iff`, `n2_triangles_hemispheres`. The open hemispheres are the antipodal pair. A rotation carrying an arbitrary pole to the axis is not constructed |
-| Triangles, \(N=5\): the \(C_{3h}/K_{2,3}\) packing over \(\mathbb{Q}(\sqrt{3})\) exists at \(\cos a=-1/8\) (\(\cos\theta=-1/7\)) | Lean, unconditional: `n5_existence_at_optimal_angle` |
-| Triangles, \(N=5\): every packing at edge cosine \(-1/8\) is congruent to the \(C_{3h}/K_{2,3}\) packing, up to \(\mathrm{O}(3)\) and relabeling | Lean, modulo `native_decide` (8,108 compiled checks; the checkers' soundness is kernel-checked): `N5Native.FullR1.n5_unique`, `n5`, and `n5_optimal` (in the `SphereTriangles` form, `CongruentPacking P optimalK23Packing`). Non-default library `N5NativeProof`, about 556 core-hours; see [`n5native/README.md`](n5native/README.md) |
-| Triangles, \(N=5\): no packing has edge cosine \(< -1/8\) | Lean, modulo `native_decide`: `N5Native.FullR1.n5_no_packing_below`, by shrinking the triangles (`SphereTriangles.N5Shrink.exists_shrink`, standard axioms) and uniqueness. `N5Native.FullR1.n5_hRed` proves the hypothesis `hRed : GlobalToLocalReduction` of `n5_sharp_upper_bound` and `n5_equilateral_spherical_triangles_sharp_bound`; `n5_nonempty_iff`: a packing with edge cosine \(c\) exists iff \(-1/8\le c<1\) |
-| Triangles, \(N=6\): local certificate about the \(D_3\) antiprism | `results/n6/n6_local.json`. The script's own note says floating-point with explicit margins and Taylor remainders, not interval arithmetic. Global optimality is not proved |
-| Triangles, \(N=8\): edge cosine \(\ge 0\), attained by the octants; every packing at cosine \(0\) is a twisted octahedron, and the corner-to-corner ones are the regular octahedron | Lean: `N8.n8_sharp_bound`, `N8.n8_not_unique`, `N8.n8_classification`, `N8.n8_corner_to_corner_octahedron`. The argument is `docs/N8_CLASSIFICATION.md` |
-| Squares, \(N=2\): \(\cos^2 R=0\), opposite hemispheres | Lean, unconditional: `SquaresN2.n2_squares_antipodal`, `n2_squares_attained`, `n2_hemisphere_interior`, `n2_cos_sq_zero_iff`. The centers are antipodal. A rotation to the north pole is not constructed |
-| Squares, \(N=3\): \(\cos^2 R\ge 1/7\), attained by the right prism; at equality the centers sum to zero and each spin is the prism spin | Lean, unconditional: `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`, `n3_squares_forced_axis` |
-| Squares, \(N=5\): \(\cos^2 R\ge 1/3\), the cube minus one face, unique up to rotation | Bound and attainment Lean, unconditional: `SquaresN5.n5_squares_bound`, `n5_squares_attained`, `n5_squares_sharp` (via `no_five_pairwise_neg`, the elementary part of the Tammes theorem for 5 points). Uniqueness is a paper proof (announcement, Theorem on five squares), not Lean |
-| Squares, \(N=6\): \(\cos^2 R\ge 1/3\), the cube, unique up to rotation | Lean, unconditional: `n6_squares_bound`, `n6_squares_attained`, `n6_squares_cube`, `n6_squares_unique`. The named map is orthogonal; reversing one frame vector when the determinant is \(-1\) makes it a rotation and does not change the cube |
-| Triangles, \(N=7\): octahedron minus one triangle, conjectured \(\theta^*=90^\circ\) | Conjecture. Not Lean. No saved \(N=7\) search. The configuration is seven faces of the \(N=8\) octahedron |
-| Triangles, \(N=19\): the icosahedron minus one face (\(\theta=72^\circ\)) is not optimal; \(72.02^\circ<\theta^*(19)\le72.63^\circ\) | Lean, unconditional: `N19.n19_exists` (19 exact rational equilateral triangles with edge cosine \(37618800/84254041<1/\sqrt5\), \(\theta\approx72.0207^\circ\), pairwise separated; integer checks by `decide +kernel`). Packing found by R. Schlafly, best numerical \(\theta=72.0289377397^\circ\), \(C_3\) symmetric; data in `programs/n19_triangles` |
-| Squares, \(N=4\): \(R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01\), with \(R^*=\arctan\sqrt{1+\sqrt{5}}\) and \(\cos^2 R^*=\sqrt{5}-2\) | Exact lower bound in `n4_upper_exact.py`. Upper bound by the interval branch-and-bound in `results/squares/`, with the paper lemmas and the `ivsmax` gap stated in `manuscripts/squares.md`. Not a Lean theorem. Exact optimality is open |
-| Three regular \(n\)-gons, any \(n\ge3\): \(\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)\) bounds every packing with \(0<R<\pi/2\) and is attained; unique up to rotation for even \(n\); exactly two classes for odd \(n\) | Lean, unconditional: `NGonN3.n3_ngon_packing_theorem`; compared statements `NGonN3.ngon_bound`, `ngon_attained`, `ngon_even_unique`, `ngon_odd_two_classes` (`lean/comparator_ngon.json`) |
-| Three regular pentagons: \(R^*=\arctan 2\); icosahedral and mixed packings, exactly two classes | Lean, unconditional: `PentagonN3.n3_regular_pentagon_sharp`, `n3_equality_classification`, `mixedPacking_not_congruent_icosahedral`; also the case \(n=5\) of the \(n\)-gon theorem (`NGonN3.ngon_Rstar_five`) |
+| \(N=2\): \(\theta^*=180^\circ\), opposite hemispheres | **Lean, standard axioms:** `equilateral_edge_cos_ge_neg_half`, `n2_nondegenerate_edge_cos_gt`, `n2_hemispheres_disjoint_iff`, `n2_triangles_hemispheres`. A rotation carrying an arbitrary pole to the axis is not constructed. `girard_area_bound_n2` still takes the area inequality as a hypothesis |
+| \(N=3\): \(\theta^*=120^\circ\) (\(\cos a\ge -1/3\)), attained; every optimum is Class I or Class II up to an orthogonal map and a cyclic relabeling; the classes are distinct | **Lean, standard axioms:** `n3_packing_cos_edge_ge`, `n3_n4_sharp_bound`, `n3_classification`, `classI_not_map_classII` |
+| \(N=3\): saddle and anti-optimum configurations | **Lean, standard axioms**, packing-level theorems in `N3Saddles.lean` (`saddle1_not_local_min`, `saddle2_not_local_min`, and the Farkas, contact-derivative, and family theorems listed in [`docs/LEAN.md`](docs/LEAN.md)). Reduced-slice identities are in `N3Optimal.lean`. Contact completeness of the listed tight contacts is a SymPy check, not Lean |
+| \(N=4\): \(\theta^*=120^\circ\), the regular tetrahedron, unique as a vertex set under an orthogonal map | **Lean, standard axioms:** `n4_packing_cos_edge_ge`, `n4_existence_at_optimal_angle`, `n4_uniqueness`. The Lean bound does not use Girard's formula |
+| \(N=5\): the \(C_{3h}/K_{2,3}\) packing over \(\mathbb{Q}(\sqrt{3})\) exists at \(\cos a=-1/8\) (\(\cos\theta=-1/7\), \(\theta\approx 98.2132^\circ\)) | **Lean, standard axioms:** `n5_existence_at_optimal_angle` |
+| \(N=5\): no packing has edge cosine \(< -1/8\); every packing at \(-1/8\) is congruent to the \(C_{3h}/K_{2,3}\) packing | **Lean, modulo `native_decide`** (8,108 compiled checks; the checkers' soundness is kernel-checked): `N5Native.FullR1.n5_unique`, `n5`, `n5_no_packing_below`, `n5_optimal`, and `n5_hRed`. Non-default library `N5NativeProof`, about 556 core-hours; see [`n5native/README.md`](n5native/README.md). Shrinking is `N5Shrink.exists_shrink` (standard axioms) |
+| \(N=6\): candidate \(\theta\approx 96.0002279^\circ\), the \(D_3\) antiprism | **Numerical only** locally: `results/n6/n6_local.json` (floating-point with explicit margins and Taylor remainders, not interval arithmetic). Global optimality is **open**. `results/n6/n6_far.json` records that the candidate-angle search is incomplete |
+| \(N=7\): conjectured \(\theta^*=90^\circ\), octahedron minus one triangle | **Conjectured.** Not Lean. No saved \(N=7\) search |
+| \(N=8\): edge cosine \(\ge 0\), attained by the octants; every packing at cosine \(0\) is a twisted octahedron; the corner-to-corner ones are the regular octahedron | **Lean, standard axioms:** `N8.n8_sharp_bound`, `N8.n8_not_unique`, `N8.n8_classification`, `N8.n8_corner_to_corner_octahedron`. The argument is [`docs/N8_CLASSIFICATION.md`](docs/N8_CLASSIFICATION.md) |
+| \(N=19\): the icosahedron minus one face (\(\theta=72^\circ\)) is not optimal; \(72.02^\circ<\theta^*(19)\le 72.63^\circ\) | **Lean, standard axioms:** `N19.n19_exists` (19 exact rational equilateral triangles with edge cosine \(37618800/84254041<1/\sqrt5\), \(\theta\approx 72.0207^\circ\); integer checks by `decide +kernel`). Best numerical packing \(\theta=72.0289377397^\circ\), \(C_3\) symmetric, found by R. Schlafly; data in `programs/n19_triangles`. Exact optimality is **open** |
+| \(N=19\): the icosahedron minus one face is not a local maximum | **Lean, standard axioms:** `N19Local.ico19_not_locally_optimal`, `N19Local.ico19_family` (`lean/SphereTriangles/N19Local.lean`; `decide +kernel`). Notes in `programs/n19_triangles/local/` |
+| \(N=20\): \(\theta^*=72^\circ\), the regular icosahedron | Area bound (a tiling). The inequality \(\theta\le 72^\circ\) for 20 triangles is also **Lean, standard axioms:** `RP2.s2_ico_bound`. Uniqueness is not formalized |
 
-## How to verify
+There is no separate \(N=12\) triangle theorem in this repository. Twelve regular pentagons are listed with the pentagon results below.
 
-**Start with [`VERIFY.md`](VERIFY.md)**, a step-by-step guide for readers new to Lean. It covers the prerequisites, the build, the axiom check, a status table for every result, and how to check the \(N=5\) proof (Level 1, the checkers' soundness, in `lake build`; Level 2 the whole `native_decide` proof; Level 3 a sample of cells). The \(N=5\) proof is in `lean/N5Pilot/`, `lean/N5Far/`, `lean/N5F64/`, `lean/N5Native/`, with documentation, generators and build scripts in [`n5native/`](n5native). It is the only part of the project that uses `native_decide`, and it is not in the default build.
+### Regular squares on \(S^2\)
 
-Lean, from `lean/` after [elan](https://github.com/leanprover/elan) is installed:
+| Problem | Status |
+|---|---|
+| \(N=2\): \(\cos^2 R=0\), opposite hemispheres | **Lean, standard axioms:** `SquaresN2.n2_squares_antipodal`, `n2_squares_attained`, `n2_hemisphere_interior`, `n2_cos_sq_zero_iff`. A rotation to the north pole is not constructed |
+| \(N=3\): \(\cos^2 R\ge 1/7\), attained by the right prism; at equality the centers sum to zero and each spin is the prism spin | **Lean, standard axioms:** `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`, `n3_squares_forced_axis`. Development notes: [`docs/squares/N3_PROOF.md`](docs/squares/N3_PROOF.md) |
+| \(N=4\): \(R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01\), with \(R^*=\arctan\sqrt{1+\sqrt{5}}\) and \(\cos^2 R^*=\sqrt{5}-2\) | **Numerical only.** Exact packing in `programs/squares/n4_upper_exact.py`. Upper bound by the interval branch-and-bound in `results/squares/` (paper lemmas and the `ivsmax` gap in `manuscripts/squares.md`). Exact optimality is **open**. Notes: [`docs/squares/N4_THEOREM.md`](docs/squares/N4_THEOREM.md), [`docs/squares/N4_PROOF.md`](docs/squares/N4_PROOF.md) |
+| \(N=5\): \(\cos^2 R\ge 1/3\), the cube minus one face | **Lean, standard axioms** for the bound and attainment: `SquaresN5.n5_squares_bound`, `n5_squares_attained`, `n5_squares_sharp` (via `no_five_pairwise_neg`, the elementary part of the Tammes theorem for 5 points). Uniqueness is a **paper proof**, not Lean (announcement, theorem on five squares) |
+| \(N=6\): \(\cos^2 R\ge 1/3\), the cube, unique up to rotation | **Lean, standard axioms:** `n6_squares_bound`, `n6_squares_attained`, `n6_squares_cube`, `n6_squares_unique`. The named map is orthogonal; reversing one frame vector when the determinant is \(-1\) makes it a rotation and does not change the cube |
+
+### Regular pentagons, three \(n\)-gons, and \(\mathrm{RP}^2\)
+
+| Problem | Status |
+|---|---|
+| Three regular \(n\)-gons, any \(n\ge 3\): \(\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)\) bounds every packing with \(0<R<\pi/2\) and is attained; unique up to rotation for even \(n\); exactly two classes for odd \(n\) | **Lean, standard axioms:** `NGonN3.n3_ngon_packing_theorem`; compared statements `NGonN3.ngon_bound`, `ngon_attained`, `ngon_even_unique`, `ngon_odd_two_classes` |
+| Three regular pentagons: \(R^*=\arctan 2\); icosahedral and mixed packings, exactly two classes | **Lean, standard axioms:** `PentagonN3.n3_regular_pentagon_sharp`, `n3_equality_classification`, `mixedPacking_not_congruent_icosahedral`; also the case \(n=5\) of the \(n\)-gon theorem (`NGonN3.ngon_Rstar_five`) |
+| Pentagons, \(N=11\): \(R^*=\arctan(3-\sqrt{5})\), dodecahedron minus one face, unique | **Paper, not Lean**, from the classical Tammes theorem for 11 points together with a paper argument (announcement, theorem on eleven pentagons) |
+| Pentagons, \(N=12\): \(R^*=\arctan(3-\sqrt{5})\), the regular dodecahedron | Area bound (a tiling). Not formalized |
+| \(\mathrm{RP}^2\), \(N=1,2,3,4\): sharp bounds; classifications for \(N=2,3\); \(N=4\) is the octahedron | **Lean, standard axioms:** `RP2.rp2_n1`, `rp2_n2_sharp_bound`, `rp2_n2_classification`, `rp2_n3_sharp_bound`, `rp2_n3_classification`, `rp2_n4_sharp_bound`, `rp2_n4_octahedron` |
+| \(\mathrm{RP}^2\), \(N=5\): best known numerical packing | **Numerical only.** Viewer [`docs/viewer/rp2-n5.html`](docs/viewer/rp2-n5.html). Optimality is **open** |
+| \(\mathrm{RP}^2\), \(N=9\): conjectured \(\theta^*=72^\circ\), icosahedron minus one antipodal pair of faces | **Conjectured.** The area bound gives only \(11\pi/27\approx 73.33^\circ\) |
+| \(\mathrm{RP}^2\), \(N=10\): \(\theta^*=72^\circ\), the regular icosahedron | **Lean, standard axioms** for the bound and attainment: `RP2.rp2_n10_sharp_bound`. Uniqueness is **conjectured**, not Lean |
+
+## How to build and check axioms
+
+Install [elan](https://github.com/leanprover/elan). The pinned toolchain is `leanprover/lean4:v4.35.0-rc2`. Mathlib is the tag `v4.35.0-rc2` at revision `065356127b1dc0016f66b7283ce0ce2c4055aa55`. Then, from `lean/`:
 
 ```bash
 lake exe cache get
@@ -49,9 +70,19 @@ bash ../docs/print_axioms.sh
 # Windows:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
-The pinned toolchain is `leanprover/lean4:v4.35.0-rc2`. Mathlib is the tag `v4.35.0-rc2` at revision `065356127b1dc0016f66b7283ce0ce2c4055aa55`, whose `lean-toolchain` matches the project. Details, the declaration table, and the axiom listing are in [`docs/LEAN.md`](docs/LEAN.md).
+`lake build` checks every proof in the default build (it has been observed to report about 9,163 jobs; the count can differ slightly). Linter warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state theorems for the Comparator tool, and `Solution.lean` / `SolutionNGon.lean` prove the same statements.
 
-Python checks that finish in seconds, from a environment with NumPy 2.4.1, mpmath, sympy, and python-flint:
+`docs/print_axioms.sh` runs `#print axioms` on 179 theorems in the default build and ends with
+
+```
+AXIOM CHECK OK: 179 theorems, each uses at most propext, Classical.choice, Quot.sound
+```
+
+The \(N=5\) uniqueness and optimality theorems are not in that list, because they use `native_decide`. The declaration table is [`docs/LEAN.md`](docs/LEAN.md). A reader new to Lean should start with [`VERIFY.md`](VERIFY.md).
+
+The \(N=5\) `native_decide` proof lives in `lean/N5Pilot/`, `lean/N5Far/`, `lean/N5F64/`, and `lean/N5Native/`, with documentation, generators, and build scripts in [`n5native/`](n5native). It is the only part of the project that uses `native_decide`, and it is not in the default build. To build it: `lake build N5NativeProof` (about 556 core-hours; one module needs about 14.5 GB of RAM).
+
+Python checks that finish in seconds, from an environment with NumPy 2.4.1, mpmath, sympy, and python-flint:
 
 ```bash
 python3 programs/n5/n5_exact_verify.py
@@ -60,43 +91,49 @@ python3 programs/squares/n4_verify_chain.py results/squares
 python3 programs/n5/n5_local.py
 ```
 
-`n4_verify_chain.py` prints `CHAIN OK` on NumPy 2.4.x and fails one endpoint inclusion on NumPy 1.26, by one unit in the last place. The long searches are documented in [`programs/README.md`](programs/README.md) and are not quick checks. The \(72\) million node \(N=4\) run was not repeated here.
+`n4_verify_chain.py` prints `CHAIN OK` on NumPy 2.4.x and fails one endpoint inclusion on NumPy 1.26, by one unit in the last place. The long searches are documented in [`programs/README.md`](programs/README.md) and are not quick checks.
+
+## Trust base
+
+- **Default build.** The Lean kernel, the three standard axioms, and the Mathlib pin above. No `sorry` (outside the intentional `Challenge*` statement files), no custom `axiom`, and no `native_decide`.
+- **\(N=5\) optimality.** The same, plus the soundness of 8,108 `native_decide` evaluations (Lean compiler, C compiler, runtime, and hardware). The floating-point planner inside the checker is not trusted: every step it proposes is re-checked by proved integer code. The cell modules of the recorded build were assembled from `.olean` files produced on several hosts; a single-machine `lake build N5NativeProof`, or a `lean4checker` replay of those modules, would remove that extra trust point. A `lean4checker` replay has not yet been completed.
+- **Numerical results.** The cited Python scripts, their logs under `results/`, and the interval or exact arithmetic they use. There are no per-leaf search certificates for the \(N=4\) squares run.
 
 ## Layout
 
 ```text
-summary/         announcement of the results (summary.tex and summary.pdf)
-manuscripts/announcement/  "Optimal Packings on the Sphere" (announcement.tex, announcement.pdf, figures/)
-manuscripts/     n5-triangles, n234-triangles, squares  (.md, .tex, and .pdf)
+summary/         short announcement (summary.tex, summary.pdf)
+manuscripts/     announcement, n5-triangles, n234-triangles, squares  (.md, .tex, .pdf)
 lean/            Lean 4 project (do not treat build products as sources)
-VERIFY.md        how to check everything, including the N=5 proof
-docs/            LEAN.md, HISTORY.md (removed material), axiom scripts, and the Pages viewer
+VERIFY.md        how to check the proofs, including the N=5 proof
+docs/            LEAN.md, HISTORY.md, axiom scripts, N=8 notes, docs/squares/, and the Pages viewer
 n5native/        N=5 native_decide proof: documentation, generators, build scripts, timings, axiom listing
-viewer pages     docs/viewer/index.html  (self-contained; no local model files)
-RP2 viewer       docs/viewer/rp2.html  (self-contained; models/ holds the colored .glb and uncolored .stl copies)
-N=19 viewer      docs/viewer/n19.html  (self-contained; animated morph; models/n19_*.glb, .stl)
-All viewers      docs/viewer/viewers.html  (clickable list of every viewer, with thumbnails)
+docs/viewer/     HTML viewers and glTF/STL models (index.html, rp2.html, n19.html, viewers.html)
 background/      course notes and working notes, with TeX and PDF
 programs/        scripts for the published computer checks
-figures/         figures cited by the manuscripts, plus three glTF models
+figures/         figures cited by the manuscripts
 results/         small logs. No per-leaf search certificates
-SUMMARY.md       what is proved, and what is left for a later paper
+SUMMARY.md       what is proved, and what is left open
 ```
 
-**All viewers in one list:** [`docs/viewer/viewers.html`](docs/viewer/viewers.html) links every viewer below, grouped by topic (triangles on S² by N, saddle points, 19 triangles, squares, pentagons, RP²), with a thumbnail and a Lean/numerical tag for each. It also links the 3D `.glb` gallery for N = 3 and N = 5 ([`docs/viewer/s2-triangles-glb.html`](docs/viewer/s2-triangles-glb.html), copied from `sphere-triangles/viewer.html` in the math repository, with the four N = 3 saddle points), the N = 3 pentagon packings ([`docs/viewer/pentagons-n3.html`](docs/viewer/pentagons-n3.html), see `lean/PentagonN3`), and the best numerical RP² packing with N = 5 ([`docs/viewer/rp2-n5.html`](docs/viewer/rp2-n5.html)). Builders and a link checker are in [`programs/viewers/`](programs/viewers).
+**All viewers in one list:** [`docs/viewer/viewers.html`](docs/viewer/viewers.html) links every viewer, grouped by topic (triangles on \(S^2\) by \(N\), saddle points, 19 triangles, squares, pentagons, \(\mathrm{RP}^2\)), with a thumbnail and a Lean/numerical tag for each. It also links the 3D `.glb` gallery for \(N=3\) and \(N=5\) ([`docs/viewer/s2-triangles-glb.html`](docs/viewer/s2-triangles-glb.html), with the four \(N=3\) saddle points), the \(N=3\) pentagon packings ([`docs/viewer/pentagons-n3.html`](docs/viewer/pentagons-n3.html)), and the best numerical \(\mathrm{RP}^2\) packing with \(N=5\) ([`docs/viewer/rp2-n5.html`](docs/viewer/rp2-n5.html)). Builders and a link checker are in [`programs/viewers/`](programs/viewers).
 
-Pictures of the packings are in [`docs/viewer/index.html`](docs/viewer/index.html). After GitHub Pages is enabled for this repository, the same file is intended at `https://schlafly1.github.io/sphere-packing/viewer/index.html` when the Pages source is the `docs/` folder on `main`. The page does not load other files from the repository. Enabling Pages is the owner's step. GitHub serves Pages for a private repository only on a paid plan; a public repository can use the free Pages hosting.
+Pictures of the packings are in [`docs/viewer/index.html`](docs/viewer/index.html). After GitHub Pages is enabled for this repository, the same file is intended at `https://schlafly1.github.io/sphere-packing/viewer/index.html` when the Pages source is the `docs/` folder on `main`. Enabling Pages is the owner's step. GitHub serves Pages for a private repository only on a paid plan; a public repository can use the free Pages hosting.
 
-Packings of the projective plane RP² by equilateral triangles (N = 1, 2, 3, 4, 10, with the N = 3 fan, hybrid, and pinwheel types and continuous morphs through the hybrid and pinwheel families) are in [`docs/viewer/rp2.html`](docs/viewer/rp2.html), intended at `https://schlafly1.github.io/sphere-packing/viewer/rp2.html` under the same Pages setup. The page builds its models from vertex data embedded in the file and does not need a server; the matching `.glb` files are in [`docs/viewer/models/`](docs/viewer/models) and are linked from the page with relative paths. The models are generated and checked numerically by [`programs/rp2_viewer/make_rp2_glb.py`](programs/rp2_viewer/make_rp2_glb.py). Each model also has an uncolored binary `.stl` copy in the same folder (written by [`programs/rp2_viewer/make_rp2_stl.py`](programs/rp2_viewer/make_rp2_stl.py)); GitHub's file view renders `.stl` files in 3D, for example [`rp2_n3_pinwheel_lean.stl`](docs/viewer/models/rp2_n3_pinwheel_lean.stl). The `.glb` files are the colored versions; GitHub does not render them. The captions say which statements are proved in Lean (`lean/RP2`) and which are numerical.
+Packings of the projective plane \(\mathrm{RP}^2\) by equilateral triangles (\(N=1,2,3,4,10\), with the \(N=3\) fan, hybrid, and pinwheel types and continuous morphs through the hybrid and pinwheel families) are in [`docs/viewer/rp2.html`](docs/viewer/rp2.html). The page builds its models from vertex data embedded in the file; the matching `.glb` files and uncolored `.stl` copies are in [`docs/viewer/models/`](docs/viewer/models). The generators are [`programs/rp2_viewer/make_rp2_glb.py`](programs/rp2_viewer/make_rp2_glb.py) and [`make_rp2_stl.py`](programs/rp2_viewer/make_rp2_stl.py). GitHub's file view renders `.stl` files in 3D, for example [`rp2_n3_pinwheel_lean.stl`](docs/viewer/models/rp2_n3_pinwheel_lean.stl). The captions say which statements are proved in Lean (`lean/RP2`) and which are numerical.
 
-19 equilateral triangles: [`docs/viewer/n19.html`](docs/viewer/n19.html) (intended at `https://schlafly1.github.io/sphere-packing/viewer/n19.html`) shows R. Schlafly's packing with θ = 72.0289377°, the exact Lean packing of `lean/SphereTriangles/N19.lean` (θ ≈ 72.0207°), the icosahedron minus a face (θ = 72°), and an animated morph between the icosahedron minus a face and Schlafly's packing (θ increases monotonically along it). The `.glb` files (including the animated `n19_morph.glb`) and `.stl` copies are in [`docs/viewer/models/`](docs/viewer/models); the generators are in [`programs/n19_triangles/`](programs/n19_triangles) (`make_n19_glb.py`, `build_n19_viewer.py`, `make_n19_preview.py`). Lean proves only θ > 72° for the exact packing; the other values and the morph path are numerical.
+19 equilateral triangles: [`docs/viewer/n19.html`](docs/viewer/n19.html) shows R. Schlafly's packing with \(\theta=72.0289377^\circ\), the exact Lean packing of `lean/SphereTriangles/N19.lean` (\(\theta\approx 72.0207^\circ\)), the icosahedron minus a face (\(\theta=72^\circ\)), and an animated morph between the last two (\(\theta\) increases monotonically along it). Lean proves \(\theta>72^\circ\) for the exact packing, and that the icosahedron minus a face is not a local maximum; the other plotted values and the morph path are numerical.
 
 ![RP² packings: each RP² triangle is drawn with its antipode in a lighter shade; gold dots are shared RP² vertices](docs/viewer/rp2_preview.png)
 
-## Follow-up, not claimed here
+## Open questions
 
-A finished global search for six triangles, and exact optimality for four squares. The eight-triangle classification is `N8.n8_classification`. The three-square spin is `SquaresN3.n3_squares_forced_axis`.
+A finished global search for six triangles, exact optimality for four squares, uniqueness for ten triangles on \(\mathrm{RP}^2\), and a `lean4checker` replay of the \(N=5\) cell modules. A journal has not been chosen.
 
-## License
+## License and citation
 
-The repository is under the Apache License 2.0. See [`LICENSE`](LICENSE). A journal has not been chosen.
+The repository is under the Apache License 2.0. See [`LICENSE`](LICENSE). Copyright (c) 2026 Roger Schlafly.
+
+Please cite the announcement and this repository, for example:
+
+> R. Schlafly, *Optimal packings of congruent regular polygons on the sphere*, 2026, `manuscripts/announcement/announcement.tex`, this repository.
