@@ -102,9 +102,13 @@ What is trusted beyond the kernel (the trust of `native_decide`):
 - that each `genAndChk c = true` (or `genAndChk2 c = true`) was evaluated correctly by compiled code: the Lean
   compiler, its C backend and C compiler, the Lean runtime, and the hardware that ran it (x86-64 and ARM64 Linux
   hosts; in our test, a cell module's `.olean` built on ARM64 was byte-identical to the x86-64 build);
-- in our run, the `.olean` files built on other hosts and imported by the assembly were not re-checked by the
-  kernel on the assembling machine (the usual trust Lake gives build outputs). A single-machine build
-  (`lake build N5NativeProof`, below) or a `lean4checker`-style replay removes that point.
+- the `.olean` files of the 600 cell modules were built on other hosts and imported at assembly time.
+  On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed that module's import tree,
+  including those cell files and the theorems `n5` and `n5_unique`, through the kernel on one machine
+  (exit 0, 23,851.7 s, peak 11.00 GiB). The replay accepts each `native_decide` step as an auxiliary
+  axiom `…_native.native_decide.ax_1_1` and does not re-execute the compiled checks, so the compiler
+  and hardware remain in the trust base. The record is `results/lean4checker.txt`. The optimality
+  module `N5Native.Optimal` was not in that run.
 
 The planner inside `genAndChk` (`lean/N5Native/LP.lean`, `Gen.lean`) uses `Float`, including `sin`/`cos` from the
 C library. It is untrusted: it only proposes how to split a box or which kill to try, and every proposal is
@@ -165,8 +169,10 @@ rebuilt: their sources differ from the built ones only by the header comment. Th
 machine were byte-identical to this repository's (checked by SHA-256). The chain build finished at 13:04 PST
 (peak RAM about 18 GB) and the assembly ran 13:10–13:13 PST; `results/axioms_optimal.txt` is its output for the
 `Optimal` theorems, and the `#print axioms` of `n5` and `n5_unique` from the same assembly match
-`results/axioms_n5.txt`. The current default `lake build` and `docs/print_axioms.sh` check 179 theorems with only the standard axioms.
-A `lean4checker` replay of the cell modules has not yet been completed.
+`results/axioms_n5.txt`. The current default `lake build` and `docs/print_axioms.sh` check 181 theorems with only the standard axioms.
+On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the cell import tree and the
+theorems `n5` and `n5_unique` through the kernel on one machine; see `results/lean4checker.txt`.
+`N5Native.Optimal` was not in that run.
 
 ### Our distributed run
 

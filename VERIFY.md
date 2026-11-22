@@ -70,11 +70,11 @@ names). Warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` give 
 and ends with
 
 ```
-AXIOM CHECK OK: 179 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 181 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
-It exits with an error if any listed theorem uses another axiom (for example `Lean.ofReduceBool` from
-`native_decide`, or `sorryAx` from `sorry`). The script runs Lean twice; the second run imports the N = 5 checker libraries
+It exits with an error if any listed theorem uses another axiom (for example a `native_decide`
+axiom, or `sorryAx` from `sorry`). The script runs Lean twice; the second run imports the N = 5 checker libraries
 (below).
 
 **Greps.** From the repository root:
@@ -136,7 +136,8 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | Three regular pentagons: R* = arctan 2, two classes | `PentagonN3.n3_regular_pentagon_sharp`, `PentagonN3.n3_equality_classification` | unconditional |
 | RP², N = 1, 2, 3, 4, 10: sharp bounds; N = 2, 3 classifications; N = 4 octahedron | `RP2.rp2_n1`, `RP2.rp2_n2_sharp_bound`, `RP2.rp2_n2_classification`, `RP2.rp2_n3_sharp_bound`, `RP2.rp2_n3_classification`, `RP2.rp2_n4_sharp_bound`, `RP2.rp2_n4_octahedron`, `RP2.rp2_n10_sharp_bound` | unconditional |
 
-The full list of 179 checked names is in `docs/print_axioms.sh` (it does not include the `N19Local` theorems). More detail per theorem is in
+The full list of 181 checked names is in `docs/print_axioms.sh` (including `N19Local.ico19_family` and
+`ico19_not_locally_optimal`). More detail per theorem is in
 [`docs/LEAN.md`](docs/LEAN.md).
 
 ## N = 5: the `native_decide` proof
@@ -191,8 +192,11 @@ cd lean && lake build N5NativeProof
 This builds the N5Pilot chain (about 830 modules; several hours, one module needs about 14.5 GB of RAM) and the
 600 cell modules (up to 2.3 CPU-hours and 0.85 GB each; they can run in parallel). `N5.lean` prints the axioms of
 `n5` and `n5_unique` at the end, and `Optimal.lean` those of the optimality theorems. The recorded run and the
-distributed-build scripts are described in `n5native/README.md`. A `lean4checker` replay of the cell modules has
-not yet been completed.
+distributed-build scripts are described in `n5native/README.md`. On 21 November 2026, `leanchecker -v --fresh
+N5Native.FullR1.N5` replayed that module's import tree, including the 600 cell modules and the theorems `n5` and
+`n5_unique`, through the kernel on one machine (exit 0, about 6 hours 38 minutes, peak 11.00 GiB). The replay
+accepts each `native_decide` step as an auxiliary axiom and does not re-execute the compiled checks; see
+`n5native/results/lean4checker.txt`. `N5Native.Optimal` was not in that run.
 
 **Level 3 — a sample, under an hour.** Build a few cell modules on their own, for example
 

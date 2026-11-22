@@ -25,7 +25,7 @@ bash ../docs/print_axioms.sh
 # Windows:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
-Prefer `docs/print_axioms.sh` over an ad hoc `#print axioms` session: the script checks 179 theorems and exits 0 only when each uses at most `propext`, `Classical.choice`, and `Quot.sound`. Do not run `lake update` unless you intend to change the Mathlib pin in `lake-manifest.json`.
+Prefer `docs/print_axioms.sh` over an ad hoc `#print axioms` session: the script checks 181 theorems and exits 0 only when each uses at most `propext`, `Classical.choice`, and `Quot.sound`. Do not run `lake update` unless you intend to change the Mathlib pin in `lake-manifest.json`.
 
 The \(N=5\) `native_decide` proof is not in the default build:
 
@@ -33,7 +33,7 @@ The \(N=5\) `native_decide` proof is not in the default build:
 cd lean && lake build N5NativeProof
 ```
 
-A `lean4checker` replay of the \(N=5\) cell modules has not yet been completed.
+On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the cell import tree and the theorems `n5` and `n5_unique` through the kernel on one machine. The replay accepts each `native_decide` step as an axiom and does not re-execute the compiled checks; see `../n5native/results/lean4checker.txt`. `N5Native.Optimal` was not in that run.
 
 ## Libraries
 

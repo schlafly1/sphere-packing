@@ -72,10 +72,10 @@ bash ../docs/print_axioms.sh
 
 `lake build` checks every proof in the default build (it has been observed to report about 9,163 jobs; the count can differ slightly). Linter warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state theorems for the Comparator tool, and `Solution.lean` / `SolutionNGon.lean` prove the same statements.
 
-`docs/print_axioms.sh` runs `#print axioms` on 179 theorems in the default build and ends with
+`docs/print_axioms.sh` runs `#print axioms` on 181 theorems in the default build and ends with
 
 ```
-AXIOM CHECK OK: 179 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 181 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
 The \(N=5\) uniqueness and optimality theorems are not in that list, because they use `native_decide`. The declaration table is [`docs/LEAN.md`](docs/LEAN.md). A reader new to Lean should start with [`VERIFY.md`](VERIFY.md).
@@ -96,7 +96,7 @@ python3 programs/n5/n5_local.py
 ## Trust base
 
 - **Default build.** The Lean kernel, the three standard axioms, and the Mathlib pin above. No `sorry` (outside the intentional `Challenge*` statement files), no custom `axiom`, and no `native_decide`.
-- **\(N=5\) optimality.** The same, plus the soundness of 8,108 `native_decide` evaluations (Lean compiler, C compiler, runtime, and hardware). The floating-point planner inside the checker is not trusted: every step it proposes is re-checked by proved integer code. The cell modules of the recorded build were assembled from `.olean` files produced on several hosts; a single-machine `lake build N5NativeProof`, or a `lean4checker` replay of those modules, would remove that extra trust point. A `lean4checker` replay has not yet been completed.
+- **\(N=5\) optimality.** The same, plus the soundness of 8,108 `native_decide` evaluations (Lean compiler, C compiler, runtime, and hardware). The floating-point planner inside the checker is not trusted: every step it proposes is re-checked by proved integer code. The cell modules of the recorded build were assembled from `.olean` files produced on several hosts. On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` (the `leanchecker` binary shipped with Lean 4.35.0-rc2) replayed that module's import tree through the kernel on one machine, including the 600 cell modules and the theorems `n5` and `n5_unique`. The replay accepts each `native_decide` step as an auxiliary axiom and does not re-execute the compiled checks, so the compiler and hardware remain in the trust base; see [`n5native/results/lean4checker.txt`](n5native/results/lean4checker.txt). The optimality module `N5Native.Optimal` was not in that run.
 - **Numerical results.** The cited Python scripts, their logs under `results/`, and the interval or exact arithmetic they use. There are no per-leaf search certificates for the \(N=4\) squares run.
 
 ## Layout
@@ -128,7 +128,7 @@ Packings of the projective plane \(\mathrm{RP}^2\) by equilateral triangles (\(N
 
 ## Open questions
 
-A finished global search for six triangles, exact optimality for four squares, uniqueness for ten triangles on \(\mathrm{RP}^2\), and a `lean4checker` replay of the \(N=5\) cell modules. A journal has not been chosen.
+A finished global search for six triangles, exact optimality for four squares, uniqueness for ten triangles on \(\mathrm{RP}^2\), and a `leanchecker` replay of `N5Native.Optimal`. A journal has not been chosen.
 
 ## License and citation
 

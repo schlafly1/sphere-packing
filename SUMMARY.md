@@ -19,7 +19,7 @@ Manuscript: `manuscripts/n5-triangles.md` and `manuscripts/n5-triangles.tex`.
 - Lean, modulo `native_decide`: the strict bound, no packing with edge cosine \(<-1/8\) (`N5Native.FullR1.n5_no_packing_below`), and the whole theorem in the `SphereTriangles` form (`n5_optimal`: existence, the bound, and `CongruentPacking P optimalK23Packing` for every packing at \(-1/8\)). The bound follows from uniqueness by shrinking the triangles of a larger packing: the shrunk packing would have no touching triangles, but the unique packing at \(-1/8\) does. `n5_hRed` proves the hypothesis `hRed : GlobalToLocalReduction` of the default-build theorems `n5_sharp_upper_bound`, `n5_uniqueness_at_optimal_angle` and `n5_equilateral_spherical_triangles_sharp_bound` (`n5_main` is the last one applied to it).
 - The Python far search that used to be cited as the instance of `hRed` (`n5_far.py`, summary `results/n5/n5_far.json`) had a soundness bug in one pruning cut, found on November 11, 2026, so its archived run did not certify the far region. It was removed; see `docs/HISTORY.md`. `programs/n5/n5_local.py` (the spin bridge into the \(2.65^\circ\) cube) and `programs/n5/n5_exact_verify.py` are kept.
 
-The natural-number fields `far_boxes_verified` and `peel_boxes_verified` on the Lean structure `GlobalBranchAndBoundCertificate` are default values. They are not a proof that those boxes were searched. A `lean4checker` replay of the cell modules has not yet been completed.
+The natural-number fields `far_boxes_verified` and `peel_boxes_verified` on the Lean structure `GlobalBranchAndBoundCertificate` are default values. They are not a proof that those boxes were searched. On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the cell import tree and the theorems `n5` and `n5_unique` through the kernel on one machine; the replay accepts `native_decide` as axioms and does not re-run the compiled checks (`n5native/results/lean4checker.txt`). `N5Native.Optimal` was not in that run.
 
 ## Equilateral triangles, \(N=8\)
 
@@ -63,7 +63,7 @@ The local collar shipped in `results/squares/n4_local_iv.json` has \(\rho_w=0.01
 
 ## Left open
 
-1. Replay the \(N=5\) cell modules with `lean4checker` (or rebuild them on one machine), so that no `.olean` built elsewhere is trusted. That replay has not yet been completed.
+1. A `leanchecker` replay of `N5Native.Optimal` (the `--fresh` run of 21 November 2026 covered `N5Native.FullR1.N5`, including the cell modules and `n5` / `n5_unique`, but not the optimality layer).
 2. Finish a global search for six triangles at the candidate angle.
 3. Prove \(R_{\mathrm{opt}}(4)=R^*\) for squares, or prove that the gap \(R^*<R<R_T\) outside the local neighborhood is empty.
 4. Choose a journal. The repository is under the Apache License 2.0 (`LICENSE`). Copyright (c) 2026 Roger Schlafly.
