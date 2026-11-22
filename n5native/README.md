@@ -165,8 +165,8 @@ rebuilt: their sources differ from the built ones only by the header comment. Th
 machine were byte-identical to this repository's (checked by SHA-256). The chain build finished at 13:04 PST
 (peak RAM about 18 GB) and the assembly ran 13:10–13:13 PST; `results/axioms_optimal.txt` is its output for the
 `Optimal` theorems, and the `#print axioms` of `n5` and `n5_unique` from the same assembly match
-`results/axioms_n5.txt`. The default `lake build` and `docs/print_axioms.sh` (156 theorems, standard axioms only)
-were also run in this repository on the same day.
+`results/axioms_n5.txt`. The current default `lake build` and `docs/print_axioms.sh` check 179 theorems with only the standard axioms.
+A `lean4checker` replay of the cell modules has not yet been completed.
 
 ### Our distributed run
 

@@ -2,7 +2,7 @@
 
 A step-by-step guide for readers new to Lean, including the N = 5 proof, is [`VERIFY.md`](../VERIFY.md).
 
-The project in `lean/` is the Lean 4 tree from the authors' development repository, copied without edits to the proof files. It is the package `sphere-triangles`. There is no separate Lean development for squares: `SphereTriangles/SquaresN3.lean` is the \(N=3\) squares proof.
+The project in `lean/` is the package `sphere-triangles`. It formalizes packings of congruent equilateral spherical triangles and congruent regular spherical squares (and, in separate libraries, three regular \(n\)-gons and packings on \(\mathrm{RP}^2\)). There is no separate Lean development for squares: `SphereTriangles/SquaresN3.lean` is the \(N=3\) squares proof.
 
 ## Versions
 
@@ -45,10 +45,10 @@ pwsh -File docs/print_axioms.ps1
 Both scripts print one line per theorem and then check them. On 21 November 2026, after a full `lake build` of the default targets, `docs/print_axioms.sh` exited 0 and ended with
 
 ```
-AXIOM CHECK OK: 156 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 179 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
-The 156 names are the ones in the scripts. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and the soundness theorems of the N = 5 checkers (`N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.gc_sound`, `genAndChk_acc`, `gc2_sound`, `genAndChk2_acc`, …). The script runs Lean twice; the second run imports the N = 5 checker libraries, which now use the `SphereTriangles` definitions (`N5Pilot/SP/Basic.lean` imports them). The N = 5 theorems `N5Native.FullR1.n5`, `n5_unique`, `n5_no_packing_below`, `n5_optimal`, `n5_hRed`, `n5_main` and `n5_nonempty_iff` are not in the scripts: their axioms include 8,108 `native_decide` axioms, listed in `n5native/results/axioms_n5.txt` and `axioms_optimal.txt`. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
+The 179 names are the ones in the scripts. They include the theorems in the tables below, the RP² theorems (`SphereTriangles.RP2.*`), and the soundness theorems of the N = 5 checkers (`N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.gc_sound`, `genAndChk_acc`, `gc2_sound`, `genAndChk2_acc`, …). The script runs Lean twice; the second run imports the N = 5 checker libraries, which now use the `SphereTriangles` definitions (`N5Pilot/SP/Basic.lean` imports them). The N = 5 theorems `N5Native.FullR1.n5`, `n5_unique`, `n5_no_packing_below`, `n5_optimal`, `n5_hRed`, `n5_main` and `n5_nonempty_iff` are not in the scripts: their axioms include 8,108 `native_decide` axioms, listed in `n5native/results/axioms_n5.txt` and `axioms_optimal.txt`. `Classical.choice` is the usual classical axiom. It is not a custom geometric axiom.
 
 The conditional \(N=5\) theorems in `SphereTriangles` depend only on those three standard axioms **and** on their hypothesis `hRed`. `#print axioms` does not list hypotheses. `N5Native.FullR1.n5_hRed` proves `hRed`, modulo `native_decide`. The fields `far_boxes_verified` and `peel_boxes_verified` on `GlobalBranchAndBoundCertificate` are default natural numbers in a structure, not theorems.
 
@@ -81,12 +81,13 @@ The conditional \(N=5\) theorems in `SphereTriangles` depend only on those three
 | \(N=2\) triangles, angle cosine \(-1\) reading and coordinate attainment | `n2_triangles_hemispheres`, `n2_angle_cos_iff_edge`, `n2_circum_sq_at_angle_pi` | `SphereTriangles/TrianglesN2.lean` | unconditional. \(180^\circ\) is the angle, and \(\cos^2 R=0\) |
 | \(N=2\) squares, hemisphere interior and antipodal centers | `SquaresN2.n2_hemisphere_interior`, `n2_squares_antipodal`, `n2_squares_attained`, `n2_cos_sq_zero_iff` | `SphereTriangles/SquaresN2.lean` | unconditional. Does not construct a rotation of an arbitrary center |
 | \(N=19\) triangles: 19 congruent equilateral triangles with edge cosine \(37618800/84254041<1/\sqrt5\) (\(\theta>72^\circ\)) and pairwise disjoint interiors, so the icosahedron minus a face is not optimal | `N19.n19_exists` (also `tri_equi`, `tri_disjoint`, `cN19_lt_cIco`) | `SphereTriangles/N19.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound`. Integer facts by `decide +kernel` (no `native_decide`). `lake build SphereTriangles.N19` |
+| \(N=19\) triangles: the icosahedron minus a face is not a local maximum | `N19Local.ico19_not_locally_optimal`, `N19Local.ico19_family` | `SphereTriangles/N19Local.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound`. Integer facts by `decide +kernel` (no `native_decide`). These two names are not in the 179-name `print_axioms.sh` list |
 | \(N=5\) squares, five unit vectors in \(\mathbb R^3\) cannot have all pairwise inner products negative | `SquaresN5.no_five_pairwise_neg` | `SphereTriangles/SquaresN5.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
 | \(N=5\) squares, \(\cos^2 R\ge 1/3\), attained by the cube minus one face | `SquaresN5.n5_squares_bound`, `n5_squares_attained`, `n5_squares_sharp` | `SphereTriangles/SquaresN5.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound`. Uniqueness is a paper proof only. `lake build SphereTriangles.SquaresN5` |
 | \(N=6\) squares, \(\cos^2 R\ge 1/3\) | `SquaresN6.n6_squares_bound` | `SphereTriangles/SquaresN6.lean` | unconditional. `lake build SphereTriangles.SquaresN6` |
 | \(N=6\) squares, the cube attains \(\cos^2 R=1/3\) | `SquaresN6.n6_squares_attained` | `SphereTriangles/SquaresN6.lean` | unconditional |
 | \(N=6\) squares, at \(\cos^2 R=1/3\) every packing is the cube in some orthonormal frame | `SquaresN6.n6_squares_cube` | `SphereTriangles/SquaresN6Unique.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
-| \(N=6\) squares, uniqueness: two optimal packings differ by an orthogonal map and a relabelling | `SquaresN6.n6_squares_unique` | `SphereTriangles/SquaresN6Unique.lean` | unconditional. The map is \(x\mapsto\sum_k (u_k\cdot x)\,v_k\). If its determinant is \(-1\), reversing one target basis vector makes it a rotation and leaves the cube unchanged. That sign flip is not a separate declaration |
+| \(N=6\) squares, uniqueness: two optimal packings differ by an orthogonal map and a relabeling | `SquaresN6.n6_squares_unique` | `SphereTriangles/SquaresN6Unique.lean` | unconditional. The map is \(x\mapsto\sum_k (u_k\cdot x)\,v_k\). If its determinant is \(-1\), reversing one target basis vector makes it a rotation and leaves the cube unchanged. That sign flip is not a separate declaration |
 | \(N=2\), older packing at edge cosine \(-1/3\) | `n2PackingAt120` | `SphereTriangles/N3Optimal.lean` | a packing at \(120^\circ\), not the hemisphere theorem. `girard_area_bound_n2` assumes the area inequality |
 | \(N=8\), edge cosine \(\ge 0\) | `N8.n8_packing_cos_edge_nonneg` | `SphereTriangles/N8Octahedron.lean` | unconditional |
 | \(N=8\) bound and attainment | `N8.n8_sharp_bound` | `SphereTriangles/N8Attain.lean` | unconditional |
@@ -99,16 +100,16 @@ The conditional \(N=5\) theorems in `SphereTriangles` depend only on those three
 | \(N=3\) squares, \(\cos^2 R\ge 1/7\) | `SquaresN3.n3_squares_bound` | `SphereTriangles/SquaresN3.lean` | unconditional |
 | \(N=3\) squares, centers at equality | `SquaresN3.n3_squares_equality_centres` | `SphereTriangles/SquaresN3.lean` | unconditional |
 | \(N=3\) squares, prism attains the bound | `SquaresN3.n3_squares_attained` | `SphereTriangles/SquaresN3.lean` | unconditional |
-| \(N=3\) squares, spin forced by the neighbouring cap | `SquaresN3.n3_squares_forced_axis` | `SphereTriangles/SquaresN3Spin.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
+| \(N=3\) squares, spin forced by the neighboring cap | `SquaresN3.n3_squares_forced_axis` | `SphereTriangles/SquaresN3Spin.lean` | unconditional. Axioms: `propext`, `Classical.choice`, `Quot.sound` |
 | \(N=4\) squares, \(R^*\le R_{\mathrm{opt}}<\mathrm{fl}(R^*)+0.01\) | — | — | not in Lean. Interval search in `results/squares/` |
 
 Names are in the namespace `SphereTriangles` unless the table already shows `N8.`, `SquaresN3.`, `SquaresN2.`, `SquaresN6.`, or an `N5…` namespace.
 
-The \(N=2\) theorems, `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `six_frame`, `spin_forced`, `n6_squares_cube`, and `n6_squares_unique` were checked with `#print axioms` after `lake build SphereTriangles.SquaresN6Unique`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list was run to completion on 18 November 2026 (see Axiom check).
+The \(N=2\) theorems, `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `six_frame`, `spin_forced`, `n6_squares_cube`, and `n6_squares_unique` were checked with `#print axioms` after `lake build SphereTriangles.SquaresN6Unique`. Each depends on `propext`, `Classical.choice`, and `Quot.sound`. The full `docs/print_axioms.sh` list was run to completion on 21 November 2026 and reported 179 theorems (see Axiom check).
 
 ## Regular polygons: `NGonN3` and `PentagonN3`
 
-Two more libraries in the same Lake project, added 13 November 2026. Both build with the project toolchain (`v4.35.0-rc2`) and the same Mathlib pin, use the module system, and have no `sorry`, `admit`, `native_decide`, or `axiom` declaration. Every theorem below depends only on `propext`, `Classical.choice`, and `Quot.sound` (`docs/print_axioms.sh`; on 13 November 2026 its 115 declarations all had exactly those three axioms, apart from the two toy AC-3 examples, which used the `native_decide` axiom and have since moved to `Experimental`; on 18 November 2026 all 138 declarations pass).
+Two more libraries in the same Lake project. Both build with the project toolchain (`v4.35.0-rc2`) and the same Mathlib pin, use the module system, and have no `sorry`, `admit`, `native_decide`, or `axiom` declaration. Every theorem below depends only on `propext`, `Classical.choice`, and `Quot.sound` (included in the 179-name `docs/print_axioms.sh` check).
 
 A regular spherical `n`-gon of circumradius `R` is given by an orthonormal positively oriented frame; its open interior is the set of unit vectors strictly inside every edge plane. A packing is three such `n`-gons with pairwise disjoint open interiors. Congruence is a rotation in SO(3) after relabeling the polygons and cyclically relabeling vertices. The bound is stated for `0 < R < π/2`.
 
@@ -133,10 +134,10 @@ There are two Challenge/Solution pairs:
 - `lean/comparator.json`: `Challenge` / `Solution`, the triangle and square theorems (unchanged).
 - `lean/comparator_ngon.json`: `ChallengeNGon` / `SolutionNGon`, the five `NGonN3.ngon_*` theorems. `ChallengeNGon.lean` imports only Mathlib, restates the definitions it needs (vectors, frames, regular `n`-gons, packings, congruence) with the same names and bodies as the library, and writes \(R^*(n)\) out explicitly.
 
-The polygon statements are in a separate configuration because one Lean module cannot reproduce the names of the auxiliary proof terms (`dot._proof_1` and the like) that the library generates in several modules; Comparator would see different definitions. Each configuration is one Palomar entry. Comparator itself was not run here. A structural check written for this repository (it loads the Challenge and the Solution environments separately and compares the types of the compared theorems and the types and values of every Challenge definition they use) reports 0 mismatches for both configurations: 28 definitions for `comparator_ngon.json` and 132 for `comparator.json`.
+The polygon statements are in a separate configuration because one Lean module cannot reproduce the names of the auxiliary proof terms (`dot._proof_1` and the like) that the library generates in several modules; Comparator would see different definitions. Comparator itself was not run against these files. A structural check written for this repository (it loads the Challenge and the Solution environments separately and compares the types of the compared theorems and the types and values of every Challenge definition they use) reports 0 mismatches for both configurations: 28 definitions for `comparator_ngon.json` and 132 for `comparator.json`.
 
 ## lean4checker and blueprint
 
-`lean4checker` was not run. Replaying every Mathlib olean is a separate project, and this environment did not have the checker installed. The kernel check that was run is `lake build` together with `#print axioms`.
+A `lean4checker` replay of the \(N=5\) cell modules has not yet been completed, and replaying every Mathlib olean is a separate project. The kernel checks that have been run are `lake build` together with `#print axioms`.
 
 `leanblueprint` and Verso are optional ways to present the manuscripts next to the Lean names. They are not required to check the proofs, and this repository does not set them up.

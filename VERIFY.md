@@ -15,8 +15,9 @@ proof in the default build. Three things are worth checking beyond that:
    `Challenge*.lean` statement files (see below).
 3. **No `native_decide`.** `native_decide` asks the compiled Lean program, not the kernel, to evaluate a check.
    It trusts the compiler and adds an axiom (in this Lean version, one auxiliary axiom
-   `…_native.native_decide.ax_1_1` per use). The default build does not use it. The one result that does, the
-   N = 5 theorem, is the separate, non-default library `N5NativeProof` (section "N = 5" below).
+   `…_native.native_decide.ax_1_1` per use). The default build does not use it. The results that do — the
+   N = 5 uniqueness, bound, and optimality theorems — are in the separate, non-default library `N5NativeProof`
+   (section "N = 5" below).
 
 A theorem can also carry a *hypothesis*. For example, the N = 5 bound in `SphereTriangles/Theorem.lean`
 takes `hRed : GlobalToLocalReduction` as an argument. `#print axioms` does not list hypotheses, so the table
@@ -46,13 +47,13 @@ bash ../docs/print_axioms.sh
 ```
 
 **Expected time.** `lake exe cache get` is limited by your network (minutes). A build of the project's own
-modules from scratch should take well under an hour on a laptop; a full rebuild of the project's
-modules on our 8-core build machine, with Mathlib already downloaded, took about 15 minutes of wall time.
+modules from scratch should take well under an hour on a laptop; a rebuild of those modules, with Mathlib
+already downloaded, has taken about 15 minutes of wall time on an eight-core machine.
 
 **What success looks like.** `lake build` ends with
 
 ```
-Build completed successfully (9160 jobs).
+Build completed successfully (9163 jobs).
 ```
 
 (the job count can differ slightly). The log also has linter warnings (unused variables, deprecated tactic
@@ -69,7 +70,7 @@ names). Warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` give 
 and ends with
 
 ```
-AXIOM CHECK OK: 156 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 179 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
 It exits with an error if any listed theorem uses another axiom (for example `Lean.ofReduceBool` from
@@ -93,14 +94,16 @@ grep -rn -E '^\s*axiom ' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F
 
 ## Main results
 
-Status key:
+Status key (the same four categories as in `README.md`, plus two notes):
 
-- **unconditional**: a Lean theorem with no extra hypothesis, standard axioms only.
-- **modulo hRed**: a Lean theorem that assumes `hRed : GlobalToLocalReduction`. For N = 5 that hypothesis is
-  proved modulo `native_decide` (`N5Native.FullR1.n5_hRed`).
+- **Lean, standard axioms** (also written **unconditional**): a Lean theorem with no extra hypothesis, using only
+  `propext`, `Classical.choice`, and `Quot.sound`.
 - **modulo `native_decide`**: a Lean theorem whose proof uses `native_decide`; see the N = 5 section.
 - **numerical**: a floating-point or interval computation, not Lean.
-- **paper only**: a written proof, not Lean.
+- **conjectured / open**: not proved.
+- **paper only**: a written proof, not Lean (not a conjecture).
+- **modulo hRed**: a Lean theorem in the default build that assumes `hRed : GlobalToLocalReduction`. For N = 5
+  that hypothesis is proved modulo `native_decide` (`N5Native.FullR1.n5_hRed`).
 
 Names are in the namespace `SphereTriangles` unless shown otherwise.
 
@@ -109,6 +112,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 2 triangles: edge cosine ≥ −1/2, opposite hemispheres | `equilateral_edge_cos_ge_neg_half`, `n2_hemispheres_disjoint_iff`, `n2_triangles_hemispheres` | unconditional |
 | N = 3 triangles: θ ≤ 120°, attained | `n3_packing_cos_edge_ge`, `n3_n4_sharp_bound` | unconditional |
 | N = 3 triangles: exactly two classes (I, II) | `n3_classification`, `classI_not_map_classII` | unconditional |
+| N = 3 triangles: packing-level saddles | `saddle1_not_local_min`, `saddle2_not_local_min`, and the Farkas / contact-derivative / family theorems in `N3Saddles.lean` | unconditional; contact completeness is a SymPy check, not Lean |
 | N = 4 triangles: θ ≤ 120°, the tetrahedron, unique | `n4_packing_cos_edge_ge`, `n4_uniqueness` | unconditional |
 | N = 5 triangles: the K₂,₃ packing exists at cos θ = −1/7 | `n5_existence_at_optimal_angle` | unconditional |
 | N = 5 triangles: every packing at cos a = −1/8 is congruent to the K₂,₃ packing (unique) | `N5Native.FullR1.n5_unique`, `N5Native.FullR1.n5` | modulo `native_decide` (8,108 uses), not in the default build; see below |
@@ -122,6 +126,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 7 triangles: octahedron minus a face | — | conjecture |
 | N = 8 triangles: θ ≤ 90°, octants; every optimum is a twisted octahedron; not unique | `N8.n8_sharp_bound`, `N8.n8_classification`, `N8.n8_not_unique`, `N8.n8_corner_to_corner_octahedron` | unconditional |
 | N = 19 triangles: a packing with θ > 72°, so the icosahedron minus a face is not optimal | `N19.n19_exists` | unconditional |
+| N = 19 triangles: the icosahedron minus a face is not a local maximum | `N19Local.ico19_not_locally_optimal`, `N19Local.ico19_family` | unconditional (`decide +kernel`) |
 | N = 2 squares | `SquaresN2.n2_squares_antipodal`, `SquaresN2.n2_squares_attained` | unconditional |
 | N = 3 squares: cos²R ≥ 1/7, the right prism, with forced spins | `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`, `n3_squares_forced_axis` | unconditional |
 | N = 4 squares: R* = arctan √(1+√5) within 0.01 | — | numerical (interval search) |
@@ -131,7 +136,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | Three regular pentagons: R* = arctan 2, two classes | `PentagonN3.n3_regular_pentagon_sharp`, `PentagonN3.n3_equality_classification` | unconditional |
 | RP², N = 1, 2, 3, 4, 10: sharp bounds; N = 2, 3 classifications; N = 4 octahedron | `RP2.rp2_n1`, `RP2.rp2_n2_sharp_bound`, `RP2.rp2_n2_classification`, `RP2.rp2_n3_sharp_bound`, `RP2.rp2_n3_classification`, `RP2.rp2_n4_sharp_bound`, `RP2.rp2_n4_octahedron`, `RP2.rp2_n10_sharp_bound` | unconditional |
 
-The full list of 150 checked names is in `docs/print_axioms.sh`. More detail per theorem is in
+The full list of 179 checked names is in `docs/print_axioms.sh` (it does not include the `N19Local` theorems). More detail per theorem is in
 [`docs/LEAN.md`](docs/LEAN.md).
 
 ## N = 5: the `native_decide` proof
@@ -185,8 +190,9 @@ cd lean && lake build N5NativeProof
 
 This builds the N5Pilot chain (about 830 modules; several hours, one module needs about 14.5 GB of RAM) and the
 600 cell modules (up to 2.3 CPU-hours and 0.85 GB each; they can run in parallel). `N5.lean` prints the axioms of
-`n5` and `n5_unique` at the end, and `Optimal.lean` those of the optimality theorems. We built the cells on five machines in about 26 hours of wall time; the scripts
-are in `n5native/dist/`.
+`n5` and `n5_unique` at the end, and `Optimal.lean` those of the optimality theorems. The recorded run and the
+distributed-build scripts are described in `n5native/README.md`. A `lean4checker` replay of the cell modules has
+not yet been completed.
 
 **Level 3 — a sample, under an hour.** Build a few cell modules on their own, for example
 
