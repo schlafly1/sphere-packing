@@ -14,12 +14,22 @@ a local minimum of θ_max.
 American spelling (center, formalization) is used throughout.
 -/
 
-import SphereTriangles.Basic
-import SphereTriangles.N3Optimal
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.Deriv.Prod
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import SphereTriangles.Basic
+public meta import SphereTriangles.Basic
+public import SphereTriangles.N3Optimal
+public meta import SphereTriangles.N3Optimal
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public meta import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public meta import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public meta import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 namespace SphereTriangles
 
