@@ -1,0 +1,99 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
+#
+# Record of the leanchecker --fresh replay of N5Native.FullR1.N5 on one machine,
+# 21 November 2026. Times are America/Los_Angeles (PST).
+
+Toolchain
+  Lean 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b
+
+lean4checker / leanchecker identity
+  The tool commonly called lean4checker is the toolchain binary `leanchecker`,
+  shipped with Lean 4.35.0-rc2. There is no separate lean4checker commit in
+  this toolchain beyond that Lean commit.
+  Source: src/lean/LeanChecker.lean in the toolchain (authors: Kim Morrison,
+  Sebastian Ullrich; copyright 2023). The file describes itself as a tool to
+  detect "environment hacking" by replaying declarations through the kernel,
+  not as an independent external verifier.
+  Binary: /home/box/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/leanchecker
+  This run did not use lean4lean or leanchecker-paranoid.
+
+Command and mode
+  leanchecker -v --fresh N5Native.FullR1.N5
+  --fresh (see replayFromFresh in LeanChecker.lean) loads that one module and
+  its imports, then replays every constant in env.constants.map₁ into a fresh
+  empty kernel environment. It is only valid for a single module.
+
+Module covered
+  N5Native.FullR1.N5, including its import tree: the 600 cell modules
+  (8,107 cells), the assembly of T0-T36 and Root, and the theorems n5 and
+  n5_unique defined in that module.
+  N5Native.Optimal (n5_no_packing_below, n5_optimal, n5_hRed, n5_main,
+  n5_nonempty_iff) was not in this run. After the replay finished, a cheaper
+  leanchecker replay of N5Native.Optimal was attempted on the same machine.
+  The Optimal.olean from the 13:10-13:13 PST assembly is not present here, and
+  compiling Optimal.lean against the remaining oleans failed with:
+    import SphereTriangles.Basic failed, environment already contains
+    'SphereTriangles.ThreeTrianglePacking' from N5Pilot.SP.Basic
+  So a leanchecker replay of the Optimal module remains to be done. The
+  Optimal declarations were kernel-checked when that module was elaborated
+  during the 13:10-13:13 PST assembly (see results/axioms_optimal.txt).
+
+Result
+  Successful run (the second attempt):
+    start  2026-11-21 15:21:57 PST
+    end    2026-11-21 21:59:29 PST
+    exit   0
+    [tm] exit=0 wall=23851.7s user=13058.0s sys=712.4s maxrss=11.00GiB
+    wall time 6 hours 37 minutes 31.7 seconds
+    watch.log peak VmHWM 11533732 kB (11.00 GiB)
+  Logs: /workspace/n5native/l4c/fresh.log and watch.log
+  Verbose output was the line: replaying N5Native.FullR1.N5 with --fresh
+  After this run, loading the same N5.olean and running #print axioms on
+  N5Native.FullR1.n5 listed propext, Classical.choice, Quot.sound, and 8,108
+  native_decide axioms, and no ofReduceBool.
+
+Prior failed attempt
+  A first run started at 2026-11-21 14:47:55 PST and ended at 15:15:31 PST
+  with [tm] exit=-15 wall=1656.0s user=1392.7s sys=57.7s maxrss=8.24GiB,
+  process exit 241, after a watchdog killed it for using too much memory.
+  The successful run is the second attempt. Other unrelated Lean processes
+  were OOM-killed during the successful run; leanchecker itself was not.
+
+Treatment of native_decide / Lean.ofReduceBool
+  The replay accepts each native_decide step as an axiom. It does not
+  re-execute the compiled native code.
+
+  Source evidence (Lean 4.35.0-rc2, the same commit as the toolchain above):
+
+  * Lean/Meta/Native.lean: native_decide is implemented by nativeEqTrue,
+    which compiles and evaluates a closed Bool, and if the result is true
+    "will add an axiom asserting `e = true` and return that axiom." The
+    module comment says such proofs involve "asserting the result of that
+    computation as an axiom towards the logic." The axiom is an
+    axiomDecl whose type is `e = true`. The name Lean.ofReduceBool does
+    not occur in this toolchain's sources (confirmed by a search of the
+    4.35.0-rc2 tree). In this proof the axioms are the 8,108 names
+    `…_native.native_decide.ax_1_1`.
+
+  * Lean/Replay.lean, in replayConstant: an .axiomInfo is sent to the
+    kernel as Declaration.axiomDecl. addDecl calls env.addDeclCore on that
+    axiom declaration. There is no call to nativeEqTrue, evalConst, or
+    addAndCompile in LeanChecker.lean or Lean/Replay.lean.
+
+  * LeanChecker.lean, replayFromFresh:
+      Lean.withImportModules #[{module}] {} fun env => do
+        discard <| (← mkEmptyEnvironment).toKernelEnv.replay env.constants.map₁
+    That replays stored ConstantInfo, including those auxiliary axioms,
+    into a fresh kernel environment.
+
+  Runtime evidence from this run:
+  * The successful replay used 13,058.0 s of user CPU (about 3.6 hours),
+    single-process. Re-running the 8,108 compiled checks would take on the
+    order of the original build, about 556 core-hours. The log does not
+    report native evaluation of the cell checks.
+
+  The trust in the Lean compiler, the C compiler, the runtime, and the
+  hardware therefore remains. What this replay does add is a single-machine
+  kernel check of the .olean files, including the 600 cell modules
+  (8,107 cells) that had been built on other hosts and imported at assembly time.
