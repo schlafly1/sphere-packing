@@ -21,7 +21,7 @@ The three chain files below are the bookkeeping input of `programs/squares/n4_ve
 
 ## `n6/`
 
-- `n6_local.json` — local certificate. `rigor_note` says floating-point with explicit margins, not interval arithmetic. `status` begins `COMPLETE` for centres within \(2.50^\circ\).
+- `n6_local.json` — local certificate. `rigor_note` says floating-point with explicit margins, not interval arithmetic. `status` begins `COMPLETE` for centers within \(2.50^\circ\).
 - `n6_far.json` — the candidate-angle search is `"complete": false`. Finished zero-survivor runs in this file are at \(99^\circ\), \(98^\circ\), \(97^\circ\), and \(96.5^\circ\), outside a collar. They are not a proof that the candidate is optimal.
 - `n6_best.json` — numerical coordinates of the candidate.
 

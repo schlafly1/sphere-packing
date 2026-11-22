@@ -1,11 +1,21 @@
 # Copyright (c) 2026 Roger Schlafly. All rights reserved.
 # Released under Apache 2.0 license as described in the file LICENSE.
 #
-# Record of the leanchecker --fresh replay of N5Native.FullR1.N5 on one machine,
-# 21 November 2026. Times are America/Los_Angeles (PST).
+# Record of two leanchecker --fresh replays, each on one machine.
+# Times are America/Los_Angeles (PST).
+#
+#   Run A  leanchecker -v --fresh N5Native.FullR1.N5
+#          x86-64 Linux machine (15 GB RAM), 21 November 2026, rc=0.
+#   Run B  leanchecker -v --fresh N5Native.Optimal
+#          spark-2251, ARM64 (aarch64) Linux, 121 GB RAM, 22 November 2026, rc=0.
+#
+# Run B covers the optimality layer (n5_no_packing_below, n5_optimal, n5_hRed,
+# n5_main, n5_nonempty_iff) together with its import tree, which includes
+# N5Native.FullR1.N5, the 600 cell modules, T0-T36 and Root.
 
-Toolchain
-  Lean 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b
+Toolchain (both runs)
+  Lean 4.35.0-rc2, commit 11acb17ec6b07a8f9e9173e6845197929540936b
+  Run A: x86_64-unknown-linux-gnu build. Run B: aarch64-unknown-linux-gnu build.
 
 lean4checker / leanchecker identity
   The tool commonly called lean4checker is the toolchain binary `leanchecker`,
@@ -15,31 +25,30 @@ lean4checker / leanchecker identity
   Sebastian Ullrich; copyright 2023). The file describes itself as a tool to
   detect "environment hacking" by replaying declarations through the kernel,
   not as an independent external verifier.
-  Binary: /home/box/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/leanchecker
-  This run did not use lean4lean or leanchecker-paranoid.
+  Binary, run A: /home/box/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin/leanchecker
+  Binary, run B: ~/n5lean/tc/lean-4.35.0-rc2-linux_aarch64/bin/leanchecker
+  Neither run used lean4lean or leanchecker-paranoid.
 
 Command and mode
-  leanchecker -v --fresh N5Native.FullR1.N5
+  Run A: leanchecker -v --fresh N5Native.FullR1.N5
+  Run B: leanchecker -v --fresh N5Native.Optimal
   --fresh (see replayFromFresh in LeanChecker.lean) loads that one module and
   its imports, then replays every constant in env.constants.map₁ into a fresh
   empty kernel environment. It is only valid for a single module.
 
-Module covered
-  N5Native.FullR1.N5, including its import tree: the 600 cell modules
+Modules covered
+  Run A: N5Native.FullR1.N5, including its import tree: the 600 cell modules
   (8,107 cells), the assembly of T0-T36 and Root, and the theorems n5 and
   n5_unique defined in that module.
-  N5Native.Optimal (n5_no_packing_below, n5_optimal, n5_hRed, n5_main,
-  n5_nonempty_iff) was not in this run. After the replay finished, a cheaper
-  leanchecker replay of N5Native.Optimal was attempted on the same machine.
-  The Optimal.olean from the 13:10-13:13 PST assembly is not present here, and
-  compiling Optimal.lean against the remaining oleans failed with:
-    import SphereTriangles.Basic failed, environment already contains
-    'SphereTriangles.ThreeTrianglePacking' from N5Pilot.SP.Basic
-  So a leanchecker replay of the Optimal module remains to be done. The
-  Optimal declarations were kernel-checked when that module was elaborated
-  during the 13:10-13:13 PST assembly (see results/axioms_optimal.txt).
+  Run B: N5Native.Optimal, including its import tree: N5Native.FullR1.N5 (n5,
+  n5_unique), the 600 cell modules, T0-T36, Root, and the Optimal theorems
+  n5_no_packing_below, n5_optimal, n5_hRed, n5_main and n5_nonempty_iff.
+  So the theorems quoted in the N=5 manuscript (n5_optimal,
+  n5_no_packing_below, n5_nonempty_iff, n5_unique) are all in run B's
+  replayed environment. The logs print only the line "replaying <module>
+  with --fresh"; they do not list the replayed constants.
 
-Result
+Run A result (N5Native.FullR1.N5, x86-64 machine)
   Successful run (the second attempt):
     start  2026-11-21 15:21:57 PST
     end    2026-11-21 21:59:29 PST
@@ -53,12 +62,53 @@ Result
   N5Native.FullR1.n5 listed propext, Classical.choice, Quot.sound, and 8,108
   native_decide axioms, and no ofReduceBool.
 
-Prior failed attempt
+  Run A was the first replay. At that time the Optimal.olean from the
+  13:10-13:13 PST assembly of 21 November was not on that machine, and
+  compiling Optimal.lean against the remaining oleans there failed with
+    import SphereTriangles.Basic failed, environment already contains
+    'SphereTriangles.ThreeTrianglePacking' from N5Pilot.SP.Basic
+  Run B rebuilt the N5Pilot chain in this repository's tree and so does not
+  have that clash.
+
+Run A prior failed attempt
   A first run started at 2026-11-21 14:47:55 PST and ended at 15:15:31 PST
   with [tm] exit=-15 wall=1656.0s user=1392.7s sys=57.7s maxrss=8.24GiB,
   process exit 241, after a watchdog killed it for using too much memory.
   The successful run is the second attempt. Other unrelated Lean processes
   were OOM-killed during the successful run; leanchecker itself was not.
+
+Run B result (N5Native.Optimal, spark-2251, ARM64)
+  Tree: `git archive 8ee8da8 lean` of this repository (commit
+  8ee8da88d3addfa9f9e8133cc0d3efded7c0385f), copied to that host and
+  checked by sha256. Cells: the 600 C*/G* cell .olean files of the
+  distributed run; all 600 sha256 equal to the files used in run A.
+  Driver: lean4checker_optimal_pipeline.sh. Log excerpt:
+  lean4checker_optimal_spark.log.
+  Steps (22 November 2026, PST):
+    01:07:07-01:09:58  lake exe cache get (Mathlib .olean cache), exit 0
+    01:09:58-01:40:47  lake build of the N5Pilot chain, N5Native.Final,
+                       FinalUnique, Assemble, RootData and
+                       SphereTriangles.N5Optimal: 9,824 jobs, exit 0,
+                       wall 1849.1 s
+    01:41:11           assembly stopped at T8: N5Native.Sound2 had not been
+                       built (the earlier assembly had it from a prior build)
+    02:03:29           lake build N5Native.Sound2, exit 0
+    02:04:14-02:07:22  assembly with the cell .oleans linked in: T0-T36,
+                       Root, N5, Optimal elaborated, each exit 0;
+                       Optimal.olean 2,417,592 bytes (sha256 cffea089...9926)
+                       #print axioms for far_root, n5, n5_unique,
+                       n5_no_packing_below, n5_optimal, n5_main and
+                       n5_nonempty_iff: propext, Classical.choice,
+                       Quot.sound and 8,108 native_decide axioms each; no
+                       sorryAx, no Lean.ofReduceBool
+    02:07:23-04:11:58  leanchecker -v --fresh N5Native.Optimal
+  Result:
+    exit   0 (mode: fresh; the non-fresh fallback was not needed)
+    [tm] exit=0 wall=7475.2s user=7431.3s sys=26.8s maxrss=17.59GiB
+    wall time 2 hours 4 minutes 35.2 seconds
+    watch.log peak VmHWM 18441492 kB (17.59 GiB); lowest MemAvailable
+    during the replay 109431188 kB (104.4 GiB)
+  Verbose output was the line: replaying N5Native.Optimal with --fresh
 
 Treatment of native_decide / Lean.ofReduceBool
   The replay accepts each native_decide step as an axiom. It does not
@@ -87,13 +137,15 @@ Treatment of native_decide / Lean.ofReduceBool
     That replays stored ConstantInfo, including those auxiliary axioms,
     into a fresh kernel environment.
 
-  Runtime evidence from this run:
-  * The successful replay used 13,058.0 s of user CPU (about 3.6 hours),
-    single-process. Re-running the 8,108 compiled checks would take on the
+  Runtime evidence:
+  * Run A used 13,058.0 s of user CPU (about 3.6 hours) and run B
+    7,431.3 s (about 2.1 hours), each a single process. Re-running the 8,108 compiled checks would take on the
     order of the original build, about 556 core-hours. The log does not
     report native evaluation of the cell checks.
 
   The trust in the Lean compiler, the C compiler, the runtime, and the
-  hardware therefore remains. What this replay does add is a single-machine
+  hardware therefore remains. What these replays do add is a single-machine
   kernel check of the .olean files, including the 600 cell modules
-  (8,107 cells) that had been built on other hosts and imported at assembly time.
+  (8,107 cells) that had been built on other hosts and imported at assembly
+  time, and (run B) of the optimality theorems whose statements are quoted in
+  the N=5 manuscript.

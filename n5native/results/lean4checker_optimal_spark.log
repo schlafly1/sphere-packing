@@ -1,0 +1,193 @@
+# Copyright (c) 2026 Roger Schlafly. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
+#
+# Log excerpt: leanchecker -v --fresh N5Native.Optimal on spark-2251
+# (ARM64 / aarch64 Linux, 20 cores, 121 GB RAM), 22 November 2026.
+# Times are America/Los_Angeles (PST). Excerpted from ~/l4c-optimal on that
+# host (pipeline.log, fresh-optimal.log, watch.log, mode.txt, rc); the long
+# "#print axioms" lists (8,111 names each) are summarized at the end.
+# Driver script: lean4checker_optimal_pipeline.sh (in this directory).
+#
+# Lean tree: `git archive 8ee8da8 lean` of this repository
+#   (commit 8ee8da88d3addfa9f9e8133cc0d3efded7c0385f), tarball sha256
+#   9115878d289e4b16fb2043871b30245edc3af031f2080d31034be2356d7ca0f4
+# Cell .olean files: the 600 C*/G* cell modules of the distributed run, a copy
+#   already on that host; all 600 sha256 equal to the copies used for the
+#   N5Native.FullR1.N5 replay (lean4checker.txt).
+# Optimal.olean produced in step 2: 2,417,592 bytes, sha256
+#   cffea089d44a48fa89f029e17e7e41b6b3123498a4925d207012bcff2dac9926
+
+== mode.txt
+fresh
+== rc
+0
+== fresh-optimal.log
+replaying N5Native.Optimal with --fresh
+[tm] exit=0 wall=7475.2s user=7431.3s sys=26.8s maxrss=17.59GiB
+== pipeline.log, run 1 (steps 0-1, failed in step 2 at T8)
+2026-11-22 01:07:07 PST pipeline start on spark-2251 aarch64
+Lean (version 4.35.0-rc2, aarch64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+2026-11-22 01:07:07 PST step 0: lake exe cache get
+[tm] exit=0 wall=171.1s user=38.6s sys=63.8s maxrss=0.98GiB
+2026-11-22 01:09:58 PST step 1: lake build N5Pilot chain + N5Native targets + SphereTriangles.N5Optimal
+Build completed successfully (9824 jobs).
+[tm] exit=0 wall=1849.1s user=15276.4s sys=1371.5s maxrss=17.65GiB
+2026-11-22 01:40:47 PST step 1 done
+2026-11-22 01:40:47 PST step 2: assemble into /home/roger/l4c-optimal/opt-asm/olean
+2026-11-22 01:40:49 PST linked 1200 cell files (600 oleans)
+2026-11-22 01:40:52 PST elaborating N5Native/FullR1/T0
+2026-11-22 01:40:55 PST elaborating N5Native/FullR1/T1
+2026-11-22 01:40:57 PST elaborating N5Native/FullR1/T2
+2026-11-22 01:40:59 PST elaborating N5Native/FullR1/T3
+2026-11-22 01:41:02 PST elaborating N5Native/FullR1/T4
+2026-11-22 01:41:04 PST elaborating N5Native/FullR1/T5
+2026-11-22 01:41:06 PST elaborating N5Native/FullR1/T6
+2026-11-22 01:41:09 PST elaborating N5Native/FullR1/T7
+2026-11-22 01:41:11 PST elaborating N5Native/FullR1/T8
+N5Native/FullR1/T8.lean:5:0: error: object file '/home/roger/l4c-optimal/opt-asm/olean/N5Native/Sound2.olean' of module N5Native.Sound2 does not exist
+[tm] exit=1 wall=0.1s user=0.1s sys=0.1s maxrss=0.18GiB
+2026-11-22 02:03:29 PST RETRY: lake build N5Native.Sound2
+Build completed successfully (9021 jobs).
+== pipeline.log, retry and resume (steps 2-3)
+2026-11-22 02:03:29 PST RETRY: lake build N5Native.Sound2
+info: N5Pilot/SP/Vertex.lean:143:0: 'SphereTriangles.vertex_not_mem_openInterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/SP/Vertex.lean:144:0: 'SphereTriangles.FiveTrianglePacking.vertex_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/SP/Relabel.lean:63:0: 'SphereTriangles.FiveTrianglePacking.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/SP/Labeling.lean:197:0: 'SphereTriangles.Far.exists_canonical_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/SP/Labeling.lean:198:0: 'SphereTriangles.Far.exists_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/SP/Labeling2.lean:94:0: 'SphereTriangles.Far.exists_normalized_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/SP/Separation.lean:103:0: 'SphereTriangles.vs_dot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/TMPair.lean:84:0: 'N5Pilot.AC.ubPair_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Geo2.lean:212:0: 'N5Pilot.AC.ac_conclude' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/VXPose.lean:110:0: 'N5Pilot.AC.evx_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/VXPose.lean:111:0: 'N5Pilot.AC.item1_vx_of_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge1.lean:173:0: 'N5Pilot.AC.zyx' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge2.lean:129:0: 'N5Pilot.AC.planarE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge2.lean:130:0: 'N5Pilot.AC.planarS' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge3.lean:191:0: 'N5Pilot.AC.poseE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge3.lean:192:0: 'N5Pilot.AC.poseS' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge4.lean:184:0: 'N5Pilot.AC.chainInput_of_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge5.lean:111:0: 'N5Pilot.AC.packMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge5.lean:112:0: 'N5Pilot.AC.gauge_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge7.lean:282:0: 'N5Pilot.AC.d3_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Bridge7.lean:283:0: 'N5Pilot.AC.chainInput_of_claim_dom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Root.lean:161:0: 'N5Pilot.AC.root_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Pilot/AC/Root.lean:162:0: 'N5Pilot.AC.chainInput_of_claim_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Native/Sound2.lean:67:0: 'N5Native.gc2_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N5Native/Sound2.lean:68:0: 'N5Native.genAndChk2_acc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (9021 jobs).
+[tm] exit=0 wall=7.4s user=8.1s sys=4.6s maxrss=6.59GiB
+2026-11-22 02:04:14 PST pipeline start on spark-2251 aarch64
+Lean (version 4.35.0-rc2, aarch64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+2026-11-22 02:04:14 PST RESUME=1: skipping steps 0 and 1
+2026-11-22 02:04:14 PST step 2: assemble into /home/roger/l4c-optimal/opt-asm/olean
+2026-11-22 02:04:16 PST linked 1200 cell files (600 oleans)
+2026-11-22 02:04:16 PST overlay check ok: Sound2 Assemble Final FinalUnique present
+2026-11-22 02:04:17 PST elaborating N5Native/FullR1/T0
+[tm] exit=0 wall=2.4s user=1.5s sys=0.9s maxrss=6.56GiB
+2026-11-22 02:04:20 PST elaborating N5Native/FullR1/T1
+[tm] exit=0 wall=2.4s user=1.6s sys=0.8s maxrss=6.55GiB
+2026-11-22 02:04:22 PST elaborating N5Native/FullR1/T2
+[tm] exit=0 wall=2.3s user=1.4s sys=0.8s maxrss=6.55GiB
+2026-11-22 02:04:24 PST elaborating N5Native/FullR1/T3
+[tm] exit=0 wall=2.2s user=1.4s sys=0.8s maxrss=6.55GiB
+2026-11-22 02:04:26 PST elaborating N5Native/FullR1/T4
+[tm] exit=0 wall=2.3s user=1.5s sys=0.8s maxrss=6.55GiB
+2026-11-22 02:04:29 PST elaborating N5Native/FullR1/T5
+[tm] exit=0 wall=2.2s user=1.5s sys=0.8s maxrss=6.55GiB
+2026-11-22 02:04:31 PST elaborating N5Native/FullR1/T6
+[tm] exit=0 wall=2.3s user=1.5s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:04:33 PST elaborating N5Native/FullR1/T7
+[tm] exit=0 wall=2.3s user=1.5s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:04:36 PST elaborating N5Native/FullR1/T8
+[tm] exit=0 wall=6.7s user=5.9s sys=0.9s maxrss=7.17GiB
+2026-11-22 02:04:42 PST elaborating N5Native/FullR1/T9
+[tm] exit=0 wall=4.5s user=3.8s sys=0.8s maxrss=6.89GiB
+2026-11-22 02:04:47 PST elaborating N5Native/FullR1/T10
+[tm] exit=0 wall=2.2s user=1.5s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:04:49 PST elaborating N5Native/FullR1/T11
+[tm] exit=0 wall=5.3s user=4.6s sys=0.9s maxrss=7.10GiB
+2026-11-22 02:04:54 PST elaborating N5Native/FullR1/T12
+[tm] exit=0 wall=6.7s user=6.1s sys=0.9s maxrss=7.39GiB
+2026-11-22 02:05:01 PST elaborating N5Native/FullR1/T13
+[tm] exit=0 wall=9.3s user=8.8s sys=0.9s maxrss=7.80GiB
+2026-11-22 02:05:11 PST elaborating N5Native/FullR1/T14
+[tm] exit=0 wall=2.2s user=1.5s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:05:13 PST elaborating N5Native/FullR1/T15
+[tm] exit=0 wall=2.4s user=1.5s sys=0.9s maxrss=6.56GiB
+2026-11-22 02:05:15 PST elaborating N5Native/FullR1/T16
+[tm] exit=0 wall=2.3s user=1.5s sys=0.8s maxrss=6.55GiB
+2026-11-22 02:05:18 PST elaborating N5Native/FullR1/T17
+[tm] exit=0 wall=11.7s user=11.0s sys=0.9s maxrss=8.89GiB
+2026-11-22 02:05:29 PST elaborating N5Native/FullR1/T18
+[tm] exit=0 wall=2.3s user=1.4s sys=0.9s maxrss=6.55GiB
+2026-11-22 02:05:32 PST elaborating N5Native/FullR1/T19
+[tm] exit=0 wall=2.3s user=1.5s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:05:34 PST elaborating N5Native/FullR1/T20
+[tm] exit=0 wall=6.9s user=6.4s sys=0.9s maxrss=7.40GiB
+2026-11-22 02:05:41 PST elaborating N5Native/FullR1/T21
+[tm] exit=0 wall=8.6s user=8.0s sys=0.8s maxrss=8.13GiB
+2026-11-22 02:05:49 PST elaborating N5Native/FullR1/T22
+[tm] exit=0 wall=10.3s user=9.8s sys=0.9s maxrss=8.15GiB
+2026-11-22 02:06:00 PST elaborating N5Native/FullR1/T23
+[tm] exit=0 wall=4.6s user=3.8s sys=0.9s maxrss=7.07GiB
+2026-11-22 02:06:04 PST elaborating N5Native/FullR1/T24
+[tm] exit=0 wall=2.4s user=1.5s sys=0.9s maxrss=6.56GiB
+2026-11-22 02:06:07 PST elaborating N5Native/FullR1/T25
+[tm] exit=0 wall=2.3s user=1.5s sys=0.8s maxrss=6.55GiB
+2026-11-22 02:06:09 PST elaborating N5Native/FullR1/T26
+[tm] exit=0 wall=2.3s user=1.4s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:06:11 PST elaborating N5Native/FullR1/T27
+[tm] exit=0 wall=2.4s user=1.6s sys=0.9s maxrss=6.56GiB
+2026-11-22 02:06:14 PST elaborating N5Native/FullR1/T28
+[tm] exit=0 wall=2.3s user=1.4s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:06:16 PST elaborating N5Native/FullR1/T29
+[tm] exit=0 wall=2.3s user=1.4s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:06:18 PST elaborating N5Native/FullR1/T30
+[tm] exit=0 wall=8.1s user=7.5s sys=0.9s maxrss=7.54GiB
+2026-11-22 02:06:26 PST elaborating N5Native/FullR1/T31
+[tm] exit=0 wall=2.3s user=1.4s sys=0.8s maxrss=6.56GiB
+2026-11-22 02:06:29 PST elaborating N5Native/FullR1/T32
+[tm] exit=0 wall=7.8s user=7.3s sys=0.9s maxrss=7.51GiB
+2026-11-22 02:06:37 PST elaborating N5Native/FullR1/T33
+[tm] exit=0 wall=5.5s user=4.8s sys=0.9s maxrss=7.13GiB
+2026-11-22 02:06:42 PST elaborating N5Native/FullR1/T34
+[tm] exit=0 wall=15.2s user=14.7s sys=0.9s maxrss=9.30GiB
+2026-11-22 02:06:57 PST elaborating N5Native/FullR1/T35
+[tm] exit=0 wall=2.4s user=1.5s sys=0.9s maxrss=6.55GiB
+2026-11-22 02:07:00 PST elaborating N5Native/FullR1/T36
+[tm] exit=0 wall=8.5s user=7.8s sys=0.9s maxrss=7.89GiB
+2026-11-22 02:07:08 PST elaborating N5Native/FullR1/Root
+'N5Native.FullR1.far_root' depends on axioms: [propext,
+[tm] exit=0 wall=3.2s user=2.3s sys=0.9s maxrss=6.76GiB
+2026-11-22 02:07:11 PST elaborating N5Native/FullR1/N5
+'N5Native.FullR1.n5' depends on axioms: [propext,
+'N5Native.FullR1.n5_unique' depends on axioms: [propext,
+[tm] exit=0 wall=5.1s user=4.2s sys=1.0s maxrss=7.67GiB
+2026-11-22 02:07:17 PST elaborating N5Native/Optimal
+'N5Native.FullR1.n5_no_packing_below' depends on axioms: [propext,
+'N5Native.FullR1.n5_optimal' depends on axioms: [propext,
+'N5Native.FullR1.n5_main' depends on axioms: [propext,
+'N5Native.FullR1.n5_nonempty_iff' depends on axioms: [propext,
+[tm] exit=0 wall=6.0s user=5.1s sys=1.0s maxrss=7.74GiB
+2026-11-22 02:07:22 PST step 2 done; Optimal.olean=-rw-rw-r-- 1 roger roger 2417592 Nov 22 02:07 /home/roger/l4c-optimal/opt-asm/olean/N5Native/Optimal.olean
+2026-11-22 02:07:22 PST leanchecker: /home/roger/n5lean/tc/lean-4.35.0-rc2-linux_aarch64/bin/leanchecker
+2026-11-22 02:07:23 PST step 3a: leanchecker -v --fresh N5Native.Optimal
+[tm] exit=0 wall=7475.2s user=7431.3s sys=26.8s maxrss=17.59GiB
+2026-11-22 04:11:58 PST step 3a SUCCESS --fresh N5Native.Optimal rc=0
+== watch.log, step 3a (02:07:23-04:11:58 PST): first, last, and peak samples
+2026-11-22 02:07:46 PST pid=3889219 n=4 VmHWM=7780836kB treeRss=7733164kB avail=119936608kB
+2026-11-22 02:08:16 PST pid=3889219 n=4 VmHWM=7870452kB treeRss=7783724kB avail=119972816kB
+2026-11-22 04:11:00 PST pid=3889219 n=4 VmHWM=18440800kB treeRss=8830684kB avail=119682688kB
+2026-11-22 04:11:30 PST pid=3889219 n=4 VmHWM=18440800kB treeRss=8940920kB avail=119566864kB
+2026-11-22 02:27:48 PST pid=3889219 n=4 VmHWM=18441492kB treeRss=18457248kB avail=109431188kB
+
+== #print axioms summary from step 2 (count of names in each list)
+'N5Native.FullR1.far_root' standard=3 native_decide=8108
+'N5Native.FullR1.n5' standard=3 native_decide=8108
+'N5Native.FullR1.n5_unique' standard=3 native_decide=8108
+'N5Native.FullR1.n5_no_packing_below' standard=3 native_decide=8108
+'N5Native.FullR1.n5_optimal' standard=3 native_decide=8108
+'N5Native.FullR1.n5_main' standard=3 native_decide=8108
+'N5Native.FullR1.n5_nonempty_iff' standard=3 native_decide=8108
+No list contains sorryAx or Lean.ofReduceBool.

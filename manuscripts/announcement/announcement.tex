@@ -1310,9 +1310,21 @@ run inside Lean.
 The packing of Definition~\ref{def:n5} exists: the five triangles at $\cos a=-1/8$ have pairwise disjoint interiors
 (\code{n5\_existence\_at\_optimal\_angle}, standard axioms only). No packing has $\cos a<-1/8$
 (\code{n5\_no\_packing\_below}), and every packing at $\cos a=-1/8$ is congruent to this one up to an orthogonal
-transformation and relabeling (\code{n5\_optimal}, in \code{lean/N5Native/Optimal.lean}). These two statements also
-depend on $8{,}108$ computations certified with \code{native\_decide}.
+transformation and relabeling (\code{n5\_optimal}, in \code{lean/N5Native/Optimal.lean}). A packing with edge
+cosine $c$ exists if and only if $-1/8\le c<1$ (\code{n5\_nonempty\_iff}). The last three statements also depend on
+$8{,}108$ computations certified with \code{native\_decide}.
 \end{theorem}
+
+The Lean statements are about a packing \code{FiveTrianglePacking c}, five triangles with common edge cosine $c$ and
+pairwise disjoint open interiors, and are phrased in the edge cosine, not in $\theta$. The constant
+\code{optimalCosEdge} equals $-1/8$. The bound says that \code{FiveTrianglePacking c} is empty for every
+$c<-1/8$; with existence at $-1/8$ this is the same as $\cos a\ge-1/8$, that is, $\theta\le\theta_5$.
+Congruence is \code{CongruentPacking}: a map of $\mathbb{R}^3$ preserving inner products (a map in $\mathrm{O}(3)$),
+a permutation of the five triangles, and a permutation of the vertices of each triangle. The verbatim Lean
+statements are quoted in the $N=5$ manuscript~\cite{ManN5}. On 22 November 2026,
+\code{leanchecker -v --fresh N5Native.Optimal} (Lean 4.35.0-rc2) replayed the module containing these theorems,
+together with its import tree, through the Lean kernel on one machine (exit 0). It accepts each
+\code{native\_decide} step as an axiom and does not re-run the compiled checks.
 
 The proof has the steps of Section~\ref{sec:method}. A global search shows that every packing at $\cos a=-1/8$,
 written in suitable coordinates, lies within $6\dg$ of the optimum; kernel-checked interval certificates take it from

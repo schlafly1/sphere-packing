@@ -165,7 +165,7 @@ def packings():
          "Lean: another optimal packing, the lower octants rotated by the angle with cosine 3/5. Not an orthogonal image of the regular octahedron.",
          twist_octants(), "triangle"),
         ("n3-squares", "N=3 squares, right prism",
-         "Lean: the unique optimal packing, including the spin about each centre. Circumradius arccos(1/sqrt(7)).",
+         "Lean: the unique optimal packing, including the spin about each center. Circumradius arccos(1/sqrt(7)).",
          n3_squares(), "square"),
         ("n4-squares", "N=4 squares, D2 candidate",
          "The exact packing at R* = arctan sqrt(1+sqrt(5)). The interval search gives an upper bound 0.01 above the floating-point value. Exact optimality is open.",

@@ -107,8 +107,10 @@ What is trusted beyond the kernel (the trust of `native_decide`):
   including those cell files and the theorems `n5` and `n5_unique`, through the kernel on one machine
   (exit 0, 23,851.7 s, peak 11.00 GiB). The replay accepts each `native_decide` step as an auxiliary
   axiom `…_native.native_decide.ax_1_1` and does not re-execute the compiled checks, so the compiler
-  and hardware remain in the trust base. The record is `results/lean4checker.txt`. The optimality
-  module `N5Native.Optimal` was not in that run.
+  and hardware remain in the trust base. The record is `results/lean4checker.txt`. On 22 November 2026,
+  `leanchecker -v --fresh N5Native.Optimal` replayed the optimality module and its import tree (the cell
+  files, `n5`, `n5_unique`, `n5_no_packing_below`, `n5_optimal`, `n5_nonempty_iff`, `n5_hRed`) on a second
+  machine, an ARM64 Linux host (exit 0, 7,475.2 s, peak 17.59 GiB), with the same treatment of `native_decide`.
 
 The planner inside `genAndChk` (`lean/N5Native/LP.lean`, `Gen.lean`) uses `Float`, including `sin`/`cos` from the
 C library. It is untrusted: it only proposes how to split a box or which kill to try, and every proposal is
@@ -172,7 +174,11 @@ machine were byte-identical to this repository's (checked by SHA-256). The chain
 `results/axioms_n5.txt`. The current default `lake build` and `docs/print_axioms.sh` check 181 theorems with only the standard axioms.
 On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the cell import tree and the
 theorems `n5` and `n5_unique` through the kernel on one machine; see `results/lean4checker.txt`.
-`N5Native.Optimal` was not in that run.
+On 22 November 2026, `leanchecker -v --fresh N5Native.Optimal` replayed the optimality module and its import
+tree on a second machine (exit 0). That run rebuilt the N5Pilot chain from `git archive` of commit `8ee8da8`,
+reused the same 600 cell `.olean` files (SHA-256 checked), and re-elaborated `T0`–`T36`, `Root`, `N5` and
+`Optimal`; its driver is `results/lean4checker_optimal_pipeline.sh` and its log excerpt
+`results/lean4checker_optimal_spark.log`.
 
 ### Our distributed run
 

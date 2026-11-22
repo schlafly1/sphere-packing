@@ -33,7 +33,7 @@ The \(N=5\) `native_decide` proof is not in the default build:
 cd lean && lake build N5NativeProof
 ```
 
-On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the cell import tree and the theorems `n5` and `n5_unique` through the kernel on one machine. The replay accepts each `native_decide` step as an axiom and does not re-execute the compiled checks; see `../n5native/results/lean4checker.txt`. `N5Native.Optimal` was not in that run.
+On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the cell import tree and the theorems `n5` and `n5_unique` through the kernel on one machine. The replay accepts each `native_decide` step as an axiom and does not re-execute the compiled checks; see `../n5native/results/lean4checker.txt`. On 22 November 2026, `leanchecker -v --fresh N5Native.Optimal` replayed the optimality module and its import tree, including `n5_optimal`, `n5_no_packing_below`, `n5_nonempty_iff` and `n5_hRed`, on a second machine (exit 0), with the same treatment of `native_decide`.
 
 ## Libraries
 

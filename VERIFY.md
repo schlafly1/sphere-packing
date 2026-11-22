@@ -196,7 +196,11 @@ distributed-build scripts are described in `n5native/README.md`. On 21 November 
 N5Native.FullR1.N5` replayed that module's import tree, including the 600 cell modules and the theorems `n5` and
 `n5_unique`, through the kernel on one machine (exit 0, about 6 hours 38 minutes, peak 11.00 GiB). The replay
 accepts each `native_decide` step as an auxiliary axiom and does not re-execute the compiled checks; see
-`n5native/results/lean4checker.txt`. `N5Native.Optimal` was not in that run.
+`n5native/results/lean4checker.txt`. On 22 November 2026, `leanchecker -v --fresh N5Native.Optimal`
+replayed the optimality module and its import tree (the cell modules, `n5`, `n5_unique`, `n5_no_packing_below`,
+`n5_optimal`, `n5_nonempty_iff`, `n5_hRed`) on a second machine, an ARM64 Linux host (exit 0, about 2 hours
+5 minutes, peak 17.59 GiB), with the same treatment of `native_decide`; the log excerpt is
+`n5native/results/lean4checker_optimal_spark.log`.
 
 **Level 3 — a sample, under an hour.** Build a few cell modules on their own, for example
 

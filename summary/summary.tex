@@ -194,8 +194,8 @@ The packing has two polar triangles and three equatorial triangles, with coordin
 \begin{theorem}[\(N=5\)]
 The packing exists.
 This is the Lean theorem \code{n5\_existence\_at\_optimal\_angle}, which uses only the standard axioms.
-No packing has edge cosine below \(-1/8\), and equality is unique up to \(\mathrm{O}(3)\) and relabeling.
-Those are \code{N5Native.FullR1.n5\_no\_packing\_below} and \code{n5\_optimal}, in \code{lean/N5Native/Optimal.lean}.
+No packing has edge cosine strictly below \(-1/8\), and every packing at edge cosine \(-1/8\) is congruent to this one by a map in \(\mathrm{O}(3)\) and a relabeling of the triangles and their vertices.
+Those are \code{N5Native.FullR1.n5\_no\_packing\_below} and \code{n5\_optimal}, in \code{lean/N5Native/Optimal.lean}, stated for \code{FiveTrianglePacking} with \code{optimalCosEdge} \(=-1/8\) and congruence \code{CongruentPacking}; the verbatim statements are in the \(N=5\) manuscript.
 \end{theorem}
 
 The bound and uniqueness rest on a branch-and-bound search over the positions of the triangle centers that runs inside Lean.
@@ -204,6 +204,7 @@ The search box is covered by one half-box and \(8{,}107\) cells, each certified 
 In each cell a floating-point planner proposes splits and pruning rules, and a checker on 64-bit integer intervals, whose soundness is proved in Lean, decides them.
 From the \(6\dg\) collar to the optimum, the proof is checked by the kernel.
 The axioms are the three standard ones and the \(8{,}108\) auxiliary axioms that \code{native\_decide} creates; these trust the Lean compiler, the C compiler and the hardware.
+On 22 November 2026, \code{leanchecker -v --fresh N5Native.Optimal} replayed the module with these theorems and its import tree through the Lean kernel on one machine (exit 0); like the earlier replay of \code{N5Native.FullR1.N5}, it accepts the \code{native\_decide} steps as axioms and does not re-run them (\code{n5native/results/lean4checker.txt}).
 The proof also supplies the hypothesis \code{hRed : GlobalToLocalReduction} of the earlier statements \code{n5\_sharp\_upper\_bound} and \code{n5\_uniqueness\_at\_optimal\_angle} (\code{N5Native.FullR1.n5\_hRed}).
 An earlier Python version of the search had an unsound pruning cut and has been removed; see \code{docs/HISTORY.md} and \code{n5native/README.md}.
 Two further numerical local maxima, near \(97.6284\dg\) and \(97.6247\dg\), are not certified.

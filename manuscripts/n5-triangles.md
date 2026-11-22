@@ -80,6 +80,41 @@ Packing equilateral spherical triangles introduces three challenges absent from 
 2. *(Existence)* *Equality $-\cos\theta = 1/7$ is achieved by the explicit $C_{3h}$-symmetric triangular bipyramid configuration $(T_N, T_S, E_0, E_1, E_2)$ over $\mathbb{Q}(\sqrt{3})$ defined in Section 2.2.*
 3. *(Uniqueness)* *Any configuration of five congruent equilateral spherical triangles on $S^2$ with pairwise disjoint open interiors and $\theta = \theta^*(5)$ differs from $(T_N, T_S, E_0, E_1, E_2)$ by an orthogonal transformation in $\mathrm{O}(3)$, up to permutation of the five triangles and their vertices.*
 
+The formal statements in Lean are phrased in terms of the edge cosine, not $\theta$ or $R$. A packing is a term of the structure `FiveTrianglePacking` in `lean/SphereTriangles/Basic.lean`: five spherical triangles, each with unit vertices and positive orientation, each equilateral with a common edge cosine `cos_a` (every pair of distinct vertices has inner product `cos_a`), and with pairwise disjoint open interiors. The constant `optimalCosEdge` in `OptimalConfig.lean` is `-(1 : ℝ) / 8`, and `optimalCosEdge_eq` is the lemma `optimalCosEdge = -1 / 8`. Congruence of two packings at the same edge cosine is `CongruentPacking` in `Theorem.lean`: an inner-product-preserving map $\mathbb{R}^3\to\mathbb{R}^3$ (that is, a map in $\mathrm{O}(3)$), a permutation of the five triangles, and a permutation of the three vertices of each triangle. The $\theta$ and $R$ forms in part (1) are the usual spherical-trigonometric translations of the edge-cosine bound for an equilateral triangle (the identities in Section 1.1); the packing-level Lean theorems themselves speak only about `cos_a`. The setup of Theorem 1.1 assumes $\theta\in(\pi/3,2\pi/3)$; `FiveTrianglePacking` does not impose that restriction. Lean also proves a complete range of feasible edge cosines, `n5_nonempty_iff`, which is not part of Theorem 1.1.
+
+The Lean statements, copied from `lean/N5Native/Optimal.lean` and `lean/N5Native/FullR1/N5.lean` (namespace `N5Native.FullR1`), are:
+
+```lean
+structure FiveTrianglePacking (cos_a : ℝ) where
+  triangles : Fin 5 → SphericalTriangle
+  equilateral : ∀ i : Fin 5, (triangles i).IsEquilateralWithEdgeCos cos_a
+  pairwise_disjoint : ∀ i j : Fin 5, i ≠ j → DisjointInteriors (triangles i) (triangles j)
+
+def optimalCosEdge : ℝ := -(1 : ℝ) / (Nat.cast 8 : ℝ)
+
+def CongruentPacking {cos_a : ℝ} (P Q : FiveTrianglePacking cos_a) : Prop :=
+  ∃ (R : Vec3 → Vec3) (_hOrth : ∀ u v : Vec3, dot (R u) (R v) = dot u v)
+    (σ : Equiv.Perm (Fin 5)) (τ : Fin 5 → Equiv.Perm (Fin 3)),
+    ∀ (i : Fin 5) (k : Fin 3),
+      (Q.triangles (σ i)).v (τ i k) = R ((P.triangles i).v k)
+
+theorem n5_no_packing_below (c : ℝ) (hc : c < -1 / 8) : IsEmpty (FiveTrianglePacking c)
+
+theorem n5_optimal :
+    Nonempty (FiveTrianglePacking optimalCosEdge) ∧
+    (∀ (cos_a : ℝ), cos_a < optimalCosEdge → IsEmpty (FiveTrianglePacking cos_a)) ∧
+    (∀ (P : FiveTrianglePacking optimalCosEdge), CongruentPacking P optimalK23Packing)
+
+theorem n5_nonempty_iff (c : ℝ) : Nonempty (FiveTrianglePacking c) ↔ -1 / 8 ≤ c ∧ c < 1
+
+theorem n5_unique (P : FiveTrianglePacking (-1 / 8)) :
+    ∃ P' : FiveTrianglePacking (-1 / 8), Congr P P' ∧
+      ∃ σ : Fin 5 → Fin 5, Function.Injective σ ∧
+        ∀ (n : Fin 5) (p : Fin 3), (P'.triangles (σ n)).v p = toVec (vtx n p)
+```
+
+Here `n5_no_packing_below` is the strict bound: there is no packing with edge cosine strictly less than $-1/8$. Together with existence at `optimalCosEdge`, that is part (1) of Theorem 1.1 in the edge-cosine form, and the first two conjuncts of `n5_optimal`. The third conjunct of `n5_optimal` is part (3): every packing at `-1/8` is `CongruentPacking` to the explicit configuration `optimalK23Packing`. The companion theorem `n5_unique` says the same uniqueness in the search coordinates: after a `Congr` (an inner-product-preserving map of $\mathbb{R}^3$, possibly improper, together with a relabeling of the vertices of each triangle) and an injective relabeling $\sigma$ of the five triangles, the vertices match the reference configuration `vtx`. The lemma `optimalK23Packing_eq_vtx` identifies `vtx` with `optimalK23Packing` vertex by vertex, so `n5_unique` and the uniqueness clause of `n5_optimal` have the same meaning. The bound is strict in Lean (`c < -1/8` and `cos_a < optimalCosEdge`), which is the same as the non-strict geometric bound $\cos a \ge -1/8$ once existence at `-1/8` is included. `n5_nonempty_iff` adds the upper end of the range: a packing exists if and only if $-1/8 \le c < 1$.
+
 ---
 
 ## 2. The Optimal Configuration and Apparent Local Maxima
@@ -230,7 +265,7 @@ The Lean 4 development is in `lean/` (Lean `v4.35.0-rc2`, Mathlib `v4.35.0-rc2`)
 
 1. **Standard axioms only.** `n5_existence_at_optimal_angle` states that `FiveTrianglePacking optimalCosEdge` is nonempty, with `optimalCosEdge = -1/8`. The inhabitant is `optimalK23Packing` in `OptimalConfig.lean`, with coordinates in $\mathbb{Q}(\sqrt{3})$, equilateral edges, and all ten pairs of open interiors disjoint. `LocalCertificate.lean` proves the exact Positivstellensatz identity, multiplier positivity on $[-3.00^\circ,3.00^\circ]^{12}$ and $[-2.65^\circ,2.65^\circ]^{12}$, and `local_uniqueness_from_positivstellensatz`. `SphereTriangles.N5Shrink.exists_shrink` (shrinking a packing to a larger edge cosine) and the reduction `SphereTriangles.N5Opt.no_packing_below` also use only `propext`, `Classical.choice` and `Quot.sound`.
 2. **Modulo `native_decide`.** `N5Native.FullR1.n5_unique` (every packing at $-1/8$ is carried onto the explicit configuration by a map preserving inner products), `n5_no_packing_below` (no packing with edge cosine $c < -1/8$), `n5_optimal` (Theorem 1.1), `n5_hRed` (an instance of the hypothesis `hRed : GlobalToLocalReduction` of the earlier statements `n5_sharp_upper_bound` and `n5_uniqueness_at_optimal_angle`), `n5_main` (`n5_equilateral_spherical_triangles_sharp_bound` applied to `n5_hRed`) and `n5_nonempty_iff` (a packing with edge cosine $c$ exists if and only if $-1/8 \le c < 1$). Their axioms are the three standard ones and the $8{,}108$ auxiliary axioms that Lean creates for the uses of `native_decide`. These statements use the definitions of `lean/SphereTriangles/Basic.lean`; the global-search library imports them rather than carrying a copy.
-3. **What is not machine-checked.** A `native_decide` step trusts that compiled code evaluated a Boolean function correctly: the Lean compiler, the C compiler, the runtime and the hardware. On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the import tree of that module, including the cell `.olean` files built on several machines and the theorems `n5` and `n5_unique`, through the kernel on one machine. The replay accepts each `native_decide` step as an auxiliary axiom and does not re-execute the compiled checks. The optimality module `N5Native.Optimal` was not in that run. The floating-point runs of `n5_local.py` in the table of Section 4.5 are not part of the Lean proof.
+3. **What is not machine-checked.** A `native_decide` step trusts that compiled code evaluated a Boolean function correctly: the Lean compiler, the C compiler, the runtime and the hardware. On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the import tree of that module, including the cell `.olean` files built on several machines and the theorems `n5` and `n5_unique`, through the kernel on one machine. On 22 November 2026, `leanchecker -v --fresh N5Native.Optimal` replayed the optimality module and its import tree, including `n5_optimal`, `n5_no_packing_below`, `n5_nonempty_iff` and `n5_hRed` (statements in Section 1.5), on a second machine, an ARM64 Linux host (exit 0, 7,475.2 s, peak 17.59 GiB). Both replays accept each `native_decide` step as an auxiliary axiom and do not re-execute the compiled checks; see `n5native/results/lean4checker.txt`. The floating-point runs of `n5_local.py` in the table of Section 4.5 are not part of the Lean proof.
 
 ## References
 

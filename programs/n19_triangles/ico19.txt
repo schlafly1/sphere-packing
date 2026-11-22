@@ -12,7 +12,7 @@ The numbers
 │ Circumradius │ 37.4171541357°    │ 37.4171655948°   │ 37.3773681° │
 └──────────────┴───────────────────┴──────────────────┴─────────────┘
 
-The certified packing is the optimizer's result with each triangle shrunk about its own centre by 2 × 10⁻⁷ radians, so that every separation is strict rather than touching. The smallest separation margin is 1.18 × 10⁻⁷, far above double-precision rounding (about 10⁻¹⁵).
+The certified packing is the optimizer's result with each triangle shrunk about its own center by 2 × 10⁻⁷ radians, so that every separation is strict rather than touching. The smallest separation margin is 1.18 × 10⁻⁷, far above double-precision rounding (about 10⁻¹⁵).
 
 What the specification contains
 
