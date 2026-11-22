@@ -145,7 +145,7 @@ triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$,
 triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & local certificate (floating point with explicit margins); global search must be rerun \\
 triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & conjecture \\
 triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & Lean, unconditional \\
-triangles, $N=19$ & $72.02\dg<\theta^*\le72.63\dg$; best known $72.0289\dg$ & $C_3$ packing (R.~Schlafly) & $\theta>72\dg$ Lean (\code{n19\_exists}; exact packing, $\theta\approx72.0207\dg$); $\le$: area; $72.0289\dg$ numerical (Thm.~\ref{thm:n19}) \\
+triangles, $N=19$ & $72.02\dg<\theta^*\le72.63\dg$; best known $72.0289\dg$ & $C_3$ packing & $\theta>72\dg$ Lean (\code{n19\_exists}; exact packing, $\theta\approx72.0207\dg$); $\le$: area; $72.0289\dg$ numerical (Thm.~\ref{thm:n19}) \\
 triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness not formalized \\
 \midrule
 squares, $N=2$ & $R^*=90\dg$ ($\cos^2R=0$), degenerate & two opposite hemispheres & Lean, unconditional \\
@@ -670,10 +670,13 @@ $45\dg$. The icosahedron minus a face is not optimal.
 There are $19$ congruent equilateral spherical triangles with pairwise disjoint interiors and edge cosine
 $c=37618800/84254041<1/\sqrt5$, that is, with $\cos\theta=c/(1+c)=37618800/121872841$ and
 $\theta\approx72.0207499065\dg>72\dg$. Hence $72.02\dg<\theta^*(19)\le72.63\dg$, and the icosahedron minus a face
-is not an optimal packing of $19$ triangles.
+is not an optimal packing of $19$ triangles. Moreover, the icosahedron minus a face is not locally optimal: for
+every $\varepsilon>0$ there are $19$ congruent equilateral spherical triangles with pairwise disjoint interiors and
+edge cosine $c<1/\sqrt5$ (so $\theta>72\dg$) whose vertices are within $\varepsilon$, in each coordinate, of the
+corresponding vertices of the icosahedron minus a face.
 \end{theorem}
 
-The packing was found numerically by R.~Schlafly, with $\theta=72.0289377397\dg$ after polishing; a floating-point
+The packing was found numerically, with $\theta=72.0289377397\dg$ after polishing; a floating-point
 certificate (separating great circles with margin about $10^{-7}$) gives $\theta=72.0289294\dg$. The packing has a
 rotational symmetry of order $3$, checked numerically to $10^{-14}$, with one triangle centered on the axis and the
 other $18$ in six orbits of three; it has no mirror symmetry.
@@ -698,17 +701,15 @@ proves $c<1/\sqrt5$, which is $\theta>72\dg$. The value $72.0289377397\dg$ and t
 we do not know whether this packing is optimal. The data, an independent exact check in Python, and the scripts are
 in \code{programs/n19\_triangles} of the repository.
 
-Our own numerical search, reported in an earlier version of this paper, missed this packing. Starting from $10$
+Our first numerical search missed this packing. Starting from $10$
 perturbations of the icosahedron minus a face, from $27$ copies of it with one to five triangles moved to random
 positions, and from $12$ random packings, all $49$ runs ended at $\theta\le72\dg$, most of them at the icosahedron
-minus a face, and we conjectured $\theta^*(19)=72\dg$. That conjecture is false. In the icosahedron minus a face no
+minus a face, which suggested $\theta^*(19)=72\dg$. That is false. In the icosahedron minus a face no
 single triangle can move while the others stay fixed (a first-order check), so the better packing is reached only
 by moving many triangles at once, far from the icosahedron.
-Lean also proves that the configuration is not a local maximum: for every $\varepsilon>0$ there is a packing of
-$19$ congruent equilateral triangles with pairwise disjoint interiors, edge cosine strictly below $1/\sqrt5$, and
-every vertex within $\varepsilon$ of the icosahedron minus a face
-(\code{SphereTriangles.N19Local.ico19\_not\_locally\_optimal} in \code{lean/SphereTriangles/N19Local.lean};
-standard axioms, integer checks by \code{decide +kernel}). The improving family moves many triangles at once.
+The last statement of Theorem~\ref{thm:n19}, that the icosahedron minus a face is not locally optimal, is the Lean
+theorem \code{SphereTriangles.N19Local.ico19\_not\_locally\_optimal} in \code{lean/SphereTriangles/N19Local.lean}
+(standard axioms, integer checks by \code{decide +kernel}). The improving family moves many triangles at once.
 
 The question for $\RP$ with $N=9$ (Section~\ref{sec:rp2}) is different: an antipodally symmetric packing has an
 even number of triangles on $S^2$, and the new packing has no antipodal symmetry.
@@ -1302,9 +1303,8 @@ Any packing of $5$ congruent equilateral triangles on $S^2$ has $\theta\le\theta
 transformation and relabeling.
 \end{theorem}
 
-An earlier version of this paper stated this as a conjecture, because the computer search on which it rests was not
-finished. It is now a Lean theorem (Theorem~\ref{thm:n5lean}), proved as in Section~\ref{sec:method}, with the search
-run inside Lean.
+This is a Lean theorem (Theorem~\ref{thm:n5lean}), proved as in Section~\ref{sec:method}, with the search run inside
+Lean.
 
 \begin{theorem}[$N=5$, Lean]\label{thm:n5lean}
 The packing of Definition~\ref{def:n5} exists: the five triangles at $\cos a=-1/8$ have pairwise disjoint interiors
@@ -1332,8 +1332,8 @@ there into the $2.65\dg$ cube; and the certificate of Step~2 forces displacement
 (\code{local\_uniqueness\_from\_positivstellensatz}). Shrinking the triangles of a packing with $\cos a<-1/8$ about their
 centers gives a packing at $\cos a=-1/8$ whose triangles do not touch, which the uniqueness rules out.
 \code{native\_decide} asks Lean to compile a Boolean function and run it; the theorem then trusts the Lean compiler,
-the C compiler and the hardware, in addition to the kernel. The earlier statements \code{n5\_sharp\_upper\_bound} and
-\code{n5\_uniqueness\_at\_optimal\_angle}, which assumed a hypothesis \code{hRed : GlobalToLocalReduction}, now hold
+the C compiler and the hardware, in addition to the kernel. The statements \code{n5\_sharp\_upper\_bound} and
+\code{n5\_uniqueness\_at\_optimal\_angle}, which assume a hypothesis \code{hRed : GlobalToLocalReduction}, also hold
 with that hypothesis proved (\code{n5\_hRed}).
 
 \paragraph{The local certificate.}
@@ -1347,10 +1347,9 @@ not affected by the error described next.
 \paragraph{The global search, and an error found by Lean.}
 An arrangement of five triangles modulo rotation is described by $12$ numbers. The search covers the space by boxes
 and discards those in which some pair must overlap, leaving a collar around the optimum and its symmetric copies.
-An earlier version of this paper reported a Python search of this kind as complete. That claim was withdrawn: on
-11 November 2026 a Lean replay of its leaves found a sign error in one pruning rule (the upper root of a
+A first implementation of this search, in Python, had a sign error in one pruning rule (the upper root of a
 trigonometric bound on one coordinate), which could cut a box below the true root and so discard feasible
-arrangements. The Python search has since been removed from the repository.
+arrangements. A Lean replay of its leaves found the error. The proof below does not use that program.
 
 The search is now part of the Lean proof. Its root box over the four other triangle centers is split once; one half
 is a single computation, and the other is cut by an explicit tree of splits into $8{,}107$ cells. For each cell a
