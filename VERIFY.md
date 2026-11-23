@@ -85,13 +85,13 @@ names). Warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` give 
 and ends with
 
 ```
-AXIOM CHECK OK: 165 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 183 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
 It exits with an error if any listed theorem uses another axiom (for example a `native_decide`
 axiom, or `sorryAx` from `sorry`). If the N = 5 sources have been restored (`scripts/restore_n5.sh`) and the
 N = 5 checker libraries built (`lake build N5Comp N5Far N5F64 N5NativeSound`), the script runs Lean a second
-time on the 16 checker soundness theorems (below), for 181 theorems in all; otherwise it skips them.
+time on the 16 checker soundness theorems (below), for 199 theorems in all; otherwise it skips them.
 
 **Greps.** From the repository root:
 
@@ -148,10 +148,11 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 5 squares: cos²R ≥ 1/3, cube minus a face | `SquaresN5.n5_squares_bound`, `n5_squares_attained`, `n5_squares_sharp` | unconditional; uniqueness paper only |
 | N = 6 squares: the cube, unique | `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `n6_squares_cube`, `n6_squares_unique` | unconditional |
 | Three regular n-gons, any n ≥ 3: bound, attainment, classes | `NGonN3.n3_ngon_packing_theorem`, `NGonN3.ngon_bound`, `ngon_attained`, `ngon_even_unique`, `ngon_odd_two_classes` | unconditional |
+| Two, four, five, six regular n-gons: N = 2 hemispheres; bounds tan R cos(π/n) ≤ √2 (N = 4), ≤ 1 (N = 5, 6); tetrahedron (3 ∣ n) and cube (4 ∣ n) attained and unique | `NGonN3.two_ngon_hemisphere`, `two_ngon_antipodal`, `two_ngon_attained`, `four_ngon_bound`, `four_ngon_attained`, `four_ngon_optimal_centers`, `four_ngon_unique`, `five_ngon_bound`, `five_ngon_attained`, `six_ngon_bound`, `six_ngon_attained`, `six_ngon_optimal_centers`, `six_ngon_unique` | unconditional |
 | Three regular pentagons: R* = arctan 2, two classes | `PentagonN3.n3_regular_pentagon_sharp`, `PentagonN3.n3_equality_classification` | unconditional |
 | RP², N = 1, 2, 3, 4, 10: sharp bounds; N = 2, 3 classifications; N = 4 octahedron | `RP2.rp2_n1`, `RP2.rp2_n2_sharp_bound`, `RP2.rp2_n2_classification`, `RP2.rp2_n3_sharp_bound`, `RP2.rp2_n3_classification`, `RP2.rp2_n4_sharp_bound`, `RP2.rp2_n4_octahedron`, `RP2.rp2_n10_sharp_bound` | unconditional |
 
-The full list of 181 checked names (165 in the default build, plus 16 N = 5 checker theorems) is in `docs/print_axioms.sh` (including `N19Local.ico19_family` and
+The full list of 199 checked names (183 in the default build, plus 16 N = 5 checker theorems) is in `docs/print_axioms.sh` (including `N19Local.ico19_family` and
 `ico19_not_locally_optimal`). More detail per theorem is in
 [`docs/LEAN.md`](docs/LEAN.md).
 
@@ -203,7 +204,7 @@ All three levels start by restoring the N = 5 sources: `bash scripts/restore_n5.
 ```bash
 bash scripts/restore_n5.sh
 cd lean && lake build N5Comp N5Far N5F64 N5NativeSound
-bash ../docs/print_axioms.sh     # now also checks the 16 checker theorems: 181 in all
+bash ../docs/print_axioms.sh     # now also checks the 16 checker theorems: 199 in all
 ```
 
 They use only the standard axioms.

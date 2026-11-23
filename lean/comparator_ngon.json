@@ -6,7 +6,20 @@
     "NGonN3.ngon_attained",
     "NGonN3.ngon_even_unique",
     "NGonN3.ngon_odd_two_classes",
-    "NGonN3.ngon_Rstar_five"
+    "NGonN3.ngon_Rstar_five",
+    "NGonN3.two_ngon_hemisphere",
+    "NGonN3.two_ngon_antipodal",
+    "NGonN3.two_ngon_attained",
+    "NGonN3.four_ngon_bound",
+    "NGonN3.four_ngon_attained",
+    "NGonN3.four_ngon_optimal_centers",
+    "NGonN3.four_ngon_unique",
+    "NGonN3.five_ngon_bound",
+    "NGonN3.five_ngon_attained",
+    "NGonN3.six_ngon_bound",
+    "NGonN3.six_ngon_attained",
+    "NGonN3.six_ngon_optimal_centers",
+    "NGonN3.six_ngon_unique"
   ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

@@ -27,6 +27,12 @@ relabeling the three `n`-gons and cyclically relabeling the vertices of each.
 The optimal circumradius is `R*(n) = arctan(√(1 - 2 cos(2π⌊n/2⌋/n)) / cos(π/n))`. For even `n`
 the optimal packing is unique up to congruence; for odd `n` there are exactly two classes.
 The bound is stated for `0 < R < π/2`. For `n = 5`, `R*(5) = arctan 2`.
+
+The second part treats `N = 2, 4, 5, 6` congruent regular `n`-gons (`NGonPacking`). For `N = 2`
+the optimum is the hemisphere (`R = π/2`) with antipodal centers. For `N = 4` the bound is
+`R ≤ arctan(√2 / cos(π/n))`; it is attained, uniquely up to congruence, when `3 ∣ n` (faces of the
+regular tetrahedron). For `N = 5, 6` the bound is `R ≤ arctan(1 / cos(π/n))`; it is attained when
+`4 ∣ n` (faces of the cube), uniquely for `N = 6`.
 -/
 
 @[expose] public section
@@ -146,6 +152,81 @@ theorem ngon_odd_two_classes {n : ℕ} (hn : 3 ≤ n) (ho : Odd n) :
 
 /-- **Pentagons.** `R*(5) = arctan 2`. -/
 theorem ngon_Rstar_five : Rstar(5) = Real.arctan 2 := by sorry
+
+/-! ### Packings of `N = 2, 4, 5, 6` congruent regular `n`-gons -/
+
+/-- A packing of `N` congruent regular spherical `n`-gons of circumradius `R`: their open
+interiors are pairwise disjoint. -/
+structure NGonPacking (n N : ℕ) (R : ℝ) where
+  poly : Fin N → RegularNGon n R
+  disjoint : ∀ i j, i ≠ j → DisjointInteriors (poly i) (poly j)
+
+/-- `Q` is the image of `P` under the rotation `G`, after relabeling the `n`-gons by `σ` and
+cyclically relabeling the vertices of `n`-gon `i` by `s i`. -/
+def NGonPacking.IsImage {n : ℕ} {R : ℝ} {N : ℕ} (Q P : NGonPacking n N R) (G : Frame)
+    (σ : Equiv.Perm (Fin N)) (s : Fin N → ℤ) : Prop :=
+  ∀ i k, (Q.poly i).vertex (k + s i) = G.act ((P.poly (σ i)).vertex k)
+
+/-- `Q` is congruent to `P`: the image of `P` under a rotation in `SO(3)`, up to relabeling the
+`n`-gons and cyclically relabeling vertices. -/
+def NGonPacking.Congruent {n : ℕ} {R : ℝ} {N : ℕ} (Q P : NGonPacking n N R) : Prop :=
+  ∃ (G : Frame) (σ : Equiv.Perm (Fin N)) (s : Fin N → ℤ), Q.IsImage P G σ s
+
+/-- **Two `n`-gons: hemisphere.** At circumradius `π/2` the open `n`-gon is the open hemisphere
+about its center. -/
+theorem two_ngon_hemisphere {n : ℕ} (hn : 3 ≤ n) (P : RegularNGon n (π / 2)) :
+    P.openInterior = {x | x ∈ UnitSphere ∧ 0 < dot P.center x} := by sorry
+
+/-- **Two `n`-gons: antipodal.** Two `n`-gons of circumradius `π/2` with disjoint interiors have
+antipodal centers. -/
+theorem two_ngon_antipodal {n : ℕ} (hn : 3 ≤ n) {P Q : RegularNGon n (π / 2)}
+    (h : DisjointInteriors P Q) : Q.center = -P.center := by sorry
+
+/-- **Two `n`-gons: attainment.** -/
+theorem two_ngon_attained {n : ℕ} (hn : 3 ≤ n) : Nonempty (NGonPacking n 2 (π / 2)) := by sorry
+
+/-- **Four `n`-gons: bound** (every `n ≥ 3`). -/
+theorem four_ngon_bound {n : ℕ} (hn : 3 ≤ n) {R : ℝ} (hR0 : 0 < R) (hR1 : R < π / 2)
+    (pk : NGonPacking n 4 R) : R ≤ Real.arctan (√2 / Real.cos (π / n)) := by sorry
+
+/-- **Four `n`-gons, `3 ∣ n`: attainment** (the faces of the regular tetrahedron). -/
+theorem four_ngon_attained {n : ℕ} (hn : 3 ≤ n) (h3 : 3 ∣ n) :
+    Nonempty (NGonPacking n 4 (Real.arctan (√2 / Real.cos (π / n)))) := by sorry
+
+/-- **Four `n`-gons: optimal centers.** At the bound the centers form a regular tetrahedron. -/
+theorem four_ngon_optimal_centers {n : ℕ} (hn : 3 ≤ n)
+    (pk : NGonPacking n 4 (Real.arctan (√2 / Real.cos (π / n)))) :
+    ∀ i j, i ≠ j → dot (pk.poly i).center (pk.poly j).center = -1 / 3 := by sorry
+
+/-- **Four `n`-gons, `3 ∣ n`: uniqueness.** Any two optimal packings are congruent. -/
+theorem four_ngon_unique {n : ℕ} (hn : 3 ≤ n) (h3 : 3 ∣ n)
+    (P Q : NGonPacking n 4 (Real.arctan (√2 / Real.cos (π / n)))) : P.Congruent Q := by sorry
+
+/-- **Five `n`-gons: bound** (every `n ≥ 3`). -/
+theorem five_ngon_bound {n : ℕ} (hn : 3 ≤ n) {R : ℝ} (hR0 : 0 < R) (hR1 : R < π / 2)
+    (pk : NGonPacking n 5 R) : R ≤ Real.arctan (1 / Real.cos (π / n)) := by sorry
+
+/-- **Five `n`-gons, `4 ∣ n`: attainment** (five faces of the cube). -/
+theorem five_ngon_attained {n : ℕ} (hn : 3 ≤ n) (h4 : 4 ∣ n) :
+    Nonempty (NGonPacking n 5 (Real.arctan (1 / Real.cos (π / n)))) := by sorry
+
+/-- **Six `n`-gons: bound** (every `n ≥ 3`). -/
+theorem six_ngon_bound {n : ℕ} (hn : 3 ≤ n) {R : ℝ} (hR0 : 0 < R) (hR1 : R < π / 2)
+    (pk : NGonPacking n 6 R) : R ≤ Real.arctan (1 / Real.cos (π / n)) := by sorry
+
+/-- **Six `n`-gons, `4 ∣ n`: attainment** (the faces of the cube). -/
+theorem six_ngon_attained {n : ℕ} (hn : 3 ≤ n) (h4 : 4 ∣ n) :
+    Nonempty (NGonPacking n 6 (Real.arctan (1 / Real.cos (π / n)))) := by sorry
+
+/-- **Six `n`-gons: optimal centers.** At the bound the centers are `±` an orthonormal frame. -/
+theorem six_ngon_optimal_centers {n : ℕ} (hn : 3 ≤ n)
+    (pk : NGonPacking n 6 (Real.arctan (1 / Real.cos (π / n)))) :
+    ∀ i j, i ≠ j → dot (pk.poly i).center (pk.poly j).center = 0 ∨
+      dot (pk.poly i).center (pk.poly j).center = -1 := by sorry
+
+/-- **Six `n`-gons, `4 ∣ n`: uniqueness.** Any two optimal packings are congruent. -/
+theorem six_ngon_unique {n : ℕ} (hn : 3 ≤ n) (h4 : 4 ∣ n)
+    (P Q : NGonPacking n 6 (Real.arctan (1 / Real.cos (π / n)))) : P.Congruent Q := by sorry
 
 end
 

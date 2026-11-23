@@ -11,7 +11,8 @@ A step-by-step guide is [`../VERIFY.md`](../VERIFY.md). The declaration table an
 - **Triangles, \(N=19\).** `N19.n19_exists` exhibits a packing with edge cosine strictly below \(1/\sqrt{5}\). `N19Local.ico19_not_locally_optimal` shows that the icosahedron minus a face is not a local maximum. Both use `decide +kernel` and only the standard axioms.
 - **Squares, \(N=2,3,5,6\).** Unconditional Lean theorems: the \(N=3\) bound, attainment, centers, and forced axis; the \(N=5\) bound and attainment (uniqueness is a paper proof); the \(N=6\) cube, unique up to an orthogonal map.
 - **Three regular \(n\)-gons (\(n\ge 3\)) and three pentagons.** `NGonN3.n3_ngon_packing_theorem` and `PentagonN3.n3_regular_pentagon_sharp`, standard axioms only.
-- **\(\mathrm{RP}^2\), \(N=1,2,3,4,10\).** Sharp bounds and the stated classifications, in `lean/RP2`, standard axioms only. Uniqueness for \(N=10\) is not formalized.
+- **Two, four, five, and six regular \(n\)-gons.** In `NGonN3/Many`: \(N=2\) hemispheres; the inscribed-circle bounds \(\tan R\cos(\pi/n)\le\sqrt2\) (\(N=4\)) and \(\le1\) (\(N=5,6\)); attainment by the tetrahedron (\(3\mid n\)) and the cube (\(4\mid n\)); uniqueness up to rotation for \(N=4\), \(3\mid n\), and \(N=6\), \(4\mid n\). Standard axioms only.
+- **\(\mathrm{RP}^2\), \(N=1,2,3,4,10\).** Sharp bounds and the stated classifications, in `lean/RP2`, standard axioms only. Uniqueness for \(N=10\) is a paper proof, not formalized.
 
 ## Building and checking axioms
 
@@ -25,7 +26,7 @@ bash ../docs/print_axioms.sh
 # Windows:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
-Prefer `docs/print_axioms.sh` over an ad hoc `#print axioms` session: the script checks 165 theorems (181 after the N = 5 sources are restored and their checker libraries built) and exits 0 only when each uses at most `propext`, `Classical.choice`, and `Quot.sound`. Do not run `lake update` unless you intend to change the Mathlib pin in `lake-manifest.json`.
+Prefer `docs/print_axioms.sh` over an ad hoc `#print axioms` session: the script checks 183 theorems (199 after the N = 5 sources are restored and their checker libraries built) and exits 0 only when each uses at most `propext`, `Classical.choice`, and `Quot.sound`. Do not run `lake update` unless you intend to change the Mathlib pin in `lake-manifest.json`.
 
 The \(N=5\) `native_decide` proof is not in the default build. Because the \(N=5\) proof uses `native_decide`, it is outside the Palomar comparison (Palomar's Comparator permits only `propext`, `Classical.choice`, and `Quot.sound`). Palomar also requires every `.lean` file in a submitted repository to use Lean's module system, and the \(N=5\) sources do not, so they are stored as `.lean1` files with unchanged contents. Run `bash scripts/restore_n5.sh` (Windows: `.\scripts\restore_n5.ps1`) to rename them back to `.lean` before building anything \(N=5\); `scripts/restore_n5.sh --undo` reverses it.
 

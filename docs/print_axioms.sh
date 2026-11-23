@@ -7,7 +7,7 @@
 # Two Lean runs: the second one imports the N = 5 checker libraries N5Far / N5F64 / N5Native. Their sources are
 # stored as .lean1 files (N = 5 uses native_decide, so it is outside the Palomar comparison, and these files are
 # not Lean modules), so the second run happens only after scripts/restore_n5.sh and
-# `lake build N5Comp N5Far N5F64 N5NativeSound`; otherwise it is skipped and 165 theorems are checked, not 181.
+# `lake build N5Comp N5Far N5F64 N5NativeSound`; otherwise it is skipped and 183 theorems are checked, not 199.
 # The N = 5 theorems N5Native.FullR1.n5 / n5_unique / n5_optimal / n5_no_packing_below use native_decide and are
 # not in the default build; their axioms are listed in n5native/results/axioms_n5.txt and axioms_optimal.txt
 # (see n5native/README.md).
@@ -177,6 +177,24 @@ import RP2.Pairwise
 #print axioms NGonN3.cone_equality
 #print axioms NGonN3.ngon_rigid
 #print axioms NGonN3.Frame.toMatrix_mem_specialOrthogonalGroup
+#print axioms NGonN3.two_ngon_hemisphere
+#print axioms NGonN3.two_ngon_antipodal
+#print axioms NGonN3.two_ngon_attained
+#print axioms NGonN3.four_ngon_bound
+#print axioms NGonN3.four_ngon_attained
+#print axioms NGonN3.four_ngon_optimal_centers
+#print axioms NGonN3.four_ngon_unique
+#print axioms NGonN3.five_ngon_bound
+#print axioms NGonN3.five_ngon_attained
+#print axioms NGonN3.six_ngon_bound
+#print axioms NGonN3.six_ngon_attained
+#print axioms NGonN3.six_ngon_optimal_centers
+#print axioms NGonN3.six_ngon_unique
+#print axioms NGonN3.center_dot_bound
+#print axioms NGonN3.RegularNGon.mem_openInterior_of_cap
+#print axioms NGonN3.tangent_normal
+#print axioms NGonN3.vertex_eq_of_center_normal
+#print axioms NGonN3.congruent_of_tangent
 #print axioms PentagonN3.n3_regular_pentagon_existence
 #print axioms PentagonN3.n3_regular_pentagon_circumradius_le
 #print axioms PentagonN3.n3_regular_pentagon_tan_circumradius_le

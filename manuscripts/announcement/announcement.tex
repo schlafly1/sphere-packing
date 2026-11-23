@@ -4,6 +4,7 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{array}
 \usepackage{microtype}
 \usepackage{enumitem}
@@ -48,7 +49,9 @@ attained only by a right prism; and for three regular pentagons the largest circ
 exactly two packings, one of which consists of three vertex figures of the regular icosahedron. More generally,
 for three congruent regular $n$-gons, $n\ge3$, the largest circumradius satisfies
 $\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)$; the optimum is unique for even $n$ and has exactly two
-classes for odd $n$. We also find the first examples of local maxima, saddle points, and anti-optimum
+classes for odd $n$. For four, five, and six congruent regular $n$-gons we prove in Lean the inscribed-circle bounds
+$\tan R\cos(\pi/n)\le\sqrt2$ and $\le1$; the first is attained by the faces of the tetrahedron when $3\mid n$, the
+second by the faces of the cube when $4\mid n$, and these optima are unique for four and six $n$-gons. We also find the first examples of local maxima, saddle points, and anti-optimum
 configurations of triangles. Through the Tammes problem for circles, five squares and eleven pentagons are optimally
 packed by the cube and the dodecahedron with one face removed, and these packings are unique. For nineteen triangles, the icosahedron with one face removed ($\theta=72\dg$) is
 not optimal: an exact packing with $\theta\approx72.02\dg$ is checked in Lean. For each statement we say whether it is a theorem checked in the Lean proof
@@ -80,7 +83,8 @@ equally spaced points on a great circle. The cases $N=4$, $6$, and $12$ are solv
 regular tetrahedron, octahedron, and icosahedron, respectively (L.~Fejes T\'oth). Proofs of optimality
 are also known for every $N\le 14$ and for $N=24$, often with considerable effort; the cases $N=13$ and
 $N=14$ were only settled in the 2010s by Musin and Tarasov \cite{WikiTammes,GrokTammes,MusinTarasov}.
-For most larger $N$ the answer is unknown.
+For most larger $N$ the answer is unknown. Cohn's table of spherical codes \cite{CohnTable} keeps an up-to-date list
+of the best known configurations and of the cases proved optimal, with references.
 
 \paragraph{From circles to polygons.}
 A packing of polygons also gives a packing of their inscribed circles, so a solution of the Tammes problem gives a
@@ -88,7 +92,8 @@ bound on the polygon packing. The Tammes solution for $5$ points, due to Sch\"ut
 \cite{SchutteWaerden}, has minimum distance $90\dg$, and one optimal configuration is the set of centers of the cube
 minus a square. The Tammes solution for $11$ points, due to B\"or\"oczky \cite{Boroczky11}, has the same minimum
 distance $\arctan2\approx63.4349\dg$ as for $12$ points, and the configuration is the icosahedron minus a vertex,
-that is, the set of centers of the dodecahedron minus a pentagon; it is unique \cite{Boroczky11,BHS}. This implies
+that is, the set of centers of the dodecahedron minus a pentagon; it is unique \cite{Boroczky11,BHS} (Cohn's table
+\cite{CohnTable} credits the optimality for $11$ points to \cite{SchutteWaerden} and Danzer \cite{Danzer86}). This implies
 that the cube minus a square is an optimal packing of $5$ squares and the dodecahedron minus a pentagon is an optimal
 packing of $11$ pentagons, and with a short tangency argument both are unique (Section~\ref{sec:tammessharp}). To
 get a Lean proof along these lines, the Tammes results have to be formalized. For $5$ points the part we need, that
@@ -114,8 +119,8 @@ upper bounds (via semidefinite programming) for many cases.
 
 \paragraph{This paper.}
 We focus on equilateral triangles and squares, with sharp results for three regular pentagons and, more generally,
-for three regular $n$-gons for every $n\ge3$ (Section~\ref{sec:ngon3}), and for five squares and eleven pentagons
-(Section~\ref{sec:tammessharp}), and report several new sharp results
+for three regular $n$-gons for every $n\ge3$ (Section~\ref{sec:ngon3}), for five squares and eleven pentagons
+(Section~\ref{sec:tammessharp}), and for two, four, five, and six regular $n$-gons (Section~\ref{sec:ngonmany}), and report several new sharp results
 (Table~\ref{tab:summary}).
 Three kinds of claims appear, and we keep them apart throughout. A \emph{Lean theorem} has been checked
 in the Lean~4 proof assistant with no unproved steps; a \emph{conditional} Lean theorem is checked in Lean
@@ -124,18 +129,25 @@ replayed. Anything else is a conjecture. One Lean theorem, for $N=5$, also trust
 and ran (\code{native\_decide}); we say so where it appears. Section~\ref{sec:rp2} treats packings of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}). The full arguments are in the technical manuscripts
 \cite{ManN234,ManN5,ManSquares} and in the repository described in Section~\ref{sec:tools}.
 
-\begin{table}[p]
-\centering
-\caption{Summary of results as of 18 November 2026. For triangles, $\theta^*(N)$ is the largest possible interior
-angle; for squares, pentagons, and $n$-gons, $R^*(N)$ is the largest possible circumradius. $N=1$ is degenerate (Section~\ref{sec:defs}). ``Lean'' means a Lean~4 theorem with no \code{sorry} that depends only on Lean's standard
-axioms.}
-\label{tab:summary}
+\begingroup
 \footnotesize
 \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
-\begin{tabular}{@{}l >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
+\caption{Summary of results as of 22 November 2026. For triangles, $\theta^*(N)$ is the largest possible interior
+angle; for squares, pentagons, and $n$-gons, $R^*(N)$ is the largest possible circumradius. $N=1$ is degenerate (Section~\ref{sec:defs}). ``Lean'' means a Lean~4 theorem with no \code{sorry} that depends only on Lean's standard
+axioms.}\label{tab:summary}\\
 \toprule
  & value & packing & how it is known \\
 \midrule
+\endfirsthead
+\multicolumn{4}{@{}l}{Table~\ref{tab:summary}, continued}\\
+\toprule
+ & value & packing & how it is known \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
 triangles, $N=2$ & $\theta^*=180\dg$, attained only by degenerate triangles & two opposite hemispheres & Lean, unconditional \\
 triangles, $N=3$ & $\theta^*=120\dg$ & Class I and Class II & Lean, unconditional (bound and classification) \\
 \quad saddles & $118.2606\dg$, $114.9315\dg$ & $C_s$ pass, $C_{3h}$ turbine & Lean, at the level of packings and contacts (Thm.~\ref{thm:saddles}) \\
@@ -146,7 +158,7 @@ triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & 
 triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & conjecture \\
 triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & Lean, unconditional \\
 triangles, $N=19$ & $72.02\dg<\theta^*\le72.63\dg$; best known $72.0289\dg$ & $C_3$ packing & $\theta>72\dg$ Lean (\code{n19\_exists}; exact packing, $\theta\approx72.0207\dg$); $\le$: area; $72.0289\dg$ numerical (Thm.~\ref{thm:n19}) \\
-triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness not formalized \\
+triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness a paper proof (Thm.~\ref{thm:n20}), not Lean \\
 \midrule
 squares, $N=2$ & $R^*=90\dg$ ($\cos^2R=0$), degenerate & two opposite hemispheres & Lean, unconditional \\
 squares, $N=3$ & $R^*=\arccos(1/\sqrt7)\approx67.7923\dg$ & right prism, unique & Lean (bound, attainment, equality conditions; last step on paper, Thm.~\ref{thm:sq3}); Lean in full as $n=4$ of Thm.~\ref{thm:ngon3} \\
@@ -154,15 +166,19 @@ squares, $N=4$ & $R^*\le R^*(4)<\mathrm{fl}(R^*)+0.01$ rad, where $R^*=\arctan\s
 squares, $N=5$ & $R^*=\arccos(1/\sqrt3)\approx54.7356\dg$, same as $N=6$ & cube minus one face, unique & bound and attainment Lean, unconditional (\code{n5\_squares\_sharp}); uniqueness a paper proof (Thm.~\ref{thm:sq5}) \\
 squares, $N=6$ & $R^*=\arccos(1/\sqrt3)\approx54.7356\dg$ & cube, unique up to rotation & Lean, unconditional \\
 \midrule
-pentagons, $N=2$ & $R^*=90\dg$ ($\theta=180\dg$), degenerate & two opposite hemispheres & area bound (degenerate tiling); not formalized \\
+pentagons, $N=2$ & $R^*=90\dg$ ($\theta=180\dg$), degenerate & two opposite hemispheres & Lean, unconditional, as $n=5$ of Thm.~\ref{thm:ngon2} \\
 pentagons, $N=3$ & $R^*=\arctan2\approx63.4349\dg$ & icosahedral and mixed; exactly two & Lean, unconditional (bound and classification; Thm.~\ref{thm:pent3}) \\
 pentagons, $N=11$ & $R^*=\arctan(3-\sqrt5)\approx37.3774\dg$, same as $N=12$ & dodecahedron minus one face, unique & from the classical Tammes theorem for $11$ points \cite{Boroczky11} (not Lean) and a paper proof (Thm.~\ref{thm:pent11}) \\
-pentagons, $N=12$ & $R^*=\arctan(3-\sqrt5)\approx37.3774\dg$ & regular dodecahedron & area bound (tiling); not formalized \\
+pentagons, $N=12$ & $R^*=\arctan(3-\sqrt5)\approx37.3774\dg$ & regular dodecahedron, unique & area bound (tiling); uniqueness classical (paper); not Lean \\
 \midrule
 $n$-gons, $N=3$ & any $n\ge3$: $\tan R^*=\dfrac{\sqrt{1-2\cos(2\pi m/n)}}{\cos(\pi/n)}$, $m=\lfloor n/2\rfloor$ & lune packings: one class for even $n$ (prism), two for odd $n$ & Lean, unconditional (bound and classification; Thm.~\ref{thm:ngon3}) \\
-\bottomrule
-\end{tabular}
-\end{table}
+$n$-gons, $N=2$ & any $n\ge3$: $R^*=90\dg$, degenerate & two opposite hemispheres & Lean, unconditional (Thm.~\ref{thm:ngon2}) \\
+$n$-gons, $N=4$ & any $n$: $\tan R^*\le\sqrt2/\cos(\pi/n)$, with equality iff $3\mid n$ & $3\mid n$: tetrahedron faces, unique & bound, and for $3\mid n$ attainment and uniqueness, Lean (Thm.~\ref{thm:ngon4}); strictness for $3\nmid n$ paper \\
+$n$-gons, $N=5$ & any $n$: $\tan R^*\le1/\cos(\pi/n)$, with equality iff $n$ is even & $4\mid n$: cube minus a face; not unique for $n=8$ & bound, and attainment for $4\mid n$, Lean (Thm.~\ref{thm:ngon56}); even $n$ and the classes paper \\
+$n$-gons, $N=6$ & any $n$: $\tan R^*\le1/\cos(\pi/n)$, with equality iff $4\mid n$ & $4\mid n$: cube faces, unique & bound, and for $4\mid n$ attainment and uniqueness, Lean (Thm.~\ref{thm:ngon56}); strictness for $4\nmid n$ paper \\
+$n$-gons, $N=11,12$ & $5\mid n$: $\tan R^*=(\sqrt5-1)/(2\cos(\pi/n))$ & dodecahedron faces (minus one), unique & from the Tammes theorems for $11$ and $12$ points (not Lean); paper (Thm.~\ref{thm:ngon1112}) \\
+\end{longtable}
+\endgroup
 
 \section{Equilateral spherical polygons}\label{sec:defs}
 
@@ -306,7 +322,25 @@ up to rotations and reflections, since a tiling by four triangles with $\theta=1
 triangles at each vertex. In Lean, the bound is \code{n4\_packing\_cos\_edge\_ge} (via \code{n3\_n4\_sharp\_bound}),
 and uniqueness of the vertex set up to an orthogonal transformation is \code{n4\_uniqueness}; the Lean bound
 restricts a four-triangle packing to three triangles and does not use Girard's theorem.
-The case $N=20$ is classical. Its bound is now also a Lean theorem, \code{s2\_ico\_bound}, proved by the volume argument of Section~\ref{sec:rp2}, but uniqueness is not formalized.
+The case $N=20$ is classical. Its bound is now also a Lean theorem, \code{s2\_ico\_bound}, proved by the volume argument of Section~\ref{sec:rp2}. Uniqueness has a short proof, which is not formalized.
+
+\begin{theorem}[$N=20$ triangles]\label{thm:n20}
+Every packing of twenty congruent equilateral spherical triangles with $\theta=72\dg$ is the regular icosahedron, up
+to rotation.
+\end{theorem}
+
+\begin{proof}
+Each triangle has area $3\theta-\pi=\pi/5$, so the twenty triangles have total area $4\pi$. The complement of the
+union of the closed triangles is open and has measure zero, so it is empty: the packing is a tiling. Let $v$ be a
+vertex of a triangle $T$. Every other triangle that contains $v$ has $v$ either as a vertex, where it fills an angle
+of $72\dg$ near $v$, or in the interior of an edge, where it fills $180\dg$; $v$ is in no open triangle. Since the
+triangles cover a neighborhood of $v$ without overlap, $360\dg=72\dg\,a+180\dg\,b$ with $a\ge1$ (counting $T$). If
+$b=1$, the remaining $108\dg$ would be a multiple of $72\dg$; if $b=2$, nothing is left for $T$. So $b=0$ and $a=5$: no
+vertex lies in the interior of an edge. Two triangles that share a segment of an edge then share the whole edge, since
+the edges have equal length and neither contains a vertex of the other in its interior. So the tiling is edge-to-edge,
+and the triangle across an edge of $T$ is the mirror image of $T$ in that edge. The icosahedral tiling that contains
+$T$ obeys the same rule, and every triangle is reached from $T$ by crossing edges, so the two tilings agree.
+\end{proof}
 
 \paragraph{The octahedron is not unique.}
 For $N=8$ the octahedron is optimal but \emph{not} the unique optimum: keep the four triangles of the northern
@@ -408,16 +442,16 @@ R^*(12)=\arctan\bigl(3-\sqrt5\bigr)\approx37.3774\dg .
 \]
 The optimum is unique up to rotation by the classical argument: in a tiling by pentagons with $\theta=120\dg$ a
 vertex cannot lie in the interior of another tile's edge, because $180\dg$ is not a multiple of $120\dg$, so the
-tiling is edge-to-edge with three tiles at each vertex, and it is the dodecahedron. As for $N=20$ triangles, none of
-this is formalized here.
+tiling is edge-to-edge with three tiles at each vertex, and it is the dodecahedron (compare the proof of
+Theorem~\ref{thm:n20}). None of this is formalized here.
 
 \paragraph{Pentagons, $N=2$.}
 The degeneration of $N=2$ triangles and squares happens for pentagons too. For every $R<90\dg$ a pentagon lies in
 the open hemisphere about its center, so two pentagons with antipodal centers pack and $R^*(2)=90\dg$. The supremum
 is attained only in the limit, by a degenerate pentagon whose five vertices are equally spaced on a great circle,
 with $\theta=180\dg$ and open interior an open hemisphere. The area bound $2(5\theta-3\pi)\le4\pi$ says the same
-thing: $\theta\le180\dg$, with equality only for a tiling by two hemispheres. Unlike the cases of triangles and
-squares, $N=2$ pentagons are not formalized in Lean.
+thing: $\theta\le180\dg$, with equality only for a tiling by two hemispheres. As for triangles and squares, this is a
+Lean theorem: it is the case $n=5$ of Theorem~\ref{thm:ngon2}, which treats every regular $n$-gon.
 
 \section{Optimal packings with gaps}\label{sec:gaps}
 
@@ -1002,6 +1036,114 @@ repository of Section~\ref{sec:tools}. The
 bound, attainment, and classification are also restated, with $R^*(n)$ written out, in a short statement file
 (\code{ChallengeNGon.lean}) for mechanical comparison with the proofs.
 
+\subsection{Two, four, five, and six regular $n$-gons}\label{sec:ngonmany}
+
+The inscribed-circle argument of Section~\ref{sec:defs} works for every regular $n$-gon, with the regular $n$-gons and
+the congruence of Section~\ref{sec:ngon3} (now for $N$ $n$-gons). A regular $n$-gon of circumradius $R<\pi/2$ contains its
+inscribed open cap, of radius $r$ with $\tan r=\tan R\cos(\pi/n)$. Write $g=\cos^2R+\sin^2R\cos^2(\pi/n)$, so that
+$\cos^2r=\cos^2R/g$. If two $n$-gons have disjoint interiors, their centers satisfy
+\begin{equation}\label{eq:capdot}
+(1+c_i\cdot c_j)\,g\le2\cos^2R,\qquad\text{that is,}\qquad c_i\cdot c_j\le\cos2r,
+\end{equation}
+because otherwise the normalized midpoint of $c_i$ and $c_j$ lies in both inscribed caps. Equality in
+\eqref{eq:capdot} forces tangency: some edge normal of $n$-gon $i$ is a positive multiple of $c_i-c_j$, that is, the
+arc from $c_i$ to $c_j$ crosses the boundary at an edge midpoint (this is the tangency argument of
+Section~\ref{sec:tammessharp}). An $n$-gon is determined, up to a cyclic relabeling of its vertices, by its center
+and the direction of one edge normal. The tilings by four, six, and twelve faces give \emph{inscribed} packings of
+$n$-gons whenever the number of sides of the face divides $n$: an $n$-gon with the same inradius as a face, turned
+so that its edge midpoints include those of the face, lies in the face.
+
+\begin{theorem}[$N=2$, Lean]\label{thm:ngon2}
+For every $n\ge3$, the open regular $n$-gon of circumradius $\pi/2$ is the open hemisphere about its center; two
+such $n$-gons with disjoint interiors have antipodal centers, and two antipodal ones form a packing. So
+$R^*(2)=90\dg$ for every $n$, in the degenerate sense of Section~\ref{sec:tilings}.
+\end{theorem}
+
+\begin{theorem}[$N=4$]\label{thm:ngon4}
+Four congruent regular $n$-gons, $n\ge3$, with pairwise disjoint interiors satisfy
+$\tan R\le\sqrt2/\cos(\pi/n)$, and at equality their centers form a regular tetrahedron. If $3\mid n$, the bound
+is attained by four $n$-gons inscribed in the faces of the regular tetrahedron, and any two optimal packings are
+congruent. All of this is a Lean theorem. If $3\nmid n$, the bound is not attained (paper proof below); for squares,
+for example, the bound is $\arctan2\approx63.43\dg$, while $R^*(4)\approx60.93\dg$ (Section~\ref{sec:sq4}).
+\end{theorem}
+
+\begin{theorem}[$N=5,6$]\label{thm:ngon56}
+Five, and so also six, congruent regular $n$-gons with pairwise disjoint interiors satisfy
+$\tan R\le1/\cos(\pi/n)$ (Lean). For $N=6$ the centers of an optimal packing are $\pm u_1,\pm u_2,\pm u_3$ for an
+orthonormal basis; if $4\mid n$ the bound is attained by the faces of the cube, and any two optimal packings are
+congruent (Lean); if $4\nmid n$ it is not attained (paper). For $N=5$ the bound is attained by five faces of the
+cube if $4\mid n$ (Lean). More generally it is attained exactly when $n$ is even, and the optimal packings, up to
+congruence, correspond to the partitions $n=a+b+c$ into three parts with $a,b,c\ge n/4$ (paper). So the optimum
+is unique for $n=4,6,10$, but not for $n=8$ (two classes), $12$ (three), or $14$ (two).
+\end{theorem}
+
+In Lean (\code{lean/NGonN3/Many}), the statements are \code{two\_ngon\_hemisphere}, \code{two\_ngon\_antipodal},
+\code{two\_ngon\_attained}; \code{four\_ngon\_bound}, \code{four\_ngon\_attained}, \code{four\_ngon\_optimal\_centers},
+\code{four\_ngon\_unique}; \code{five\_ngon\_bound}, \code{five\_ngon\_attained}; and \code{six\_ngon\_bound},
+\code{six\_ngon\_attained}, \code{six\_ngon\_optimal\_centers}, \code{six\_ngon\_unique}. They are restated in
+\code{ChallengeNGon.lean} and compared by Comparator (Section~\ref{sec:tools}). The main lemmas are the cap
+inclusion \code{mem\_openInterior\_of\_cap}, the center bound \eqref{eq:capdot} (\code{center\_dot\_bound}), tangency
+(\code{tangent\_normal}), and rigidity (\code{vertex\_eq\_of\_center\_normal}).
+
+\begin{proof}
+\emph{$N=2$.} At $R=\pi/2$ the vertices lie on the great circle orthogonal to the center $c$, and every edge normal
+$v_k\times v_{k+1}$ is $\sin(2\pi/n)\,c$. Two open hemispheres are disjoint only if their poles are antipodal:
+otherwise the normalized sum of the poles lies in both.
+
+\emph{Bounds.} For four unit vectors, $0\le|c_1+\dots+c_4|^2=4+2\sum_{i<j}c_i\cdot c_j$, so by \eqref{eq:capdot}
+$4g\le\sum_{i<j}(1+c_i\cdot c_j)g\le12\cos^2R$, which is $\sin^2R\cos^2(\pi/n)\le2\cos^2R$. At equality every
+$c_i\cdot c_j=-1/3$. Among five unit vectors in $\mathbb{R}^3$ some two have $c_i\cdot c_j\ge0$
+(\code{no\_five\_pairwise\_neg}, Section~\ref{sec:tammessharp}), and \eqref{eq:capdot} gives
+$\sin^2R\cos^2(\pi/n)\le\cos^2R$. At equality for $N=6$, all $c_i\cdot c_j\le0$, and the centers are $\pm$ an
+orthonormal basis (\code{six\_frame}, Theorem~\ref{thm:sq6}).
+
+\emph{Attainment.} For $3\mid n$, place an $n$-gon of circumradius $\arctan(\sqrt2/\cos(\pi/n))$ at the north pole with
+edges $0$, $n/3$, $2n/3$ facing the three other face centers of a regular tetrahedron, and carry it to the other faces by
+the half-turns about the edge midpoints. Each $n$-gon has an edge normal along $c_i-c_j$ for every other center $c_j$,
+so it lies in the open Voronoi cell of its center, and distinct cells are disjoint. The cube is the same with edges
+$0$, $n/4$, $n/2$, $3n/4$ facing the four neighbors; for the opposite face, $2c_i=(c_i-c_j)+(c_i+c_j)$ for a neighbor
+$c_j$.
+
+\emph{Uniqueness.} At equality the centers form a regular tetrahedron ($N=4$) or $\pm$ an orthonormal basis ($N=6$),
+so a rotation carries the centers of the model to them. Every $n$-gon has a neighbor with equality in
+\eqref{eq:capdot}, so by tangency it has an edge normal along $c_i-c_j$, as does the model $n$-gon with the same
+center; by rigidity the two $n$-gons agree up to a cyclic relabeling.
+
+\emph{Strictness and $N=5$ (paper).} In an optimal packing the edge midpoints of an $n$-gon point in directions
+$2\pi/n$ apart. For $N=4$ the three neighbors of each center are $120\dg$ apart as seen from it, and by tangency they
+are edge-midpoint directions, so $3\mid n$; for $N=6$ the four neighbors are $90\dg$ apart, so $4\mid n$. The set of
+packings of a given circumradius is compact, so when the bound is not attained it is not the supremum either. For
+$N=5$, as in the proof of Theorem~\ref{thm:sq5}, two centers are antipodal, $\pm p$, and the other three lie on the
+equator, pairwise at least $90\dg$ apart. Each equatorial $n$-gon touches both $\pm p$, so two of its edge midpoints
+are opposite, and $n$ is even. The $n$-gon at $p$ touches the three equatorial ones, so their longitudes differ by
+multiples of $2\pi/n$, say $a,b,c$ steps with $a+b+c=n$ and $a,b,c\ge n/4$. Conversely, for even $n$ each such
+partition gives a packing: a gap of exactly $90\dg$ (when $4\mid n$) is a contact along an edge, and a larger gap is at
+least $90\dg+360\dg/n$, which exceeds $2R$. Two partitions give congruent packings exactly when they are the same
+multiset (the half-turn about an equatorial axis reverses the cyclic order). For octagons, for example, the cube
+minus a face has gaps $90\dg,90\dg,180\dg$, and the packing with equatorial centers at longitudes $0\dg$, $90\dg$,
+$225\dg$ has gaps $90\dg,135\dg,135\dg$; it has one antipodal pair of centers instead of two, so the two are not
+congruent. We checked these packings numerically as well.
+\end{proof}
+
+\begin{theorem}[$N=11,12$]\label{thm:ngon1112}
+Let $5\mid n$. Twelve, or eleven, congruent regular $n$-gons with pairwise disjoint interiors satisfy
+$\tan R\le(\sqrt5-1)/(2\cos(\pi/n))$; the bound is attained by $n$-gons inscribed in the faces of the regular
+dodecahedron (all twelve, or eleven of them), and these are the only optimal packings, up to congruence. For
+$5\nmid n$ the bound is not attained. For $n=5$ this is $R^*(11)=R^*(12)=\arctan(3-\sqrt5)$.
+\end{theorem}
+
+\begin{proof}[Proof (paper; not Lean)]
+The inscribed caps form a packing of $12$ (or $11$) circles, so $2r$ is at most the Tammes distance $\arctan2$, which
+is optimal for $12$ points by Fejes T\'oth \cite{FejesToth43} and for $11$ points by \cite{SchutteWaerden,Danzer86,Boroczky11}
+(see \cite{CohnTable}). Then $\tan r\le\tan(\tfrac12\arctan2)=(\sqrt5-1)/2$, and $\tan R=\tan r/\cos(\pi/n)$. At
+equality the centers are the vertices of a regular icosahedron (minus one vertex), by the uniqueness of these Tammes
+configurations \cite{FejesToth43,Boroczky11,BHS}, and each center has at least four neighbors at distance $2r$, whose
+directions are multiples of $72\dg$ apart. By tangency they are edge-midpoint directions, which needs $5\mid n$, and
+then the $n$-gon is the one inscribed in the dodecahedron face, as in Theorem~\ref{thm:pent11}. The uniqueness of the
+$12$-point configuration is the equality case of Fejes T\'oth's inequality. The $11$-point case rests on
+B\"or\"oczky's theorem, and we do not know of a practical way to formalize it.
+\end{proof}
+
 \section{Optimize, Positivstellensatz, branch, and bound}\label{sec:method}
 
 The remaining sharp results that rest on a computer search are proved by one method used repeatedly. We describe it here
@@ -1524,7 +1666,7 @@ $N=2$ & $\theta^*_{\RP}=90\dg$ & two octants in adjacent quarter-lunes; shared o
 $N=3$ & $\theta^*_{\RP}=90\dg$ & fans, hybrids, and pinwheels; not unique & Lean: bound, pairwise characterization and converse, classification into the three types, each type attained (Thms.~\ref{thm:rp2n3}, \ref{thm:rp2n3class}); dimensions of the families numerical \\
 $N=4$ & $\theta^*_{\RP}=90\dg$ & regular octahedron, unique & Lean (Thm.~\ref{thm:rp2n4}) \\
 $N=9$ & conjectured $72\dg$ & icosahedron minus one antipodal pair of faces & conjecture; the area bound gives only $11\pi/27\approx73.33\dg$ \\
-$N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron & Lean: bound and attainment (Thm.~\ref{thm:rp2n10}); uniqueness conjectured, not Lean \\
+$N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron, unique & Lean: bound and attainment (Thm.~\ref{thm:rp2n10}); uniqueness a paper proof (Thm.~\ref{thm:rp2n10unique}), not Lean \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1748,12 +1890,17 @@ $20\operatorname{vol}(\mathrm{cone}(F_0)\cap B)\ge\operatorname{vol}B$, which is
 Disjointness for the icosahedron itself is certified by the separating normals $c_F-c_G$.
 This also gives a Lean proof of the classical bound $\theta^*(20)\le72\dg$ for $S^2$ (Section~\ref{sec:tilings}).
 
-\begin{conjecture}\label{conj:rp2n10}
-Every optimal $\RP$ packing of ten triangles is the regular icosahedron.
-\end{conjecture}
+\begin{theorem}[uniqueness]\label{thm:rp2n10unique}
+Every optimal $\RP$ packing of ten triangles is the regular icosahedron, up to rotation.
+\end{theorem}
 
-Equality in the bound forces the $20$ lifts to tile $S^2$, so we expect the conjecture to follow from a uniqueness argument
-for such tilings, as for $N=4$. This has not been written out or checked in Lean.
+\begin{proof}
+The $20$ lifts form a packing of $S^2$ by triangles with $\theta=72\dg$, so by Theorem~\ref{thm:n20} they are the faces
+of a regular icosahedron. The icosahedron is centrally symmetric, so its faces fall into ten antipodal pairs, which
+are the ten triangles of the $\RP$ packing.
+\end{proof}
+
+This was stated as a conjecture in an earlier draft. The proof is not formalized in Lean.
 
 \paragraph{Nine triangles.}
 Removing one antipodal pair of faces from the icosahedron gives an $\RP$ packing of nine triangles with $\theta=72\dg$.
@@ -1779,7 +1926,7 @@ in Lean and run with \code{native\_decide}. The formal proofs use the Lean~4 pro
 Details, including the programs, the search logs, the Lean sources, a table of Lean declarations with their axioms,
 and the technical manuscripts \cite{ManN234,ManN5,ManSquares}, are in the GitHub repository
 \url{https://github.com/schlafly1/sphere-packing/}. The Lean proofs of Theorem~\ref{thm:pent3} on three pentagons
-(\code{PentagonN3}), Theorem~\ref{thm:ngon3} on three regular $n$-gons (\code{NGonN3}), the results for $\RP$ in
+(\code{PentagonN3}), Theorem~\ref{thm:ngon3} on three regular $n$-gons (\code{NGonN3}), Theorems~\ref{thm:ngon2}--\ref{thm:ngon56} on two, four, five, and six regular $n$-gons (\code{lean/NGonN3/Many}), the results for $\RP$ in
 Section~\ref{sec:rp2} (directory \code{lean/RP2}), five squares (\code{lean/SphereTriangles/SquaresN5.lean},
 Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}; local non-optimality in \code{N19Local.lean}), and the
 $N=5$ global search (\code{lean/N5Native}) are in that repository. The reduced-slice $N=3$ saddle identities of
@@ -1805,6 +1952,17 @@ O.~R. Musin and A.~S. Tarasov, \emph{The Tammes problem for $N=14$}, Experimenta
 \bibitem{SchutteWaerden}
 K.~Sch\"utte and B.~L. van der Waerden, \emph{Auf welcher Kugel haben 5, 6, 7, 8 oder 9 Punkte mit Mindestabstand
 Eins Platz?}, Math. Ann. \textbf{123} (1951), 96--124, \url{https://doi.org/10.1007/BF02054944}.
+
+\bibitem{FejesToth43}
+L.~Fejes T\'oth, \emph{\"Uber eine Absch\"atzung des k\"urzesten Abstandes zweier Punkte eines auf einer
+Kugelfl\"ache liegenden Punktsystems}, Jber. Deutsch. Math.-Verein. \textbf{53} (1943), 66--68.
+
+\bibitem{Danzer86}
+L.~Danzer, \emph{Finite point-sets on $S^2$ with minimum distance as large as possible}, Discrete Math. \textbf{60}
+(1986), 3--66, \url{https://doi.org/10.1016/0012-365X(86)90002-6}.
+
+\bibitem{CohnTable}
+H.~Cohn, \emph{Table of spherical codes}, \url{https://spherical-codes.org}.
 
 \bibitem{Boroczky11}
 K.~B\"or\"oczky, \emph{The problem of Tammes for $n=11$}, Studia Sci. Math. Hungar. \textbf{18} (1983), 165--171.

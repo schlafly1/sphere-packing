@@ -32,7 +32,7 @@ Names without a prefix are in the namespace `SphereTriangles`.
 | \(N=8\): edge cosine \(\ge 0\), attained by the octants; every packing at cosine \(0\) is a twisted octahedron; the corner-to-corner ones are the regular octahedron | **Lean, standard axioms:** `N8.n8_sharp_bound`, `N8.n8_not_unique`, `N8.n8_classification`, `N8.n8_corner_to_corner_octahedron`. The argument is [`docs/N8_CLASSIFICATION.md`](docs/N8_CLASSIFICATION.md) |
 | \(N=19\): the icosahedron minus one face (\(\theta=72^\circ\)) is not optimal; \(72.02^\circ<\theta^*(19)\le 72.63^\circ\) | **Lean, standard axioms:** `N19.n19_exists` (19 exact rational equilateral triangles with edge cosine \(37618800/84254041<1/\sqrt5\), \(\theta\approx 72.0207^\circ\); integer checks by `decide +kernel`). Best numerical packing \(\theta=72.0289377397^\circ\), \(C_3\) symmetric, found by R. Schlafly; data in `programs/n19_triangles`. Exact optimality is **open** |
 | \(N=19\): the icosahedron minus one face is not a local maximum | **Lean, standard axioms:** `N19Local.ico19_not_locally_optimal`, `N19Local.ico19_family` (`lean/SphereTriangles/N19Local.lean`; `decide +kernel`). Notes in `programs/n19_triangles/local/` |
-| \(N=20\): \(\theta^*=72^\circ\), the regular icosahedron | Area bound (a tiling). The inequality \(\theta\le 72^\circ\) for 20 triangles is also **Lean, standard axioms:** `RP2.s2_ico_bound`. Uniqueness is not formalized |
+| \(N=20\): \(\theta^*=72^\circ\), the regular icosahedron | Area bound (a tiling). The inequality \(\theta\le 72^\circ\) for 20 triangles is also **Lean, standard axioms:** `RP2.s2_ico_bound`. Uniqueness is **paper, not Lean** (announcement, theorem on twenty triangles: no vertex can lie inside an edge, since \(360^\circ-180^\circ-72^\circ=108^\circ\) is not a multiple of \(72^\circ\), so the tiling is edge-to-edge and determined by one triangle) |
 
 There is no separate \(N=12\) triangle theorem in this repository. Twelve regular pentagons are listed with the pentagon results below.
 
@@ -53,11 +53,15 @@ There is no separate \(N=12\) triangle theorem in this repository. Twelve regula
 | Three regular \(n\)-gons, any \(n\ge 3\): \(\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)\) bounds every packing with \(0<R<\pi/2\) and is attained; unique up to rotation for even \(n\); exactly two classes for odd \(n\) | **Lean, standard axioms:** `NGonN3.n3_ngon_packing_theorem`; compared statements `NGonN3.ngon_bound`, `ngon_attained`, `ngon_even_unique`, `ngon_odd_two_classes` |
 | Three regular pentagons: \(R^*=\arctan 2\); icosahedral and mixed packings, exactly two classes | **Lean, standard axioms:** `PentagonN3.n3_regular_pentagon_sharp`, `n3_equality_classification`, `mixedPacking_not_congruent_icosahedral`; also the case \(n=5\) of the \(n\)-gon theorem (`NGonN3.ngon_Rstar_five`) |
 | Pentagons, \(N=11\): \(R^*=\arctan(3-\sqrt{5})\), dodecahedron minus one face, unique | **Paper, not Lean**, from the classical Tammes theorem for 11 points together with a paper argument (announcement, theorem on eleven pentagons) |
-| Pentagons, \(N=12\): \(R^*=\arctan(3-\sqrt{5})\), the regular dodecahedron | Area bound (a tiling). Not formalized |
+| Pentagons, \(N=12\): \(R^*=\arctan(3-\sqrt{5})\), the regular dodecahedron, unique | Area bound (a tiling); uniqueness classical. **Paper, not Lean** |
+| Two regular \(n\)-gons, any \(n\ge3\): \(R^*=90^\circ\), two opposite hemispheres (degenerate) | **Lean, standard axioms:** `NGonN3.two_ngon_hemisphere`, `two_ngon_antipodal`, `two_ngon_attained` (includes pentagons, \(N=2\)) |
+| Four regular \(n\)-gons: \(\tan R\le\sqrt2/\cos(\pi/n)\), centers a regular tetrahedron at equality; for \(3\mid n\) attained by the tetrahedron faces and unique up to rotation | **Lean, standard axioms:** `NGonN3.four_ngon_bound`, `four_ngon_optimal_centers`, `four_ngon_attained`, `four_ngon_unique`. That the bound is not attained for \(3\nmid n\) is **paper, not Lean** |
+| Five and six regular \(n\)-gons: \(\tan R\le1/\cos(\pi/n)\); \(N=6\), \(4\mid n\): the cube faces, unique; \(N=5\), \(4\mid n\): attained by the cube minus a face | **Lean, standard axioms:** `NGonN3.five_ngon_bound`, `five_ngon_attained`, `six_ngon_bound`, `six_ngon_optimal_centers`, `six_ngon_attained`, `six_ngon_unique`. Strictness for \(4\nmid n\) (\(N=6\)); for \(N=5\), attainment exactly for even \(n\) and the classes (not unique for \(n=8\)): **paper, not Lean** |
+| Eleven and twelve regular \(n\)-gons, \(5\mid n\): \(\tan R^*=(\sqrt5-1)/(2\cos(\pi/n))\), the dodecahedron faces (minus one), unique | **Paper, not Lean**, from the Tammes theorems for 11 and 12 points (announcement, theorem on eleven and twelve \(n\)-gons) |
 | \(\mathrm{RP}^2\), \(N=1,2,3,4\): sharp bounds; classifications for \(N=2,3\); \(N=4\) is the octahedron | **Lean, standard axioms:** `RP2.rp2_n1`, `rp2_n2_sharp_bound`, `rp2_n2_classification`, `rp2_n3_sharp_bound`, `rp2_n3_classification`, `rp2_n4_sharp_bound`, `rp2_n4_octahedron` |
 | \(\mathrm{RP}^2\), \(N=5\): best known numerical packing | **Numerical only.** Viewer [`docs/viewer/rp2-n5.html`](docs/viewer/rp2-n5.html). Optimality is **open** |
 | \(\mathrm{RP}^2\), \(N=9\): conjectured \(\theta^*=72^\circ\), icosahedron minus one antipodal pair of faces | **Conjectured.** The area bound gives only \(11\pi/27\approx 73.33^\circ\) |
-| \(\mathrm{RP}^2\), \(N=10\): \(\theta^*=72^\circ\), the regular icosahedron | **Lean, standard axioms** for the bound and attainment: `RP2.rp2_n10_sharp_bound`. Uniqueness is **conjectured**, not Lean |
+| \(\mathrm{RP}^2\), \(N=10\): \(\theta^*=72^\circ\), the regular icosahedron | **Lean, standard axioms** for the bound and attainment: `RP2.rp2_n10_sharp_bound`. Uniqueness is **paper, not Lean** (the 20 lifts are the \(N=20\) packing on \(S^2\)) |
 
 ## How to build and check axioms
 
@@ -70,19 +74,19 @@ bash ../docs/print_axioms.sh
 # Windows:  pwsh -File ..\docs\print_axioms.ps1
 ```
 
-`lake build` checks every proof in the default build (it has been observed to report about 9,075 jobs; the count can differ slightly). Linter warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state theorems for the Comparator tool, and `Solution.lean` / `SolutionNGon.lean` prove the same statements.
+`lake build` checks every proof in the default build (it has been observed to report about 9,083 jobs; the count can differ slightly). Linter warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state theorems for the Comparator tool, and `Solution.lean` / `SolutionNGon.lean` prove the same statements.
 
-`docs/print_axioms.sh` runs `#print axioms` on 165 theorems in the default build and ends with
+`docs/print_axioms.sh` runs `#print axioms` on 183 theorems in the default build and ends with
 
 ```
-AXIOM CHECK OK: 165 theorems, each uses at most propext, Classical.choice, Quot.sound
+AXIOM CHECK OK: 183 theorems, each uses at most propext, Classical.choice, Quot.sound
 ```
 
-The \(N=5\) uniqueness and optimality theorems are not in that list, because they use `native_decide`. After the \(N=5\) sources are restored (below) and `lake build N5Comp N5Far N5F64 N5NativeSound`, the same script also checks the 16 soundness theorems of the \(N=5\) checkers, 181 in all. The declaration table is [`docs/LEAN.md`](docs/LEAN.md). A reader new to Lean should start with [`VERIFY.md`](VERIFY.md).
+The \(N=5\) uniqueness and optimality theorems are not in that list, because they use `native_decide`. After the \(N=5\) sources are restored (below) and `lake build N5Comp N5Far N5F64 N5NativeSound`, the same script also checks the 16 soundness theorems of the \(N=5\) checkers, 199 in all. The declaration table is [`docs/LEAN.md`](docs/LEAN.md). A reader new to Lean should start with [`VERIFY.md`](VERIFY.md).
 
 The \(N=5\) `native_decide` proof lives in `lean/N5Pilot/`, `lean/N5Far/`, `lean/N5F64/`, and `lean/N5Native/`, with documentation, generators, and build scripts in [`n5native/`](n5native). It is the only part of the project that uses `native_decide`, and it is not in the default build. Because the \(N=5\) proof uses `native_decide`, it is outside the Palomar comparison (Palomar's Comparator permits only `propext`, `Classical.choice`, and `Quot.sound`). Palomar also requires every `.lean` file in a submitted repository to use Lean's module system, and the \(N=5\) sources do not, so they are stored as `.lean1` files with unchanged contents. Run `bash scripts/restore_n5.sh` (Windows: `.\scripts\restore_n5.ps1`) to rename them back to `.lean` before building anything \(N=5\); `scripts/restore_n5.sh --undo` reverses it. To build it: `bash scripts/restore_n5.sh`, then `cd lean && lake build N5NativeProof` (about 556 core-hours; one module needs about 14.5 GB of RAM).
 
-**Palomar.** The Comparator configurations `lean/comparator.json` (triangles and squares) and `lean/comparator_ngon.json` (three regular \(n\)-gons) compare the statements in `lean/Challenge.lean` and `lean/ChallengeNGon.lean`, which import only Mathlib, with the proofs re-exported by `Solution.lean` and `SolutionNGon.lean`. Metadata for the registry is `lean/formalization.yaml`. `lake comparator` (Lean 4.35.0-rc2) accepts both configurations, also with `--paranoid` (Lean paranoid kernel, lean4lean, nanoda, con-leche, con-ron); see [`docs/LEAN.md`](docs/LEAN.md#comparator-configurations).
+**Palomar.** The Comparator configurations `lean/comparator.json` (triangles and squares) and `lean/comparator_ngon.json` (two, three, four, five, and six regular \(n\)-gons) compare the statements in `lean/Challenge.lean` and `lean/ChallengeNGon.lean`, which import only Mathlib, with the proofs re-exported by `Solution.lean` and `SolutionNGon.lean`. Metadata for the registry is `lean/formalization.yaml`. `lake comparator` (Lean 4.35.0-rc2) accepts both configurations, also with `--paranoid` (Lean paranoid kernel, lean4lean, nanoda, con-leche, con-ron); see [`docs/LEAN.md`](docs/LEAN.md#comparator-configurations).
 
 Python checks that finish in seconds, from an environment with NumPy 2.4.1, mpmath, sympy, and python-flint:
 

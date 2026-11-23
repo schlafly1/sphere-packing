@@ -188,6 +188,24 @@ import RP2.Pairwise
 #print axioms NGonN3.cone_equality
 #print axioms NGonN3.ngon_rigid
 #print axioms NGonN3.Frame.toMatrix_mem_specialOrthogonalGroup
+#print axioms NGonN3.two_ngon_hemisphere
+#print axioms NGonN3.two_ngon_antipodal
+#print axioms NGonN3.two_ngon_attained
+#print axioms NGonN3.four_ngon_bound
+#print axioms NGonN3.four_ngon_attained
+#print axioms NGonN3.four_ngon_optimal_centers
+#print axioms NGonN3.four_ngon_unique
+#print axioms NGonN3.five_ngon_bound
+#print axioms NGonN3.five_ngon_attained
+#print axioms NGonN3.six_ngon_bound
+#print axioms NGonN3.six_ngon_attained
+#print axioms NGonN3.six_ngon_optimal_centers
+#print axioms NGonN3.six_ngon_unique
+#print axioms NGonN3.center_dot_bound
+#print axioms NGonN3.RegularNGon.mem_openInterior_of_cap
+#print axioms NGonN3.tangent_normal
+#print axioms NGonN3.vertex_eq_of_center_normal
+#print axioms NGonN3.congruent_of_tangent
 #print axioms PentagonN3.n3_regular_pentagon_existence
 #print axioms PentagonN3.n3_regular_pentagon_circumradius_le
 #print axioms PentagonN3.n3_regular_pentagon_tan_circumradius_le
@@ -255,7 +273,7 @@ import N5Native.TopTree
 $out = Invoke-LeanStdin $src1
 # The N = 5 checker sources are stored as .lean1 files (N = 5 uses native_decide, so it is outside the Palomar
 # comparison, and these files are not Lean modules). Run scripts/restore_n5.ps1 and
-# `lake build N5Comp N5Far N5F64 N5NativeSound` to include the 16 checker theorems (181 in all, else 165).
+# `lake build N5Comp N5Far N5F64 N5NativeSound` to include the 16 checker theorems (199 in all, else 183).
 if (Test-Path 'N5Far/Main.lean') { $out += Invoke-LeanStdin $src2 }
 else { Write-Output 'N = 5 checker theorems skipped: their sources are stored as .lean1 (run scripts/restore_n5.ps1 first).' }
 Write-Output $out
