@@ -53,3 +53,14 @@ for `FarEtaCert` (`FarEtaCertExample`). Nothing depended on it. Removed.
 
 The C++ search `rfar` (which produced the certificates for `n5check`, and whose settings the untrusted planner
 `lean/N5Native/Gen.lean` ports) and a later collar-peel run were never in this repository. Both are superseded.
+
+## November 22, 2026: regular n-gons, and the uniqueness proofs for N = 20 and RP² N = 10
+
+Commit `3918d8c` added `lean/NGonN3/Many`: Lean theorems for two, four, five, and six congruent regular
+\(n\)-gons (bounds, attainment by the tetrahedron when \(3\mid n\) and by the cube when \(4\mid n\), and
+uniqueness for four and six \(n\)-gons), 13 new statements in `ChallengeNGon.lean` and `comparator_ngon.json`, and 18
+names in `docs/print_axioms.sh` (183 in the default build, 199 with the N = 5 checkers). The announcement gained the
+paper proofs of uniqueness for twenty triangles and for ten triangles on RP² (formerly a conjecture), the theorem on
+eleven and twelve \(n\)-gons, and a citation of Cohn's table of spherical codes. A structural check of the Comparator
+definitions that predates this commit was not rerun and is no longer cited; Comparator runs are recorded in
+`docs/LEAN.md`.

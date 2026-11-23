@@ -57,6 +57,24 @@ with the paper lemmas (gauge, caps, Tammes for four points, motion, monotonicity
 
 The local collar shipped in `results/squares/n4_local_iv.json` has \(\rho_w=0.016169038107441098\). An earlier development note quoted \(9.733\times 10^{-3}\); the manuscript follows the JSON. The \(0.01\) theorem does not use the collar.
 
+## Equilateral triangles, \(N=20\)
+
+The area bound gives \(\theta^*(20)=72^\circ\), attained by the regular icosahedron. The inequality is also a Lean theorem, `RP2.s2_ico_bound`. Uniqueness up to rotation is a paper proof in the announcement (theorem on twenty triangles), not Lean: equality forces a tiling; a vertex cannot lie inside another triangle's edge, because \(360^\circ-180^\circ-72^\circ=108^\circ\) is not a multiple of \(72^\circ\); so the tiling is edge-to-edge, and it is determined by any one triangle.
+
+## Regular pentagons and regular \(n\)-gons
+
+Announcement, sections on pentagons and \(n\)-gons; Lean libraries `NGonN3` (including `NGonN3/Many`) and `PentagonN3`. All Lean theorems here use only the standard axioms.
+
+- Three regular \(n\)-gons, every \(n\ge3\): sharp bound \(\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)\), attainment, uniqueness for even \(n\), and exactly two classes for odd \(n\) (`NGonN3.n3_ngon_packing_theorem`). Three pentagons: \(R^*=\arctan 2\), two classes (also `PentagonN3`).
+- Two regular \(n\)-gons: \(R^*=90^\circ\), opposite hemispheres (`NGonN3.two_ngon_*`). This includes pentagons, \(N=2\).
+- Four regular \(n\)-gons: \(\tan R\cos(\pi/n)\le\sqrt2\); for \(3\mid n\) attained by the tetrahedron faces and unique up to rotation (`four_ngon_*`). For \(3\nmid n\) the bound is not attained (paper).
+- Five and six regular \(n\)-gons: \(\tan R\cos(\pi/n)\le1\). Six: for \(4\mid n\) attained by the cube and unique (`six_ngon_*`); for \(4\nmid n\) not attained (paper). Five: for \(4\mid n\) attained by the cube minus a face (`five_ngon_*`). On paper, five \(n\)-gons attain the bound exactly when \(n\) is even, and the optimal classes correspond to partitions \(n=a+b+c\) with \(a,b,c\ge n/4\); so the optimum is not unique for \(n=8\) (two classes), \(12\) (three), or \(14\) (two).
+- Eleven and twelve regular \(n\)-gons, \(5\mid n\): \(\tan R^*=(\sqrt5-1)/(2\cos(\pi/n))\), the dodecahedron faces (minus one), unique. Paper proof from the Tammes theorems for 11 and 12 points, not Lean. For pentagons this is \(R^*=\arctan(3-\sqrt5)\).
+
+## Equilateral triangles on \(\mathrm{RP}^2\)
+
+Lean (`lean/RP2`): sharp bounds for \(N=1,2,3,4,10\), the classifications for \(N=2,3\), and the octahedron for \(N=4\). Uniqueness for \(N=10\) (the regular icosahedron) is a paper proof, not Lean: the 20 lifts form an optimal packing of twenty triangles on \(S^2\). \(N=5\) has only a numerical best packing. \(N=9\) is conjectured to be \(72^\circ\) (the icosahedron minus an antipodal pair of faces); the area bound gives only \(11\pi/27\approx73.33^\circ\).
+
 ## Six triangles
 
 `results/n6/n6_far.json` does not contain a finished search at the candidate angle. The object at \(\theta\approx 96.0002279457552^\circ\) has `"complete": false` and a status string beginning `INCOMPLETE`. A `survivors` field of 0 on an unfinished run is not a zero-survivor theorem. The same file records finished runs at \(99^\circ\), \(98^\circ\), \(97^\circ\), and \(96.5^\circ\) with 0 survivors outside a collar. Those runs do not prove optimality of the candidate. The local certificate is `results/n6/n6_local.json`. Its `rigor_note` says the arithmetic is floating-point with explicit safety margins and Taylor remainders, not interval arithmetic. Global optimality of six triangles is open.
@@ -65,4 +83,6 @@ The local collar shipped in `results/squares/n4_local_iv.json` has \(\rho_w=0.01
 
 1. Finish a global search for six triangles at the candidate angle.
 2. Prove \(R_{\mathrm{opt}}(4)=R^*\) for squares, or prove that the gap \(R^*<R<R_T\) outside the local neighborhood is empty.
-3. Choose a journal. The repository is under the Apache License 2.0 (`LICENSE`). Copyright (c) 2026 Roger Schlafly.
+3. Prove or refute the conjecture for seven triangles (the octahedron minus a face) and for nine triangles on \(\mathrm{RP}^2\).
+4. Formalize the paper uniqueness proofs (twenty triangles, ten triangles on \(\mathrm{RP}^2\), five squares) and the strictness results for four, five, and six \(n\)-gons.
+5. Choose a journal. The repository is under the Apache License 2.0 (`LICENSE`). Copyright (c) 2026 Roger Schlafly.

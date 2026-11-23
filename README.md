@@ -2,7 +2,7 @@
 
 This repository holds the manuscripts, Lean 4 proofs, computer checks, and 3D viewers for packing congruent regular spherical polygons on the unit sphere \(S^2\), and congruent equilateral triangles on the real projective plane \(\mathrm{RP}^2\). The author is R. Schlafly. Copyright (c) 2026 Roger Schlafly.
 
-Start with the announcement [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)), or the longer paper [`manuscripts/announcement/announcement.pdf`](manuscripts/announcement/announcement.pdf). Companion notes are in [`manuscripts/`](manuscripts/) (`n234-triangles`, `n5-triangles`, `squares`). A step-by-step verification guide is [`VERIFY.md`](VERIFY.md).
+Start with the announcement [`manuscripts/announcement/announcement.pdf`](manuscripts/announcement/announcement.pdf) (source [`announcement.tex`](manuscripts/announcement/announcement.tex)), which covers every result here. A shorter note on triangles and squares only is [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)). Companion notes are in [`manuscripts/`](manuscripts/) (`n234-triangles`, `n5-triangles`, `squares`). A step-by-step verification guide is [`VERIFY.md`](VERIFY.md).
 
 ## Status of the results
 
@@ -135,7 +135,7 @@ Packings of the projective plane \(\mathrm{RP}^2\) by equilateral triangles (\(N
 
 ## Open questions
 
-A finished global search for six triangles, exact optimality for four squares, and uniqueness for ten triangles on \(\mathrm{RP}^2\). A journal has not been chosen.
+A finished global search for six triangles; optimality for seven triangles; exact optimality for four squares; \(\mathrm{RP}^2\) with \(N=9\) (conjectured \(72^\circ\)). The uniqueness proofs for twenty triangles, for ten triangles on \(\mathrm{RP}^2\), and for five squares, and the theorems on eleven and twelve \(n\)-gons, are paper proofs that are not formalized in Lean. A journal has not been chosen.
 
 ## License and citation
 
@@ -143,4 +143,4 @@ The repository is under the Apache License 2.0. See [`LICENSE`](LICENSE) and [`N
 
 Please cite the announcement and this repository, for example:
 
-> R. Schlafly, *Optimal packings of congruent regular polygons on the sphere*, 2026, `manuscripts/announcement/announcement.tex`, this repository.
+> R. Schlafly, *Optimal Packings on the Sphere*, 2026, `manuscripts/announcement/announcement.tex`, this repository.

@@ -42,8 +42,9 @@ project:
     it also trusts the Lean compiler; it is outside the Palomar comparison,
     and its sources are stored as .lean1 files (scripts/restore_n5.sh renames
     them back). Global optimality for six and seven triangles, exact
-    optimality for four squares, and uniqueness for five squares are not
-    claimed.
+    optimality for four squares, and N=7 triangles are not claimed. Uniqueness
+    for five squares, twenty triangles, and ten triangles on RP^2 is proved
+    on paper in the announcement but is not formalized.
   authors:
     - "R. Schlafly"
   license: "Apache-2.0"
@@ -157,7 +158,10 @@ status:
     (N5Native.FullR1.n5_unique, n5_optimal, n5_no_packing_below, n5_hRed). Not
     formalized: N=6 and N=7 triangle global optimality, N=4 squares exact
     optimality, N=5 squares uniqueness, N=3 square uniqueness up to
-    congruence, and RP^2 N=10 uniqueness.
+    congruence, RP^2 N=10 uniqueness, N=20 triangle uniqueness, the
+    strictness of the four- and six-n-gon bounds when 3 (respectively 4)
+    does not divide n, the classes of five n-gons, and the theorem on eleven
+    and twelve n-gons (these are paper proofs in the announcement).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

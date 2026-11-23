@@ -183,7 +183,7 @@ machine were byte-identical to this repository's (checked by SHA-256). The chain
 `Optimal` theorems, and the `#print axioms` of `n5` and `n5_unique` from the same assembly match
 `results/axioms_n5.txt`. At that time the default `lake build` included the N = 5 checker libraries and
 `docs/print_axioms.sh` checked 181 theorems with only the standard axioms. Since the N = 5 sources were renamed to
-`.lean1` (November 22, 2026; contents unchanged), the default build checks 165 of them, and the other 16 after
+`.lean1` (November 22, 2026; contents unchanged), the default build checks 165 of them (183 names in all since the regular \(n\)-gon theorems were added later on November 22, 2026), and the other 16 after
 `scripts/restore_n5.sh` and `lake build N5Comp N5Far N5F64 N5NativeSound`.
 On 21 November 2026, `leanchecker -v --fresh N5Native.FullR1.N5` replayed the cell import tree and the
 theorems `n5` and `n5_unique` through the kernel on one machine; see `results/lean4checker.txt`.

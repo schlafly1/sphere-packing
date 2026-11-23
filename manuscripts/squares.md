@@ -6,7 +6,7 @@ November 2026
 
 ## Abstract
 
-Let \(R_{\mathrm{opt}}(N)\) be the largest circumradius of \(N\) congruent regular spherical squares on the unit sphere \(S^2\) with pairwise disjoint open interiors. For \(N=3\), Lean proves the sharp bound and its attainment: \(R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})\), realized by the radial projection of the lateral faces of a right triangular prism with square faces. At equality the three centers are pairwise at \(120^\circ\) and sum to zero, and the spin of each square about its center is forced: the packing is that prism, up to an orthogonal transformation. For \(N=4\), an explicit \(D_2\) packing attains
+Let \(R_{\mathrm{opt}}(N)\) be the largest circumradius of \(N\) congruent regular spherical squares on the unit sphere \(S^2\) with pairwise disjoint open interiors. For \(N=3\), Lean proves the sharp bound and its attainment: \(R_{\mathrm{opt}}(3)=\arccos(1/\sqrt{7})\), realized by the radial projection of the lateral faces of a right triangular prism with square faces. At equality the three centers are pairwise at \(120^\circ\) and sum to zero, and the spin of each square about its center is forced: the packing is that prism, up to an orthogonal transformation. For \(N=5\), Lean proves \(\cos^2 R\ge 1/3\), attained by the cube minus a face. For \(N=4\), an explicit \(D_2\) packing attains
 \[
 R^*=\arctan\sqrt{1+\sqrt{5}},\qquad \cos^2 R^*=\sqrt{5}-2.
 \]
@@ -150,7 +150,7 @@ radians (\(\approx 0.9264^\circ\)), with \(Z=0.07606658935546874\) and minimum m
 
 `SquaresN6.n6_squares_bound` is the inequality \(t^2\ge 1/2\), hence \(\cos^2 R\ge 1/3\). `SquaresN6.n6_squares_attained` is the cube, \(s=t=\sqrt{2}/2\), centers \(\pm e_i\). At equality, `n6_squares_cube` says every packing is that cube in some orthonormal frame, and `n6_squares_unique` says any two differ by the orthogonal change of frame `frameMap` and a relabeling. Replacing one target basis vector by its negative when the determinant is \(-1\) makes the map a rotation and leaves the set of cube faces unchanged. That sign flip is not a separate declaration. The four names are unconditional Lean theorems in `SquaresN6.lean` and `SquaresN6Unique.lean`. The steps are the center bound, `six_frame` (with `no_six_pairwise_neg` the strict form), `spin_forced` (the same push as `n3_squares_forced_axis`, applied to a perpendicular neighbor), and the identification of each open square with a cube face.
 
-Five squares remain a conjecture: the cube with one face removed, unique up to rotation, at the same circumradius. There is no saved numerical search. Five of the six cube faces are a packing at that radius because the six are. Optimality is not proved.
+Five squares are a Lean theorem too: `SquaresN5.n5_squares_bound`, `n5_squares_attained`, and `n5_squares_sharp` give \(t^2\ge 1/2\), hence \(\cos^2 R\ge 1/3\), the same circumradius as the cube, attained by five of the six cube faces. Among five unit vectors in \(\mathbb{R}^3\) some two have a nonnegative inner product (`no_five_pairwise_neg`), so two centers are at most \(90^\circ\) apart and the inscribed caps give \(2r\le 90^\circ\). Uniqueness up to rotation, the cube with one face removed, is a paper proof in the announcement (`manuscripts/announcement`, theorem on five squares); it is not a Lean theorem.
 
 ## 7. What is not proved
 
