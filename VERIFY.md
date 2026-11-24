@@ -28,10 +28,14 @@ the extension `.lean1`, with unchanged contents. To check N = 5, first run
 
 ```bash
 bash scripts/restore_n5.sh        # renames every .lean1 file back to .lean
-# Windows PowerShell:  .\scripts\restore_n5.ps1
+# PowerShell (Windows, macOS, Linux):  pwsh -File scripts/restore_n5.ps1      (-Undo to reverse)
 ```
 
-File paths in the N = 5 section below are the restored `.lean` names. `scripts/restore_n5.sh --undo` renames
+Both scripts check every target before renaming anything, so a conflict leaves the tree unchanged, and a
+restore followed by `--undo` (`-Undo`) leaves `git status` clean. The PowerShell script was tested with
+PowerShell 7.5.4 on Linux only (round trip, a second run that renames nothing, the conflict check, and a run from
+another directory); it has not been run on Windows. File paths in the N = 5 section below are the restored
+`.lean` names. `scripts/restore_n5.sh --undo` renames
 them back.
 
 A theorem can also carry a *hypothesis*. For example, the N = 5 bound in `SphereTriangles/Theorem.lean`

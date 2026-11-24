@@ -17,10 +17,12 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 dirs=(lean/N5Pilot lean/N5Far lean/N5F64 lean/N5Native n5native/dist programs/rp2_n3)
 if [ "${1:-}" = "--undo" ]; then from=lean; to=lean1; else from=lean1; to=lean; fi
-n=0
-while IFS= read -r -d '' f; do
+files=()
+while IFS= read -r -d '' f; do files+=("$f"); done < <(find "${dirs[@]}" -type f -name "*.$from" -print0)
+# Check every target first, so that a conflict leaves the tree untouched.
+for f in "${files[@]}"; do
   g="${f%.$from}.$to"
-  if [ -e "$g" ]; then echo "refusing to overwrite $g" >&2; exit 1; fi
-  mv "$f" "$g"; n=$((n + 1))
-done < <(find "${dirs[@]}" -type f -name "*.$from" -print0)
-echo "renamed $n files from .$from to .$to"
+  if [ -e "$g" ]; then echo "refusing to overwrite $g (nothing renamed)" >&2; exit 1; fi
+done
+for f in "${files[@]}"; do mv "$f" "${f%.$from}.$to"; done
+echo "renamed ${#files[@]} files from .$from to .$to"
