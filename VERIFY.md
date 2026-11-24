@@ -111,6 +111,19 @@ grep -rnw -E 'sorry|admit' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N
 grep -rn -E '^\s*axiom ' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F64 N5Native
 ```
 
+**Comparator (optional, Linux only).** `lean/comparator.json` and `lean/comparator_ngon.json` compare the
+statement files `Challenge.lean` and `ChallengeNGon.lean` with the proofs. `lake comparator` needs Linux with the
+bubblewrap sandbox (`bwrap`) and an existing `/run/user` directory:
+
+```bash
+sudo apt install bubblewrap      # we used bwrap 0.12.0 on Debian 13, x86-64
+sudo mkdir -p /run/user          # without it: "bwrap: Can't create file /run/user: Read-only file system"
+cd lean && lake comparator --config comparator.json && lake comparator --config comparator_ngon.json
+```
+
+Run it with the pinned toolchain's `bin/` first on `PATH`; each run ends with `Your solution is okay!`. Details,
+timings, and the `--paranoid` runs are in [`docs/LEAN.md`](docs/LEAN.md#comparator-configurations).
+
 ## Main results
 
 Status key (the same four categories as in `README.md`, plus two notes):

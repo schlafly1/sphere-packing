@@ -154,7 +154,29 @@ The polygon statements are in a separate configuration because one Lean module c
 
 After the 13 theorems on two, four, five, and six \(n\)-gons were added (later on 22 November 2026, same machine), the runs were repeated: `comparator.json` with `"enable_nanoda": true`, nanoda and Lean kernel accept, 71 s; `comparator_ngon.json` (now 18 theorems) with `"enable_nanoda": true`, nanoda and Lean kernel accept, 49 s; `lake comparator --paranoid --config comparator_ngon.json`, all six kernels accept, 122 s. The table above is from the earlier commit.
 
-Each run ended with `Your solution is okay!` and exit code 0. The committed configurations do not set `enable_nanoda`, because Palomar ignores that key and always runs NanoDa. To reproduce: `cd lean && lake comparator --config comparator.json` (and `comparator_ngon.json`); `lake comparator` needs `bwrap`, and on a machine without `/run/user` that directory must exist first.
+Each run ended with `Your solution is okay!` and exit code 0. The committed configurations do not set `enable_nanoda`, because Palomar ignores that key and always runs NanoDa. To reproduce, see the setup below.
+
+**Setting up Comparator (Linux only).** `lake comparator` runs the compared code inside a bubblewrap
+(`bwrap`) sandbox, so it needs Linux with `bwrap` installed; it was not run on macOS or Windows (a Linux VM or WSL2
+should work but is untested). The runs above used Debian 13 (trixie) on x86-64, `bubblewrap` 0.12.0 from the
+distribution, and the toolchain that `lean/lean-toolchain` pins. The sandbox setup expects `/run/user` to exist; on
+a machine without it (for example a container) every run stops at once with
+`bwrap: Can't create file /run/user: Read-only file system`, and creating the directory once as root fixes it. The
+exact setup was:
+
+```bash
+sudo apt install bubblewrap                  # bwrap 0.12.0 on Debian 13
+sudo mkdir -p /run/user                      # owned by root, mode 755; nothing else needed
+export PATH=$HOME/.elan/toolchains/leanprover--lean4---v4.35.0-rc2/bin:$HOME/.elan/bin:$PATH
+cd lean
+lake build                                   # we built the default targets first
+lake comparator --config comparator.json
+lake comparator --config comparator_ngon.json
+lake comparator --paranoid --config comparator_ngon.json   # optional: all six kernels
+```
+
+Putting the toolchain's `bin/` first on `PATH` also puts `nanoda_bin`, `lean4lean`, and the other kernels used by
+`--paranoid` on the path.
 
 ## lean4checker and blueprint
 
