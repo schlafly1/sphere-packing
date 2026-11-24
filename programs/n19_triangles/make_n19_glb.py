@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Copyright (c) 2026 Roger Schlafly. All rights reserved.
 # Released under Apache 2.0 license as described in the file LICENSE.
-"""GLB/STL models and viewer data for the N = 19 triangle packings (announcement, Section 4.5).
+"""GLB/STL models and viewer data for the N = 19 triangle packings (announcement, Section "Nineteen triangles").
 
 Models (all in coordinates with the 3-fold axis of the user's packing along +z; the empty face is at -z):
   n19_schlafly        R. Schlafly's packing, polished, theta = 72.0289377397 deg, symmetry C3;
