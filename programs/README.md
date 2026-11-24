@@ -28,6 +28,14 @@ Expected endings:
 
 `programs/squares/n3_proof.py` checks the \(N=3\) square identities at 50 decimals and a Monte Carlo sample. It imports `sq.py`. Its uniqueness status line is the statement proved by `SquaresN3.n3_squares_forced_axis`. The script writes `n3_certificate.json` in the working directory.
 
+## \(N=3\) saddles: contact completeness
+
+```bash
+python3 programs/n3_saddles/contact_completeness.py
+```
+
+Lean (`lean/SphereTriangles/N3Saddles.lean`) proves first-order stationarity of the two \(N=3\) saddles with a Farkas certificate on a listed set of contacts, but not that the list contains every tight contact. This script checks that exactly, from the vertex coordinates of `n3Saddle1Packing` and `n3Saddle2Packing`: all 54 vertex-edge pairs and all 27 edge-edge pairs, with zeros certified by reduction modulo the defining relations (a Groebner basis), not by floating point. It ends with `CONTACT COMPLETENESS: PASS` and exit status 0 in about 3 seconds; the recorded output is `programs/n3_saddles/contact_completeness.out`. See [`n3_saddles/README.md`](n3_saddles/README.md).
+
 ## \(N=5\)
 
 `n5_exact_verify.py` and `n5_local.py` are the exact packing check and the spin bridge into the \(2.65^\circ\) cube. Lean does not read them. The global step of the \(N=5\) proof is now the Lean proof described in `n5native/README.md`. The Python far search `n5_far.py` (and `n5_bnb.py`, `n5_stage.py`, `n5_pair.py`), which was cited as the instance of `hRed`, was removed: one of its pruning cuts was unsound, so its archived run did not certify the far region. See `docs/HISTORY.md`.

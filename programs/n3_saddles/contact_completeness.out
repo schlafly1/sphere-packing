@@ -1,0 +1,49 @@
+== Saddle 1 (C_s pass), n3Saddle1Packing ==
+  vertices: unit, equilateral at the stated edge cosine, positively oriented: yes
+  vertex-edge pairs examined: 54
+  vertex in the interior of an edge arc (3):
+    T1.v2 vs T2.(v1,v2)
+    T2.v0 vs T0.(v0,v1)
+    T2.v1 vs T1.(v2,v0)
+  vertex equal to an endpoint of the edge (8):
+    T0.v0 vs T1.(v2,v0)  (T0.v0 = T1.v0)
+    T0.v0 vs T1.(v0,v1)  (T0.v0 = T1.v0)
+    T0.v2 vs T1.(v1,v2)  (T0.v2 = T1.v1)
+    T0.v2 vs T1.(v0,v1)  (T0.v2 = T1.v1)
+    T1.v0 vs T0.(v2,v0)  (T1.v0 = T0.v0)
+    T1.v0 vs T0.(v0,v1)  (T1.v0 = T0.v0)
+    T1.v1 vs T0.(v1,v2)  (T1.v1 = T0.v2)
+    T1.v1 vs T0.(v2,v0)  (T1.v1 = T0.v2)
+  on the great circle of the edge but off the arc, not binding (3):
+    T0.v0 vs T2.(v1,v2)
+    T1.v0 vs T2.(v1,v2)
+    T2.v2 vs T1.(v2,v0)
+  edge-edge pairs examined: 27; on a common great circle: 2 ['T0.e1 / T1.e2', 'T1.e1 / T2.e0']
+  edge-edge crossings at points interior to both arcs: 0 []
+  smallest nonzero |quantity| seen: 0.025111
+  theta = 118.26060233 deg
+  interior incidences = Lean apex, eastV, northE: True
+  coincident vertices = the shared T0/T1 edge (Lean NP, south): True  [('T0.v0', 'T1.v0'), ('T0.v2', 'T1.v1')]
+
+== Saddle 2 (C_3h turbine), n3Saddle2Packing ==
+  vertices: unit, equilateral at the stated edge cosine, positively oriented: yes
+  vertex-edge pairs examined: 54
+  vertex in the interior of an edge arc (3):
+    T0.v0 vs T1.(v1,v2)
+    T1.v0 vs T2.(v1,v2)
+    T2.v0 vs T0.(v1,v2)
+  vertex equal to an endpoint of the edge (0):
+  on the great circle of the edge but off the arc, not binding (6):
+    T0.v1 vs T1.(v2,v0)
+    T0.v2 vs T1.(v0,v1)
+    T1.v1 vs T2.(v2,v0)
+    T1.v2 vs T2.(v0,v1)
+    T2.v1 vs T0.(v2,v0)
+    T2.v2 vs T0.(v0,v1)
+  edge-edge pairs examined: 27; on a common great circle: 0 []
+  edge-edge crossings at points interior to both arcs: 0 []
+  smallest nonzero |quantity| seen: 0.20346
+  theta = 114.93154690 deg
+  interior incidences = Lean contacts k = 0, 1, 2: True; coincident vertices: 0
+
+CONTACT COMPLETENESS: PASS

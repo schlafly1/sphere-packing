@@ -127,7 +127,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 2 triangles: edge cosine ≥ −1/2, opposite hemispheres | `equilateral_edge_cos_ge_neg_half`, `n2_hemispheres_disjoint_iff`, `n2_triangles_hemispheres` | unconditional |
 | N = 3 triangles: θ ≤ 120°, attained | `n3_packing_cos_edge_ge`, `n3_n4_sharp_bound` | unconditional |
 | N = 3 triangles: exactly two classes (I, II) | `n3_classification`, `classI_not_map_classII` | unconditional |
-| N = 3 triangles: packing-level saddles | `saddle1_not_local_min`, `saddle2_not_local_min`, and the Farkas / contact-derivative / family theorems in `N3Saddles.lean` | unconditional; contact completeness is a SymPy check, not Lean |
+| N = 3 triangles: packing-level saddles | `saddle1_not_local_min`, `saddle2_not_local_min`, and the Farkas / contact-derivative / family theorems in `N3Saddles.lean` | unconditional; contact completeness is an exact SymPy check (`programs/n3_saddles/contact_completeness.py`), not Lean |
 | N = 4 triangles: θ ≤ 120°, the tetrahedron, unique | `n4_packing_cos_edge_ge`, `n4_uniqueness` | unconditional |
 | N = 5 triangles: the K₂,₃ packing exists at cos θ = −1/7 | `n5_existence_at_optimal_angle` | unconditional |
 | N = 5 triangles: every packing at cos a = −1/8 is congruent to the K₂,₃ packing (unique) | `N5Native.FullR1.n5_unique`, `N5Native.FullR1.n5` | modulo `native_decide` (8,108 uses), not in the default build; see below |
