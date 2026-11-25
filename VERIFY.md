@@ -159,6 +159,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 8 triangles: θ ≤ 90°, octants; every optimum is a twisted octahedron; not unique | `N8.n8_sharp_bound`, `N8.n8_classification`, `N8.n8_not_unique`, `N8.n8_corner_to_corner_octahedron` | unconditional |
 | N = 19 triangles: a packing with θ > 72°, so the icosahedron minus a face is not optimal | `N19.n19_exists` | unconditional |
 | N = 19 triangles: the icosahedron minus a face is not a local maximum | `N19Local.ico19_not_locally_optimal`, `N19Local.ico19_family` | unconditional (`decide +kernel`) |
+| N = 19 triangles: in an explicit collar around the best known packing (θ ≈ 72.0289377397°), no packing has size u < uLow, and an explicit packing in the collar has u = uFeas, with 0 < uFeas − uLow < 5·10⁻²¹ (an ε-bound; strictness is numerical only, `programs/n19_local/cert/`) | `N19Opt.collar_optimum`, `N19Opt.collar_inf` | unconditional (`decide +kernel`); non-default library `N19Opt`, see below |
 | N = 2 squares | `SquaresN2.n2_squares_antipodal`, `SquaresN2.n2_squares_attained` | unconditional |
 | N = 3 squares: cos²R ≥ 1/7, the right prism, with forced spins | `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`, `n3_squares_forced_axis` | unconditional |
 | N = 4 squares: R* = arctan √(1+√5) within 0.01 | — | numerical (interval search) |
@@ -172,6 +173,21 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 The full list of 199 checked names (183 in the default build, plus 16 N = 5 checker theorems) is in `docs/print_axioms.sh` (including `N19Local.ico19_family` and
 `ico19_not_locally_optimal`). More detail per theorem is in
 [`docs/LEAN.md`](docs/LEAN.md).
+
+## N = 19: the collar library `N19Opt`
+
+`N19Opt` is not a default target. Its 64 branch modules take 2–3 minutes and about 4 GB of RAM each, and Lake has
+no job-limit option, so build it with the script, which runs at most 3 of them at a time (about 13 GB of free RAM; use `P=2`
+with about 9 GB, `P=1` with 5 GB):
+
+```bash
+scripts/build_n19opt.sh
+cd lean
+printf 'import N19Opt.Collar\n#print axioms SphereTriangles.N19Opt.collar_optimum\n#print axioms SphereTriangles.N19Opt.collar_inf\n' | lake env lean --stdin
+```
+
+Expected: both theorems depend on `[propext, Classical.choice, Quot.sound]`. What is and is not proved (an ε-bound,
+not a strict local maximum) is explained in [`programs/n19_local/README.md`](programs/n19_local/README.md).
 
 ## N = 5: the `native_decide` proof
 

@@ -1,0 +1,42 @@
+float lam min 0.0010779604925414514 resid 1.0576535104636524e-11
+0 max|F| = [4.4149e-12 +/- 4.36e-17] 0.1s
+1 max|F| = [3.3315e-20 +/- 4.45e-25] 0.3s
+2 max|F| = [1.7298e-40 +/- 1.69e-45] 0.6s
+3 max|F| = [1.8108e-79 +/- 4.34e-84] 0.8s
+4 max|F| = [2.0933e-135 +/- 9.81e-141] 1.0s
+theta (approx, from Newton point) = [72.02893773971998642969123661979450318423208411957374378446070488452002 +/- 4.22e-69]
+lambda min [0.001077960493 +/- 2.63e-13]
+variables 61 constraints 60 KKT size 121
+(a) Krawczyk: box radius 1e-60, ||I-YJ(X)||_inf <= 3.022e-56, max |K-xt|/r = 3.022e-56, K inside int(X): True
+theta* (deg) in [72.028937739719986429691236619794503184232084119573743784460704884520015786796043 +/- 2.22e-79]
+edge cosine in [0.44620817587030760367071292110502617780540293337344059748577552209635186798472763 +/- 4.80e-81]
+cos theta* in [0.30853661548537840425563979812884054684480278490371459358470957060814521009040804 +/- 2.97e-81]
+u* in [0.282855496711863651359203615489165588474777394067172049639159 +/- 4.77e-61]
+(a) time 0.3s
+branch (0, 0, 0): min lambda >= [0.00107796 +/- 4.93e-10], all lambda>0: True, dropped-eq residual [+/- 4.68e-115], d_u = [+/- 2.17e-115], sum lam d^T H_h d / |d|^2 = [-0.0277340407580 +/- 4.94e-14]
+branch (0, 0, 1): min lambda >= [0.00107796 +/- 4.93e-10], all lambda>0: True, dropped-eq residual [+/- 4.69e-115], d_u = [+/- 2.18e-115], sum lam d^T H_h d / |d|^2 = [-0.0277340407580 +/- 4.94e-14]
+branch (0, 1, 0): min lambda >= [0.00107796 +/- 4.93e-10], all lambda>0: True, dropped-eq residual [+/- 4.69e-115], d_u = [+/- 2.18e-115], sum lam d^T H_h d / |d|^2 = [-0.0277340407580 +/- 4.94e-14]
+branch (0, 1, 1): min lambda >= [0.00107796 +/- 4.93e-10], all lambda>0: True, dropped-eq residual [+/- 4.69e-115], d_u = [+/- 2.19e-115], sum lam d^T H_h d / |d|^2 = [-0.0277340407580 +/- 4.94e-14]
+branch (1, 0, 0): min lambda >= [0.00107796 +/- 4.93e-10], all lambda>0: True, dropped-eq residual [+/- 4.70e-115], d_u = [+/- 2.18e-115], sum lam d^T H_h d / |d|^2 = [-0.0277340407580 +/- 4.94e-14]
+branch (1, 0, 1): min lambda >= [0.00107796 +/- 4.93e-10], all lambda>0: True, dropped-eq residual [+/- 4.70e-115], d_u = [+/- 2.18e-115], sum lam d^T H_h d / |d|^2 = [-0.0277340407580 +/- 4.94e-14]
+branch (1, 1, 0): min lambda >= [0.00107796 +/- 4.93e-10], all lambda>0: True, dropped-eq residual [+/- 4.71e-115], d_u = [+/- 2.18e-115], sum lam d^T H_h d / |d|^2 = [-0.0277340407580 +/- 4.94e-14]
+branch (1, 1, 1): min lambda >= [0.00107796 +/- 4.93e-10], all lambda>0: True, dropped-eq residual [+/- 4.71e-115], d_u = [+/- 2.19e-115], sum lam d^T H_h d / |d|^2 = [-0.0277340407580 +/- 4.94e-14]
+(c,d) time 1.3s
+(b1) 90 strict inside-half-space inequalities on U for the 45 vertex-on-edge constraints
+(b2) vv pair (7,8): b1 strictly outside E_A: True, a1 strictly outside E_B: True, 4 points in open hemisphere: True
+(b2) vv pair (12,14): b1 strictly outside E_A: True, a1 strictly outside E_B: True, 4 points in open hemisphere: True
+(b2) vv pair (16,17): b1 strictly outside E_A: True, a1 strictly outside E_B: True, 4 points in open hemisphere: True
+(b3) all 135 non-active pairs strictly separated on U (min lower bound of unnormalized margins [0.0047886 +/- 4.85e-8])
+(b4) vv pair (7,8): vertices 7.1 and 8.2 lie on circle of edge (0, 2) and on either option plane (both transversal on U) => equal on Z_0 and on Z_b; both options vanish
+(b4) vv pair (12,14): vertices 12.0 and 14.0 lie on circle of edge (5, 1) and on either option plane (both transversal on U) => equal on Z_0 and on Z_b; both options vanish
+(b4) vv pair (16,17): vertices 16.1 and 17.2 lie on circle of edge (1, 0) and on either option plane (both transversal on U) => equal on Z_0 and on Z_b; both options vanish
+(b4) shared edge 0-11: vertices 0.2=11.2 via circle (3, 2); other ends equal since cos(A1,B1) in [1.0000000 +/- 1e-12] > cos(2*edge) = [-0.60179653 +/- 2.43e-9]
+(b4) shared edge 1-10: vertices 1.0=10.2 via circle (4, 1); other ends equal since cos(A1,B1) in [1.0000000 +/- 1e-12] > cos(2*edge) = [-0.60179653 +/- 2.43e-9]
+(b4) shared edge 5-15: vertices 5.1=15.2 via circle (6, 0); other ends equal since cos(A1,B1) in [1.0000000 +/- 1e-12] > cos(2*edge) = [-0.60179653 +/- 2.43e-9]
+(b5) 36 of 36 active pairs certified separated at x* (touching vertices lie on the plane by the exact equations)
+TOTAL time 1.3s
+ALL CHECKS PASSED
+
+real	0m2.609s
+user	0m4.116s
+sys	0m0.049s

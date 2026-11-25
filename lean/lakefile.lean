@@ -49,6 +49,13 @@ lean_lib PentagonN3 where
 lean_lib RP2 where
   globs := #[.submodules `RP2]
 
+/-- **N = 19 triangles, explicit collar around the best known packing** (not a default target; see
+`../programs/n19_local/README.md`). Main theorems `SphereTriangles.N19Opt.collar_optimum` and `collar_inf`
+in `N19Opt.Collar`. About 90 modules; each of the 64 branch modules `N19Opt.Br.B*` takes 2-3 minutes and about
+4 GB of RAM, so build them at most 3 at a time with `../scripts/build_n19opt.sh` before `lake build N19Opt`. -/
+lean_lib N19Opt where
+  globs := #[.submodules `N19Opt]
+
 /-! ## N = 5 triangles (see `../n5native/README.md`)
 
 The N = 5 proof uses `native_decide`, which Palomar's Comparator does not accept, so it is outside the

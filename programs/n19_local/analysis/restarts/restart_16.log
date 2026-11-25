@@ -1,0 +1,6 @@
+scale 0.002 theta 72.028937739720 margin -9.3e-16 it 123 Optimization terminated successfully 44s
+scale 0.004 theta 72.028937739720 margin -1.4e-15 it 68 Optimization terminated successfully 24s
+scale 0.006 theta 72.000000000000 margin -3.9e-16 it 23 Optimization terminated successfully 8s
+scale 0.008 theta 72.028937739720 margin -1.6e-15 it 96 Optimization terminated successfully 33s
+scale 0.012 theta 72.028937739720 margin -1.0e-15 it 203 Optimization terminated successfully 69s
+scale 0.016 theta 72.000000000000 margin -2.0e-15 it 19 Optimization terminated successfully 6s

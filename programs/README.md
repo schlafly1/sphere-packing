@@ -63,6 +63,12 @@ NOR=1 python3 n4_local_iv.py lam_lp.npy 0.45 1e30 n4_local_iv_out.json
 
 The shipped certificate is `results/squares/n4_local_iv.json` (\(\rho_w=0.016169038107441098\)).
 
+## \(N=19\) triangles: the collar certificate
+
+`programs/n19_local/` holds the local analysis of the best known \(N=19\) packing, the Arb interval certificate of
+strict local optimality (`cert/run_cert.sh`, about 3 s, needs python-flint; ends with `ALL CHECKS PASSED`), the search
+for competitors, and the generators of the Lean library `N19Opt`. See [`n19_local/README.md`](n19_local/README.md).
+
 ## Six triangles, local certificate only
 
 `programs/n6/n6_local.py` is self-contained. It is not a global proof. The archived run took about \(1296\) seconds in its Stage 2. The script writes `n6_local_out.json` next to itself unless `N6_LOCAL_OUT` is set. The published log is `results/n6/n6_local.json`, and its `rigor_note` says the arithmetic is not interval arithmetic. The global search script is not included. `results/n6/n6_far.json` records that the candidate-angle search is incomplete.

@@ -1,0 +1,6 @@
+scale 0.002 theta 72.028937739720 margin -2.0e-15 it 107 Optimization terminated successfully 36s
+scale 0.004 theta 72.028937739720 margin -4.3e-14 it 114 Positive directional derivative for linesearch 40s
+scale 0.006 theta 72.028937739720 margin -1.9e-15 it 92 Optimization terminated successfully 30s
+scale 0.008 theta 72.000000000000 margin -8.0e-17 it 19 Optimization terminated successfully 7s
+scale 0.012 theta 72.000000000000 margin -2.7e-17 it 19 Optimization terminated successfully 7s
+scale 0.016 theta 72.000000000000 margin -3.4e-17 it 17 Optimization terminated successfully 6s
