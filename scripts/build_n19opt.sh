@@ -29,6 +29,6 @@ lake build N19Opt.Sh.Strict
 # 3. Uniqueness: interval slopes, jets, Krawczyk and growth checkers, then the 64 branch certificates.
 lake build N19Opt.Kz.Final N19Opt.Kz.KSplit N19Opt.Kz.Pack N19Opt.Kz.Tab
 ls N19Opt/Kz/C/*.lean | sed 's#N19Opt/Kz/C/\(.*\)\.lean#\1#' | xargs -P "$PK" -I{} lake build N19Opt.Kz.C.{}
-# 4. Everything else (AllCerts: all_ok, collar_unique): light.
+# 4. Everything else (AllCerts: all_ok, collar_unique; Attained: collar_strict_max, collar_isolated; Beats): light.
 lake build N19Opt
 echo "N19Opt built."

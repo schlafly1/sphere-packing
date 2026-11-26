@@ -158,9 +158,10 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 7 triangles: octahedron minus a face | — | conjecture |
 | N = 8 triangles: θ ≤ 90°, octants; every optimum is a twisted octahedron; not unique | `N8.n8_sharp_bound`, `N8.n8_classification`, `N8.n8_not_unique`, `N8.n8_corner_to_corner_octahedron` | unconditional |
 | N = 19 triangles: a packing with θ > 72°, so the icosahedron minus a face is not optimal | `N19.n19_exists` | unconditional |
+| N = 19 triangles: the exact packing of the collar (edge cosine cFeas < 1/√5, vertex angle > 72°) beats the icosahedron minus a face | `N19Opt.n19opt_beats_ico` | unconditional (`decide +kernel`); non-default library `N19Opt` |
 | N = 19 triangles: the icosahedron minus a face is not a local maximum | `N19Local.ico19_not_locally_optimal`, `N19Local.ico19_family` | unconditional (`decide +kernel`) |
 | N = 19 triangles: in an explicit collar around the best known packing (θ ≈ 72.0289377397°), no packing has size u < uLow, and an explicit packing in the collar has u = uFeas, with 0 < uFeas − uLow < 5·10⁻²¹ (an ε-bound) | `N19Opt.collar_optimum`, `N19Opt.collar_inf` | unconditional (`decide +kernel`); non-default library `N19Opt`, see below |
-| N = 19 triangles: every packing of the collar has u ≥ u* (uLow ≤ u* ≤ uStar), and the only configuration that could reach u* is w* (unique up to the gauge w₀ = 0; that w* is a packing is not yet formalized); localization to distance 1.2·10⁻⁹ | `N19Opt.Kz.collar_unique`, `N19Opt.Sh.collar_localized` | unconditional (`decide +kernel`); only inside the collar; non-default library `N19Opt`, see below |
+| N = 19 triangles: there is a packing w* of the collar with size u* (uLow ≤ u* ≤ uStar) such that every packing of the collar has u ≥ u*, with equality only at w* (up to the gauge w₀ = 0), so every other packing of the collar has u > u* (an isolated strict local maximum within the collar); localization to distance 1.2·10⁻⁹ | `N19Opt.Kz.collar_strict_max`, `N19Opt.Kz.collar_isolated`, `N19Opt.Kz.collar_unique`, `N19Opt.Sh.collar_localized` | unconditional (`decide +kernel`); only inside the collar; non-default library `N19Opt`, see below |
 | N = 2 squares | `SquaresN2.n2_squares_antipodal`, `SquaresN2.n2_squares_attained` | unconditional |
 | N = 3 squares: cos²R ≥ 1/7, the right prism, with forced spins | `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`, `n3_squares_forced_axis` | unconditional |
 | N = 4 squares: R* = arctan √(1+√5) within 0.01 | — | numerical (interval search) |
@@ -186,14 +187,15 @@ builds only `collar_optimum` and `collar_inf`.
 ```bash
 P=3 PS=1 PK=1 scripts/build_n19opt.sh
 cd lean
-printf 'import N19Opt.Kz.AllCerts\nimport N19Opt.Sh.Strict\n#print axioms SphereTriangles.N19Opt.Kz.collar_unique\n#print axioms SphereTriangles.N19Opt.Sh.collar_localized\n#print axioms SphereTriangles.N19Opt.collar_optimum\n#print axioms SphereTriangles.N19Opt.collar_inf\n' | lake env lean --stdin
+printf 'import N19Opt.Kz.Attained\nimport N19Opt.Beats\n#print axioms SphereTriangles.N19Opt.Kz.collar_strict_max\n#print axioms SphereTriangles.N19Opt.Kz.collar_isolated\n#print axioms SphereTriangles.N19Opt.n19opt_beats_ico\n#print axioms SphereTriangles.N19Opt.Kz.collar_unique\n#print axioms SphereTriangles.N19Opt.Sh.collar_localized\n#print axioms SphereTriangles.N19Opt.collar_optimum\n#print axioms SphereTriangles.N19Opt.collar_inf\n' | lake env lean --stdin
 ```
 
 Expected: every theorem depends on `[propext, Classical.choice, Quot.sound]`; the library contains no `sorry`,
-`admit`, or `native_decide`. `collar_unique` says: every packing of the collar has `u ≥ us` (`uLow ≤ us ≤ uStar`), and the only configuration
-that could reach `us` is `ws` (unique up to the gauge `w 0 = 0`). It proves `Constraints us ws`, not
-`ConfigDisjoint us ws`: that `ws` is an actual packing (attainment) is not yet formalized. It says nothing about
-packings outside the collar. Details in
+`admit`, or `native_decide`. `collar_strict_max` says: there is a packing `ws` of the collar (`ConfigDisjoint us ws`,
+`uLow ≤ us ≤ uStar`) such that every packing of the collar has `u ≥ us`, with equality only at `w = ws` (the gauge
+`w 0 = 0` is part of the collar `InNbhd`). `collar_isolated` restates it: every other packing of the collar has
+`u > us`, so `ws` is an isolated strict local maximum within the collar. Nothing is proved about packings outside
+the collar; global optimality is conjectural. Details in
 [`programs/n19_local/README.md`](programs/n19_local/README.md).
 
 ## N = 5: the `native_decide` proof

@@ -2,8 +2,8 @@
 
 Generates the Lean proof of `SphereTriangles.N19Opt.Kz.collar_unique` (`lean/N19Opt/Kz/AllCerts.lean`): every
 packing of the collar has `u ≥ us` (`uLow ≤ us ≤ uStar`), and the only configuration that could reach `us` is `ws`
-(unique up to the gauge `w 0 = 0`). The theorem gives `Constraints us ws`, not `ConfigDisjoint us ws`: that `ws`
-is a packing (attainment) is not yet formalized. Nothing is claimed outside the collar.
+(unique up to the gauge `w 0 = 0`). The theorem gives `Constraints us ws`; that `ws` is a packing
+(`ConfigDisjoint us ws`) is proved in `Kz/Attained.lean` (generator `../cert7`). Nothing is claimed outside the collar.
 
 Method, per branch `b` of the 2⁶ = 64 alternatives (on the region box given by `Sh.localize`):
 a Krawczyk test in exact integer interval arithmetic proves an exact KKT point `z_b` of the branch (55 coordinates,

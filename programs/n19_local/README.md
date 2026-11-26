@@ -10,8 +10,11 @@ Levels of evidence, kept separate:
 |---|---|
 | In an explicit collar, no packing has size parameter below `uLow`, and an explicit packing in the collar has size `uFeas`, with `0 < uFeas − uLow < 5·10⁻²¹` (an ε-bound) | **Lean, standard axioms** (`N19Opt.Collar`) |
 | Localization: every packing of the collar at least as good as `uStar` (`uFeas ≤ uStar < uFeas + 10⁻²⁴`) lies within distance `1.2·10⁻⁹` of the center | **Lean, standard axioms** (`N19Opt.Sh.Strict`, `collar_localized`) |
-| Every packing of the collar has `u ≥ us` (`uLow ≤ us ≤ uStar`), and the only configuration that could reach `us` is `ws`, unique up to the gauge `w 0 = 0` (that `ws` is a packing is not yet formalized) | **Lean, standard axioms** (`N19Opt.Kz.AllCerts`, `collar_unique`) |
-| The packing is a **strict** local maximum of θ modulo SO(3) (qualitative neighborhood) | Arb interval certificate in Python (python-flint 0.9.0) plus the second-order sufficient condition, `cert/` |
+| Every packing of the collar has `u ≥ us` (`uLow ≤ us ≤ uStar`), and the only configuration that could reach `us` is `ws`, unique up to the gauge `w 0 = 0` | **Lean, standard axioms** (`N19Opt.Kz.AllCerts`, `collar_unique`) |
+| `ws` is a packing (`ConfigDisjoint us ws`), so every other packing of the collar has `u > us`: an isolated strict local maximum within the collar (gauge `w 0 = 0`) | **Lean, standard axioms** (`N19Opt.Kz.Attained`, `collar_strict_max`, `collar_isolated`) |
+| The exact packing of `Feasible.lean` beats the icosahedron minus a face (`cFeas < 1/√5`, vertex angle `> 72°`) | **Lean, standard axioms** (`N19Opt.Beats`, `n19opt_beats_ico`) |
+| The packing is a strict local maximum of θ modulo SO(3) (an earlier, independent check) | Arb interval certificate in Python (python-flint 0.9.0) plus the second-order sufficient condition, `cert/` |
+| Global optimality: no better packing anywhere | Conjecture; numerical search only |
 | No better packing found anywhere | Numerical search, `search/` and `analysis/restarts/` |
 
 ## What Lean proves
@@ -90,10 +93,9 @@ theorem SphereTriangles.N19Opt.Kz.collar_unique :
 ```
 
 Every packing in the collar has size `u ≥ us`, and the only configuration in the collar that could reach `us` is
-`ws`. The gauge `w 0 = 0` is part of `InNbhd`, so this is uniqueness up to rotation. **What is missing:** the theorem
-gives `Constraints us ws` (the polynomial contact constraints), not `ConfigDisjoint us ws`. That `ws` is an actual
-packing (attainment, which would make it an exact strict local maximum of θ modulo SO(3)) is not yet formalized;
-strictness is still backed by the Arb certificate in `cert/`. Proof outline: by localization, every packing that
+`ws`. The gauge `w 0 = 0` is part of `InNbhd`, so this is uniqueness up to rotation. The theorem gives
+`Constraints us ws` (the polynomial contact constraints); attainment, `ConfigDisjoint us ws`, is proved separately
+(below). Proof outline: by localization, every packing that
 competes lies in a small region box (`u ∈ [uLow, uStar]`, distance `< ρ`). On that box, every packing satisfies one
 of the 2⁶ branches of polynomial constraints. For each branch, a Krawczyk test in exact interval arithmetic proves an
 exact KKT point `z_b` (55 coordinates and 54 multipliers) in a tiny box around a 130-digit numerical solution,
@@ -101,8 +103,30 @@ and a growth check proves `u − u(z_b) ≥ μ |x − z_b|²` with `μ > 0` for 
 box (64 modules `Kz/C/B*.lean`, `Kz.BrCert`). Vector-algebra tightness transfer (`Kz.Transfer`, `Kz.Tight`) shows
 that `z_b` satisfies every branch, so all 64 points coincide; `Kz.Final` and `Kz.AllCerts` assemble the theorem.
 
-`#print axioms` for `collar_unique`, `Kz.all_ok` and `Sh.collar_localized`: `[propext, Classical.choice,
-Quot.sound]`. No `sorry`, no `admit`, and nothing is evaluated natively (all checks are `decide +kernel`).
+**Attainment** (`N19Opt/Kz/Attain0`, `Attain`, `Attained`, generator `cert7/`):
+
+```lean
+theorem SphereTriangles.N19Opt.Kz.collar_strict_max :
+    ∃ (us : ℝ) (ws : Fin 19 → Vec3), uLow ≤ us ∧ us ≤ uStar ∧ InNbhd ws ∧ ConfigDisjoint us ws ∧
+      ∀ (u : ℝ) (w : Fin 19 → Vec3), -1 / 3 < u → InNbhd w → ConfigDisjoint u w →
+        us ≤ u ∧ (u = us → w = ws)
+
+theorem SphereTriangles.N19Opt.Kz.collar_isolated :
+    ∃ (us : ℝ) (ws : Fin 19 → Vec3), -1 / 3 < us ∧ InNbhd ws ∧ ConfigDisjoint us ws ∧
+      ∀ (u : ℝ) (w : Fin 19 → Vec3), -1 / 3 < u → InNbhd w → ConfigDisjoint u w → w ≠ ws → us < u
+```
+
+`ws` is a packing, and every other packing of the collar has `u > us`: an isolated strict local maximum of the size
+within the collar (radius `1.5·10⁻⁴`, gauge `w 0 = 0`). Proof (`At.configDisjoint_z`): for each of the 171 pairs of
+triangles, a plane through the origin, spanned by an edge of one triangle (162 pairs) or by one vertex of each (9
+pairs), is weakly positive on one triangle and weakly negative on the other, with one strict sign; this separates
+the open triangles (`Kz/Attain0`). Strict signs are interval checks on the region box (`BxR.vertI`, 493
+`decide +kernel` checks); the zeros at the 36 contacts come from 54 of the tight constraints (`tight_all`), and in
+15 edge-to-edge contacts a second zero follows by circle transfer (two planes through the origin that share two
+independent directions). Global optimality (no better packing outside the collar) is conjectural.
+
+`#print axioms` for `collar_strict_max`, `collar_isolated`, `collar_unique`, `Kz.all_ok` and `Sh.collar_localized`:
+`[propext, Classical.choice, Quot.sound]`. No `sorry`, no `admit`, and nothing is evaluated natively (all checks are `decide +kernel`).
 
 **What this is not.** Everything is inside the collar (radius `1.5·10⁻⁴` in Cayley coordinates around `ŵ`, with
 `u > −1/3`). Lean says nothing about packings outside the collar: that no better packing exists elsewhere rests only
@@ -133,6 +157,8 @@ have no closed form.
 | `Kz/C/B*.lean` (64) | one branch certificate each: `kchk … = true` and `gchk … = true` by `decide +kernel` |
 | `Kz/BoxR`, `Kz/Transfer`, `Kz/Bridge`, `Kz/Bridge2`, `Kz/Tight` | box facts on the region box, tightness transfer, coordinate bridges, `tight_all` |
 | `Kz/Final`, `Kz/AllCerts` | `unique_of_certs`, `all_ok`, `collar_unique` |
+| `Kz/Attain0`, `Kz/Attain`, `Kz/Attained` | plane separation, the 171 pair lemmas, `configDisjoint_z`; `collar_strict_max`, `collar_isolated` |
+| `Beats` | `n19opt_beats_ico`, `cFeas_lt_inv_sqrt5`, `theta_feas_gt_72` |
 
 ### Building
 
@@ -159,7 +185,7 @@ modules are light. Then
 
 ```bash
 cd lean
-printf 'import N19Opt.Kz.AllCerts\nimport N19Opt.Sh.Strict\n#print axioms SphereTriangles.N19Opt.Kz.collar_unique\n#print axioms SphereTriangles.N19Opt.Sh.collar_localized\n#print axioms SphereTriangles.N19Opt.collar_optimum\n' | lake env lean --stdin
+printf 'import N19Opt.Kz.Attained\nimport N19Opt.Beats\n#print axioms SphereTriangles.N19Opt.Kz.collar_strict_max\n#print axioms SphereTriangles.N19Opt.Kz.collar_isolated\n#print axioms SphereTriangles.N19Opt.n19opt_beats_ico\n#print axioms SphereTriangles.N19Opt.Kz.collar_unique\n#print axioms SphereTriangles.N19Opt.Sh.collar_localized\n#print axioms SphereTriangles.N19Opt.collar_optimum\n' | lake env lean --stdin
 ```
 
 ## Directories
@@ -197,6 +223,8 @@ for the shell scripts.
   `kzgrowth.py`, `kzgen_full.py` and `genall.sh` write the 64 `Kz/C/B*.lean`; `gen_boxR.py`, `gen_bridge2.py`,
   `gen_tight.py`, `gen_final_cons.py`, `gen_allcerts.py` write `BoxR`, `Bridge2`, `Tight`, part of `Final`, and
   `AllCerts`. `allbr.py` and `transfer.py` are the numerical checks behind the tightness transfer.
+- `cert7/`: generator of the attainment proof (`Kz/Attain.lean`): `attain_scan.py` picks a separating plane for each
+  pair at the KKT point, `gen_attain.py` writes the Lean module.
 - `cert4/`: `gen_data.py` converts the exact packing of `Feasible.lean` to the collar coordinates (global rotation
   `G = Q₀ q̄₀` so that `w 0 = 0` exactly; exact integer checks; `data.json`), `gen_lean.py` writes `FCData.lean`.
 - `search/`: a wider search for competitors (245 SLSQP runs from random, C3-symmetric, near-D3 and twisted-icosahedron

@@ -151,7 +151,7 @@ theorem all_ok : ∀ b0 b1 b2 b3 b4 b5 : Bool, BrOK b0 b1 b2 b3 b4 b5 := by
 open Sh in
 /-- **Lower bound in the collar with a unique candidate (up to gauge).** There is a configuration `(u*, w*)` in the
 neighborhood, satisfying the constraints, such that every packing in the neighborhood has `u ≥ u*`, with
-equality only at `w = w*`. That `w*` itself is a packing (`ConfigDisjoint u* w*`) is not proved here. -/
+equality only at `w = w*`. That `w*` itself is a packing (`ConfigDisjoint u* w*`) is proved in `Kz/Attained.lean` (`collar_strict_max`). -/
 theorem collar_unique : ∃ (us : ℝ) (ws : Fin 19 → Vec3), uLow ≤ us ∧ us ≤ uStar ∧ InNbhd ws ∧
     Constraints us ws ∧ ∀ (u : ℝ) (w : Fin 19 → Vec3), -1 / 3 < u → InNbhd w → ConfigDisjoint u w →
       us ≤ u ∧ (u = us → w = ws) := by

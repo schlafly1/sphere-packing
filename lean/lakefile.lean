@@ -52,8 +52,9 @@ lean_lib RP2 where
 /-- **N = 19 triangles, collar around the best known packing** (not a default target; see
 `../programs/n19_local/README.md`). Main theorems: `SphereTriangles.N19Opt.collar_optimum` and `collar_inf` in
 `N19Opt.Collar` (epsilon-bound), `SphereTriangles.N19Opt.Sh.collar_localized` in `N19Opt.Sh.Strict` (localization) and
-`SphereTriangles.N19Opt.Kz.collar_unique` in `N19Opt.Kz.AllCerts` (lower bound with a unique candidate, up to gauge). About
-270 modules, including three families of 64 heavy branch modules: `N19Opt.Br.B*` (2-3 minutes, about 4 GB each),
+`SphereTriangles.N19Opt.Kz.collar_unique` in `N19Opt.Kz.AllCerts` (lower bound with a unique candidate, up to gauge),
+`collar_strict_max` and `collar_isolated` in `N19Opt.Kz.Attained` (isolated strict local maximum in the collar), and
+`SphereTriangles.N19Opt.n19opt_beats_ico` in `N19Opt.Beats`. About 270 modules, including three families of 64 heavy branch modules: `N19Opt.Br.B*` (2-3 minutes, about 4 GB each),
 `N19Opt.Sh.Br.S*` (2-4 minutes, up to 9 GB each) and `N19Opt.Kz.C.B*` (5-10 minutes, about 10 GB each). Lake has no
 job limit, so build them with `../scripts/build_n19opt.sh` before `lake build N19Opt`. -/
 lean_lib N19Opt where
