@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+type: software
+title: Sphere packing of congruent regular polygons
+version: "1.0"
+date-released: 2026-11-26
+license: Apache-2.0
+repository-code: https://github.com/schlafly1/sphere-packing
+url: https://github.com/schlafly1/sphere-packing
+authors:
+  - family-names: Schlafly
+    given-names: Roger
+    orcid: https://orcid.org/0009-0006-9524-245X
+abstract: >-
+  Manuscripts, Lean 4 proofs, computer checks, and 3D viewers for packing
+  congruent regular spherical polygons on the unit sphere S^2, and congruent
+  equilateral triangles on the real projective plane RP^2.
+keywords:
+  - sphere packing
+  - Tammes problem
+  - Lean
+  - formal verification
+  - spherical geometry
