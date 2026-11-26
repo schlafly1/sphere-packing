@@ -159,7 +159,8 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 8 triangles: θ ≤ 90°, octants; every optimum is a twisted octahedron; not unique | `N8.n8_sharp_bound`, `N8.n8_classification`, `N8.n8_not_unique`, `N8.n8_corner_to_corner_octahedron` | unconditional |
 | N = 19 triangles: a packing with θ > 72°, so the icosahedron minus a face is not optimal | `N19.n19_exists` | unconditional |
 | N = 19 triangles: the icosahedron minus a face is not a local maximum | `N19Local.ico19_not_locally_optimal`, `N19Local.ico19_family` | unconditional (`decide +kernel`) |
-| N = 19 triangles: in an explicit collar around the best known packing (θ ≈ 72.0289377397°), no packing has size u < uLow, and an explicit packing in the collar has u = uFeas, with 0 < uFeas − uLow < 5·10⁻²¹ (an ε-bound; strictness is numerical only, `programs/n19_local/cert/`) | `N19Opt.collar_optimum`, `N19Opt.collar_inf` | unconditional (`decide +kernel`); non-default library `N19Opt`, see below |
+| N = 19 triangles: in an explicit collar around the best known packing (θ ≈ 72.0289377397°), no packing has size u < uLow, and an explicit packing in the collar has u = uFeas, with 0 < uFeas − uLow < 5·10⁻²¹ (an ε-bound) | `N19Opt.collar_optimum`, `N19Opt.collar_inf` | unconditional (`decide +kernel`); non-default library `N19Opt`, see below |
+| N = 19 triangles: every packing of the collar has u ≥ u* (uLow ≤ u* ≤ uStar), and the only configuration that could reach u* is w* (unique up to the gauge w₀ = 0; that w* is a packing is not yet formalized); localization to distance 1.2·10⁻⁹ | `N19Opt.Kz.collar_unique`, `N19Opt.Sh.collar_localized` | unconditional (`decide +kernel`); only inside the collar; non-default library `N19Opt`, see below |
 | N = 2 squares | `SquaresN2.n2_squares_antipodal`, `SquaresN2.n2_squares_attained` | unconditional |
 | N = 3 squares: cos²R ≥ 1/7, the right prism, with forced spins | `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`, `n3_squares_forced_axis` | unconditional |
 | N = 4 squares: R* = arctan √(1+√5) within 0.01 | — | numerical (interval search) |
@@ -176,18 +177,24 @@ The full list of 199 checked names (183 in the default build, plus 16 N = 5 chec
 
 ## N = 19: the collar library `N19Opt`
 
-`N19Opt` is not a default target. Its 64 branch modules take 2–3 minutes and about 4 GB of RAM each, and Lake has
-no job-limit option, so build it with the script, which runs at most 3 of them at a time (about 13 GB of free RAM; use `P=2`
-with about 9 GB, `P=1` with 5 GB):
+`N19Opt` is not a default target. It has three families of 64 heavy branch modules: `Br/B*` (2–3 minutes, about
+4 GB each), `Sh/Br/S*` (2–4 minutes, up to 9 GB each) and `Kz/C/B*` (5–10 minutes, about 10 GB each). Lake has no
+job-limit option, so build it with the script (defaults `P=3 PS=1 PK=1` fit in 16 GB and take about 15 hours; on
+spark, aarch64 with 128 GB, `P=12 PS=9 PK=9` built the 64 `Kz/C` modules in 293–330 s each, 9 at a time). `STAGE=1`
+builds only `collar_optimum` and `collar_inf`.
 
 ```bash
-scripts/build_n19opt.sh
+P=3 PS=1 PK=1 scripts/build_n19opt.sh
 cd lean
-printf 'import N19Opt.Collar\n#print axioms SphereTriangles.N19Opt.collar_optimum\n#print axioms SphereTriangles.N19Opt.collar_inf\n' | lake env lean --stdin
+printf 'import N19Opt.Kz.AllCerts\nimport N19Opt.Sh.Strict\n#print axioms SphereTriangles.N19Opt.Kz.collar_unique\n#print axioms SphereTriangles.N19Opt.Sh.collar_localized\n#print axioms SphereTriangles.N19Opt.collar_optimum\n#print axioms SphereTriangles.N19Opt.collar_inf\n' | lake env lean --stdin
 ```
 
-Expected: both theorems depend on `[propext, Classical.choice, Quot.sound]`. What is and is not proved (an ε-bound,
-not a strict local maximum) is explained in [`programs/n19_local/README.md`](programs/n19_local/README.md).
+Expected: every theorem depends on `[propext, Classical.choice, Quot.sound]`; the library contains no `sorry`,
+`admit`, or `native_decide`. `collar_unique` says: every packing of the collar has `u ≥ us` (`uLow ≤ us ≤ uStar`), and the only configuration
+that could reach `us` is `ws` (unique up to the gauge `w 0 = 0`). It proves `Constraints us ws`, not
+`ConfigDisjoint us ws`: that `ws` is an actual packing (attainment) is not yet formalized. It says nothing about
+packings outside the collar. Details in
+[`programs/n19_local/README.md`](programs/n19_local/README.md).
 
 ## N = 5: the `native_decide` proof
 

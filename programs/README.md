@@ -67,7 +67,9 @@ The shipped certificate is `results/squares/n4_local_iv.json` (\(\rho_w=0.016169
 
 `programs/n19_local/` holds the local analysis of the best known \(N=19\) packing, the Arb interval certificate of
 strict local optimality (`cert/run_cert.sh`, about 3 s, needs python-flint; ends with `ALL CHECKS PASSED`), the search
-for competitors, and the generators of the Lean library `N19Opt`. See [`n19_local/README.md`](n19_local/README.md).
+for competitors, and the generators of the Lean library `N19Opt` (`cert3`, `cert4`, `leanfeas`: the ε-bound;
+`cert5`: localization; `cert6`: the Krawczyk and growth certificates behind `collar_unique`: every packing of the collar has
+`u ≥ us`, and only `ws`, unique up to gauge, could reach `us`; attainment is not yet formalized). See [`n19_local/README.md`](n19_local/README.md).
 
 ## Six triangles, local certificate only
 

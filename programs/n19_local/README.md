@@ -4,11 +4,13 @@ Programs, certificates and data for the local analysis of the best known packing
 spherical triangles (R. Schlafly's packing, `../n19_triangles/user_polished.json`, vertex angle
 θ* ≈ 72.0289377397°), and the generators of the Lean library `N19Opt` (`../../lean/N19Opt/`).
 
-Three levels of evidence, kept separate:
+Levels of evidence, kept separate:
 
 | Claim | Evidence |
 |---|---|
 | In an explicit collar, no packing has size parameter below `uLow`, and an explicit packing in the collar has size `uFeas`, with `0 < uFeas − uLow < 5·10⁻²¹` (an ε-bound) | **Lean, standard axioms** (`N19Opt.Collar`) |
+| Localization: every packing of the collar at least as good as `uStar` (`uFeas ≤ uStar < uFeas + 10⁻²⁴`) lies within distance `1.2·10⁻⁹` of the center | **Lean, standard axioms** (`N19Opt.Sh.Strict`, `collar_localized`) |
+| Every packing of the collar has `u ≥ us` (`uLow ≤ us ≤ uStar`), and the only configuration that could reach `us` is `ws`, unique up to the gauge `w 0 = 0` (that `ws` is a packing is not yet formalized) | **Lean, standard axioms** (`N19Opt.Kz.AllCerts`, `collar_unique`) |
 | The packing is a **strict** local maximum of θ modulo SO(3) (qualitative neighborhood) | Arb interval certificate in Python (python-flint 0.9.0) plus the second-order sufficient condition, `cert/` |
 | No better packing found anywhere | Numerical search, `search/` and `analysis/restarts/` |
 
@@ -57,10 +59,56 @@ vertex angle over the collar lies in about `[72.0289377397199864295°, 72.028937
 `FC.configDisjoint_feas`: `[propext, Classical.choice, Quot.sound]`. The proofs are complete and evaluate nothing natively; all
 numerical facts are checked by `decide +kernel` on integers.
 
-**What this is not.** It is an ε-bound, not a strict local maximum and not a uniqueness theorem: Lean does not
-exclude other packings in the collar with sizes in `[uLow, uFeas]`, and it does not show that the best packing is
-isolated modulo SO(3). Strictness is backed only by the Arb interval certificate in `cert/` (Python, python-flint
-0.9.0 and the second-order sufficient condition, Nocedal & Wright Thm 12.6), and the search found no competitor.
+On its own, `collar_optimum` is an ε-bound: it does not exclude other packings in the collar with sizes in
+`[uLow, uFeas]`. The next two theorems narrow that gap.
+
+### Localization and a unique candidate in Lean
+
+**Localization** (`N19Opt/Sh`, generator `cert5/`). With `uStar = 282855496711863651363865 / 10²⁴` (the 24-digit
+ceiling of `uFeas`) and `distSq w = ∑ᵢ |w i − ŵ i|²`, `rhoSq = (1.2·10⁻⁹)²`:
+
+```lean
+theorem SphereTriangles.N19Opt.Sh.collar_localized :
+    (uFeas ≤ uStar ∧ uStar - uFeas < 1 / 10 ^ 24) ∧
+    (∀ (u : ℝ) (w : Fin 19 → Vec3), -1 / 3 < u → InNbhd w → ConfigDisjoint u w →
+      uLow ≤ u ∧ (u ≤ uStar → distSq w < rhoSq)) ∧
+    distSq wF < rhoSq ∧
+    (∀ (u : ℝ) (w : Fin 19 → Vec3), -1 / 3 < u → InNbhd w → ConfigDisjoint u w →
+      rhoSq ≤ distSq w → uFeas < u)
+```
+
+The proof is a second SOS branch certificate at `u = uStar` with an extra shell entry `ρ² − |w − ŵ|² ≤ 0`
+(64 modules `Sh/Br/S*.lean`), and nesting for `u < uStar`.
+
+**Uniqueness** (`N19Opt/Kz`, generator `cert6/`):
+
+```lean
+theorem SphereTriangles.N19Opt.Kz.collar_unique :
+    ∃ (us : ℝ) (ws : Fin 19 → Vec3), uLow ≤ us ∧ us ≤ uStar ∧ InNbhd ws ∧ Constraints us ws ∧
+      ∀ (u : ℝ) (w : Fin 19 → Vec3), -1 / 3 < u → InNbhd w → ConfigDisjoint u w →
+        us ≤ u ∧ (u = us → w = ws)
+```
+
+Every packing in the collar has size `u ≥ us`, and the only configuration in the collar that could reach `us` is
+`ws`. The gauge `w 0 = 0` is part of `InNbhd`, so this is uniqueness up to rotation. **What is missing:** the theorem
+gives `Constraints us ws` (the polynomial contact constraints), not `ConfigDisjoint us ws`. That `ws` is an actual
+packing (attainment, which would make it an exact strict local maximum of θ modulo SO(3)) is not yet formalized;
+strictness is still backed by the Arb certificate in `cert/`. Proof outline: by localization, every packing that
+competes lies in a small region box (`u ∈ [uLow, uStar]`, distance `< ρ`). On that box, every packing satisfies one
+of the 2⁶ branches of polynomial constraints. For each branch, a Krawczyk test in exact interval arithmetic proves an
+exact KKT point `z_b` (55 coordinates and 54 multipliers) in a tiny box around a 130-digit numerical solution,
+and a growth check proves `u − u(z_b) ≥ μ |x − z_b|²` with `μ > 0` for every branch-feasible point `x` of the region
+box (64 modules `Kz/C/B*.lean`, `Kz.BrCert`). Vector-algebra tightness transfer (`Kz.Transfer`, `Kz.Tight`) shows
+that `z_b` satisfies every branch, so all 64 points coincide; `Kz.Final` and `Kz.AllCerts` assemble the theorem.
+
+`#print axioms` for `collar_unique`, `Kz.all_ok` and `Sh.collar_localized`: `[propext, Classical.choice,
+Quot.sound]`. No `sorry`, no `admit`, and nothing is evaluated natively (all checks are `decide +kernel`).
+
+**What this is not.** Everything is inside the collar (radius `1.5·10⁻⁴` in Cayley coordinates around `ŵ`, with
+`u > −1/3`). Lean says nothing about packings outside the collar: that no better packing exists elsewhere rests only
+on the numerical search (`search/`, `analysis/restarts/`). `ws` and `us` are given by the certificate: Lean encloses
+them in the region box (and `us ≤ uFeas` follows by applying the theorem to the feasible packing `wF`), but they
+have no closed form.
 
 ### Structure of the Lean proof
 
@@ -76,23 +124,42 @@ isolated modulo SO(3). Strictness is backed only by the Arb interval certificate
 | `Feasible` | the exact rational packing `n19opt_feasible` (edge cosine `cFeas`, `0 < cFeas − c* ≈ 5.3·10⁻²¹`) |
 | `FCData`, `FeasCollar` | that packing in collar coordinates: `inNbhd_feas`, `configDisjoint_feas` |
 | `Collar` | `collar_optimum`, `collar_inf` |
+| `Sh/Cons`, `Sh/BoxCheck`, `Sh/Common`, `Sh/CData`, `Sh/CChk0`–`6` | constraints and box facts at `u = uStar`, the shell entry, Taylor-model checks |
+| `Sh/Br/S*.lean` (64) | the shell branch certificates; `Sh/ShellCert` (`shellCert`) |
+| `Sh/Strict` | `localize`, `far_worse`, `collar_localized` |
+| `Kz/Slope`, `Kz/Jets`, `Kz/JR*`, `Kz/JP*`, `Kz/Tab`, `Kz/Cons` | interval slope (first-order) and second-order jets of the 63 constraints |
+| `Kz/Krawczyk`, `Kz/KChk`, `Kz/Kkt`, `Kz/Growth`, `Kz/GChk`, `Kz/BrCert` | the Krawczyk test and its soundness, KKT systems, the growth check, the branch certificate `BrCert` |
+| `Kz/Pack`, `Kz/KSplit` | packed integer data (fast elaboration) and the split of each kernel check into small parts |
+| `Kz/C/B*.lean` (64) | one branch certificate each: `kchk … = true` and `gchk … = true` by `decide +kernel` |
+| `Kz/BoxR`, `Kz/Transfer`, `Kz/Bridge`, `Kz/Bridge2`, `Kz/Tight` | box facts on the region box, tightness transfer, coordinate bridges, `tight_all` |
+| `Kz/Final`, `Kz/AllCerts` | `unique_of_certs`, `all_ok`, `collar_unique` |
 
 ### Building
 
 `N19Opt` is a separate, non-default library (`lean/lakefile.lean`), so the default `lake build` and the Palomar
-Challenge/Solution files are unchanged. Each of the 64 branch modules takes 2–3 minutes and about **4 GB of RAM** (peak 4.2 GB measured),
-and Lake has no job-limit option, so build with
+Challenge/Solution files are unchanged. It has about 270 modules, with three families of 64 heavy branch modules:
+
+| Family | Theorem | Time per module | RAM per module |
+|---|---|---|---|
+| `Br/B*` | `collar_optimum` | 2–3 min | about 4 GB (peak 4.2 GB) |
+| `Sh/Br/S*` | `collar_localized` | 2–4 min | up to 9.1 GB |
+| `Kz/C/B*` | `collar_unique` | 5–10 min | about 10 GB (peak 9.7 GB) |
+
+Lake has no job-limit option, so build with
 
 ```bash
-scripts/build_n19opt.sh          # 3 branch modules at a time (about 13 GB free RAM); P=2 needs about 9 GB, P=1 about 5 GB
+scripts/build_n19opt.sh                  # defaults P=3 PS=1 PK=1 (fits in 16 GB; about 15 hours)
+P=12 PS=9 PK=9 scripts/build_n19opt.sh   # on a 128 GB machine
+STAGE=1 scripts/build_n19opt.sh          # only collar_optimum / collar_inf (about 50 minutes with P=3)
 ```
 
-(about 2.4 CPU-hours in all; about 50 minutes wall time with 3 in parallel). The other modules are light
-(`CChk*` about 25 s and 1.2 GB each; `BranchCert`, `FeasCollar`, `Collar` a few seconds). Then
+Measured: on spark (aarch64, 20 cores, 128 GB), the 64 `Kz/C` modules took 293–330 s each with 9 in parallel (all
+64 in 41 minutes). On an x86 machine (8 cores, 16 GB), one at a time, they took about 9–10 minutes each. The other
+modules are light. Then
 
 ```bash
 cd lean
-printf 'import N19Opt.Collar\n#print axioms SphereTriangles.N19Opt.collar_optimum\n#print axioms SphereTriangles.N19Opt.collar_inf\n' | lake env lean --stdin
+printf 'import N19Opt.Kz.AllCerts\nimport N19Opt.Sh.Strict\n#print axioms SphereTriangles.N19Opt.Kz.collar_unique\n#print axioms SphereTriangles.N19Opt.Sh.collar_localized\n#print axioms SphereTriangles.N19Opt.collar_optimum\n' | lake env lean --stdin
 ```
 
 ## Directories
@@ -120,6 +187,16 @@ for the shell scripts.
   branches, with an exact Python mirror of the Lean checker; writes `cert3_data.json`, about 9 MB, not committed:
   rerun `gen_cert.py`, which logs to `gen_cert.log`) and `gen_lean.py` (writes `CData.lean`, `CChk*.lean`,
   `Br/B*.lean`, `BranchCert.lean`).
+- `cert5/`: generator of the localization certificate (`Sh/`): `gen_cert5.py` (Taylor models and SOS certificates at
+  `u = uStar` with the shell entry, exact Python mirror; writes `cert5_data.json`, about 9 MB, not committed),
+  `gen_lean5.py` (writes `Sh/CData.lean`, `Sh/CChk*.lean`, `Sh/Br/S*.lean`, `Sh/ShellCert.lean`), `gen_boxcheck.py`
+  (`Sh/BoxCheck.lean`).
+- `cert6/`: generator of the uniqueness certificate (`Kz/`). `kz.py` is an exact Python mirror of the Lean constraint
+  table; `kzpt.py` (needs python-flint) and `kzjets.py` write the KKT point and jet data `kzpt.pkl`, `kzjets.pkl`
+  (about 1 MB each, not committed: rerun them); `gen_kz.py` writes `Tab`, `JR*`, `JP*`, `Jets`; `kzbranch.py`,
+  `kzgrowth.py`, `kzgen_full.py` and `genall.sh` write the 64 `Kz/C/B*.lean`; `gen_boxR.py`, `gen_bridge2.py`,
+  `gen_tight.py`, `gen_final_cons.py`, `gen_allcerts.py` write `BoxR`, `Bridge2`, `Tight`, part of `Final`, and
+  `AllCerts`. `allbr.py` and `transfer.py` are the numerical checks behind the tightness transfer.
 - `cert4/`: `gen_data.py` converts the exact packing of `Feasible.lean` to the collar coordinates (global rotation
   `G = Q₀ q̄₀` so that `w 0 = 0` exactly; exact integer checks; `data.json`), `gen_lean.py` writes `FCData.lean`.
 - `search/`: a wider search for competitors (245 SLSQP runs from random, C3-symmetric, near-D3 and twisted-icosahedron
