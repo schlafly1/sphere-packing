@@ -163,6 +163,8 @@ After the 13 theorems on two, four, five, and six \(n\)-gons were added (later o
 
 Each run ended with `Your solution is okay!` and exit code 0. The committed configurations do not set `enable_nanoda`, because Palomar ignores that key and always runs NanoDa. To reproduce, see the setup below.
 
+**Comparator runs for N=19 (26 November 2026).** On spark (aarch64 Linux, Lean 4.35.0-rc2). `bwrap` cannot set up a uid map on that host (`apparmor_restrict_unprivileged_userns=1`), so these runs used Lake's `--inadvisably-no-sandbox`; Palomar will sandbox itself. `comparator_n19_beats.json` was accepted by the Lean kernel (18.73 s, peak 2.50 GiB) and by `--paranoid` (51.27 s, peak 2.50 GiB: Lean paranoid, lean4lean, nanoda, con-leche, con-ron, and the Lean default kernel). The first `comparator_n19.json` runs were rejected because ChallengeN19 reused auto-generated `_proof_N` names from earlier definitions in the same module; after a Challenge-only fix that declares the library's lemma names and writes the numerals with explicit `@OfNat` terms (original bodies are kept as `-- Readable body:` comments), a `pp.all` comparison of the 31 used definitions matches the library. A Palomar-like clean build of `SolutionN19` under 16 CPUs and 32 GiB was OOM-killed in 3 min 693 ms at a 32.00 GiB cgroup peak; a clean `SolutionN19Beats` build under the same cap finished in 11.80 s with a cgroup peak of 898 MiB.
+
 **Setting up Comparator (Linux only).** `lake comparator` runs the compared code inside a bubblewrap
 (`bwrap`) sandbox, so it needs Linux with `bwrap` installed; it was not run on macOS or Windows (a Linux VM or WSL2
 should work but is untested). The runs above used Debian 13 (trixie) on x86-64, `bubblewrap` 0.12.0 from the
@@ -181,8 +183,9 @@ lake comparator --config comparator.json
 lake comparator --config comparator_ngon.json
 lake comparator --paranoid --config comparator_ngon.json   # optional: all six kernels
 # After building N19Opt with ../scripts/build_n19opt.sh:
-# lake comparator --config comparator_n19.json
-# lake comparator --config comparator_n19_beats.json
+# On a host where bwrap cannot set up a uid map, add --inadvisably-no-sandbox.
+lake comparator --config comparator_n19.json
+lake comparator --config comparator_n19_beats.json
 ```
 
 Putting the toolchain's `bin/` first on `PATH` also puts `nanoda_bin`, `lean4lean`, and the other kernels used by

@@ -51,6 +51,10 @@ conjectural.
   already built into `InNbhd`). Equivalently, every other packing of the collar has `u > u*`.
 
 The definitions below are those of `N19Opt` (same names, namespaces, and bodies).
+Some numerals are written with explicit `@OfNat` / `@Fin.instOfNat` terms so that
+Comparator sees the same auto-generated `_proof_N` lemma names as the library,
+which defines these constants in several modules. A `-- Readable body:` comment
+above each such definition records the original, human-readable form.
 -/
 
 @[expose] public section
@@ -118,11 +122,23 @@ open scoped BigOperators
 
 noncomputable section
 
+set_option linter.auxLemma false
+
+/-- Auxiliary `NeZero` / `AtLeastTwo` lemmas, named to match those auto-generated
+  in `N19Opt.Statement` (a separate module, so they are not reused from `dot`).
+  Comparator requires the constants in the elaborated terms to be identical. -/
+theorem qapply._proof_1 :
+    @NeZero Nat (@Zero.ofOfNat0 Nat (instOfNatNat (nat_lit 0))) (2 + 1) :=
+  @Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
+theorem qapply._proof_2 : Nat.AtLeastTwo (1 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat (1 : Nat) (@Nat.instNeZeroSucc (0 : Nat))
+
 /-- The unnormalized rotation of the quaternion `(a, b, c, d)`; it is `(a²+b²+c²+d²)` times a rotation. -/
+-- Readable body: `![(a*a+b*b-c*c-d*d) * x 0 + 2*(b*c-a*d) * x 1 + 2*(b*d+a*c) * x 2, 2*(b*c+a*d) * x 0 + (a*a-b*b+c*c-d*d) * x 1 + 2*(c*d-a*b) * x 2, 2*(b*d-a*c) * x 0 + 2*(c*d+a*b) * x 1 + (a*a-b*b-c*c+d*d) * x 2]`
 def qapply (a b c d : ℝ) (x : Vec3) : Vec3 :=
-  ![(a*a+b*b-c*c-d*d) * x 0 + 2*(b*c-a*d) * x 1 + 2*(b*d+a*c) * x 2,
-    2*(b*c+a*d) * x 0 + (a*a-b*b+c*c-d*d) * x 1 + 2*(c*d-a*b) * x 2,
-    2*(b*d-a*c) * x 0 + 2*(c*d+a*b) * x 1 + (a*a-b*b-c*c+d*d) * x 2]
+  ![(a*a+b*b-c*c-d*d) * x (@OfNat.ofNat (Fin 3) (nat_lit 0) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 0))) + (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast qapply._proof_2))*(b*c-a*d) * x (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 1))) + (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast qapply._proof_2))*(b*d+a*c) * x (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 2))),
+    (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast qapply._proof_2))*(b*c+a*d) * x (@OfNat.ofNat (Fin 3) (nat_lit 0) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 0))) + (a*a-b*b+c*c-d*d) * x (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 1))) + (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast qapply._proof_2))*(c*d-a*b) * x (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 2))),
+    (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast qapply._proof_2))*(b*d-a*c) * x (@OfNat.ofNat (Fin 3) (nat_lit 0) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 0))) + (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast qapply._proof_2))*(c*d+a*b) * x (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 1))) + (a*a-b*b-c*c+d*d) * x (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 2)))]
 
 /-- Unnormalized reference vertex `e_k + u (1,1,1)`. -/
 def refv (u : ℝ) (k : Fin 3) : Vec3 := fun m => (if m = k then 1 else 0) + u
@@ -174,12 +190,14 @@ def whatZ : Fin 19 → Fin 3 → ℤ := ![![0, 0, 0],
 def what (i : Fin 19) : Vec3 := fun m => (whatZ i m : ℝ) / 10 ^ 45
 
 /-- Vertex direction `k` of triangle `i` for parameters `(u, w)`. -/
+-- Readable body: `qapply 1 (w i 0) (w i 1) (w i 2) (qapply (quat i 0) (quat i 1) (quat i 2) (quat i 3) (refv u k))`
 def vert (u : ℝ) (w : Fin 19 → Vec3) (i : Fin 19) (k : Fin 3) : Vec3 :=
-  qapply 1 (w i 0) (w i 1) (w i 2) (qapply (quat i 0) (quat i 1) (quat i 2) (quat i 3) (refv u k))
+  qapply 1 (w i (@OfNat.ofNat (Fin 3) (nat_lit 0) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 0)))) (w i (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 1)))) (w i (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 2)))) (qapply (quat i 0) (quat i 1) (quat i 2) (quat i 3) (refv u k))
 
 /-- Open spherical triangle spanned by three directions. -/
+-- Readable body: `{x ∈ UnitSphere | ∀ k : Fin 3, 0 < dot (cross (P (k + 1)) (P (k + 2))) x}`
 def coneInt (P : Fin 3 → Vec3) : Set Vec3 :=
-  {x ∈ UnitSphere | ∀ k : Fin 3, 0 < dot (cross (P (k + 1)) (P (k + 2))) x}
+  {x ∈ UnitSphere | ∀ k : Fin 3, 0 < dot (cross (P (k + (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 1))))) (P (k + (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 2)))))) x}
 
 /-- The nineteen triangles of `(u, w)` have pairwise disjoint interiors. -/
 def ConfigDisjoint (u : ℝ) (w : Fin 19 → Vec3) : Prop :=
@@ -189,17 +207,27 @@ def ConfigDisjoint (u : ℝ) (w : Fin 19 → Vec3) : Prop :=
 def Rsq : ℝ := (15 / 10 ^ 5 - 1 / 10 ^ 40) ^ 2
 
 /-- The neighborhood condition (gauge `w 0 = 0` and the Euclidean ball). -/
+-- Readable body: `w 0 = 0 ∧ ∑ i, ((w i 0 - what i 0) ^ 2 + (w i 1 - what i 1) ^ 2 + (w i 2 - what i 2) ^ 2) ≤ Rsq`
 def InNbhd (w : Fin 19 → Vec3) : Prop :=
-  w 0 = 0 ∧ ∑ i, ((w i 0 - what i 0) ^ 2 + (w i 1 - what i 1) ^ 2 + (w i 2 - what i 2) ^ 2) ≤ Rsq
+  w 0 = 0 ∧ ∑ i, ((w i (@OfNat.ofNat (Fin 3) (nat_lit 0) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 0))) - what i (@OfNat.ofNat (Fin 3) (nat_lit 0) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 0)))) ^ 2 + (w i (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 1))) - what i (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 1)))) ^ 2 + (w i (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 2))) - what i (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) qapply._proof_1 (nat_lit 2)))) ^ 2) ≤ Rsq
 
 /-- Certified lower bound for `u`: `û - 10⁻²²` rounded down to 24 digits. -/
 def uLow : ℝ := (282855496711863651359103 : ℝ) / 10 ^ 24
 
 /-- Edge cosine of the configurations of size `u`: `c(u) = (2u + 3u²)/(1 + 2u + 3u²)`. -/
-def edgeCosOf (u : ℝ) : ℝ := (2 * u + 3 * u ^ 2) / (1 + 2 * u + 3 * u ^ 2)
+theorem edgeCosOf._proof_1 : Nat.AtLeastTwo (1 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat (1 : Nat) (@Nat.instNeZeroSucc (0 : Nat))
+theorem edgeCosOf._proof_2 : Nat.AtLeastTwo (2 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat (2 : Nat) (@Nat.instNeZeroSucc (1 : Nat))
+
+-- Readable body: `(2 * u + 3 * u ^ 2) / (1 + 2 * u + 3 * u ^ 2)`
+def edgeCosOf (u : ℝ) : ℝ :=
+  ((@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast edgeCosOf._proof_1)) * u + (@OfNat.ofNat ℝ (nat_lit 3) (@instOfNatAtLeastTwo ℝ (nat_lit 3) Real.instNatCast edgeCosOf._proof_2)) * u ^ 2) /
+    (1 + (@OfNat.ofNat ℝ (nat_lit 2) (@instOfNatAtLeastTwo ℝ (nat_lit 2) Real.instNatCast edgeCosOf._proof_1)) * u + (@OfNat.ofNat ℝ (nat_lit 3) (@instOfNatAtLeastTwo ℝ (nat_lit 3) Real.instNatCast edgeCosOf._proof_2)) * u ^ 2)
 
 /-- The sizes `u` of packings in the collar. -/
-def collarSizes : Set ℝ := {u | -1 / 3 < u ∧ ∃ w, InNbhd w ∧ ConfigDisjoint u w}
+-- Readable body: `{u | -1 / 3 < u ∧ ∃ w, InNbhd w ∧ ConfigDisjoint u w}`
+def collarSizes : Set ℝ := {u | -1 / (@OfNat.ofNat ℝ (nat_lit 3) (@instOfNatAtLeastTwo ℝ (nat_lit 3) Real.instNatCast edgeCosOf._proof_2)) < u ∧ ∃ w, InNbhd w ∧ ConfigDisjoint u w}
 
 /-- Edge cosine of the explicit packing of `Feasible.lean`. -/
 def cFeas : ℝ := 116786553478667440805644624741411372747268971643207001691362126000000000000000000000 / 261731092781706387695154940854749776173997647751628054318391231447083630670567637921
@@ -234,22 +262,51 @@ def sv : Fin 19 → Fin 4 → ℤ := ![
 /-- Size parameter of the feasible packing: `refv uFeas k` is proportional to its reference vertex. -/
 def uFeas : ℝ := (fB : ℝ) / (fA - fB)
 
+/-- Auxiliary `NeZero (3+1)` for `0 : Fin 4`, named to match `N19Opt.FeasCollar`. -/
+theorem wF._proof_1 :
+    @NeZero Nat (@Zero.ofOfNat0 Nat (instOfNatNat (nat_lit 0))) (3 + 1) :=
+  @Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))
+
 /-- Cayley coordinates of the feasible packing. -/
-def wF (i : Fin 19) : Vec3 := fun m => (sv i m.succ : ℝ) / sv i 0
+-- Readable body: `fun m => (sv i m.succ : ℝ) / sv i 0`
+def wF (i : Fin 19) : Vec3 :=
+  fun m => (sv i m.succ : ℝ) / sv i (@OfNat.ofNat (Fin 4) (nat_lit 0) (@Fin.instOfNat (n := 4) wF._proof_1 (nat_lit 0)))
 
 end FC
 
 namespace Sh
 
+/-- Auxiliary `AtLeastTwo` lemmas, named to match those auto-generated in `N19Opt.Sh.Common`. -/
+theorem uStar._proof_1 : Nat.AtLeastTwo (282855496711863651363864 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat (282855496711863651363864 : Nat)
+    (@Nat.instNeZeroSucc (282855496711863651363863 : Nat))
+theorem uStar._proof_2 : Nat.AtLeastTwo (9 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat (9 : Nat) (@Nat.instNeZeroSucc (8 : Nat))
+
 /-- The level of the localization theorem: `⌈uFeas⌉` at 24 digits. -/
-noncomputable def uStar : ℝ := (282855496711863651363865 : ℝ) / 10 ^ 24
+-- Readable body: `(282855496711863651363865 : ℝ) / 10 ^ 24`
+noncomputable def uStar : ℝ :=
+  (@OfNat.ofNat ℝ (nat_lit 282855496711863651363865) (@instOfNatAtLeastTwo ℝ (nat_lit 282855496711863651363865) Real.instNatCast uStar._proof_1)) /
+    (@OfNat.ofNat ℝ (nat_lit 10) (@instOfNatAtLeastTwo ℝ (nat_lit 10) Real.instNatCast uStar._proof_2)) ^ 24
+
+theorem rhoSq._proof_1 : Nat.AtLeastTwo (11 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat (11 : Nat) (@Nat.instNeZeroSucc (10 : Nat))
+theorem rhoSq._proof_2 : Nat.AtLeastTwo (9 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat (9 : Nat) (@Nat.instNeZeroSucc (8 : Nat))
 
 /-- Squared radius of the localization ball: `ρ = 1.2·10⁻⁹`. -/
-def rhoSq : ℝ := (12 / 10 ^ 10) ^ 2
+-- Readable body: `(12 / 10 ^ 10) ^ 2`
+def rhoSq : ℝ :=
+  ((@OfNat.ofNat ℝ (nat_lit 12) (@instOfNatAtLeastTwo ℝ (nat_lit 12) Real.instNatCast rhoSq._proof_1)) / (@OfNat.ofNat ℝ (nat_lit 10) (@instOfNatAtLeastTwo ℝ (nat_lit 10) Real.instNatCast rhoSq._proof_2)) ^ 10) ^ 2
+
+theorem distSq._proof_1 :
+    @NeZero Nat (@Zero.ofOfNat0 Nat (instOfNatNat (nat_lit 0))) (2 + 1) :=
+  @Nat.instNeZeroSucc (@OfNat.ofNat Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))
 
 /-- Squared distance of `w` to the reference point `what`. -/
+-- Readable body: `∑ i, ((w i 0 - what i 0) ^ 2 + (w i 1 - what i 1) ^ 2 + (w i 2 - what i 2) ^ 2)`
 def distSq (w : Fin 19 → Vec3) : ℝ :=
-  ∑ i, ((w i 0 - what i 0) ^ 2 + (w i 1 - what i 1) ^ 2 + (w i 2 - what i 2) ^ 2)
+  ∑ i, ((w i (@OfNat.ofNat (Fin 3) (nat_lit 0) (@Fin.instOfNat (n := 3) distSq._proof_1 (nat_lit 0))) - what i (@OfNat.ofNat (Fin 3) (nat_lit 0) (@Fin.instOfNat (n := 3) distSq._proof_1 (nat_lit 0)))) ^ 2 + (w i (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) distSq._proof_1 (nat_lit 1))) - what i (@OfNat.ofNat (Fin 3) (nat_lit 1) (@Fin.instOfNat (n := 3) distSq._proof_1 (nat_lit 1)))) ^ 2 + (w i (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) distSq._proof_1 (nat_lit 2))) - what i (@OfNat.ofNat (Fin 3) (nat_lit 2) (@Fin.instOfNat (n := 3) distSq._proof_1 (nat_lit 2)))) ^ 2)
 
 end Sh
 

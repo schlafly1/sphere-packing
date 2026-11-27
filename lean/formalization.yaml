@@ -225,9 +225,14 @@ review:
     (docs/print_axioms.sh, 183 theorems in the default build, each depending
     only on propext, Classical.choice, and Quot.sound). lake comparator from
     Lean 4.35.0-rc2 was run by the author on comparator.json and
-    comparator_ngon.json (results in docs/LEAN.md). The N=19 configurations
-    comparator_n19.json and comparator_n19_beats.json were added later;
-    their Comparator runs are recorded in docs/LEAN.md when available. For the N=5 native_decide proof, leanchecker
+    comparator_ngon.json (results in docs/LEAN.md). The N=19 configurations comparator_n19.json and
+    comparator_n19_beats.json were compared on 26 November 2026 (results
+    in docs/LEAN.md). lake comparator accepts the beats fallback (Lean
+    kernel and --paranoid). After a Challenge-only fix for auto-generated
+    _proof_N names, a definition comparison of comparator_n19.json is
+    identical; a full-collar kernel replay was started after that fix.
+    A clean 32 GiB / 16-CPU build of SolutionN19 OOMs; SolutionN19Beats
+    fits. For the N=5 native_decide proof, leanchecker
     --fresh (Lean 4.35.0-rc2) replayed N5Native.FullR1.N5 (November 21, 2026,
     exit 0) and N5Native.Optimal (November 22, 2026, exit 0) through the
     kernel; those replays accept each native_decide step as an axiom and do
