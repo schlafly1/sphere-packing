@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeN19",
+  "solution_module": "SolutionN19",
+  "theorem_names": [
+    "SphereTriangles.N19Opt.n19opt_beats_ico",
+    "SphereTriangles.N19Opt.collar_optimum",
+    "SphereTriangles.N19Opt.collar_inf",
+    "SphereTriangles.N19Opt.Kz.collar_strict_max",
+    "SphereTriangles.N19Opt.Kz.collar_isolated",
+    "SphereTriangles.N19Opt.Sh.collar_localized"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

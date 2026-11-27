@@ -34,6 +34,23 @@ lean_lib ChallengeNGon where
 lean_lib SolutionNGon where
   roots := #[`SolutionNGon]
 
+@[default_target]
+lean_lib ChallengeN19 where
+  roots := #[`ChallengeN19]
+
+/-- Not a default target: re-exports the heavy library `N19Opt`. Build `N19Opt` first with
+`../scripts/build_n19opt.sh`. Used by `comparator_n19.json`. -/
+lean_lib SolutionN19 where
+  roots := #[`SolutionN19]
+
+@[default_target]
+lean_lib ChallengeN19Beats where
+  roots := #[`ChallengeN19Beats]
+
+/-- Not a default target: re-exports `N19Opt.Beats`. Used by `comparator_n19_beats.json`. -/
+lean_lib SolutionN19Beats where
+  roots := #[`SolutionN19Beats]
+
 lean_exe checkatoms where
   root := `CheckAtoms
 

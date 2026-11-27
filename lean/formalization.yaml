@@ -15,9 +15,10 @@ project:
     optimal packing a twisted octahedron and the corner-to-corner ones the
     regular octahedron). For N=5 it proves existence of the C_{3h}/K_{2,3}
     packing at edge cosine -1/8 and a local Positivstellensatz uniqueness
-    certificate on a coordinate cube. For N=19 it exhibits a packing better
-    than the icosahedron minus a face and proves that configuration is not a
-    local maximum. For squares it proves the N=2 hemisphere theorem, the N=3
+    certificate on a coordinate cube. For N=19 it proves an exact packing better than the icosahedron minus
+    a face (n19opt_beats_ico) and, in an explicit collar around that packing,
+    an isolated strict local maximum up to the gauge w 0 = 0. Global
+    optimality is conjectural. For squares it proves the N=2 hemisphere theorem, the N=3
     bound cos^2 R at least 1/7 together with attainment, equality of centers,
     and the forced spin axis, the N=5 bound cos^2 R at least 1/3 with
     attainment by the cube minus a face, and the N=6 cube theorem (bound,
@@ -33,9 +34,11 @@ project:
     the cube faces (or five of them) when 4 divides n, and uniqueness up to
     rotation for four n-gons (3 divides n) and six n-gons (4 divides n). It also proves
     sharp bounds for equilateral triangles on the projective plane RP^2 for
-    N=1, 2, 3, 4, 10. All of these use only the standard axioms. Two
+    N=1, 2, 3, 4, 10. All of these use only the standard axioms. Three
     Comparator configurations compare a subset of them: comparator.json
-    (triangles and squares) and comparator_ngon.json (regular n-gons).
+    (triangles and squares), comparator_ngon.json (regular n-gons), and
+    comparator_n19.json (the N=19 collar theorems). A lighter fallback,
+    comparator_n19_beats.json, compares only n19opt_beats_ico.
     Separately, the global N=5 theorem (no packing below edge cosine -1/8, and
     every packing at -1/8 congruent to the K_{2,3} packing,
     N5Native.FullR1.n5_optimal) is proved using native_decide 8,108 times, so
@@ -144,11 +147,18 @@ status:
     and two, four, five, and six regular n-gons (N=2 hemispheres; bounds
     for N=4, 5, 6; attainment by the tetrahedron when 3 divides n and by
     the cube when 4 divides n; optimal centers and uniqueness up to
-    rotation for N=4 and N=6).
+    rotation for N=4 and N=6). Compared through comparator_n19.json: the
+    N=19 exact packing that beats the icosahedron minus a face
+    (n19opt_beats_ico) and the collar theorems collar_optimum, collar_inf,
+    collar_localized, collar_strict_max, and collar_isolated (an isolated
+    strict local maximum inside an explicit collar; global optimality is
+    conjectural). A lighter fallback comparator_n19_beats.json compares only
+    n19opt_beats_ico.
     Lean theorems in the default build, standard axioms only, but not in a
     Comparator configuration: the N=3 triangle saddle theorems
     (SphereTriangles.N3Saddles; the completeness of the listed tight contacts
-    is a SymPy check, not Lean), N=19 triangles (N19.n19_exists,
+    is a SymPy check, not Lean), the earlier N=19 rational packing and the
+    proof that the icosahedron minus a face is not a local maximum (N19.n19_exists,
     N19Local.ico19_not_locally_optimal), N=5 squares bound and attainment
     (SquaresN5), three regular pentagons (PentagonN3, an earlier formalization
     of the case n=5), and RP^2 for N=1, 2, 3, 4, 10 (RP2). Proved modulo
@@ -203,8 +213,10 @@ fidelity:
     square theorems do not construct a rotation carrying an arbitrary pole to
     a coordinate axis. The N=3 triangle saddle theorems in N3Saddles rely on a
     SymPy check that the listed tight contacts are complete. The N3Saddles,
-    N19, SquaresN5, PentagonN3, and RP2 theorems are Lean theorems with the
-    standard axioms but are not compared by Comparator.
+    N19.n19_exists, N19Local, SquaresN5, PentagonN3, and RP2 theorems are Lean
+    theorems with the standard axioms but are not compared by Comparator. The
+    N19Opt collar theorems and n19opt_beats_ico are compared through
+    comparator_n19.json.
 
 review:
   status: "unchecked"
@@ -212,8 +224,10 @@ review:
     docs/LEAN.md records author builds and #print axioms checks
     (docs/print_axioms.sh, 183 theorems in the default build, each depending
     only on propext, Classical.choice, and Quot.sound). lake comparator from
-    Lean 4.35.0-rc2 was run by the author on both Comparator configurations
-    (results in docs/LEAN.md). For the N=5 native_decide proof, leanchecker
+    Lean 4.35.0-rc2 was run by the author on comparator.json and
+    comparator_ngon.json (results in docs/LEAN.md). The N=19 configurations
+    comparator_n19.json and comparator_n19_beats.json were added later;
+    their Comparator runs are recorded in docs/LEAN.md when available. For the N=5 native_decide proof, leanchecker
     --fresh (Lean 4.35.0-rc2) replayed N5Native.FullR1.N5 (November 21, 2026,
     exit 0) and N5Native.Optimal (November 22, 2026, exit 0) through the
     kernel; those replays accept each native_decide step as an axiom and do
@@ -357,17 +371,22 @@ alignment:
       lean: "SphereTriangles.N19.n19_exists, SphereTriangles.N19Local.ico19_not_locally_optimal"
       module: "SphereTriangles.N19, SphereTriangles.N19Local"
       status: "proved"
-      note: "Not compared. Integer facts by decide +kernel; no native_decide."
+      note: "Not compared. Integer facts by decide +kernel; no native_decide. The compared packing that beats the icosahedron minus a face is n19opt_beats_ico (next entries)."
+    - source: "Triangles N=19, the exact packing of the collar beats the icosahedron minus a face"
+      lean: "SphereTriangles.N19Opt.n19opt_beats_ico"
+      module: "N19Opt.Beats"
+      status: "proved"
+      note: "Compared through comparator_n19.json (ChallengeN19 / SolutionN19) and the lighter fallback comparator_n19_beats.json (ChallengeN19Beats / SolutionN19Beats). cFeas < 1/sqrt(5) and the vertex angle exceeds 72 degrees. Non-default library N19Opt (this theorem is a light target). Integer facts by decide +kernel; no native_decide."
     - source: "Triangles N=19, explicit collar around the best known packing (epsilon-bound)"
       lean: "SphereTriangles.N19Opt.collar_optimum, SphereTriangles.N19Opt.collar_inf"
       module: "N19Opt.Collar"
       status: "proved"
-      note: "Not compared. Non-default library N19Opt (about 4 GB of RAM per branch module; scripts/build_n19opt.sh). Integer facts by decide +kernel. An epsilon-bound; see the next entry."
+      note: "Compared through comparator_n19.json (ChallengeN19 / SolutionN19). Non-default library N19Opt (about 4 GB of RAM per branch module; scripts/build_n19opt.sh). Integer facts by decide +kernel. An epsilon-bound; see the next entry."
     - source: "Triangles N=19, a packing ws of the collar with every other packing of the collar at u > us (isolated strict local maximum in the collar, gauge w 0 = 0)"
-      lean: "SphereTriangles.N19Opt.Kz.collar_strict_max, SphereTriangles.N19Opt.Kz.collar_isolated, SphereTriangles.N19Opt.Kz.collar_unique, SphereTriangles.N19Opt.Sh.collar_localized"
-      module: "N19Opt.Kz.Attained, N19Opt.Kz.AllCerts, N19Opt.Sh.Strict"
+      lean: "SphereTriangles.N19Opt.Kz.collar_strict_max, SphereTriangles.N19Opt.Kz.collar_isolated, SphereTriangles.N19Opt.Sh.collar_localized"
+      module: "N19Opt.Kz.Attained, N19Opt.Sh.Strict"
       status: "proved"
-      note: "Not compared. Non-default library N19Opt (64 Kz/C modules at about 10 GB of RAM and 5-10 minutes each; scripts/build_n19opt.sh). Integer facts by decide +kernel; no native_decide. collar_unique gives Constraints us ws; Kz.Attain proves ConfigDisjoint us ws (one separating plane per pair). Only inside the collar; global optimality is conjectural."
+      note: "Compared through comparator_n19.json (ChallengeN19 / SolutionN19). Non-default library N19Opt (64 Kz/C modules at about 10 GB of RAM and 5-10 minutes each; scripts/build_n19opt.sh). Integer facts by decide +kernel; no native_decide. collar_unique is proved in N19Opt.Kz.AllCerts but is not compared: its type uses the technical Constraints predicate rather than ConfigDisjoint; collar_strict_max is the packing-level uniqueness statement. Only inside the collar; global optimality is conjectural."
     - source: "Squares N=5, cos^2 R at least 1/3, attained by the cube minus a face"
       lean: "SphereTriangles.SquaresN5.n5_squares_sharp"
       module: "SphereTriangles.SquaresN5"

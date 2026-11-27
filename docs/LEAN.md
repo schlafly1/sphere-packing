@@ -25,7 +25,7 @@ lake build
 
 ## Sorry, admit, axiom
 
-In the default build (the libraries `SphereTriangles`, `RP2`, `NGonN3`, `PentagonN3`, `Challenge`, `ChallengeNGon`, `Solution`, and `SolutionNGon`) and in the N = 5 sources (`N5Pilot`, `N5Comp`, `N5Far`, `N5F64`, `N5NativeCode`, `N5NativeSound`, `N5NativeProof`, stored as `.lean1` files), `sorry` and `admit` occur only in comments. `Challenge.lean` and `ChallengeNGon.lean` contain `sorry` on purpose: they state the theorems for Comparator, and `Solution.lean` / `SolutionNGon.lean` prove them. There is no `axiom` declaration.
+In the default build (the libraries `SphereTriangles`, `RP2`, `NGonN3`, `PentagonN3`, `Challenge`, `ChallengeNGon`, `ChallengeN19`, `ChallengeN19Beats`, `Solution`, and `SolutionNGon`) and in the N = 5 sources (`N5Pilot`, `N5Comp`, `N5Far`, `N5F64`, `N5NativeCode`, `N5NativeSound`, `N5NativeProof`, stored as `.lean1` files), `sorry` and `admit` occur only in comments. `Challenge.lean`, `ChallengeNGon.lean`, `ChallengeN19.lean`, and `ChallengeN19Beats.lean` contain `sorry` on purpose: they state the theorems for Comparator, and the matching `Solution*.lean` files prove them. There is no `axiom` declaration.
 
 The non-default library `N19Opt` (the \(N=19\) collar theorems, `programs/n19_local/README.md`) uses Lean's module system and contains no `sorry`, `admit`, or `native_decide`. It is not a default target because it has three families of 64 heavy branch modules (about 4 GB, up to 9 GB, and about 10 GB of RAM each; the 64 `Kz/C` modules take 5–10 minutes each); build it with `scripts/build_n19opt.sh`.
 
@@ -146,6 +146,8 @@ There are two Challenge/Solution pairs:
 
 - `lean/comparator.json`: `Challenge` / `Solution`, the triangle and square theorems.
 - `lean/comparator_ngon.json`: `ChallengeNGon` / `SolutionNGon`, 18 theorems: the five `NGonN3.ngon_*` theorems on three \(n\)-gons and, since 22 November 2026, the 13 theorems `two_ngon_*`, `four_ngon_*`, `five_ngon_*`, `six_ngon_*` on two, four, five, and six \(n\)-gons. `ChallengeNGon.lean` imports only Mathlib, restates the definitions it needs (vectors, frames, regular `n`-gons, packings, congruence) with the same names and bodies as the library, and writes \(R^*(n)\) out explicitly.
+- `lean/comparator_n19.json`: `ChallengeN19` / `SolutionN19`, six theorems: `N19Opt.n19opt_beats_ico`, `collar_optimum`, `collar_inf`, `Kz.collar_strict_max`, `Kz.collar_isolated`, and `Sh.collar_localized`. `ChallengeN19.lean` imports only Mathlib and restates the collar data (`InNbhd`, `ConfigDisjoint`, `what`, `uLow`, `uStar`, `uFeas`, `wF`, `cFeas`, and so on) with the same names, namespaces, and bodies as the library. `SolutionN19` is not a default Lake target because it imports the heavy library `N19Opt`. `collar_unique` is not compared: its type uses the technical `Constraints` predicate rather than `ConfigDisjoint`.
+- `lean/comparator_n19_beats.json`: `ChallengeN19Beats` / `SolutionN19Beats`, the single theorem `N19Opt.n19opt_beats_ico`, as a lighter fallback if the full collar build exceeds Palomar's resource limits.
 
 The polygon statements are in a separate configuration because one Lean module cannot reproduce the names of the auxiliary proof terms (`dot._proof_1` and the like) that the library generates in several modules; Comparator would see different definitions. Comparator itself compares the types of the compared theorems and the definitions they use (runs below).
 
@@ -178,6 +180,9 @@ lake build                                   # we built the default targets firs
 lake comparator --config comparator.json
 lake comparator --config comparator_ngon.json
 lake comparator --paranoid --config comparator_ngon.json   # optional: all six kernels
+# After building N19Opt with ../scripts/build_n19opt.sh:
+# lake comparator --config comparator_n19.json
+# lake comparator --config comparator_n19_beats.json
 ```
 
 Putting the toolchain's `bin/` first on `PATH` also puts `nanoda_bin`, `lean4lean`, and the other kernels used by
