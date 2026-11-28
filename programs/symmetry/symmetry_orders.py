@@ -131,21 +131,21 @@ def main():
     c = bisect(lambda c: 4 * c**4 - 8 * c**3 + 4 * c**2 + 2 * c - 1, -0.5, 0.0)
     CA = c / (1 - c); S = np.sqrt(1 - c * c); SA = np.sqrt(1 - CA**2)
     Xs = CA * c / (2 * c * c - 1); Ys = CA * S / (2 * c * c - 1); Zs = np.sqrt((1 - CA) / 2)
-    report('triangles N=3 saddle 1 (polar pair + tilted)',
+    report('triangles N=3 saddle 1 (polar pair + tilted, C1)',
            [np.array([[0, 0, 1], [SA * c, -SA * S, CA], [SA, 0, CA]]), np.array([[0, 0, 1], [SA, 0, CA], [SA * c, SA * S, CA]]),
             np.array([[c, -S, 0], [Xs, Ys, Zs], [Xs, Ys, -Zs]])])
     rho = (s33 - 1) / 8; z = np.sqrt((15 + s33) / 32)
-    report('triangles N=3 saddle 2 (turbine)',
+    report('triangles N=3 saddle 2 (turbine, C3h)',
            [np.array([[-.5, s3 / 2, 0], [rho, 0, z], [rho, 0, -z]]), np.array([[-.5, -s3 / 2, 0], [-rho / 2, rho * s3 / 2, z], [-rho / 2, rho * s3 / 2, -z]]),
             np.array([[1, 0, 0], [-rho / 2, -rho * s3 / 2, z], [-rho / 2, -rho * s3 / 2, -z]])])
     U0 = np.array([[1, 0, -2], [1, s3, 1], [1, -s3, 1]]) / s5
-    report('triangles N=3 anti-optimum (three upright, belt)', [U0, (rotz(2 * np.pi / 3) @ U0.T).T, (rotz(4 * np.pi / 3) @ U0.T).T])
+    report('triangles N=3 anti-optimum (three upright, C3v belt)', [U0, (rotz(2 * np.pi / 3) @ U0.T).T, (rotz(4 * np.pi / 3) @ U0.T).T])
     c3 = bisect(lambda c: 4 * c**3 - 5 * c**2 + 2 * c + 2, -0.9, 0.0); th3 = np.arccos(c3); a = np.arccos(c3 / (1 - c3))
     Pt = lambda lon: np.array([np.sin(a) * np.cos(lon), np.sin(a) * np.sin(lon), np.cos(a)])
     R = np.arccos(np.sqrt((1 + c3) / (3 * (1 - c3))))
     cen = np.array([-1, 0, 0.]); n = np.array([0, 0, 1.]); e = np.array([0, -1., 0])
     T0 = np.array([np.cos(R) * cen + np.sin(R) * (np.cos(np.pi + 2 * np.pi * k / 3) * n + np.sin(np.pi + 2 * np.pi * k / 3) * e) for k in range(3)])
-    report('triangles N=3 anti-optimum (polar pair + upright)', [np.array([P, Pt(0), Pt(th3)]), np.array([P, Pt(0), Pt(-th3)]), T0])
+    report('triangles N=3 anti-optimum (polar pair + upright, Cs)', [np.array([P, Pt(0), Pt(th3)]), np.array([P, Pt(0), Pt(-th3)]), T0])
     report('triangles N=4 tetrahedron', T + [[B0, B1, B2]])
     # N = 5
     r3 = s3 / 2
@@ -185,7 +185,7 @@ def main():
     for d, N, tiles in [(4, 'N=6 cube', ngon_config(cube, 4)), (4, 'N=5 cube minus a face', ngon_config(cube, 4)[1:])]:
         report(f'squares {N}', tiles)
     if d4:
-        report('squares N=4 (programs/squares/n4_exact.py)', d4)
+        report('squares N=4 D2d (programs/squares/n4_exact.py)', d4)
     for d in (4, 6):
         r = lune_packings(d)
         report(f'{d}-gons N=3 prism', r['prism'])

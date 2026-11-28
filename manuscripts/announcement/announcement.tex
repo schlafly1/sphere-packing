@@ -1093,7 +1093,7 @@ at $c_i$ has its edge midpoints pointing to the neighbors of $c_i$. So each pent
 
 Removing one face from the icosahedron gives $19$ triangles with $\theta=72\dg$; these are $19$ of the $20$
 triangles of the Lean icosahedron packing (\code{s2\_ico\_packing} in \code{lean/RP2/N10.lean}). The area bound
-gives $\theta^*(19)\le60\dg+240\dg/19\approx72.64\dg$. The inscribed-circle bound does not help: at $\theta=72\dg$
+gives $\theta^*(19)\le60\dg+240\dg/19\approx72.63\dg$. The inscribed-circle bound does not help: at $\theta=72\dg$
 the inscribed circles have diameter $2r\approx41.81\dg$, while $19$ points can be spread with minimum distance above
 $45\dg$. The icosahedron minus a face is not optimal.
 
@@ -1110,7 +1110,7 @@ equilateral spherical triangles with pairwise disjoint interiors and edge cosine
 whose vertices are within $\varepsilon$, in each coordinate, of the corresponding vertices of the icosahedron minus a
 face.
 \end{enumerate}
-Hence $72.0289\dg<\theta^*(19)\le72.64\dg$ (the lower bound from (b) and the numerical value of its angle, the upper
+Hence $72.0289\dg<\theta^*(19)\le72.63\dg$ (the lower bound from (b) and the numerical value of its angle, the upper
 bound from area), and the icosahedron minus a face is not an optimal packing of $19$ triangles.
 \end{theorem}
 
@@ -1417,10 +1417,10 @@ North Pole as a vertex and a meridian edge, as in Class~I.}
 configuration & role & $\theta$ & exact $c=\cos\theta$ \\
 \midrule
 Class I, Class II & global optima & $120\dg$ & $-1/2$ \\
-polar pair + 1 tilted ($C_s$) & saddle & $118.26060233\dg$ & root of $4c^4-8c^3+4c^2+2c-1$ \\
+polar pair + 1 tilted ($C_1$) & saddle & $118.26060233\dg$ & root of $4c^4-8c^3+4c^2+2c-1$ \\
 3 tilted (equatorial ``turbine'', $C_{3h}$) & saddle & $114.93154690\dg$ & $-(1+\sqrt{33})/16$ \\
-polar pair + 1 upright ($C_{2v}$) & anti-optimum & $114.69498031\dg$ & root of $4c^3-5c^2+2c+2$ \\
-3 upright (equatorial belt, $D_{3h}$) & anti-optimum & $104.47751219\dg$ & $-1/4$ \\
+polar pair + 1 upright ($C_s$) & anti-optimum & $114.69498031\dg$ & root of $4c^3-5c^2+2c+2$ \\
+3 upright (equatorial belt, $C_{3v}$) & anti-optimum & $104.47751219\dg$ & $-1/4$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1452,7 +1452,7 @@ For each of the two saddles of Table~\ref{tab:n3crit}, the configuration is an e
 (\code{n3Saddle1Packing}, at the unique root of the quartic in $(-1/2,0)$; \code{n3Saddle2Packing}, over
 $\mathbb{Q}(\sqrt3,\sqrt{33})$), and:
 \begin{enumerate}[label=(\alph*)]
-\item \emph{First-order stationarity.} With positive multipliers on the active contacts (five for the $C_s$ saddle,
+\item \emph{First-order stationarity.} With positive multipliers on the active contacts (five for the $C_1$ saddle,
 three for the turbine), a Farkas identity shows that every first-order motion of the three triangles that keeps the
 linearized contacts feasible has nonnegative change in edge cosine, so it does not enlarge the triangles. The
 linearized contacts are proved to be the derivatives of the actual contact functions along the motion.
@@ -1475,8 +1475,8 @@ behind the minimax picture are Lean theorems in \code{lean/SphereTriangles/N3Opt
 \code{tilted\_crease\_quadratic\_coeff\_neg}).
 
 \paragraph{What Lean proves about the anti-optima.}
-For the anti-optima the situation is weaker. Lean constructs the $D_{3h}$ belt as a packing
-(\code{n3UprightEquatorialPacking}, at $\cos\theta=-1/4$). For the $C_{2v}$ configuration Lean proves the closed form
+For the anti-optima the situation is weaker. Lean constructs the $C_{3v}$ belt as a packing
+(\code{n3UprightEquatorialPacking}, at $\cos\theta=-1/4$). For the $C_s$ configuration Lean proves the closed form
 (the cubic, its Cardano root, and a rational bracket: \code{antiOpt3\_cardano\_root\_identity},
 \code{antiOpt3\_root\_rational\_bounds}), but it does not construct that configuration as a packing. Lean also proves
 the algebraic identities used in the anti-optimality argument: the derivative identity along the equatorial slice
@@ -1664,7 +1664,7 @@ R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg,\qquad \cos^2R_0=\sqrt5-2 .
 Let $\tau=(\sqrt5-1)/2$. In the candidate packing, square~$0$ has vertices $(a,b,-a)$, $(-d,-e,-c)$, $(-c,-e,-d)$, and
 $(-a,b,a)$ with $a=\tau/\sqrt2$ and $b=\sqrt\tau$ (the remaining coordinates are given in \cite{ManSquares}), and squares
 $1,2,3$ are its images under $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$, and $\mathrm{diag}(-1,-1,1)$. The vertices lie
-in $\mathbb{Q}(\sqrt2,\sqrt\tau)$, the symmetry group is the Klein four-group $D_2$, and every pair of squares meets edge to
+in $\mathbb{Q}(\sqrt2,\sqrt\tau)$, the symmetry group is $D_{2d}$ of order $8$ (its rotation subgroup is the Klein four-group $D_2$), and every pair of squares meets edge to
 edge, with $24$ active vertex-on-plane contacts (Figure~\ref{fig:sqn4}).
 
 \begin{proposition}\label{prop:sq4lower}
@@ -1697,7 +1697,7 @@ certificates; it is not finished, and we draw no conclusion from it here.
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.36\textwidth]{fig_sq_n4.pdf}
-\caption{Four squares at $R_0=\arctan\sqrt{1+\sqrt5}$, the exact $D_2$ packing. Optimality is proved only to within
+\caption{Four squares at $R_0=\arctan\sqrt{1+\sqrt5}$, the exact $D_{2d}$ packing. Optimality is proved only to within
 $0.01$ radian.}
 \label{fig:sqn4}
 \end{figure}
@@ -2004,9 +2004,7 @@ the sphere (rotations and reflections) that map the set of tiles to itself; it i
 by two hemispheres. Where the packing column names several packings, the orders are listed in the same order. For
 $N=8$ the order is $48$ for the regular octahedron, $16$ for the twist by $45\dg$, and $8$ for any other twist. For
 $N=19$ it is the order for the packing found, which has no mirror symmetry.
-$^\dagger$ Computed numerically from the coordinates of the packings in the repository (\code{programs/symmetry/symmetry\_orders.py}); smaller than the order of the point group named in the
-packing column.
-$^\ddagger$ The order of $D_{2d}$, which contains the rotation group $D_2$ of Section~\ref{sec:sq4} with index $2$.}\label{tab:summary}\\
+}\label{tab:summary}\\
 \toprule
  & value & packing & $|G|$ & how it is known \\
 \midrule
@@ -2020,19 +2018,19 @@ $^\ddagger$ The order of $D_{2d}$, which contains the rotation group $D_2$ of Se
 \endlastfoot
 triangles, $N=2$ & $\theta^*=180\dg$, attained only by degenerate triangles & two opposite hemispheres & $\infty$ & Lean, unconditional \\
 triangles, $N=3$ & $\theta^*=120\dg$ & Class I and Class II & 6; 2 & Lean, unconditional (bound and classification) \\
-\quad saddles & $118.2606\dg$, $114.9315\dg$ & $C_s$ pass, $C_{3h}$ turbine & 1$^\dagger$; 6 & Lean, at the level of packings and contacts (Thm.~\ref{thm:saddles}) \\
-\quad anti-optima & $114.6950\dg$, $104.4775\dg$ & $C_{2v}$ pass, $D_{3h}$ belt & 2$^\dagger$; 6$^\dagger$ & closed forms Lean; $D_{3h}$ packing Lean; anti-optimality a paper proof whose algebra Lean checks \\
+\quad saddles & $118.2606\dg$, $114.9315\dg$ & $C_1$ pass, $C_{3h}$ turbine & 1; 6 & Lean, at the level of packings and contacts (Thm.~\ref{thm:saddles}) \\
+\quad anti-optima & $114.6950\dg$, $104.4775\dg$ & $C_s$ pass, $C_{3v}$ belt & 2; 6 & closed forms Lean; $C_{3v}$ packing Lean; anti-optimality a paper proof whose algebra Lean checks \\
 triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & 24 & Lean, unconditional \\
 triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & 6 & existence Lean; bound and uniqueness Lean, modulo \code{native\_decide} (a search run inside Lean; Sec.~\ref{sec:n5}) \\
 triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & 6 & local certificate (floating point with explicit margins); global search must be rerun \\
 triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & 6 & conjecture \\
 triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & 48, 16, or 8 & Lean, unconditional \\
-triangles, $N=19$ & $72.0289\dg<\theta^*\le72.64\dg$; conjectured $\theta^*=\theta_s\approx72.0289377397\dg$ & $C_3$ packing; strict isolated local maximum & 3 & $\ge$: Lean (\code{n19opt\_feasible}, \code{collar\_strict\_max}) plus numerical degree conversion; strict local maximum in an explicit collar, up to rotation, Lean (Thm.~\ref{thm:n19max}); $\le$: area; global optimality numerical only (Thm.~\ref{thm:n19}, Conj.~\ref{conj:n19}) \\
+triangles, $N=19$ & $72.0289\dg<\theta^*\le72.63\dg$; conjectured $\theta^*=\theta_s\approx72.0289377397\dg$ & $C_3$ packing; strict isolated local maximum & 3 & $\ge$: Lean (\code{n19opt\_feasible}, \code{collar\_strict\_max}) plus numerical degree conversion; strict local maximum in an explicit collar, up to rotation, Lean (Thm.~\ref{thm:n19max}); $\le$: area; global optimality numerical only (Thm.~\ref{thm:n19}, Conj.~\ref{conj:n19}) \\
 triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & 120 & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness a paper proof (Thm.~\ref{thm:n20}), not Lean \\
 \midrule
 squares, $N=2$ & $R^*_4=90\dg$ ($\cos^2R=0$), degenerate & two opposite hemispheres & $\infty$ & Lean, unconditional \\
 squares, $N=3$ & $R^*_4=\arccos(1/\sqrt7)\approx67.7923\dg$ & right prism, unique & 12 & Lean, unconditional, as $d=4$ of Thm.~\ref{thm:ngon3}; bound, attainment, and equality conditions also in \code{SquaresN3} (Thm.~\ref{thm:sq3}) \\
-squares, $N=4$ & $R_0\le R^*_4(4)<\mathrm{fl}(R_0)+0.01$ rad, where $R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$ & exact $D_2$ packing & 8$^\ddagger$ & exact check of the packing; interval search, not Lean; exact optimality open \\
+squares, $N=4$ & $R_0\le R^*_4(4)<\mathrm{fl}(R_0)+0.01$ rad, where $R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$ & exact $D_{2d}$ packing & 8 & exact check of the packing; interval search, not Lean; exact optimality open \\
 squares, $N=5$ & $R^*_4=\arccos(1/\sqrt3)\approx54.7356\dg$, same as $N=6$ & cube minus one face, unique & 8 & bound and attainment Lean, unconditional (\code{n5\_squares\_sharp}); uniqueness a paper proof (Thm.~\ref{thm:sq5}) \\
 squares, $N=6$ & $R^*_4=\arccos(1/\sqrt3)\approx54.7356\dg$ & cube, unique up to rotation & 48 & Lean, unconditional \\
 \midrule
