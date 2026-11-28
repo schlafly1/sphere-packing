@@ -111,20 +111,24 @@ grep -rnw -E 'sorry|admit' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N
 grep -rn -E '^\s*axiom ' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F64 N5Native
 ```
 
-**Comparator (optional, Linux only).** `lean/comparator.json`, `lean/comparator_ngon.json`, and
-`lean/comparator_n19.json` (with the lighter fallback `lean/comparator_n19_beats.json`) compare the
-statement files `Challenge.lean`, `ChallengeNGon.lean`, and `ChallengeN19.lean` (or `ChallengeN19Beats.lean`)
-with the proofs. The N=19 Solution modules are not default Lake targets; build `N19Opt` first with
-`scripts/build_n19opt.sh`. `lake comparator` needs Linux with the
+**Comparator (optional, Linux only).** `lean/comparator.json` and `lean/comparator_ngon.json`
+compare the statement files `Challenge.lean` and `ChallengeNGon.lean` with the proofs.
+The \(N=19\) Palomar submission entry is `lean/comparator_n19_beats.json`
+(`ChallengeN19Beats` / `SolutionN19Beats`, only `n19opt_beats_ico`); `SolutionN19Beats`
+is not a default Lake target, but `N19Opt.Beats` is a light library. The full collar
+configuration `lean/comparator_n19.json` is an offline check, not a Palomar entry:
+`ChallengeN19` and `SolutionN19` are not default Lake targets, because a Palomar-like
+16 CPU / 32 GiB build of `SolutionN19` OOMs. `lake comparator` needs Linux with the
 bubblewrap sandbox (`bwrap`) and an existing `/run/user` directory:
 
 ```bash
 sudo apt install bubblewrap      # we used bwrap 0.12.0 on Debian 13, x86-64
 sudo mkdir -p /run/user          # without it: "bwrap: Can't create file /run/user: Read-only file system"
 cd lean && lake comparator --config comparator.json && lake comparator --config comparator_ngon.json
-# After building N19Opt:
+# N=19 Palomar entry (after `lake build ChallengeN19Beats SolutionN19Beats`):
+lake comparator --config comparator_n19_beats.json
+# Offline full-collar check only (not a Palomar entry; SolutionN19 OOMs at 32 GiB):
 # lake comparator --config comparator_n19.json
-# lake comparator --config comparator_n19_beats.json
 ```
 
 Run it with the pinned toolchain's `bin/` first on `PATH`; each run ends with `Your solution is okay!`. Details,

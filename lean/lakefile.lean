@@ -34,12 +34,17 @@ lean_lib ChallengeNGon where
 lean_lib SolutionNGon where
   roots := #[`SolutionNGon]
 
-@[default_target]
+/-- Not a default target and not a Palomar submission entry: states the full N=19
+collar theorems for an offline Comparator check (`comparator_n19.json`). A
+Palomar-like 16 CPU / 32 GiB build of `SolutionN19` exhausts memory, so this
+Challenge is kept out of the default `lake build`. The Palomar N=19 entry is
+`ChallengeN19Beats`. -/
 lean_lib ChallengeN19 where
   roots := #[`ChallengeN19]
 
 /-- Not a default target: re-exports the heavy library `N19Opt`. Build `N19Opt` first with
-`../scripts/build_n19opt.sh`. Used by `comparator_n19.json`. -/
+`../scripts/build_n19opt.sh`. Used only for the offline `comparator_n19.json` check, not
+for the Palomar N=19 submission. -/
 lean_lib SolutionN19 where
   roots := #[`SolutionN19]
 
@@ -47,7 +52,8 @@ lean_lib SolutionN19 where
 lean_lib ChallengeN19Beats where
   roots := #[`ChallengeN19Beats]
 
-/-- Not a default target: re-exports `N19Opt.Beats`. Used by `comparator_n19_beats.json`. -/
+/-- Not a default target: re-exports `N19Opt.Beats`. Used by the Palomar N=19
+submission entry `comparator_n19_beats.json`. -/
 lean_lib SolutionN19Beats where
   roots := #[`SolutionN19Beats]
 

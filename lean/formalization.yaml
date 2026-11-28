@@ -34,11 +34,18 @@ project:
     the cube faces (or five of them) when 4 divides n, and uniqueness up to
     rotation for four n-gons (3 divides n) and six n-gons (4 divides n). It also proves
     sharp bounds for equilateral triangles on the projective plane RP^2 for
-    N=1, 2, 3, 4, 10. All of these use only the standard axioms. Three
-    Comparator configurations compare a subset of them: comparator.json
-    (triangles and squares), comparator_ngon.json (regular n-gons), and
-    comparator_n19.json (the N=19 collar theorems). A lighter fallback,
-    comparator_n19_beats.json, compares only n19opt_beats_ico.
+    N=1, 2, 3, 4, 10. All of these use only the standard axioms. Two Comparator
+    configurations are existing Palomar-style entries: comparator.json
+    (triangles and squares) and comparator_ngon.json (regular n-gons).
+    The Palomar-submitted N=19 entry is comparator_n19_beats.json,
+    which compares only n19opt_beats_ico. The full collar theorems are
+    Lean-checked offline through comparator_n19.json; that
+    configuration is not a Palomar entry, because a Palomar-like 16 CPU
+    / 32 GiB build of SolutionN19 exhausts memory and the kernel replay
+    exceeds Palomar's 5.5 hour budget. The area upper bound 60 degrees
+    + 240 degrees / 19, about 72.63 degrees, is a paper argument, not a
+    named Lean theorem, and the exact value of theta*(19) is
+    conjectural.
     Separately, the global N=5 theorem (no packing below edge cosine -1/8, and
     every packing at -1/8 congruent to the K_{2,3} packing,
     N5Native.FullR1.n5_optimal) is proved using native_decide 8,108 times, so
@@ -147,13 +154,19 @@ status:
     and two, four, five, and six regular n-gons (N=2 hemispheres; bounds
     for N=4, 5, 6; attainment by the tetrahedron when 3 divides n and by
     the cube when 4 divides n; optimal centers and uniqueness up to
-    rotation for N=4 and N=6). Compared through comparator_n19.json: the
-    N=19 exact packing that beats the icosahedron minus a face
-    (n19opt_beats_ico) and the collar theorems collar_optimum, collar_inf,
-    collar_localized, collar_strict_max, and collar_isolated (an isolated
-    strict local maximum inside an explicit collar; global optimality is
-    conjectural). A lighter fallback comparator_n19_beats.json compares only
-    n19opt_beats_ico.
+    rotation for N=4 and N=6). The Palomar-submitted N=19 entry is
+    comparator_n19_beats.json, which compares only n19opt_beats_ico (an
+    exact packing that beats the icosahedron minus a face). Offline
+    Lean-checked, not a Palomar entry, through comparator_n19.json: the
+    same beats theorem together with the collar theorems
+    collar_optimum, collar_inf, collar_localized, collar_strict_max,
+    and collar_isolated (an isolated strict local maximum inside an
+    explicit collar). A Palomar-like 16 CPU / 32 GiB build of
+    SolutionN19 is killed at 32.00 GiB; the kernel replay accepted the
+    full config in 23,817.87 s (6.6 h, above Palomar's 5.5 h budget)
+    with peak RSS 8,941,120 KiB (8.53 GiB). The area upper bound of
+    about 72.63 degrees is paper-only; the exact value of theta*(19) is
+    conjectural.
     Lean theorems in the default build, standard axioms only, but not in a
     Comparator configuration: the N=3 triangle saddle theorems
     (SphereTriangles.N3Saddles; the completeness of the listed tight contacts
@@ -215,8 +228,11 @@ fidelity:
     SymPy check that the listed tight contacts are complete. The N3Saddles,
     N19.n19_exists, N19Local, SquaresN5, PentagonN3, and RP2 theorems are Lean
     theorems with the standard axioms but are not compared by Comparator. The
-    N19Opt collar theorems and n19opt_beats_ico are compared through
-    comparator_n19.json.
+    Palomar-submitted N=19 statement is n19opt_beats_ico, compared through
+    comparator_n19_beats.json. The N19Opt collar theorems are Lean-checked
+    offline through comparator_n19.json and are not a Palomar entry. The
+    area upper bound of about 72.63 degrees is paper-only; the exact value
+    of theta*(19) is conjectural.
 
 review:
   status: "unchecked"
@@ -225,14 +241,19 @@ review:
     (docs/print_axioms.sh, 183 theorems in the default build, each depending
     only on propext, Classical.choice, and Quot.sound). lake comparator from
     Lean 4.35.0-rc2 was run by the author on comparator.json and
-    comparator_ngon.json (results in docs/LEAN.md). The N=19 configurations comparator_n19.json and
-    comparator_n19_beats.json were compared on 26 November 2026 (results
-    in docs/LEAN.md). lake comparator accepts the beats fallback (Lean
-    kernel and --paranoid). After a Challenge-only fix for auto-generated
-    _proof_N names, a definition comparison of comparator_n19.json is
-    identical; a full-collar kernel replay was started after that fix.
-    A clean 32 GiB / 16-CPU build of SolutionN19 OOMs; SolutionN19Beats
-    fits. For the N=5 native_decide proof, leanchecker
+    comparator_ngon.json (results in docs/LEAN.md). The Palomar-submitted
+    N=19 entry comparator_n19_beats.json was accepted on 26 November 2026
+    by the Lean kernel (18.73 s, peak 2.50 GiB) and by --paranoid
+    (51.27 s, peak 2.50 GiB). The full-collar configuration
+    comparator_n19.json is an offline check, not a Palomar entry: after a
+    Challenge-only fix for auto-generated _proof_N names, the Lean kernel
+    accepted it on 27 November 2026 in 23,817.87 s (6.6 h, above Palomar's
+    5.5 h budget) with peak RSS 8,941,120 KiB (8.53 GiB). A clean 16 CPU /
+    32 GiB build of SolutionN19 was OOM-killed in 3 min 693 ms at a 32.00
+    GiB cgroup peak; SolutionN19Beats under the same cap finished in
+    11.80 s with a cgroup peak of 898 MiB. A --paranoid run of the full
+    config was still in progress on 28 November 2026 (lean4lean and
+    nanoda had accepted; con-leche was running). For the N=5 native_decide proof, leanchecker
     --fresh (Lean 4.35.0-rc2) replayed N5Native.FullR1.N5 (November 21, 2026,
     exit 0) and N5Native.Optimal (November 22, 2026, exit 0) through the
     kernel; those replays accept each native_decide step as an axiom and do
@@ -381,17 +402,17 @@ alignment:
       lean: "SphereTriangles.N19Opt.n19opt_beats_ico"
       module: "N19Opt.Beats"
       status: "proved"
-      note: "Compared through comparator_n19.json (ChallengeN19 / SolutionN19) and the lighter fallback comparator_n19_beats.json (ChallengeN19Beats / SolutionN19Beats). cFeas < 1/sqrt(5) and the vertex angle exceeds 72 degrees. Non-default library N19Opt (this theorem is a light target). Integer facts by decide +kernel; no native_decide."
+      note: "Palomar-submitted through comparator_n19_beats.json (ChallengeN19Beats / SolutionN19Beats). Also included in the offline comparator_n19.json check (not a Palomar entry). cFeas < 1/sqrt(5) and the vertex angle exceeds 72 degrees. Non-default library N19Opt (this theorem is a light target). Integer facts by decide +kernel; no native_decide."
     - source: "Triangles N=19, explicit collar around the best known packing (epsilon-bound)"
       lean: "SphereTriangles.N19Opt.collar_optimum, SphereTriangles.N19Opt.collar_inf"
       module: "N19Opt.Collar"
       status: "proved"
-      note: "Compared through comparator_n19.json (ChallengeN19 / SolutionN19). Non-default library N19Opt (about 4 GB of RAM per branch module; scripts/build_n19opt.sh). Integer facts by decide +kernel. An epsilon-bound; see the next entry."
+      note: "Offline Lean-checked through comparator_n19.json (ChallengeN19 / SolutionN19); not a Palomar submission entry (a Palomar-like 16 CPU / 32 GiB build of SolutionN19 OOMs, and the kernel replay exceeds the 5.5 hour budget). Non-default library N19Opt (about 4 GB of RAM per branch module; scripts/build_n19opt.sh). Integer facts by decide +kernel. An epsilon-bound; see the next entry."
     - source: "Triangles N=19, a packing ws of the collar with every other packing of the collar at u > us (isolated strict local maximum in the collar, gauge w 0 = 0)"
       lean: "SphereTriangles.N19Opt.Kz.collar_strict_max, SphereTriangles.N19Opt.Kz.collar_isolated, SphereTriangles.N19Opt.Sh.collar_localized"
       module: "N19Opt.Kz.Attained, N19Opt.Sh.Strict"
       status: "proved"
-      note: "Compared through comparator_n19.json (ChallengeN19 / SolutionN19). Non-default library N19Opt (64 Kz/C modules at about 10 GB of RAM and 5-10 minutes each; scripts/build_n19opt.sh). Integer facts by decide +kernel; no native_decide. collar_unique is proved in N19Opt.Kz.AllCerts but is not compared: its type uses the technical Constraints predicate rather than ConfigDisjoint; collar_strict_max is the packing-level uniqueness statement. Only inside the collar; global optimality is conjectural."
+      note: "Offline Lean-checked through comparator_n19.json (ChallengeN19 / SolutionN19); not a Palomar submission entry. Non-default library N19Opt (64 Kz/C modules at about 10 GB of RAM and 5-10 minutes each; scripts/build_n19opt.sh). Integer facts by decide +kernel; no native_decide. collar_unique is proved in N19Opt.Kz.AllCerts but is not compared: its type uses the technical Constraints predicate rather than ConfigDisjoint; collar_strict_max is the packing-level uniqueness statement. Only inside the collar; global optimality is conjectural. The area upper bound of about 72.63 degrees is paper-only; the exact value of theta*(19) is conjectural."
     - source: "Squares N=5, cos^2 R at least 1/3, attained by the cube minus a face"
       lean: "SphereTriangles.SquaresN5.n5_squares_sharp"
       module: "SphereTriangles.SquaresN5"
