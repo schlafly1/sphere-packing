@@ -43,27 +43,36 @@ Roger Schlafly\thanks{ORCID: \href{https://orcid.org/0009-0006-9524-245X}{0009-0
 \maketitle
 
 \begin{abstract}
-We find the first maximal packings of congruent regular spherical polygons that do not arise from tilings. In particular we find all optimal packings on the 2-sphere of three regular $d$-gons, four hexagons, five squares, and eleven pentagons, along with infinite families of additional examples. For nineteen triangles we show that the icosahedron with one face removed is not optimal.
-Using a verified numerical calculation, we find the maximal packing of five triangles.
-We also find the first examples of local maxima, saddle points, and anti-optimum configurations of triangles. Finally we give the maximal packings of two and three triangles on the projective plane. Uniqueness, where it holds, is proved up to congruence. Most of these results are verified in Lean. The Lean sources, the programs, and instructions for checking them are at \url{https://github.com/schlafly1/sphere-packing}.
+We find the first maximal packings of regular spherical polygons that do not arise from tilings, giving sharp bounds on the largest achievable area. We find all maximal packings on the 2-sphere of three regular $d$-gons, four hexagons, five squares, and eleven pentagons, along with infinite families of additional examples. We show that 19 of the 20 icosahedron triangles can be perturbed to a larger area locally maximal packing.
+Using a verified numerical computation, we find the maximal packing of five triangles.
+We also find the first examples of local maxima, saddle points, and anti-optimum configurations of triangles. Finally we produce the maximal packings of two and three triangles on the projective plane. Uniqueness, where it holds, is proved up to congruence. Most of these results are verified in Lean. The Lean sources, the programs, and instructions for checking them are available at  \cite{githubFiles}. 
 \end{abstract}
 \section{Introduction}\label{sec:intro}
 
+The search for optimal packings in Euclidean space has a long history. It asks how densely can one pack equal sized circles in the plane, or equal sized balls in space? This paper concerns a closely related question: packing congruent regular polygons on the unit sphere. A {\em packing} of $N$ copies of a regular $d$-sided polygon $P$ in the 2-sphere is a collection of congruent copies of $P$ with disjoint interiors. The packing is {\em maximal} if no packing by the same number of regular $d$-sided polygons exists in which the polygons are larger. 
+The \emph{density} of a packing is the total area of the pieces divided by the area $4\pi$ of the sphere, so a maximal packing maximizes the density. A packing is a \emph{tiling}
+if there are no gaps, i.e., if the union of the pieces is the entire sphere, so that the density is one. Two packings are {\em congruent} if there is an isometry of the 2-sphere that takes the vertices and edges of one to the vertices and edges of the other.  A maximal packing is {\em unique} if any other maximal packing is congruent.
 
- The search for optimal packings in Euclidean space has a long history. It asks how densely can one
-pack equal sized circles in the plane, or equal sized balls in space? This paper concerns a closely related question: packing congruent regular polygons on the unit sphere. A {\em packing} of $N$ copies of a regular $d$-sided polygon $P$ in the 2-sphere is a collection of congruent copies of $P$ with disjoint interiors. The packing is {\em maximal} if no packing by the same number of regular $d$-sided polygons exists in which the polygons are larger.
-The \emph{density} of a packing is
-the total area of the pieces divided by the area $4\pi$ of the sphere. A packing is a \emph{tiling}
-if there are no gaps, i.e., if the union of the pieces is the entire sphere, so that the density is $1$.
 
-The five platonic solids give packings of the sphere into four, eight and twenty triangles, six squares, and twelve pentagons. Any tiling is necessarily an optimal packing, because no packing can have density greater than $1$. Each of these is a configuration where a collection of $N$ regular polygons achieve the largest possible size. In this paper we describe and prove the maximality of explicit polygonal packings for a range of $N$ and $d$. These are the first provable maxima not arising from a tiling. An example is given in Figure~\ref{fig:n3}, which shows the two maximal packings of the 2-sphere by three regular triangles.
+
+The five platonic solids give packings of the sphere into four, eight, and twenty triangles, six squares, and twelve pentagons. Any tiling is necessarily an optimal packing, because no packing can have density greater than one. Each of these is a configuration where a collection of $N$ regular polygons achieve the largest possible size. In this paper we describe and prove the maximality of explicit polygonal packings for a range of $N$ and $d$. These are the first provable maxima not arising from a tiling. Examples are shown in Figure~\ref{example1} and Figure~\ref{example2}.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.2\textwidth]{01_three_triangles_class_I_north.jpg} \ \ 
+\includegraphics[width=0.2\textwidth]{02_three_triangles_class_I_south.jpg} \ \ \ \ \ \ \ \ \ \ \ 
+\includegraphics[width=0.2\textwidth]{03_three_triangles_class_II_north.jpg} \ \ 
+\includegraphics[width=0.2\textwidth]{04_three_triangles_class_II_south.jpg}
+\caption{Two distinct maximal packings of the 2-sphere by three regular triangles. The white regions are not covered. The first configuration, at left, corresponds to three faces of the regular
+tetrahedron. In the second configuration one of the triangles is reflected across the equator.}
+\label{example1}
+\end{figure}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.3\textwidth]{fig_n3_optima.pdf}
-\caption{Two distinct maximal packings of the 2-sphere by three regular triangles. The first consists of three faces of the regular
-tetrahedron. In the second, one of the triangles is reflected across the equator.}
-\label{fig:n3}
+\includegraphics[width=0.2\textwidth]{13_five_triangles_optimal_front.jpg} \ \ 
+\includegraphics[width=0.2\textwidth]{14_five_triangles_optimal_back.jpg}  
+\caption{A maximal packing of the 2-sphere  by five regular triangles. The configuration is unique.}
+\label{example2}
 \end{figure}
 
 The problem of packing congruent regular polygons generalizes the classical problem of finding $N$ non-overlapping circles on a sphere with maximal possible radius, known as the {\em Tammes problem} \cite{Tammes1930,WikiTammes}. Optimal circle configurations are known only for $N=2$ to $15$ and $24$; Cohn's table of spherical codes \cite{CohnTable} keeps an up-to-date list of these cases, with references. Packing regular polygons on a sphere raises additional difficulties, since polygons have orientations as well as centers.
@@ -75,7 +84,18 @@ tetrahedron with one vertex at the center of the sphere cuts out a spherical tri
 and interior angle $\arccos(1/3)\approx 70.53\dg$. The maximal number of triangles of this size in a packing is known only to be $20$, $21$, or $22$
 \cite{OSV2026}.
 
-In their 2001 paper {\em Packing of Equal Regular Pentagons on a Sphere}, Tarnai and Gáspár asked ``How must $n$ equal non-overlapping regular spherical pentagons be packed on a sphere?'' so as to maximize their size \cite{TarnaiGaspar}. They identified locally optimal arrangements for various values of $N$, and noted that the polygon problem is more difficult than its circular counterpart because the combinatorial structure of contacts between polygons is less readily characterized. While they conjectured various optimal configurations, they did not establish global optimality except for $N=12$, the dodecahedral tiling.
+In their 2001 paper {\em Packing of Equal Regular Pentagons on a Sphere}, Tarnai and Gáspár asked ``How must $n$ equal non-overlapping regular spherical pentagons be packed on a sphere?'' so as to maximize their size \cite{TarnaiGaspar}. They identified locally optimal arrangements for various values of $N$, and noted that the polygon problem is more difficult than its circular counterpart because the combinatorial structure of contacts between polygons is less readily characterized. While they conjectured various optimal configurations, they did not establish global optimality except for $N=12$, the dodecahedral tiling.  In Figure~\ref{fig:pentagons} we show optimal packings of the sphere by two and 11 pentagons.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.2\textwidth]{06_three_pentagons_class_I_south.jpg} \ \ 
+\includegraphics[width=0.2\textwidth]{05_three_pentagons_class_I_north.jpg}  \ \ \ \ \ \ \ \ \ \ \ 
+\includegraphics[width=0.2\textwidth]{08_three_pentagons_class_II_south.jpg} \ \ 
+\includegraphics[width=0.2\textwidth]{07_three_pentagons_class_II_north.jpg}  \ \ \ \ \ \ \ \ \ \ \ 
+\includegraphics[width=0.2\textwidth]{16_eleven_pentagons_optimal.jpg}  
+\caption{Two maximal packings of the 2-sphere  by three pentagons and one by 11 pentagons.}
+\label{fig:pentagons}
+\end{figure}
 
 In a more recent paper, de Oliveira Filho, Spomer, and Vallentin explored the general problem \cite{OSV2026}. They observed that ``proving maximality is substantially more difficult'' for spherical polygons than for spherical circles, and that rigorous proofs of optimality were known only when the polygons tile the sphere. In some cases they established that a given number of congruent polygons cannot be packed when the polygons exceed a specified size, though without identifying globally optimal configurations. %Fundamental questions about maximal area, packing density, and the geometry of optimal arrangements remain open even for small numbers of congruent regular spherical triangles, squares, or pentagons.
 
@@ -86,31 +106,29 @@ Our contribution to this problem includes the following:
     \item {\bf Three $d$-gons, $d$ odd:} A maximal packing of three congruent regular spherical $d$-gons, with $d$ odd consists of $d$-gons with area equal to $\pi$. There are exactly two such configurations, up to isometry of the sphere and permutations of the polygons and their vertices. So there are exactly two maximal configurations of three regular triangles, three regular pentagons, three regular heptagons, etc. In each the three maximal $d$-gons have area $\pi$.
  \item {\bf Three $d$-gons, $d$ even:} A maximal packing of three congruent regular spherical $d$-gons, with $d$ even, consists of three $d$-gons with area converging to $\pi$ for large $d$. The maximal configuration is unique.
   \item {\bf Four $d$-gons for $d=3k$:} For example four hexagons and four nonagons. This follows from the solution to the  Tammes problem for four points. The maximal packing is unique.
-  \item {\bf Five triangles:} There is a unique maximal configuration of five triangles, up to isometry and permutation. This configuration, shown in Figure~\ref{fig:n5}, has a closed form expression. The fact that it is maximal was proved by an extensive computation, run and checked inside Lean (with \code{native\_decide}; Section~\ref{sec:n5}).
+ \item {\bf Five squares:} The optimal configuration consists of five of the six spherical squares forming a spherical cube. This follows from the solution to the  Tammes problem for five points. The maximal packing is unique.
+ \item {\bf Five triangles:} There is a unique maximal configuration of five triangles, up to isometry and permutation. This configuration, shown in Figure~\ref{fig:n5}, has a closed form expression. The fact that it is maximal was proved by an extensive computation, run and checked inside Lean (with \code{native\_decide}; Section~\ref{sec:n5}).
 \item {\bf Six $d$-gons for $d=4k$}: In addition to the Platonic cube this case includes six octagons and six 12-gons. It follows from the solution to the  Tammes problem for six points.
-\item {\bf Five squares:} The optimal configuration consists of five of the six spherical squares forming a spherical cube. This follows from the solution to the  Tammes problem for five points. The maximal packing is unique.
  \item  {\bf Eleven pentagons:} The optimal configuration consists of 11 of the 12 pentagons forming a spherical dodecahedron. This follows from the solution to the  Tammes problem for 11 points. The maximal packing is unique.
  \item {\bf Twelve $d$-gons for $d=5k$}: In addition to the Platonic dodecahedron, this case includes 12 decagons and 12 15-gons. This follows from the solution to the Tammes problem for 12 points. The maximal packing is unique.
-
- \item {\bf Nineteen triangles:} Surprisingly, the triangles in an optimal configuration are larger than the 20 triangles found in a spherical icosahedron. The best packing we know is connected to nineteen icosahedral triangles by a path of congruent triangle packings of increasing size. Whether it is optimal is open.
+ \item {\bf Nineteen triangles:} Surprisingly, the triangles in an optimal configuration are larger than the 20 triangles found in a spherical icosahedron. We find a locally maximal packing. It is connected to 19 icosahedral triangles by a path of triangle packings of increasing size.
  \item  {\bf Two and three triangles on the projective plane:} Packings of the real projective plane can be viewed as packings of the sphere, with an antipodal symmetry. There are 2 types of maximal packings of 2 triangles and 3 types of maximal packings of 3 triangles on the projective plane; within each type the triangles can still move, so these optima are not unique. These are covered by 4 and 6 triangles on the sphere with antipodal symmetry.
 \end{enumerate}
 
 
 The uniqueness statements hold up to isometry of the 2-sphere, permutation of the $d$-gons, and isometries of each individual $d$-gon.
 
-Each of these claims is rigorously proved. Some cases have short proofs that could easily have been previously found, but seem to have escaped notice. Some proofs are traditional and are presented along with a Lean verification. Others rely on extensive, provably rigorous computations. The precise nature of each proof will be described later.
+Each of these claims is rigorously proved. Some  have short proofs that could easily have been previously found, but seem to have escaped notice. Some proofs are traditional and are presented along with a Lean verification. Others rely on extensive, provably rigorous computations. The  nature of each proof will be described.
 
-
-\paragraph{Organization of the Paper.}
+\paragraph{Organization and Summary of Results.}
+Section~\ref{sec:defs} sets up notation and the two basic bounds.
 Section~\ref{sec:three} proves the results for three regular $d$-gons, states the Lean form of the theorem
 (Section~\ref{sec:ngon3}), and gives the explicit packings of three triangles, squares, and pentagons
-(Section~\ref{sec:three-small}). Section~\ref{sec:defs} sets up notation and the two basic bounds,
-Section~\ref{sec:tilings} treats tilings, and Section~\ref{sec:gaps} treats other optimal packings with gaps:
+(Section~\ref{sec:three-small}). Section~\ref{sec:tilings} treats tilings, and Section~\ref{sec:gaps} treats other optimal packings with gaps:
 triangles in a hemisphere, five squares and eleven pentagons (Section~\ref{sec:tammessharp}), nineteen triangles,
 and two, four, five, six, eleven, and twelve regular $d$-gons (Section~\ref{sec:ngonmany}).
 Section~\ref{sec:method} describes the computer-assisted method, and Sections~\ref{sec:n3} to~\ref{sec:sq4} treat
-the saddles and anti-optima of three triangles, five and six triangles, and four squares. Table~\ref{tab:summary} summarizes the results.
+the saddles and anti-optima of three triangles, five and six triangles, and four squares. Section~\ref{sec:summary} collects the results in Table~\ref{tab:summary}.
 Several kinds of claims appear, and we keep them apart throughout. A \emph{Lean theorem} has been checked
 in the Lean~4 proof assistant with no unproved steps; a \emph{conditional} Lean theorem is checked in Lean
 from a named hypothesis; a \emph{paper proof} is a written proof that is not formalized; a \emph{search result}
@@ -118,61 +136,179 @@ rests on a computer branch-and-bound search that Lean has not replayed. Anything
 and ran (\code{native\_decide}); we say so where it appears. Section~\ref{sec:rp2} treats packings of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}). The full arguments are in the technical manuscripts
 \cite{ManN234,ManN5,ManSquares} and in the repository described in Section~\ref{sec:tools}.
 
-\begingroup
-\footnotesize
-\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
-\setlength{\LTcapwidth}{\textwidth}
-\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{5.4cm}@{}}
-\caption{Summary of results as of 22 November 2026. For triangles, $\theta^*(N)$ is the largest possible interior
-angle; for $N$ regular $d$-gons, $R^*_d(N)$ is the largest possible circumradius ($d=4$ for squares, $d=5$ for pentagons). $N=1$ is degenerate (Section~\ref{sec:defs}). ``Lean'' means a Lean~4 theorem with no \code{sorry} that depends only on Lean's standard
-axioms.}\label{tab:summary}\\
-\toprule
- & value & packing & how it is known \\
-\midrule
-\endfirsthead
-\multicolumn{4}{@{}l}{Table~\ref{tab:summary}, continued}\\
-\toprule
- & value & packing & how it is known \\
-\midrule
-\endhead
-\bottomrule
-\endlastfoot
-triangles, $N=2$ & $\theta^*=180\dg$, attained only by degenerate triangles & two opposite hemispheres & Lean, unconditional \\
-triangles, $N=3$ & $\theta^*=120\dg$ & Class I and Class II & Lean, unconditional (bound and classification) \\
-\quad saddles & $118.2606\dg$, $114.9315\dg$ & $C_s$ pass, $C_{3h}$ turbine & Lean, at the level of packings and contacts (Thm.~\ref{thm:saddles}) \\
-\quad anti-optima & $114.6950\dg$, $104.4775\dg$ & $C_{2v}$ pass, $D_{3h}$ belt & closed forms Lean; $D_{3h}$ packing Lean; anti-optimality a paper proof whose algebra Lean checks \\
-triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & Lean, unconditional \\
-triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & existence Lean; bound and uniqueness Lean, modulo \code{native\_decide} (a search run inside Lean; Sec.~\ref{sec:n5}) \\
-triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & local certificate (floating point with explicit margins); global search must be rerun \\
-triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & conjecture \\
-triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & Lean, unconditional \\
-triangles, $N=19$ & $72.02\dg<\theta^*\le72.63\dg$; best known $72.0289\dg$ & $C_3$ packing & $\theta>72\dg$ Lean (\code{n19\_exists}; exact packing, $\theta\approx72.0207\dg$); $\le$: area; $72.0289\dg$ numerical (Thm.~\ref{thm:n19}) \\
-triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness a paper proof (Thm.~\ref{thm:n20}), not Lean \\
-\midrule
-squares, $N=2$ & $R^*_4=90\dg$ ($\cos^2R=0$), degenerate & two opposite hemispheres & Lean, unconditional \\
-squares, $N=3$ & $R^*_4=\arccos(1/\sqrt7)\approx67.7923\dg$ & right prism, unique & Lean, unconditional, as $d=4$ of Thm.~\ref{thm:ngon3}; bound, attainment, and equality conditions also in \code{SquaresN3} (Thm.~\ref{thm:sq3}) \\
-squares, $N=4$ & $R_0\le R^*_4(4)<\mathrm{fl}(R_0)+0.01$ rad, where $R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$ & exact $D_2$ packing & exact check of the packing; interval search, not Lean; exact optimality open \\
-squares, $N=5$ & $R^*_4=\arccos(1/\sqrt3)\approx54.7356\dg$, same as $N=6$ & cube minus one face, unique & bound and attainment Lean, unconditional (\code{n5\_squares\_sharp}); uniqueness a paper proof (Thm.~\ref{thm:sq5}) \\
-squares, $N=6$ & $R^*_4=\arccos(1/\sqrt3)\approx54.7356\dg$ & cube, unique up to rotation & Lean, unconditional \\
-\midrule
-pentagons, $N=2$ & $R^*_5=90\dg$ ($\theta=180\dg$), degenerate & two opposite hemispheres & Lean, unconditional, as $d=5$ of Thm.~\ref{thm:ngon2} \\
-pentagons, $N=3$ & $R^*_5=\arctan2\approx63.4349\dg$ & icosahedral and mixed; exactly two & Lean, unconditional (bound and classification; Thm.~\ref{thm:pent3}) \\
-pentagons, $N=11$ & $R^*_5=\arctan(3-\sqrt5)\approx37.3774\dg$, same as $N=12$ & dodecahedron minus one face, unique & from the classical Tammes theorem for $11$ points \cite{Boroczky11} (not Lean) and a paper proof (Thm.~\ref{thm:pent11}) \\
-pentagons, $N=12$ & $R^*_5=\arctan(3-\sqrt5)\approx37.3774\dg$ & regular dodecahedron, unique & area bound (tiling); uniqueness classical (paper); not Lean \\
-\midrule
-$d$-gons, $N=3$ & any $d\ge3$: $\tan R^*_d=\dfrac{\sqrt{1-2\cos(2\pi m/d)}}{\cos(\pi/d)}$, $m=\lfloor d/2\rfloor$ & lune packings: one class for even $d$ (prism), two for odd $d$ & Lean, unconditional (bound and classification; Thm.~\ref{thm:ngon3}) \\
-$d$-gons, $N=2$ & any $d\ge3$: $R^*_d=90\dg$, degenerate & two opposite hemispheres & Lean, unconditional (Thm.~\ref{thm:ngon2}) \\
-$d$-gons, $N=4$ & any $d$: $\tan R^*_d\le\sqrt2/\cos(\pi/d)$, with equality iff $3\mid d$ & $3\mid d$: tetrahedron faces, unique & bound, and for $3\mid d$ attainment and uniqueness, Lean (Thm.~\ref{thm:ngon4}); strictness for $3\nmid d$ paper \\
-$d$-gons, $N=5$ & any $d$: $\tan R^*_d\le1/\cos(\pi/d)$, with equality iff $d$ is even & $4\mid d$: cube minus a face; not unique for $d=8$ & bound, and attainment for $4\mid d$, Lean (Thm.~\ref{thm:ngon56}); even $d$ and the classes paper \\
-$d$-gons, $N=6$ & any $d$: $\tan R^*_d\le1/\cos(\pi/d)$, with equality iff $4\mid d$ & $4\mid d$: cube faces, unique & bound, and for $4\mid d$ attainment and uniqueness, Lean (Thm.~\ref{thm:ngon56}); strictness for $4\nmid d$ paper \\
-$d$-gons, $N=11,12$ & $5\mid d$: $\tan R^*_d=(\sqrt5-1)/(2\cos(\pi/d))$ & dodecahedron faces (minus one), unique & from the Tammes theorems for $11$ and $12$ points (not Lean); paper (Thm.~\ref{thm:ngon1112}) \\
-\end{longtable}
-\endgroup
 
+\section{Equilateral spherical polygons}\label{sec:defs}
+
+\paragraph{Regular spherical polygons.}
+A regular spherical $d$-gon is the spherically convex hull of $d$ equally spaced points on a circle of spherical
+radius $R\in(0,\pi/2)$; its sides are shorter great-circle arcs. Write $C$ for its center, $a$ for its side length,
+$r$ for its inradius, and $\theta$ for its interior angle. The geodesics from $C$ to a vertex $V$ and to the midpoint
+$M$ of an adjacent edge form a right spherical triangle (Figure~\ref{fig:model}). Thus
+\[
+\tan r=\cos\tfrac{\pi}{d}\,\tan R,\qquad
+\sin\tfrac a2=\sin\tfrac{\pi}{d}\,\sin R,\qquad
+\cos\tfrac{\theta}{2}=\sin\tfrac{\pi}{d}\,\cos r,\qquad
+\Area=d\theta-(d-2)\pi .
+\]
+For fixed $d$, the quantities $a,r,R,\theta$ and the area increase together. We measure size by $\theta$ for
+triangles and by $R$ for the other polygons. Angles in the area formula are in radians. A polygon also has an
+orientation about its center, which we call its \emph{spin}. The next three paragraphs give the formulas for
+$d=3,4,5$ explicitly.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.74\textwidth]{fig_polygon_model.jpg}
+\caption{A regular spherical polygon and its fundamental right triangle. $CV=R$, $CM=r$, and $MV=a/2$. The angles
+at $C$, $V$, and $M$ are $\pi/d$, $\theta/2$, and $\pi/2$, respectively.}
+\label{fig:model}
+\end{figure}
+
+\paragraph{Triangles.}
+An \emph{equilateral spherical triangle} is a region on $S^2$ bounded by three arcs of great circles of
+equal length, meeting at three equal angles. It is determined, up to rotation, by its interior angle $\theta$
+(the angle between two sides at a vertex). Unlike in the plane, $\theta$ is not always $60\dg$:
+\begin{itemize}
+\item A very small equilateral triangle is nearly flat, so its angles are just above $60\dg$; as the triangle
+shrinks to a point, $\theta$ decreases to $60\dg$. No spherical triangle has $\theta$ exactly $60\dg$.
+\item One eighth of the sphere (an \emph{octant}, e.g.\ $x,y,z\ge 0$) has $\theta = 90\dg$.
+\item A face of the regular tetrahedron, projected onto the sphere, has $\theta = 120\dg$.
+\item As $\theta\to180\dg$ the three vertices approach a great circle and the triangle fills a hemisphere;
+a great circle can be thought of as a degenerate triangle with $\theta=180\dg$.
+\end{itemize}
+So $\theta$ ranges over $(60\dg,180\dg)$, and bigger $\theta$ means a bigger triangle.
+The same letters are used for triangles, squares, and pentagons. The side length $a$ is the spherical length of an edge.
+The circumradius $R$ is the spherical distance from the center of the tile to a vertex, and the inradius $r$ is the
+spherical distance from the center to an edge. Write $c=\cos\theta$. Spherical trigonometry gives
+\begin{equation}\label{eq:trig}
+\begin{gathered}
+\cos a = \frac{c}{1-c},\qquad
+\cos^2 R = \frac{1+c}{3(1-c)},\qquad
+\tan r = \tfrac12\tan R,\\
+\cos\frac{\theta}{2} = \frac{\sqrt3}{2}\cos r,\qquad
+\Area = 3\theta-\pi .
+\end{gathered}
+\end{equation}
+The area formula is Girard's theorem: the area of a spherical triangle is its angle sum minus $\pi$.
+For example, $\theta=120\dg$ gives $\cos a=-1/3$ ($a\approx109.47\dg$), $\cos R = 1/3$, and area $\pi$,
+one quarter of the sphere. All of $a,R,r$ and the area increase with $\theta$, so maximizing $\theta$ is the
+same as maximizing any of them, and also the same as maximizing the density
+$N(3\theta-\pi)/(4\pi)$. Several Lean statements are phrased with the edge cosine $\cos a$ in place of $\theta$;
+by \eqref{eq:trig} a smaller edge cosine is a larger triangle. The Lean proofs of the $N=3$, $4$, and $8$ bounds
+do not take Girard's theorem as a hypothesis.
+
+\paragraph{Squares.}
+A \emph{regular spherical square} is measured by its circumradius $R\in(0,\pi/2)$. It is given by a center
+$c\in S^2$ and an orthonormal tangent frame $(e_1,e_2)$ at $c$. Write $s=\sin r$ and $t=\cos r$ for the inradius $r$.
+The inward edge normals are $s\,c\pm t\,e_i$ ($i=1,2$), and the open square is the set of points at which all four
+normals are positive, that is, the set of $x$ with $|x\cdot e_i|<(s/t)\,(x\cdot c)$ for $i=1,2$. Then
+\begin{equation}\label{eq:sq}
+\cos^2 R=\frac{t^2}{1+s^2},\qquad\text{that is,}\qquad \tan R=\sqrt2\,\tan r .
+\end{equation}
+The open cap of radius $r$ about $c$ lies in the open square, so two squares with disjoint interiors have centers
+at least $2r$ apart. The frame matters only through the set $\{\pm e_1,\pm e_2\}$: a quarter-turn of the frame
+does not change the square. The cube face has $s=t=\sqrt2/2$ and $\cos^2R=1/3$.
+
+\paragraph{Pentagons.}
+A \emph{regular spherical pentagon} is also measured by its circumradius $R\in(0,\pi/2)$ and given by a center
+$c\in S^2$ and an orthonormal tangent frame $(e_1,e_2)$ at $c$. Its vertices are
+\[
+v_k=\cos R\,c+\sin R\,\Bigl(\cos\tfrac{2\pi k}{5}\,e_1+\sin\tfrac{2\pi k}{5}\,e_2\Bigr),\qquad k=0,\dots,4,
+\]
+and the pentagon is the spherically convex region bounded by the five arcs $v_kv_{k+1}$ (indices mod $5$); it lies
+in the open hemisphere about $c$. Right triangles with vertices at the center, a vertex, and the midpoint of an edge
+give
+\begin{equation}\label{eq:pent}
+\begin{gathered}
+\tan r=\cos\tfrac{\pi}{5}\,\tan R=\tfrac{1+\sqrt5}{4}\,\tan R,\qquad
+\sin\tfrac a2=\sin\tfrac{\pi}{5}\,\sin R,\\
+\cos\tfrac{\theta}{2}=\sin\tfrac{\pi}{5}\,\cos r,\qquad
+\Area=5\theta-3\pi .
+\end{gathered}
+\end{equation}
+All of $r,a,\theta$ and the area increase with $R$, so maximizing $R$ is the same as maximizing any of them, and the
+same as maximizing the density $N(5\theta-3\pi)/(4\pi)$. At $\tan R=2$, the optimum for three pentagons
+(Section~\ref{sec:pent3}), we get $\tan r=\varphi=(1+\sqrt5)/2$, $\cos a=1/\sqrt5=\cos R$ (so $a=R$), $\theta=144\dg$,
+and area $\pi$. The face of the regular dodecahedron has $\theta=120\dg$ and $\tan R=3-\sqrt5$. As $R\to90\dg$ the
+vertices approach five equally spaced points on a great circle, $\theta\to180\dg$, and the pentagon fills a
+hemisphere.
+
+For the pentagon problem of Tarnai and G\'asp\'ar (Section~\ref{sec:intro}), their mechanical method, similar to the
+``heating'' technique for circle packings, found locally extremal arrangements, which they conjectured to be optimal,
+for $N=1,2,3,4,7,9,11,12$, and locally non-extremal arrangements for $N=10$ and $32$ \cite{TarnaiGaspar}. The lower
+bounds of \cite{OSV2026} for pentagons closely approximate theirs, except for $N=9$, where \cite{OSV2026} finds a
+larger radius. Section~\ref{sec:pent3} proves the case $N=3$. We have not been able to check against their figures which of our two optimal three-pentagon
+packings their paper shows, so we make no claim about that.
+
+\paragraph{Spherical polarity.}
+Polarity turns the edges of a convex polygon into points. For a convex spherical polygon $P$, the points $u$ with
+$u\cdot x\ge0$ for every $x\in P$ are the centers of the hemispheres that contain $P$; this set is the \emph{polar
+set} $P^*$ (defined formally, and used, in Section~\ref{sec:odd}). Each edge of $P$ lies on a great circle that
+bounds a hemisphere containing $P$. The center of that hemisphere, the inward unit normal of the great circle, is a
+vertex of $P^*$ (Figure~\ref{fig:polar}). So the polar set of a regular $d$-gon is again a regular $d$-gon, whose
+vertices are the inward unit normals of the $d$ edges of $P$, and the exterior angle $\pi-\theta$ at a vertex of $P$
+becomes the side length of $P^*$. A point of $P^*$ specifies a hemisphere containing $P$. Hence if a great circle
+separates two polygons, its unit normal pointing toward the first lies in the polar set of the first polygon, and its
+antipode lies in the polar set of the second. This is how polar sets enter the proofs for three polygons in
+Section~\ref{sec:three}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.68\textwidth]{fig_polar_model.jpg}
+\caption{Spherical polarity turns an edge of $P$ (orange) into a vertex of $P^*$: the inward unit normal $n$ to its
+supporting great circle. A point of $P^*$ specifies a hemisphere containing $P$. Both panels are viewed along the
+common center axis.}
+\label{fig:polar}
+\end{figure}
+
+\begin{definition}\label{def:thetastar}
+For $N\ge2$, let $\theta^*(N)$ be the supremum of all $\theta$ such that $N$ congruent equilateral spherical
+triangles with interior angle $\theta$ can be placed on $S^2$ with pairwise disjoint interiors. Let $R^*_d(N)$ be the
+analogous supremum of circumradii for $N$ congruent regular spherical $d$-gons; thus $R^*_4(N)$ is for squares and
+$R^*_5(N)$ for pentagons.
+\end{definition}
+
+For $N=1$ there is nothing to pack. This case is degenerate, like $N=2$ below: a single tile meets no other tile,
+and the extreme case is the whole sphere, which one may regard as a polygon whose vertices have all merged into one
+point, with interior angle $\theta=360\dg$ there.
+
+Removing a piece from a packing leaves a packing, so $\theta^*(N)\ge\theta^*(N+1)$, and similarly for squares and
+pentagons.
+Shrinking every piece about its own center also preserves a packing; this simple fact is used repeatedly.
+
+\paragraph{The area bound.}
+The $N$ triangles have total area $N(3\theta-\pi)$, which cannot exceed $4\pi$. Hence
+\begin{equation}\label{eq:area}
+\theta^*(N) \le \frac{\pi}{3} + \frac{4\pi}{3N} = 60\dg + \frac{240\dg}{N}.
+\end{equation}
+Equality holds exactly when the packing is a tiling. This gives $180\dg,140\dg,120\dg,108\dg,100\dg,\dots$
+for $N=2,3,4,5,6,\dots$. For pentagons the same argument gives $N(5\theta-3\pi)\le4\pi$.
+
+\paragraph{The inscribed-circle (Tammes) bound.}
+Each triangle contains its inscribed circle, of radius $r$. A packing by triangles therefore gives a packing
+of the inscribed circles, so $r$ is at most the optimal Tammes radius $r_N$ for $N$ circles, and by
+\eqref{eq:trig}
+\begin{equation}\label{eq:tammes}
+\theta^*(N) \le 2\arccos\Bigl(\tfrac{\sqrt3}{2}\cos r_N\Bigr).
+\end{equation}
+For $N=5$, the Tammes optimum has minimum distance $90\dg$, so $r_5=45\dg$ and \eqref{eq:tammes} gives
+$\theta^*(5)\le\arccos(-1/4)\approx104.48\dg$, better than the area bound $108\dg$.
+For $N=3$ it gives $128.68\dg$ (versus $140\dg$). For $N=4$ both bounds give $120\dg$, and for $N\ge6$
+the area bound is the better of the two. Figure~\ref{fig:bounds} compares both bounds with the known optima.
+The same inscribed-cap argument applies to squares and pentagons. It is sharp for three, five, and six squares and
+for eleven pentagons (Sections~\ref{sec:tilings} and~\ref{sec:gaps}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_bounds.pdf}
+\caption{Upper bounds on $\theta^*(N)$ for triangles from area \eqref{eq:area} and from inscribed circles
+\eqref{eq:tammes}, together with the angles of Table~\ref{tab:summary}. The marks for $N=6$ and $N=7$ are not
+theorems.}
+\label{fig:bounds}
+\end{figure}
 
 \section{Packings of three polygons}\label{sec:three}
 
-In this section we describe optimal packings of three $d$-gons, for every $d\ge 3$. The argument is somewhat simpler for even-sided polygons, which we present first. When the number of sides is odd there are exactly two distinct maximal configurations. The area of a $d$-gon in any of these configurations is exactly $\pi$.  In the limit as $d \to  \infty$, both the even and odd configurations converge to three round circles of diameter $2\pi/3$ with centers on the equator.
+In this section we describe optimal packings of three $d$-gons, for every $d\ge 3$. The argument is somewhat simpler for even-sided polygons, which we present first. When the number of sides is odd there are exactly two distinct maximal configurations. The area of a $d$-gon in any of these odd-sided configurations is exactly $\pi$.  In the limit as $d \to  \infty$, both the even and odd configurations converge to three round circles of diameter $2\pi/3$ with centers on the equator.
 
 \subsection{Three even-sided polygons}
 We establish the maximal packing of three $d$-sided regular spherical polygons with $d$ even.
@@ -189,7 +325,7 @@ about unit vectors $c_0,c_1,c_2$ are disjoint, then $c_i\cdot c_j\le\cos2r$ for 
 \begin{equation}\label{eq:caps}
 0\le|c_0+c_1+c_2|^2=3+2\sum_{i<j}c_i\cdot c_j\le3+6\cos2r ,
 \end{equation}
-so $\cos2r\ge-\frac12$, that is, $r\le60\dg$, with equality only if $c_0+c_1+c_2=0$, that is, only if the centers
+so $\cos2r\ge-\frac12$, that is, $r\le60\dg$. Equality occurs only if $c_0+c_1+c_2=0$, that is, only if the centers
 are $120\dg$ apart on a great circle. Second, the step about rotations is the following lemma, which is used again
 in Section~\ref{sec:tammessharp}.
 
@@ -209,7 +345,7 @@ points of the open cap about $c_j$, which lie in the open polygon $j$; this cont
 For a $d$-gon with $d$ even, the tangents toward the two neighbors are opposite, so by Lemma~\ref{lem:tangency} the
 spin of each $d$-gon is fixed up to a rotation by a multiple of $2\pi/d$, that is, up to a symmetry of the $d$-gon.
 
-\subsection{Three odd-sided polygons}
+\subsection{Three odd-sided polygons}\label{sec:odd}
 \begin{theorem}\label{thm:three-odd}
 Each polygon in a maximal packing of three $d$-sided regular spherical polygons with $d$ odd lies in a $(2\pi/3)$-lune. The area of each maximal $d$-gon is $\pi$ and the three polygons realize one of two maximal configurations.
 \end{theorem}
@@ -451,7 +587,7 @@ South Pole and its other two vertices at height $z=+1/3$. It touches each of $T_
 meridian of length $\arccos(7/9)\approx38.94\dg$.
 \end{itemize}
 In both, each triangle has $\theta=120\dg$ and side $a=\arccos(-1/3)\approx109.47\dg$, and each triangle lies in
-its own lune with two of its edges on the lune's boundary (Figures~\ref{fig:n3} and~\ref{fig:lunes}). These are
+its own lune with two of its edges on the lune's boundary (Figures~\ref{example1} and~\ref{fig:lunes}). These are
 the packings $A$ and $B$ of Theorem~\ref{thm:ngon3} for $d=3$.
 \end{definition}
 
@@ -515,7 +651,7 @@ expansion, only the strict inequality of Lemma~\ref{lem:tangency} at $P$.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.36\textwidth]{fig_sq_n3.pdf}
+\includegraphics[width=0.36\textwidth]{09_three_squares_optimal_lune_packing.jpg}
 \caption{The right prism: three squares at $\cos^2R=1/7$.}
 \label{fig:sqn3}
 \end{figure}
@@ -633,130 +769,6 @@ decimals, and marks it as having the largest possible number of pentagons of tha
 number of pentagons of a given size; it does not bound the radius of three pentagons.
 
 
-
-\section{Equilateral spherical polygons}\label{sec:defs}
-
-\paragraph{Triangles.}
-An \emph{equilateral spherical triangle} is a region on $S^2$ bounded by three arcs of great circles of
-equal length, meeting at three equal angles. It is determined, up to rotation, by its interior angle $\theta$
-(the angle between two sides at a vertex). Unlike in the plane, $\theta$ is not always $60\dg$:
-\begin{itemize}
-\item A very small equilateral triangle is nearly flat, so its angles are just above $60\dg$; as the triangle
-shrinks to a point, $\theta$ decreases to $60\dg$. No spherical triangle has $\theta$ exactly $60\dg$.
-\item One eighth of the sphere (an \emph{octant}, e.g.\ $x,y,z\ge 0$) has $\theta = 90\dg$.
-\item A face of the regular tetrahedron, projected onto the sphere, has $\theta = 120\dg$.
-\item As $\theta\to180\dg$ the three vertices approach a great circle and the triangle fills a hemisphere;
-a great circle can be thought of as a degenerate triangle with $\theta=180\dg$.
-\end{itemize}
-So $\theta$ ranges over $(60\dg,180\dg)$, and bigger $\theta$ means a bigger triangle.
-The same letters are used for triangles, squares, and pentagons. The side length $a$ is the spherical length of an edge.
-The circumradius $R$ is the spherical distance from the center of the tile to a vertex, and the inradius $r$ is the
-spherical distance from the center to an edge. Write $c=\cos\theta$. Spherical trigonometry gives
-\begin{equation}\label{eq:trig}
-\begin{gathered}
-\cos a = \frac{c}{1-c},\qquad
-\cos^2 R = \frac{1+c}{3(1-c)},\qquad
-\tan r = \tfrac12\tan R,\\
-\cos\frac{\theta}{2} = \frac{\sqrt3}{2}\cos r,\qquad
-\Area = 3\theta-\pi .
-\end{gathered}
-\end{equation}
-The area formula is Girard's theorem: the area of a spherical triangle is its angle sum minus $\pi$.
-For example, $\theta=120\dg$ gives $\cos a=-1/3$ ($a\approx109.47\dg$), $\cos R = 1/3$, and area $\pi$,
-one quarter of the sphere. All of $a,R,r$ and the area increase with $\theta$, so maximizing $\theta$ is the
-same as maximizing any of them, and also the same as maximizing the density
-$N(3\theta-\pi)/(4\pi)$. Several Lean statements are phrased with the edge cosine $\cos a$ in place of $\theta$;
-by \eqref{eq:trig} a smaller edge cosine is a larger triangle. The Lean proofs of the $N=3$, $4$, and $8$ bounds
-do not take Girard's theorem as a hypothesis.
-
-\paragraph{Squares.}
-A \emph{regular spherical square} is measured by its circumradius $R\in(0,\pi/2)$. It is given by a center
-$c\in S^2$ and an orthonormal tangent frame $(e_1,e_2)$ at $c$. Write $s=\sin r$ and $t=\cos r$ for the inradius $r$.
-The inward edge normals are $s\,c\pm t\,e_i$ ($i=1,2$), and the open square is the set of points at which all four
-normals are positive, that is, the set of $x$ with $|x\cdot e_i|<(s/t)\,(x\cdot c)$ for $i=1,2$. Then
-\begin{equation}\label{eq:sq}
-\cos^2 R=\frac{t^2}{1+s^2},\qquad\text{that is,}\qquad \tan R=\sqrt2\,\tan r .
-\end{equation}
-The open cap of radius $r$ about $c$ lies in the open square, so two squares with disjoint interiors have centers
-at least $2r$ apart. The frame matters only through the set $\{\pm e_1,\pm e_2\}$: a quarter-turn of the frame
-does not change the square. The cube face has $s=t=\sqrt2/2$ and $\cos^2R=1/3$.
-
-\paragraph{Pentagons.}
-A \emph{regular spherical pentagon} is also measured by its circumradius $R\in(0,\pi/2)$ and given by a center
-$c\in S^2$ and an orthonormal tangent frame $(e_1,e_2)$ at $c$. Its vertices are
-\[
-v_k=\cos R\,c+\sin R\,\Bigl(\cos\tfrac{2\pi k}{5}\,e_1+\sin\tfrac{2\pi k}{5}\,e_2\Bigr),\qquad k=0,\dots,4,
-\]
-and the pentagon is the spherically convex region bounded by the five arcs $v_kv_{k+1}$ (indices mod $5$); it lies
-in the open hemisphere about $c$. Right triangles with vertices at the center, a vertex, and the midpoint of an edge
-give
-\begin{equation}\label{eq:pent}
-\begin{gathered}
-\tan r=\cos\tfrac{\pi}{5}\,\tan R=\tfrac{1+\sqrt5}{4}\,\tan R,\qquad
-\sin\tfrac a2=\sin\tfrac{\pi}{5}\,\sin R,\\
-\cos\tfrac{\theta}{2}=\sin\tfrac{\pi}{5}\,\cos r,\qquad
-\Area=5\theta-3\pi .
-\end{gathered}
-\end{equation}
-All of $r,a,\theta$ and the area increase with $R$, so maximizing $R$ is the same as maximizing any of them, and the
-same as maximizing the density $N(5\theta-3\pi)/(4\pi)$. At $\tan R=2$, the optimum for three pentagons
-(Section~\ref{sec:pent3}), we get $\tan r=\varphi=(1+\sqrt5)/2$, $\cos a=1/\sqrt5=\cos R$ (so $a=R$), $\theta=144\dg$,
-and area $\pi$. The face of the regular dodecahedron has $\theta=120\dg$ and $\tan R=3-\sqrt5$. As $R\to90\dg$ the
-vertices approach five equally spaced points on a great circle, $\theta\to180\dg$, and the pentagon fills a
-hemisphere.
-
-For the pentagon problem of Tarnai and G\'asp\'ar (Section~\ref{sec:intro}), their mechanical method, similar to the
-``heating'' technique for circle packings, found locally extremal arrangements, which they conjectured to be optimal,
-for $N=1,2,3,4,7,9,11,12$, and locally non-extremal arrangements for $N=10$ and $32$ \cite{TarnaiGaspar}. The lower
-bounds of \cite{OSV2026} for pentagons closely approximate theirs, except for $N=9$, where \cite{OSV2026} finds a
-larger radius. Section~\ref{sec:pent3} proves the case $N=3$. We have not been able to check against their figures which of our two optimal three-pentagon
-packings their paper shows, so we make no claim about that.
-
-\begin{definition}\label{def:thetastar}
-For $N\ge2$, let $\theta^*(N)$ be the supremum of all $\theta$ such that $N$ congruent equilateral spherical
-triangles with interior angle $\theta$ can be placed on $S^2$ with pairwise disjoint interiors. Let $R^*_d(N)$ be the
-analogous supremum of circumradii for $N$ congruent regular spherical $d$-gons; thus $R^*_4(N)$ is for squares and
-$R^*_5(N)$ for pentagons.
-\end{definition}
-
-For $N=1$ there is nothing to pack. This case is degenerate, like $N=2$ below: a single tile meets no other tile,
-and the extreme case is the whole sphere, which one may regard as a polygon whose vertices have all merged into one
-point, with interior angle $\theta=360\dg$ there.
-
-Removing a piece from a packing leaves a packing, so $\theta^*(N)\ge\theta^*(N+1)$, and similarly for squares and
-pentagons.
-Shrinking every piece about its own center also preserves a packing; this simple fact is used repeatedly.
-
-\paragraph{The area bound.}
-The $N$ triangles have total area $N(3\theta-\pi)$, which cannot exceed $4\pi$. Hence
-\begin{equation}\label{eq:area}
-\theta^*(N) \le \frac{\pi}{3} + \frac{4\pi}{3N} = 60\dg + \frac{240\dg}{N}.
-\end{equation}
-Equality holds exactly when the packing is a tiling. This gives $180\dg,140\dg,120\dg,108\dg,100\dg,\dots$
-for $N=2,3,4,5,6,\dots$. For pentagons the same argument gives $N(5\theta-3\pi)\le4\pi$.
-
-\paragraph{The inscribed-circle (Tammes) bound.}
-Each triangle contains its inscribed circle, of radius $r$. A packing by triangles therefore gives a packing
-of the inscribed circles, so $r$ is at most the optimal Tammes radius $r_N$ for $N$ circles, and by
-\eqref{eq:trig}
-\begin{equation}\label{eq:tammes}
-\theta^*(N) \le 2\arccos\Bigl(\tfrac{\sqrt3}{2}\cos r_N\Bigr).
-\end{equation}
-For $N=5$, the Tammes optimum has minimum distance $90\dg$, so $r_5=45\dg$ and \eqref{eq:tammes} gives
-$\theta^*(5)\le\arccos(-1/4)\approx104.48\dg$, better than the area bound $108\dg$.
-For $N=3$ it gives $128.68\dg$ (versus $140\dg$). For $N=4$ both bounds give $120\dg$, and for $N\ge6$
-the area bound is the better of the two. Figure~\ref{fig:bounds} compares both bounds with the known optima.
-The same inscribed-cap argument applies to squares and pentagons. It is sharp for three, five, and six squares and
-for eleven pentagons (Sections~\ref{sec:tilings} and~\ref{sec:gaps}).
-
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=0.78\textwidth]{fig_bounds.pdf}
-\caption{Upper bounds on $\theta^*(N)$ for triangles from area \eqref{eq:area} and from inscribed circles
-\eqref{eq:tammes}, together with the angles of Table~\ref{tab:summary}. The marks for $N=6$ and $N=7$ are not
-theorems.}
-\label{fig:bounds}
-\end{figure}
 
 \section{Tilings are optimal packings}\label{sec:tilings}
 
@@ -1048,7 +1060,7 @@ with the face centered at $-e_2$ removed.
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.36\textwidth]{fig_sq_n5.pdf}
+\includegraphics[width=0.36\textwidth]{15_five_squares_optimal.jpg}
 \caption{Five faces of the cube, the optimal packing of five squares (Theorem~\ref{thm:sq5}). The bound is a Lean
 theorem; uniqueness is a paper proof.}
 \label{fig:sqn5}
@@ -1081,44 +1093,89 @@ at $c_i$ has its edge midpoints pointing to the neighbors of $c_i$. So each pent
 
 Removing one face from the icosahedron gives $19$ triangles with $\theta=72\dg$; these are $19$ of the $20$
 triangles of the Lean icosahedron packing (\code{s2\_ico\_packing} in \code{lean/RP2/N10.lean}). The area bound
-gives $\theta^*(19)\le60\dg+240\dg/19\approx72.63\dg$. The inscribed-circle bound does not help: at $\theta=72\dg$
+gives $\theta^*(19)\le60\dg+240\dg/19\approx72.64\dg$. The inscribed-circle bound does not help: at $\theta=72\dg$
 the inscribed circles have diameter $2r\approx41.81\dg$, while $19$ points can be spread with minimum distance above
 $45\dg$. The icosahedron minus a face is not optimal.
 
 \begin{theorem}[$N=19$ triangles]\label{thm:n19}
-There are $19$ congruent equilateral spherical triangles with pairwise disjoint interiors and edge cosine
+\begin{enumerate}[label=(\alph*)]
+\item There are $19$ congruent equilateral spherical triangles with pairwise disjoint interiors and edge cosine
 $c=37618800/84254041<1/\sqrt5$, that is, with $\cos\theta=c/(1+c)=37618800/121872841$ and
-$\theta\approx72.0207499065\dg>72\dg$. Hence $72.02\dg<\theta^*(19)\le72.63\dg$, and the icosahedron minus a face
-is not an optimal packing of $19$ triangles. Moreover, the icosahedron minus a face is not locally optimal: for
-every $\varepsilon>0$ there are $19$ congruent equilateral spherical triangles with pairwise disjoint interiors and
-edge cosine $c<1/\sqrt5$ (so $\theta>72\dg$) whose vertices are within $\varepsilon$, in each coordinate, of the
-corresponding vertices of the icosahedron minus a face.
+$\theta\approx72.0207499065\dg>72\dg$.
+\item There are $19$ congruent equilateral spherical triangles with pairwise disjoint interiors and an exact rational
+edge cosine $c_{\mathrm{Feas}}$ with $0.4462<c_{\mathrm{Feas}}<0.4463$ and $c_{\mathrm{Feas}}<1/\sqrt5$, so
+$\theta=\arccos\bigl(c_{\mathrm{Feas}}/(1+c_{\mathrm{Feas}})\bigr)>72\dg$; numerically $\theta\approx72.02893773972\dg$.
+\item The icosahedron minus a face is not locally optimal: for every $\varepsilon>0$ there are $19$ congruent
+equilateral spherical triangles with pairwise disjoint interiors and edge cosine $c<1/\sqrt5$ (so $\theta>72\dg$)
+whose vertices are within $\varepsilon$, in each coordinate, of the corresponding vertices of the icosahedron minus a
+face.
+\end{enumerate}
+Hence $72.0289\dg<\theta^*(19)\le72.64\dg$ (the lower bound from (b) and the numerical value of its angle, the upper
+bound from area), and the icosahedron minus a face is not an optimal packing of $19$ triangles.
 \end{theorem}
 
 The packing was found numerically, with $\theta=72.0289377397\dg$ after polishing; a floating-point
-certificate (separating great circles with margin about $10^{-7}$) gives $\theta=72.0289294\dg$. The packing has a
-rotational symmetry of order $3$, checked numerically to $10^{-14}$, with one triangle centered on the axis and the
-other $18$ in six orbits of three; it has no mirror symmetry.
+certificate (separating great circles with margin about $10^{-7}$) gives $\theta=72.0289294\dg$. It has a rotational
+symmetry of order $3$, checked numerically to $10^{-14}$, with one triangle centered on the axis and the other $18$ in six orbits
+of three; it has no mirror symmetry.
 
-To make the statement exact we shrink the triangles slightly and use rational coordinates. The triangle on the axis
+To make part (a) exact we shrink the triangles slightly and use rational coordinates. The triangle on the axis
 has vertices $(a,b,b)$, $(b,a,b)$, $(b,b,a)$ with $a=26287/27537$ and $b=5800/27537$, so $a^2+2b^2=1$ and all
 three edges have cosine $2ab+b^2=c$. Six rational rotations, given by integer quaternions with entries below $10^4$,
 place six more copies near the numerical packing, and the cyclic permutation of coordinates, a rotation by $120\dg$
 about $(1,1,1)$, gives the other twelve. Every vertex has rational coordinates and lies exactly on the unit sphere,
 and every triangle is exactly congruent to the first. For each of the $171$ pairs an integer vector $n$ has
 $n\cdot v>0$ at the three vertices of one triangle and $n\cdot w<0$ at the three of the other, so the plane
-$n\cdot x=0$ separates them; the smallest margin is about $8\times10^{-5}$ for a unit normal.
+$n\cdot x=0$ separates them; the smallest margin is about $8\times10^{-5}$ for a unit normal. Part (b) is the same
+construction carried much closer to the polished packing: the vertices are rational with numerators of about $100$
+digits, all $19$ triangles are exactly equilateral with edge cosine $c_{\mathrm{Feas}}$, and $c_{\mathrm{Feas}}$
+exceeds the edge cosine of the polished packing by only about $5.3\cdot10^{-21}$.
 
-In Lean, \code{SphereTriangles.N19.n19\_exists} (\code{lean/SphereTriangles/N19.lean}) states that there are a real
-$c$ below \code{cIco}${}=1/\sqrt5$ and $19$ triangles of type \code{SphericalTriangle} (unit vertices, positive orientation),
-all satisfying \code{IsEquilateralWithEdgeCos c}, with pairwise \code{DisjointInteriors}. This is the same
-formulation as \code{s2\_ico\_bound}, which says that $20$ such triangles force $c\ge1/\sqrt5$. The integer
-identities and inequalities are checked by \code{decide +kernel}, that is, by evaluation in the Lean kernel, with
-no \code{native\_decide}; the theorem depends only on \code{propext}, \code{Classical.choice}, and
-\code{Quot.sound}. The conversion of $c$ to the angle $72.0207\dg$ is a numerical evaluation outside Lean; Lean
-proves $c<1/\sqrt5$, which is $\theta>72\dg$. The value $72.0289377397\dg$ and the symmetry are numerical only, and
-we do not know whether this packing is optimal. The data, an independent exact check in Python, and the scripts are
-in \code{programs/n19\_triangles} of the repository.
+\paragraph{A strict local maximum.} Near the packing of part (b) we parametrize configurations by a size $u>-1/3$
+(edge cosine $c(u)=(2u+3u^2)/(1+2u+3u^2)$, increasing in $u$, so a smaller $u$ means a larger $\theta$) and Cayley
+coordinates $w=(w_0,\dots,w_{18})$, $w_i\in\mathbb{R}^3$, that rotate the $19$ triangles independently. The \emph{collar}
+\code{InNbhd} fixes the gauge $w_0=0$, which removes the rotation of the whole configuration, and requires
+$\sum_i|w_i-\hat w_i|^2\le(1.5\cdot10^{-4}-10^{-40})^2$ around an explicit rational center $\hat w$. Let
+$u_{\mathrm{Low}}=282855496711863651359103/10^{24}$ and let $u^\star=282855496711863651363865/10^{24}$ be the
+$24$-digit ceiling of the size $u_{\mathrm{Feas}}$ of the packing of part (b), with $c(u_{\mathrm{Feas}})=c_{\mathrm{Feas}}$
+and $0<u_{\mathrm{Feas}}-u_{\mathrm{Low}}<5\cdot10^{-21}$.
+
+\begin{theorem}[$N=19$: strict local maximum in the collar]\label{thm:n19max}
+There is a packing $(u_s,w_s)$ of $19$ congruent equilateral spherical triangles in the collar, with
+$u_{\mathrm{Low}}\le u_s\le u^\star$, such that every packing $(u,w)$ in the collar has $u\ge u_s$, with equality only
+if $w=w_s$. Equivalently, every packing of the collar with $w\ne w_s$ has $u>u_s$: up to rotation, $(u_s,w_s)$ is a
+strict, isolated local maximum of $\theta$, and the only one in the collar.
+\end{theorem}
+
+Since the packing of part (b) lies in the collar, $u_{\mathrm{Low}}\le u_s\le u_{\mathrm{Feas}}$, so
+$c(u_s)\le c_{\mathrm{Feas}}<1/\sqrt5$, and the vertex angle $\theta_s$ of the local maximum lies in
+$[\theta(u_{\mathrm{Feas}}),\theta(u_{\mathrm{Low}})]$, an interval of width about $1.6\cdot10^{-19}$ degrees:
+$\theta_s=72.028937739719986429\ldots\dg$, correct to $18$ decimals. This is a short combination of the Lean theorems
+below, not a single named Lean theorem, and the degree values are numerical evaluations of the exact endpoints. Since
+$(u_s,w_s)$ is a packing, $\theta^*(19)\ge\theta_s$.
+
+The proof of Theorem~\ref{thm:n19max} has four steps, each checked in Lean. (1) Nesting: increasing $u$ shrinks every
+triangle toward its centroid, so it suffices to rule out packings at single sizes. An outer approximation turns
+disjointness in the collar into $63$ polynomial contact constraints, which split into $2^6=64$ branches. Taylor models
+and sum-of-squares certificates show that no packing has $u<u_{\mathrm{Low}}$, and, with an extra shell term, that
+every packing with $u\le u^\star$ lies within $1.2\cdot10^{-9}$ of $\hat w$. (2) For each branch, a Krawczyk test in
+exact interval arithmetic proves an exact KKT point (a $109$-dimensional system: $55$ coordinates and $54$
+multipliers), and a growth certificate centered there gives $u-u_s\ge\mu|x-z|^2$, $\mu>0$, on the branch. (3)
+Tightness transfer, by vector algebra (two distinct great circles meet only at $\pm p$), shows that each KKT point
+satisfies all $63$ constraints, so the $64$ points coincide. (4) Attainment: for each of the $171$ pairs of triangles
+of the candidate, a plane through the origin separates them, by $493$ interval checks together with the tight
+constraints, so the candidate is a packing. The certificates are generated in Python (mpmath and python-flint) and
+checked exactly in Lean; the Python side is not trusted.
+
+\begin{conjecture}\label{conj:n19}
+The packing $(u_s,w_s)$ of Theorem~\ref{thm:n19max} is a globally optimal packing of $19$ congruent equilateral
+triangles, so $\theta^*(19)=\theta_s\approx72.0289377397\dg$.
+\end{conjecture}
+
+The evidence for the conjecture is numerical only. In $245$ local optimizations from random, $C_3$-symmetric,
+near-$D_3$, and twisted-icosahedron starts, $142$ runs reach $\theta_s$, all congruent, $41$ stop at the icosahedron
+minus a face, and none ends above $\theta_s+10^{-7}$ degrees; $96$ more restarts found no other local optimum near or
+above $\theta_s$. Lean says nothing about packings outside the collar.
 
 Our first numerical search missed this packing. Starting from $10$
 perturbations of the icosahedron minus a face, from $27$ copies of it with one to five triangles moved to random
@@ -1126,9 +1183,27 @@ positions, and from $12$ random packings, all $49$ runs ended at $\theta\le72\dg
 minus a face, which suggested $\theta^*(19)=72\dg$. That is false. In the icosahedron minus a face no
 single triangle can move while the others stay fixed (a first-order check), so the better packing is reached only
 by moving many triangles at once, far from the icosahedron.
-The last statement of Theorem~\ref{thm:n19}, that the icosahedron minus a face is not locally optimal, is the Lean
-theorem \code{SphereTriangles.N19Local.ico19\_not\_locally\_optimal} in \code{lean/SphereTriangles/N19Local.lean}
-(standard axioms, integer checks by \code{decide +kernel}). The improving family moves many triangles at once.
+
+\paragraph{Lean.} Part (a) is \code{SphereTriangles.N19.n19\_exists} (\code{lean/SphereTriangles/N19.lean}): there
+are a real $c$ below \code{cIco}${}=1/\sqrt5$ and $19$ triangles of type \code{SphericalTriangle} (unit vertices,
+positive orientation), all satisfying \code{IsEquilateralWithEdgeCos c}, with pairwise \code{DisjointInteriors}. This
+is the same formulation as \code{s2\_ico\_bound}, which says that $20$ such triangles force $c\ge1/\sqrt5$. Part (b)
+is \code{N19Opt.n19opt\_feasible} and \code{cFeas\_bounds} (\code{lean/N19Opt/Feasible.lean}), and
+\code{N19Opt.n19opt\_beats\_ico} (\code{lean/N19Opt/Beats.lean}), which adds $c_{\mathrm{Feas}}<1/\sqrt5$ and
+$2\pi/5<\arccos\bigl(c_{\mathrm{Feas}}/(1+c_{\mathrm{Feas}})\bigr)$. Part (c) is
+\code{SphereTriangles.N19Local.ico19\_not\_locally\_optimal} (\code{lean/SphereTriangles/N19Local.lean}), an explicit
+family over $\mathbb{Z}[\varphi]$ that moves many triangles at once. Theorem~\ref{thm:n19max} is
+\code{N19Opt.Kz.collar\_strict\_max} and \code{N19Opt.Kz.collar\_isolated} (\code{lean/N19Opt/Kz/Attained.lean}); the
+intermediate steps are \code{N19Opt.collar\_optimum} and \code{collar\_inf} (\code{lean/N19Opt/Collar.lean}, the
+bound $u\ge u_{\mathrm{Low}}$ and the packing of part (b) in the collar), \code{N19Opt.Sh.collar\_localized}
+(\code{lean/N19Opt/Sh/Strict.lean}), and \code{N19Opt.Kz.collar\_unique} (\code{lean/N19Opt/Kz/AllCerts.lean}, the
+unique candidate). All of these depend only on \code{propext}, \code{Classical.choice}, and \code{Quot.sound}; the
+integer identities and inequalities are checked by \code{decide +kernel}, that is, by evaluation in the Lean kernel,
+with no \code{native\_decide}. The conversions of edge cosines to angles in degrees are numerical evaluations outside
+Lean, and the symmetry and the value $72.0289377397\dg$ of the polished packing are numerical only. The library
+\code{N19Opt} is not part of the default build: it has three families of $64$ branch modules, the heaviest needing
+about $10$~GB of memory and $5$--$10$ minutes each. The data, an independent exact check in Python, and the scripts
+are in \code{programs/n19\_triangles} and \code{programs/n19\_local} of the repository.
 
 The question for $\RP$ with $N=9$ (Section~\ref{sec:rp2}) is different: an antipodally symmetric packing has an
 even number of triangles on $S^2$, and the new packing has no antipodal symmetry.
@@ -1913,6 +1988,68 @@ $\theta^*_{\RP}(9)=72\dg$, attained by the icosahedron minus one antipodal pair 
 The only upper bound we have is the area bound \eqref{eq:rp2area}, $\theta^*_{\RP}(9)\le11\pi/27\approx73.33\dg$. For $N=3$
 the optimum stays at the $N=4$ value but becomes flexible, and we do not know whether the same happens for $N=9$.
 
+\section{Summary of results}\label{sec:summary}
+
+Table~\ref{tab:summary} collects the results of this paper. For each packing it gives the extremal value, the packing itself, the order $|G|$ of its symmetry group, and how the result is known, in the sense of the kinds of claims distinguished at the end of Section~\ref{sec:intro}.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.95}
+\setlength{\LTcapwidth}{\textwidth}
+\begin{longtable}{@{}l >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{4.7cm}@{}}
+\caption{Summary of results presented. For triangles, $\theta^*(N)$ is the largest possible interior
+angle; for $N$ regular $d$-gons, $R^*_d(N)$ is the largest possible circumradius ($d=4$ for squares, $d=5$ for pentagons). $N=1$ is degenerate (Section~\ref{sec:defs}). ``Lean'' means a Lean~4 theorem with no \code{sorry} that depends only on Lean's standard
+axioms. The column $|G|$ is the order of the full isometry group of the packing, that is, the number of isometries of
+the sphere (rotations and reflections) that map the set of tiles to itself; it is infinite for the degenerate packings
+by two hemispheres. Where the packing column names several packings, the orders are listed in the same order. For
+$N=8$ the order is $48$ for the regular octahedron, $16$ for the twist by $45\dg$, and $8$ for any other twist. For
+$N=19$ it is the order for the packing found, which has no mirror symmetry.
+$^\dagger$ Computed numerically from the coordinates of the packings in the repository (\code{programs/symmetry/symmetry\_orders.py}); smaller than the order of the point group named in the
+packing column.
+$^\ddagger$ The order of $D_{2d}$, which contains the rotation group $D_2$ of Section~\ref{sec:sq4} with index $2$.}\label{tab:summary}\\
+\toprule
+ & value & packing & $|G|$ & how it is known \\
+\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{Table~\ref{tab:summary}, continued}\\
+\toprule
+ & value & packing & $|G|$ & how it is known \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+triangles, $N=2$ & $\theta^*=180\dg$, attained only by degenerate triangles & two opposite hemispheres & $\infty$ & Lean, unconditional \\
+triangles, $N=3$ & $\theta^*=120\dg$ & Class I and Class II & 6; 2 & Lean, unconditional (bound and classification) \\
+\quad saddles & $118.2606\dg$, $114.9315\dg$ & $C_s$ pass, $C_{3h}$ turbine & 1$^\dagger$; 6 & Lean, at the level of packings and contacts (Thm.~\ref{thm:saddles}) \\
+\quad anti-optima & $114.6950\dg$, $104.4775\dg$ & $C_{2v}$ pass, $D_{3h}$ belt & 2$^\dagger$; 6$^\dagger$ & closed forms Lean; $D_{3h}$ packing Lean; anti-optimality a paper proof whose algebra Lean checks \\
+triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & 24 & Lean, unconditional \\
+triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & 6 & existence Lean; bound and uniqueness Lean, modulo \code{native\_decide} (a search run inside Lean; Sec.~\ref{sec:n5}) \\
+triangles, $N=6$ & candidate $\approx96.0002279\dg$ & twisted $D_3$ antiprism & 6 & local certificate (floating point with explicit margins); global search must be rerun \\
+triangles, $N=7$ & conjectured $\theta^*=90\dg$ & octahedron minus one face & 6 & conjecture \\
+triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & 48, 16, or 8 & Lean, unconditional \\
+triangles, $N=19$ & $72.0289\dg<\theta^*\le72.64\dg$; conjectured $\theta^*=\theta_s\approx72.0289377397\dg$ & $C_3$ packing; strict isolated local maximum & 3 & $\ge$: Lean (\code{n19opt\_feasible}, \code{collar\_strict\_max}) plus numerical degree conversion; strict local maximum in an explicit collar, up to rotation, Lean (Thm.~\ref{thm:n19max}); $\le$: area; global optimality numerical only (Thm.~\ref{thm:n19}, Conj.~\ref{conj:n19}) \\
+triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & 120 & area bound (tiling); the bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness a paper proof (Thm.~\ref{thm:n20}), not Lean \\
+\midrule
+squares, $N=2$ & $R^*_4=90\dg$ ($\cos^2R=0$), degenerate & two opposite hemispheres & $\infty$ & Lean, unconditional \\
+squares, $N=3$ & $R^*_4=\arccos(1/\sqrt7)\approx67.7923\dg$ & right prism, unique & 12 & Lean, unconditional, as $d=4$ of Thm.~\ref{thm:ngon3}; bound, attainment, and equality conditions also in \code{SquaresN3} (Thm.~\ref{thm:sq3}) \\
+squares, $N=4$ & $R_0\le R^*_4(4)<\mathrm{fl}(R_0)+0.01$ rad, where $R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$ & exact $D_2$ packing & 8$^\ddagger$ & exact check of the packing; interval search, not Lean; exact optimality open \\
+squares, $N=5$ & $R^*_4=\arccos(1/\sqrt3)\approx54.7356\dg$, same as $N=6$ & cube minus one face, unique & 8 & bound and attainment Lean, unconditional (\code{n5\_squares\_sharp}); uniqueness a paper proof (Thm.~\ref{thm:sq5}) \\
+squares, $N=6$ & $R^*_4=\arccos(1/\sqrt3)\approx54.7356\dg$ & cube, unique up to rotation & 48 & Lean, unconditional \\
+\midrule
+pentagons, $N=2$ & $R^*_5=90\dg$ ($\theta=180\dg$), degenerate & two opposite hemispheres & $\infty$ & Lean, unconditional, as $d=5$ of Thm.~\ref{thm:ngon2} \\
+pentagons, $N=3$ & $R^*_5=\arctan2\approx63.4349\dg$ & icosahedral and mixed; exactly two & 6; 2 & Lean, unconditional (bound and classification; Thm.~\ref{thm:pent3}) \\
+pentagons, $N=11$ & $R^*_5=\arctan(3-\sqrt5)\approx37.3774\dg$, same as $N=12$ & dodecahedron minus one face, unique & 10 & from the classical Tammes theorem for $11$ points \cite{Boroczky11} (not Lean) and a paper proof (Thm.~\ref{thm:pent11}) \\
+pentagons, $N=12$ & $R^*_5=\arctan(3-\sqrt5)\approx37.3774\dg$ & regular dodecahedron, unique & 120 & area bound (tiling); uniqueness classical (paper); not Lean \\
+\midrule
+$d$-gons, $N=3$ & any $d\ge3$: $\tan R^*_d=\dfrac{\sqrt{1-2\cos(2\pi m/d)}}{\cos(\pi/d)}$, $m=\lfloor d/2\rfloor$ & lune packings: one class for even $d$ (prism), two for odd $d$ & 12 ($d$ even); 6; 2 ($d$ odd) & Lean, unconditional (bound and classification; Thm.~\ref{thm:ngon3}) \\
+$d$-gons, $N=2$ & any $d\ge3$: $R^*_d=90\dg$, degenerate & two opposite hemispheres & $\infty$ & Lean, unconditional (Thm.~\ref{thm:ngon2}) \\
+$d$-gons, $N=4$ & any $d$: $\tan R^*_d\le\sqrt2/\cos(\pi/d)$, with equality iff $3\mid d$ & $3\mid d$: tetrahedron faces, unique & 24 & bound, and for $3\mid d$ attainment and uniqueness, Lean (Thm.~\ref{thm:ngon4}); strictness for $3\nmid d$ paper \\
+$d$-gons, $N=5$ & any $d$: $\tan R^*_d\le1/\cos(\pi/d)$, with equality iff $d$ is even & $4\mid d$: cube minus a face; not unique for $d=8$ & 8 & bound, and attainment for $4\mid d$, Lean (Thm.~\ref{thm:ngon56}); even $d$ and the classes paper \\
+$d$-gons, $N=6$ & any $d$: $\tan R^*_d\le1/\cos(\pi/d)$, with equality iff $4\mid d$ & $4\mid d$: cube faces, unique & 48 & bound, and for $4\mid d$ attainment and uniqueness, Lean (Thm.~\ref{thm:ngon56}); strictness for $4\nmid d$ paper \\
+$d$-gons, $N=11,12$ & $5\mid d$: $\tan R^*_d=(\sqrt5-1)/(2\cos(\pi/d))$ & dodecahedron faces (minus one), unique & 10; 120 & from the Tammes theorems for $11$ and $12$ points (not Lean); paper (Thm.~\ref{thm:ngon1112}) \\
+\end{longtable}
+\endgroup
+
 \section{Tools and procedures}\label{sec:tools}
 
 The numerical optimizations and the branch-and-bound searches were written in Python, using NumPy for the searches,
@@ -1933,7 +2070,7 @@ behind the numerical and computer-assisted results, a table of Lean declarations
 technical manuscripts \cite{ManN234,ManN5,ManSquares}. The Lean proofs of Theorem~\ref{thm:pent3} on three pentagons
 (\code{PentagonN3}), Theorem~\ref{thm:ngon3} on three regular $d$-gons (\code{NGonN3}), Theorems~\ref{thm:ngon2}--\ref{thm:ngon56} on two, four, five, and six regular $d$-gons (\code{lean/NGonN3/Many}), the results for $\RP$ in
 Section~\ref{sec:rp2} (directory \code{lean/RP2}), five squares (\code{lean/SphereTriangles/SquaresN5.lean},
-Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}; local non-optimality in \code{N19Local.lean}), and the
+Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}; local non-optimality in \code{N19Local.lean}; the strict local maximum of Theorem~\ref{thm:n19max} in \code{lean/N19Opt}, ending in \code{Kz/Attained.lean}), and the
 $N=5$ global search (\code{lean/N5Native}) are in that repository. The reduced-slice $N=3$ saddle identities of
 Section~\ref{sec:saddles} are in \code{lean/SphereTriangles/N3Optimal.lean}. The packing-level saddle theorems of
 that section are in \code{lean/SphereTriangles/N3Saddles.lean}; contact completeness of the listed tight contacts
@@ -2001,6 +2138,10 @@ Phys. Eng. Sci. \textbf{457} (2001), 1043--1058, \url{https://doi.org/10.1098/rs
 \bibitem{ManSquares}
 R.~Schlafly, \emph{Congruent regular spherical squares for $N=3$ and $N=4$}, manuscript, November 2026
 (\code{manuscripts/squares.tex}).
+
+\bibitem{githubFiles}
+\url{https://github.com/schlafly1/sphere-packing}.
+
 \end{thebibliography}
 
 \end{document}

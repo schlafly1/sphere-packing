@@ -75,3 +75,11 @@ for competitors, and the generators of the Lean library `N19Opt` (`cert3`, `cert
 ## Six triangles, local certificate only
 
 `programs/n6/n6_local.py` is self-contained. It is not a global proof. The archived run took about \(1296\) seconds in its Stage 2. The script writes `n6_local_out.json` next to itself unless `N6_LOCAL_OUT` is set. The published log is `results/n6/n6_local.json`, and its `rigor_note` says the arithmetic is not interval arithmetic. The global search script is not included. `results/n6/n6_far.json` records that the candidate-angle search is incomplete.
+
+## Symmetry orders
+
+```bash
+python3 programs/symmetry/symmetry_orders.py
+```
+
+Rebuilds the packings in the summary table of the announcement and counts, by brute force, the isometries of the sphere (rotations and reflections) that map the set of tiles onto itself. These are the orders in the column $|G|$ of that table. Needs numpy and mpmath. It runs in about a second.
