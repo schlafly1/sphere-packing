@@ -2,7 +2,7 @@
 
 This repository holds the manuscripts, Lean 4 proofs, computer checks, and 3D viewers for packing congruent regular spherical polygons on the unit sphere \(S^2\), and congruent equilateral triangles on the real projective plane \(\mathrm{RP}^2\). The author is R. Schlafly. Copyright (c) 2026 Roger Schlafly.
 
-Start with the announcement [`manuscripts/announcement/announcement.pdf`](manuscripts/announcement/announcement.pdf) (source [`announcement.tex`](manuscripts/announcement/announcement.tex)), which covers every result here. A shorter note on triangles and squares only is [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)). Companion notes are in [`manuscripts/`](manuscripts/) (`n234-triangles`, `n5-triangles`, `squares`, and `n19-triangles` on the \(N=19\) strict local maximum). A step-by-step verification guide is [`VERIFY.md`](VERIFY.md).
+Start with the announcement [`manuscripts/announcement/announcement.pdf`](manuscripts/announcement/announcement.pdf) (source [`announcement.tex`](manuscripts/announcement/announcement.tex)), which covers every result here. A shorter note on triangles and squares only is [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)). Companion notes are in [`manuscripts/`](manuscripts/) (`n234-triangles`, `n5-triangles`, `squares`, `n19-triangles` on the \(N=19\) strict local maximum, and `three-polygons-lean` on the Lean form of the theorem for three regular polygons). A step-by-step verification guide is [`VERIFY.md`](VERIFY.md).
 
 ## Status of the results
 
@@ -110,7 +110,7 @@ python3 programs/n5/n5_local.py
 
 ```text
 summary/         short announcement (summary.tex, summary.pdf)
-manuscripts/     announcement, n5-triangles, n234-triangles, squares  (.md, .tex, .pdf); n19-triangles (.tex, .pdf)
+manuscripts/     announcement, n5-triangles, n234-triangles, squares  (.md, .tex, .pdf); n19-triangles, three-polygons-lean (.tex, .pdf)
 lean/            Lean 4 project (do not treat build products as sources; N=5 sources stored as .lean1)
 scripts/         restore_n5.sh / restore_n5.ps1: rename the N=5 .lean1 sources back to .lean
 VERIFY.md        how to check the proofs, including the N=5 proof

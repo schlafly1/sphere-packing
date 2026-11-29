@@ -45,7 +45,7 @@
 \newcommand{\uFeas}{u_{\mathrm{Feas}}}
 \newcommand{\cFeas}{c_{\mathrm{Feas}}}
 
-\title{Nineteen Congruent Triangles on the Sphere:\\ a Packing Better than the Icosahedron and its Local Optimality}
+\title{Nineteen Congruent Triangles on the Sphere:\\ a Packing Better than the Icosahedron and its Local Maximality}
 \author{Roger Schlafly\thanks{ORCID: \href{https://orcid.org/0009-0006-9524-245X}{0009-0006-9524-245X}}}
 \date{November 2026}
 
@@ -62,8 +62,8 @@ explicit collar around it (radius $1.5\cdot10^{-4}$ in Cayley coordinates), ther
 equilateral triangles that is a strict, isolated local maximum of $\theta$ up to rotation: every other packing in the
 collar has a strictly smaller vertex angle. Its size is pinned to an interval of length below $5\cdot10^{-21}$, so
 its vertex angle is $72.028937739719986429\ldots\dg$, correct to $18$ decimals, and it beats the icosahedron minus a face. (3) The icosahedron minus a
-face is not even locally optimal: arbitrarily close to it there are packings with $\theta>72\dg$. The Lean proofs use
-only the standard axioms and no \code{native\_decide}. We do not prove that this local maximum is globally optimal;
+face is not even locally maximal: arbitrarily close to it there are packings with $\theta>72\dg$. The Lean proofs use
+only the standard axioms and no \code{native\_decide}. We do not prove that this local maximum is globally maximal;
 that rests on numerical search only.
 \end{abstract}
 
@@ -91,9 +91,9 @@ a packing $(u_s,w_s)$ of $19$ congruent equilateral triangles such that every ot
 rotation, has a strictly smaller vertex angle. Its size lies within $5\cdot10^{-21}$ (in the size parameter) of the
 explicit packing, so its vertex angle lies in a certified window of width about $1.6\cdot10^{-19}$ degrees around
 $72.0289377397\dg$, and it beats the icosahedron minus a face (Section~\ref{sec:collar}).
-\item \textbf{The icosahedron minus a face is not locally optimal} (Lean). There is an explicit family of packings
+\item \textbf{The icosahedron minus a face is not locally maximal} (Lean). There is an explicit family of packings
 with $\theta>72\dg$ that converges to it (Section~\ref{sec:ico}).
-\item \textbf{Global optimality} (conjecture, numerical evidence only). We conjecture that our packing is optimal,
+\item \textbf{Global maximality} (conjecture, numerical evidence only). We conjecture that our packing is maximal,
 $\theta^*(19)\approx72.0289377397\dg$. A search of $245$ local optimizations found nothing better
 (Section~\ref{sec:numerics}).
 \end{enumerate}
@@ -205,11 +205,11 @@ $\cos(\pi/5)=(1+\sqrt5)/4$. Numerically $\theta=\arccos(\cFeas/(1+\cFeas))\appro
 \begin{remark}
 An earlier, simpler exact packing (\code{N19.n19\_exists} in \code{lean/SphereTriangles/N19.lean})
 has edge cosine $37618800/84254041<1/\sqrt5$ (\code{cN19\_lt\_cIco}), $\theta\approx72.0207\dg$, with integer
-quaternions below $10^4$. It already shows that the icosahedron minus a face is not optimal. The packing of
-Theorem~\ref{thm:feas} is closer to the optimum, and it is the one the collar theorems are about.
+quaternions below $10^4$. It already shows that the icosahedron minus a face is not maximal. The packing of
+Theorem~\ref{thm:feas} is closer to the maximum, and it is the one the collar theorems are about.
 \end{remark}
 
-\section{Local optimality in the collar}\label{sec:collar}
+\section{Local maximality in the collar}\label{sec:collar}
 
 \subsection{Statements}
 
@@ -256,7 +256,7 @@ theorem collar_localized :
       ConfigDisjoint u w → rhoSq ≤ distSq w → uFeas < u)
 \end{verbatim}
 
-The next theorem is an intermediate step: it produces the candidate optimum but only shows that it satisfies the
+The next theorem is an intermediate step: it produces the candidate maximum but only shows that it satisfies the
 polynomial contact constraints.
 
 \begin{theorem}[Uniqueness; Lean: \code{N19Opt.Kz.collar\_unique}]\label{thm:unique}
@@ -270,7 +270,7 @@ theorem collar_unique : ∃ (us : ℝ) (ws : Fin 19 → Vec3),
       us ≤ u ∧ (u = us → w = ws)
 \end{verbatim}
 
-The main theorem adds that the candidate is a genuine packing, so the optimum of the collar is attained.
+The main theorem adds that the candidate is a genuine packing, so the maximum of the collar is attained.
 
 \begin{theorem}[Strict local maximum; Lean: \code{N19Opt.Kz.collar\_strict\_max}, \code{collar\_isolated}]\label{thm:main}
 There is a packing $(u_s,w_s)$ of $19$ congruent equilateral spherical triangles in the collar, with
@@ -330,7 +330,7 @@ facts (\code{boxCert}) that turn \code{ConfigDisjoint} into \code{Constraints} o
 set of $54$ polynomial inequalities in the $55$ unknowns $(u,w_1,\dots,w_{18})$. Each constraint involves only two
 triangles, so it is a polynomial in $7$ variables. At the best packing all $63$ constraints are tight, and the six
 disjunctions are degenerate: the shared-edge pairs have both endpoints coincident and the vertex-to-vertex pairs
-have coincident vertices. So near the optimum the feasible set is a union of $64$ smooth pieces meeting at one point,
+have coincident vertices. So near the maximum the feasible set is a union of $64$ smooth pieces meeting at one point,
 and it is not convex.
 
 \paragraph{The $\varepsilon$-bound (SOS/LDL).} For each branch, degree-$2$ Taylor models with explicit remainders,
@@ -359,7 +359,7 @@ u-u(z_b)\ \ge\ \mu_b\,|x-z_b|^2
 for every branch-$b$ feasible point $x$ of the region box (\code{Kz/Growth}, \code{GChk}, \code{BrCert}). These are the
 $64$ modules \code{Kz/C/B*.lean}.
 
-\paragraph{Tightness transfer.} The point $z_b$ is optimal for its own branch only. To compare branches we show that
+\paragraph{Tightness transfer.} The point $z_b$ is maximal for its own branch only. To compare branches we show that
 $z_b$ is tight for all $63$ constraints, so it is feasible for every branch (\code{Kz/Transfer}, \code{Kz/Tight}).
 The argument is vector algebra. For a shared-edge pair, both vertices $a,b$ of one triangle lie on the edge circle
 spanned by vertices $p,q$ of the other, and $a\times b\ne0$, so $\operatorname{span}(a,b)=\operatorname{span}(p,q)$
@@ -396,7 +396,7 @@ normals is about $0.0065$ for non-contact pairs and $0.0080$ for touching pairs,
 $1.5\cdot10^{-4}$. The plane choices come from \code{programs/n19\_local/cert7} (\code{attain\_scan.py},
 \code{gen\_attain.py}; commit \code{0523cdc}).
 
-\section{The icosahedron minus a face is not locally optimal}\label{sec:ico}
+\section{The icosahedron minus a face is not locally maximal}\label{sec:ico}
 
 \begin{theorem}[Lean: \code{N19Local.ico19\_not\_locally\_optimal}]\label{thm:ico}
 For every $\varepsilon>0$ there are $19$ congruent equilateral spherical triangles with pairwise disjoint interiors
@@ -431,15 +431,15 @@ None of the following is proved.
 (\code{programs/n19\_local/search}): $142$ reach $\theta^*\approx72.0289377397\dg$, all congruent (their center Gram
 signatures agree to $3\cdot10^{-8}$); $41$ stop at the icosahedron minus a face; the rest end lower. None is above
 $\theta^*+10^{-7}$ degrees. With $96$ more restarts from perturbations ($39$ back to $\theta^*$, $57$ to the
-icosahedron minus a face), no other local optimum near or above $\theta^*$ was found.
+icosahedron minus a face), no other local maximum near or above $\theta^*$ was found.
 \item \textbf{Symmetry.} The packing has a rotational symmetry of order $3$, to about $10^{-14}$, and no mirror symmetry.
 \item \textbf{Independent strictness check.} An Arb interval certificate in Python with the second-order sufficient
-condition (\code{programs/n19\_local/cert}) gives strict local optimality with a qualitative neighborhood,
+condition (\code{programs/n19\_local/cert}) gives strict local maximality with a qualitative neighborhood,
 independently of Lean.
 \end{itemize}
 
 \begin{conjecture}
-The packing $(u_s,w_s)$ of Theorem~\ref{thm:main} is a globally optimal packing of $19$ congruent equilateral
+The packing $(u_s,w_s)$ of Theorem~\ref{thm:main} is a globally maximal packing of $19$ congruent equilateral
 triangles, so $\theta^*(19)=\theta_s\approx72.0289377397\dg$.
 \end{conjecture}
 
@@ -459,7 +459,7 @@ Unique candidate $(u_s,w_s)$ satisfying the contact constraints & Lean: \code{Kz
 $(u_s,w_s)$ is a packing and a strict, isolated local maximum up to rotation, the only one in the collar & Lean: \code{Kz.collar\_strict\_max}, \code{Kz.collar\_isolated} (commit \code{0523cdc}) \\
 $u_s\in[\uLow,\uFeas]$, $c(u_s)<1/\sqrt5$, $\theta_s>72\dg$ & short argument from the Lean theorems (Corollary~\ref{cor:window}) \\
 $\theta_s=72.028937739719986429\ldots\dg$ ($18$ decimals) & numerical conversion of the exact endpoints \\
-Icosahedron minus a face not locally optimal & Lean: \code{ico19\_not\_locally\_optimal}, \code{ico19\_family} \\
+Icosahedron minus a face not locally maximal & Lean: \code{ico19\_not\_locally\_optimal}, \code{ico19\_family} \\
 First-order rate $0.33302\dg$ per unit $t$ & exact computation in Python, not Lean \\
 No better packing outside the collar & numerical search only \\
 $\theta^*(19)\approx72.0289\dg$ & conjecture \\

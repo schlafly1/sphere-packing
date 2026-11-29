@@ -39,7 +39,8 @@ For every $d\ge3$ we state, in the form checked in the Lean~4 proof assistant, t
 three congruent regular spherical $d$-gons: the maximal circumradius $R^*_d(3)$ in closed form, its attainment by the
 lune packings, uniqueness up to congruence for even $d$, and exactly two congruence classes for odd $d$. We describe the
 Lean proof, which is the polar-set argument of the companion paper \cite{Announcement} written in an inner-product
-form, and list the Lean declarations. The proof is fully analytic, has no \code{sorry}, and uses only Lean's standard
+form, and list the Lean declarations, including those of the separate formalizations for three triangles,
+squares, and pentagons. The proof is fully analytic, has no \code{sorry}, and uses only Lean's standard
 axioms.
 \end{abstract}
 
@@ -54,8 +55,9 @@ exactly two maximal packings, and each $d$-gon has area $\pi$. That proof uses s
 The same results are Lean theorems. This note records them in the form proved in Lean, with the maximal circumradius
 written out, sketches the Lean proof, and gives the names of the Lean declarations. Section~\ref{sec:defs} sets up
 the model of a regular $d$-gon used in Lean, Section~\ref{sec:lune} describes the lune packings,
-Section~\ref{sec:thm} states the theorem, Section~\ref{sec:proof} describes the proof, and
-Section~\ref{sec:lean} lists the Lean declarations. The Lean sources are in the repository \cite{githubFiles}.
+Section~\ref{sec:thm} states the theorem, Section~\ref{sec:proof} describes the proof,
+Section~\ref{sec:lean} lists the Lean declarations, and Section~\ref{sec:small} gives the separate Lean statements
+for three triangles, squares, and pentagons. The Lean sources are in the repository \cite{githubFiles}.
 
 \section{Regular spherical polygons}\label{sec:defs}
 
@@ -188,6 +190,62 @@ involves no computer search and no floating-point computation. Like the pentagon
 was completed on 12 November 2026 and is in the repository \cite{githubFiles}. The bound, attainment, and
 classification are also restated, with $R^*_d(3)$ written out, in a short statement file (\code{ChallengeNGon.lean})
 for mechanical comparison with the proofs.
+
+
+\section{Three triangles, squares, and pentagons}\label{sec:small}
+
+The cases $d=3,4,5$ also have their own Lean proofs, with explicit coordinates, which predate the general $d$-gon
+formalization above. The packings are described in \cite[Section~3.3]{Announcement}; here we list the Lean
+statements.
+
+\paragraph{Three triangles.}
+The maximal packings are Class~I (three faces of the regular tetrahedron) and Class~II (one of them reflected in the
+equator), the lune packings $A$ and $B$ for $d=3$ (Figure~\ref{fig:lunes}). In Lean the inequality is stated in the
+edge form $\cos a\ge-1/3$, where $a$ is the side length. The names are \code{n3\_packing\_cos\_edge\_ge},
+\code{n3\_n4\_sharp\_bound}, \code{n3\_classification}, and \code{classI\_not\_map\_classII}. The proof uses the case
+$d=3$ of the inner-product bound of Section~\ref{sec:proof}, in the form: if $\theta\ge90\dg$ and two unit vectors
+$n_1,n_2$ both lie in the dual cone $T^*$ of a triangle $T$, then $n_1\cdot n_2\ge-\cos\theta$, with equality only
+when $n_1,n_2$ are the inward normals of two edges of $T$.
+
+\paragraph{Three squares.}
+A square is given by a center $c$ and an orthonormal tangent frame; write $s=\sin r$ and $t=\cos r$ for the inradius
+$r$. The maximal packing is the right prism, with centers $c_k=(\cos\tfrac{2\pi k}{3},\sin\tfrac{2\pi k}{3},0)$,
+frames $\{\pm u_k,\pm e_3\}$ where $u_k$ is the eastward unit tangent at $c_k$, and $s=\sqrt3/2$, $t=1/2$. In Lean,
+\code{SquaresN3.n3\_squares\_bound} is the inequality $t^2\ge1/4$, \code{n3\_squares\_attained} is the prism,
+\code{n3\_squares\_equality\_centres} gives the centers at equality, and \code{n3\_squares\_forced\_axis} (in
+\code{SquaresN3Spin.lean}) is the spin statement. All four depend only on Lean's standard axioms. The final
+congruence step is not a single declaration of \code{SquaresN3}; it is the case $d=4$ of
+Theorem~\ref{thm:ngon3}.
+
+\paragraph{Three pentagons.}
+The maximal packings are the icosahedral packing (three vertex figures of the regular icosahedron) and the mixed
+packing (one pentagon flipped), the lune packings $A$ and $B$ for $d=5$, at $R=\arctan2$. In Lean,
+\code{icosahedralPacking} and \code{mixedPacking} are given by explicit frames with entries in
+$\mathbb{Q}(\sqrt5,s_1)$, $s_1=\sqrt{(5+\sqrt5)/8}$; the first pentagon has center $(0,0,1)$ and frame
+$((1,0,0),(0,1,0))$, and the vertex formula is that of Section~\ref{sec:defs} with $\cos R=1/\sqrt5$ and
+$\sin R=2/\sqrt5$. The lune frame of \cite{Announcement} is a rotation of those models, and the figure script checks
+numerically that the two descriptions agree.
+
+The names are \code{n3\_regular\_pentagon\_circumradius\_le} (the bound, stated also as $\tan R\le2$),
+\code{n3\_regular\_pentagon\_existence} and \code{icosahedralPacking} (the icosahedral packing),
+\code{n3\_regular\_pentagon\_sharp} (both together), \code{n3\_equality\_classification} (every maximum is one of the
+two), and \code{n3\_equality\_not\_unique} (the two are distinct). The separating great circles are not assumed:
+Lean derives them from disjointness of the interiors by Mathlib's geometric Hahn--Banach theorem
+(\code{exists\_separator}). Lean also proves that if the three centers have pairwise inner product $-\sqrt5/5$ the
+packing is the icosahedral one (\code{n3\_equality\_unique\_of\_center\_dots}), and that two natural descriptions of
+the icosahedral packing about its threefold axis, from either end, are the same packing
+(\code{c3\_descriptions\_same}); the second maximum is the mixed packing, not another view of the first. The proof
+is the argument of Section~\ref{sec:proof} for $d=5$. With $\tau=\tan R$ and $D(\tau)=(5+\sqrt5)\tau^2+20-4\sqrt5>0$,
+the edge normals satisfy
+\begin{gather*}
+\langle e_k,e_{k\pm2}\rangle=f(\tau)=\frac{(5+\sqrt5)\tau^2-4\sqrt5}{D(\tau)},\qquad
+\langle e_k,e_{k\pm1}\rangle-f(\tau)=\frac{10(\sqrt5-1)}{D(\tau)}>0,\\
+f(\tau)-\frac12=\frac{(5+\sqrt5)(\tau^2-4)}{2D(\tau)},
+\end{gather*}
+so $f(\tau)\ge\frac12$ if and only if $\tau\ge2$. The proof is entirely analytic (convexity and exact algebraic
+identities), with no floating-point computation and no branch-and-bound search. The pentagon formalization is the
+Lean library \code{PentagonN3}; it has no \code{sorry} and uses only Lean's standard axioms. It was completed on
+12 November 2026 and is in the repository \cite{githubFiles}.
 
 \begin{thebibliography}{9}
 

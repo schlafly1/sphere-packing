@@ -506,8 +506,9 @@ $6$ & $\arctan2\approx63.4349\dg$ & one (prism) & $-1/2$ \\
 \end{tabular}
 \end{center}
 For $d=6$, $R^*_6(3)=R^*_5(3)$: three hexagons of the same circumradius as the maximal pentagons fit, with inradius
-exactly $60\dg$. As $d\to\infty$, $R^*_d(3)\to\arctan\sqrt3=60\dg$, the Tammes radius for three caps. Triangles,
-squares, and pentagons also have their own Lean proofs, with explicit coordinates, which we now describe.
+exactly $60\dg$. As $d\to\infty$, $R^*_d(3)\to\arctan\sqrt3=60\dg$, the Tammes radius for three caps. We now give
+the explicit packings for triangles, squares, and pentagons. Each of these three cases also has its own Lean proof,
+with explicit coordinates; the Lean statements and declaration names are listed in \cite{ManNGonLean}.
 
 \paragraph{Three triangles.}
 The tetrahedral tiling gives a packing for $N=4$ at $120\dg$; throwing away one triangle gives a packing for
@@ -560,14 +561,11 @@ triangles and their vertices that carry the packing to Class I or to Class II. C
 orthogonal images of each other.
 \end{theorem}
 
-In Lean the inequality is stated in the edge form $\cos a\ge-1/3$. The names are \code{n3\_packing\_cos\_edge\_ge},
-\code{n3\_n4\_sharp\_bound}, \code{n3\_classification}, and \code{classI\_not\_map\_classII}. This proof predates
-the general $d$-gon formalization \cite{ManNGonLean} and uses the case $d=3$ of the polar-set bound of
-Section~\ref{sec:odd}, in the form: if $\theta\ge90\dg$ and two
+The proof uses the case $d=3$ of the polar-set bound of Section~\ref{sec:odd}, in the form: if $\theta\ge90\dg$ and two
 unit vectors $n_1,n_2$ both lie in the dual cone $T^*$ of a triangle $T$, then $n_1\cdot n_2\ge-\cos\theta$, with
 equality only when $n_1,n_2$ are the inward normals of two edges of $T$. An equivalent ``lune-width'' proof notes
 that each triangle lies in a lune whose opening angle is at least $\theta$, while the three opening angles add up to
-at most $360\dg$. One more fact from \cite{ManN234}, which is a non-Lean proof and not a Lean declaration: Class I and
+at most $360\dg$. One more fact from \cite{ManN234}, which is a non-Lean proof: Class I and
 Class II cannot be deformed into each other through packings with $\theta$ close to $120\dg$. Any such deformation
 must at some moment move one triangle across the equator, and that is only possible if
 $\theta\le\theta_1\approx118.2606\dg$ (Section~\ref{sec:saddles}).
@@ -588,12 +586,7 @@ The bound is \eqref{eq:caps}, and the spin is fixed by Lemma~\ref{lem:tangency}:
 toward its two neighbors are opposite, because $c_j+c_k=-c_i$, so one frame axis is the tangent to the great circle
 through the centers and the other is $\pm e_3$. For the prism, adjacent squares are separated by the great circle
 through the midpoint $P_{ij}=c_i+c_j$ of the arc between their centers and the poles: each edge with normal
-$s\,c_i-t\,u$ lies on that meridian, and the neighboring square lies on the other side. In Lean,
-\code{SquaresN3.n3\_squares\_bound} is the inequality, \code{n3\_squares\_attained} is the prism,
-\code{n3\_squares\_equality\_centres} gives the centers at equality, and \code{n3\_squares\_forced\_axis} (in
-\code{SquaresN3Spin.lean}) is the spin statement. All four depend only on Lean's standard axioms. The final
-congruence step is not a single declaration of \code{SquaresN3}; it is the case $d=4$ of the general Lean theorem
-for three $d$-gons \cite{ManNGonLean}.
+$s\,c_i-t\,u$ lies on that meridian, and the neighboring square lies on the other side.
 
 The prism has gaps: there is a hole around each pole, and the area bound for three squares is not sharp. On the
 sphere, a turn of a prism square by an angle $\delta$ pushes the edge across the common tangent point by
@@ -668,12 +661,6 @@ $P_2^-$ has inner product
 \[
 \langle c_k^+,c_2^-\rangle=-\tfrac12\bigl(1-h_0^2\bigr)-h_0^2=\tfrac{\sqrt5}{15}-\tfrac23\approx-0.5176 .
 \]
-In Lean, \code{icosahedralPacking} and \code{mixedPacking} are given by explicit frames with entries in
-$\mathbb{Q}(\sqrt5,s_1)$, $s_1=\sqrt{(5+\sqrt5)/8}$; the first pentagon has center $(0,0,1)$ and frame
-$((1,0,0),(0,1,0))$, and the vertex formula is that of Section~\ref{sec:defs} with $\cos R=1/\sqrt5$ and
-$\sin R=2/\sqrt5$. The lune frame used here is a rotation of those models, and the figure script checks
-numerically that the two descriptions agree.
-
 \begin{theorem}[$N=3$ pentagons, Lean]\label{thm:pent3}
 Any packing of three congruent regular spherical pentagons on $S^2$ has circumradius $R\le\arctan2\approx63.4349\dg$,
 i.e., density at most $3/4$. The bound is attained, and every packing with $R=\arctan2$ is carried, by a rotation in
@@ -681,26 +668,8 @@ $SO(3)$ after relabeling the three pentagons and cyclically relabeling the verti
 packing or to the mixed packing. These two packings are not congruent.
 \end{theorem}
 
-In Lean the names are \code{n3\_regular\_pentagon\_circumradius\_le} (the bound, stated also as
-$\tan R\le2$), \code{n3\_regular\_pentagon\_existence} and \code{icosahedralPacking} (the icosahedral packing),
-\code{n3\_regular\_pentagon\_sharp} (both together), \code{n3\_equality\_classification} (every maximum is one of the
-two), and \code{n3\_equality\_not\_unique} (the two are distinct). The separating great circles are not assumed:
-Lean derives them from disjointness of the interiors by Mathlib's geometric Hahn--Banach theorem
-(\code{exists\_separator}). Lean also proves that if the three centers have pairwise inner product $-\sqrt5/5$ the
-packing is the icosahedral one (\code{n3\_equality\_unique\_of\_center\_dots}), and that two natural descriptions of
-the icosahedral packing about its threefold axis, from either end, are the same packing
-(\code{c3\_descriptions\_same}); the second maximum is the mixed packing, not another view of the first. The proof
-is the polar-set argument of Section~\ref{sec:odd} for $d=5$, in the inner-product form of \cite{ManNGonLean}. With $\tau=\tan R$ and $D(\tau)=(5+\sqrt5)\tau^2+20-4\sqrt5>0$, the edge
-normals satisfy
-\begin{gather*}
-\langle e_k,e_{k\pm2}\rangle=f(\tau)=\frac{(5+\sqrt5)\tau^2-4\sqrt5}{D(\tau)},\qquad
-\langle e_k,e_{k\pm1}\rangle-f(\tau)=\frac{10(\sqrt5-1)}{D(\tau)}>0,\\
-f(\tau)-\frac12=\frac{(5+\sqrt5)(\tau^2-4)}{2D(\tau)},
-\end{gather*}
-so $f(\tau)\ge\frac12$ if and only if $\tau\ge2$. The proof is entirely analytic (convexity and exact algebraic
-identities), with no floating-point computation and no branch-and-bound search. The pentagon formalization is the
-Lean library \code{PentagonN3}; it has no \code{sorry} and uses only Lean's standard axioms. It was completed on
-12 November 2026 and is in the repository of Section~\ref{sec:tools}.
+Theorem~\ref{thm:pent3} is the case $d=5$ of Theorem~\ref{thm:three-odd}. Its separate Lean proof, with the
+icosahedral and mixed packings given by explicit frames, is described in \cite{ManNGonLean}.
 
 \begin{figure}[htbp]
 \centering

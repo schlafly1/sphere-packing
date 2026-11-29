@@ -63,7 +63,7 @@ The area bound gives \(\theta^*(20)=72^\circ\), attained by the regular icosahed
 
 ## Regular pentagons and regular \(n\)-gons
 
-Announcement, sections on pentagons and \(n\)-gons; Lean libraries `NGonN3` (including `NGonN3/Many`) and `PentagonN3`. All Lean theorems here use only the standard axioms.
+Announcement, sections on pentagons and \(n\)-gons; the Lean statements for three polygons are described in `manuscripts/three-polygons-lean/three_polygons_lean.tex` (and `.pdf`). Lean libraries `NGonN3` (including `NGonN3/Many`) and `PentagonN3`. All Lean theorems here use only the standard axioms.
 
 - Three regular \(n\)-gons, every \(n\ge3\): sharp bound \(\tan R^*=\sqrt{1-2\cos(2\pi\lfloor n/2\rfloor/n)}/\cos(\pi/n)\), attainment, uniqueness for even \(n\), and exactly two classes for odd \(n\) (`NGonN3.n3_ngon_packing_theorem`). Three pentagons: \(R^*=\arctan 2\), two classes (also `PentagonN3`).
 - Two regular \(n\)-gons: \(R^*=90^\circ\), opposite hemispheres (`NGonN3.two_ngon_*`). This includes pentagons, \(N=2\).
