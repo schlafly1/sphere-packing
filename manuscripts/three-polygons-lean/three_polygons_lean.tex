@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=3em
+\graphicspath{{../announcement/figures/}}
+% Break long monospace identifiers at underscores.
+\makeatletter
+\DeclareRobustCommand{\code}[1]{%
+  \begingroup\ttfamily
+  \def\_{\textunderscore\allowbreak}%
+  #1\endgroup}
+\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dg}{^\circ}
+
+\title{Three Congruent Regular Spherical Polygons:\\ the Lean Theorem}
+\author{Roger Schlafly\thanks{ORCID: \href{https://orcid.org/0009-0006-9524-245X}{0009-0006-9524-245X}}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every $d\ge3$ we state, in the form checked in the Lean~4 proof assistant, the theorem on maximal packings of
+three congruent regular spherical $d$-gons: the maximal circumradius $R^*_d(3)$ in closed form, its attainment by the
+lune packings, uniqueness up to congruence for even $d$, and exactly two congruence classes for odd $d$. We describe the
+Lean proof, which is the polar-set argument of the companion paper \cite{Announcement} written in an inner-product
+form, and list the Lean declarations. The proof is fully analytic, has no \code{sorry}, and uses only Lean's standard
+axioms.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{packing} of $N$ congruent regular spherical $d$-gons is a collection of $N$ congruent copies with pairwise
+disjoint interiors; it is \emph{maximal} if no such packing has larger polygons. The companion paper
+\cite[Section~3]{Announcement} proves that three regular $d$-gons in a maximal packing lie in the three lunes of a
+division of the sphere into $120\dg$ lunes: for even $d$ the maximal packing is unique, and for odd $d$ there are
+exactly two maximal packings, and each $d$-gon has area $\pi$. That proof uses spherical polar sets.
+
+The same results are Lean theorems. This note records them in the form proved in Lean, with the maximal circumradius
+written out, sketches the Lean proof, and gives the names of the Lean declarations. Section~\ref{sec:defs} sets up
+the model of a regular $d$-gon used in Lean, Section~\ref{sec:lune} describes the lune packings,
+Section~\ref{sec:thm} states the theorem, Section~\ref{sec:proof} describes the proof, and
+Section~\ref{sec:lean} lists the Lean declarations. The Lean sources are in the repository \cite{githubFiles}.
+
+\section{Regular spherical polygons}\label{sec:defs}
+
+A \emph{regular spherical $d$-gon} of circumradius $R\in(0,\pi/2)$ is given by a center $c\in S^2$ and an
+orthonormal tangent frame $(e_1,e_2)$ at $c$; its vertices are
+\[
+v_k=\cos R\,c+\sin R\,\Bigl(\cos\tfrac{2\pi k}{d}\,e_1+\sin\tfrac{2\pi k}{d}\,e_2\Bigr),\qquad k\in\mathbb{Z}\ (\text{indices mod } d),
+\]
+and its open interior is the set of unit vectors $x$ with $\langle v_k\times v_{k+1},x\rangle>0$ for all $k$. Its
+inradius $r$ satisfies $\tan r=\cos\tfrac{\pi}{d}\,\tan R$, and its interior angle $\theta$ satisfies
+$\cos\tfrac\theta2=\sin\tfrac\pi d\cos r$; its area is $d\theta-(d-2)\pi$. The \emph{inward unit edge normals}
+$e_k$ are the unit vectors along $v_k\times v_{k+1}$. They are the vertices of the \emph{polar set}
+\[
+P^\ast=\{u\in S^2:\ u\cdot x\ge0\text{ for every }x\in P\},
+\]
+the set of centers of the closed hemispheres that contain $P$. If a great circle separates two polygons, its unit
+normal pointing toward the first lies in the polar set of the first polygon, and its antipode lies in the polar set
+of the second.
+
+Two packings are \emph{congruent} if a rotation in $SO(3)$, after relabeling the three $d$-gons and cyclically
+relabeling the vertices of each, carries one to the other. Write $m=\lfloor d/2\rfloor$, and write $R^*_d(N)$ for the
+supremum of the circumradii of $N$ congruent regular spherical $d$-gons with pairwise disjoint interiors.
+
+\section{The lune packings}\label{sec:lune}
+
+Divide the sphere into three $120\dg$ lunes by three meridians through poles $\pm W$. In each lune place a $d$-gon
+whose edges $0$ and $m$ lie on the two boundary meridians. When $d$ is odd these two edges are not parallel, and the
+$d$-gon can sit in either corner of its lune, the one near $W$ or the one near $-W$. Let $A$ be the packing with all
+three $d$-gons in the same corner, and $B$ the packing with one of them flipped to the other corner. When $d$ is
+even, edges $0$ and $m$ are opposite edges, the center is on the equator, and the two corners give the same $d$-gon
+after a cyclic relabeling of its vertices; then $A$ is a \emph{prism}, with the three centers $120\dg$ apart on the
+great circle normal to $W$. Figure~\ref{fig:lunes} shows $A$ and $B$ for $d=3$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_n3_lunes.pdf}
+\caption{The lune packings $A$ (Class~I) and $B$ (Class~II) for $d=3$ on an equal-area map (longitude versus height
+$z$). Dashed lines are the boundaries of the three $120\dg$ lunes; each triangle has an edge on both boundary
+meridians of its lune.}
+\label{fig:lunes}
+\end{figure}
+
+\section{The theorem}\label{sec:thm}
+
+\begin{theorem}[Three regular $d$-gons, Lean]\label{thm:ngon3}
+Let $d\ge3$ and let $R^*_d(3)\in(0,\pi/2)$ be defined by
+\[
+\tan R^*_d(3)=\frac{\sqrt{1-2\cos\bigl(2\pi\lfloor d/2\rfloor/d\bigr)}}{\cos(\pi/d)}
+=\begin{cases}
+\sqrt3/\cos(\pi/d), & d\text{ even},\\[2pt]
+\sqrt{1+2\cos(\pi/d)}\,/\cos(\pi/d), & d\text{ odd}.
+\end{cases}
+\]
+\begin{enumerate}[label=(\roman*)]
+\item \emph{(Bound)} If three congruent regular spherical $d$-gons of circumradius $R$, with $0<R<\pi/2$, have
+pairwise disjoint interiors, then $R\le R^*_d(3)$.
+\item \emph{(Attainment)} The lune packing $A$ has circumradius $R^*_d(3)$.
+\item \emph{(Even $d$)} Every packing with $R=R^*_d(3)$ is congruent to the prism $A$. Its centers are $120\dg$ apart
+on a great circle, and its inradius is exactly $60\dg$.
+\item \emph{(Odd $d$)} Every packing with $R=R^*_d(3)$ is congruent to $A$ or to $B$, and $A$ and $B$ are not
+congruent. There is $z\ne0$ such that in $A$ every pair of centers has inner product $(3z^2-1)/2$, while in $B$ the
+two pairs that involve the flipped $d$-gon have inner product $-(1+z^2)/2$ and the third pair has $(3z^2-1)/2$. The
+inradius is less than $60\dg$.
+\end{enumerate}
+\end{theorem}
+
+The hypothesis $R<\pi/2$ excludes the degenerate hemisphere, and it is a hypothesis of the Lean statement.
+Geometrically $z$ is the height of each center along the axis $W$, and $z^2=1-\tfrac43\sin^2r^*$, where $r^*$ is the
+maximal inradius; for even $d$, $r^*=60\dg$ and $z=0$. The theorem is the Lean form of the theorems on three even-sided and
+three odd-sided polygons in \cite[Section~3]{Announcement}, together with the value of $R^*_d(3)$ given there.
+
+For small $d$ the theorem specializes as follows.
+\begin{center}
+\small
+\begin{tabular}{@{}c l c l@{}}
+\toprule
+$d$ & $R^*_d(3)$ & maximal packings & center inner products ($A$; $B$) \\
+\midrule
+$3$ & $\arctan2\sqrt2=\arccos(1/3)\approx70.5288\dg$ & two ($A$, $B$) & $-1/3$; $-5/9$ \\
+$4$ & $\arctan\sqrt6=\arccos(1/\sqrt7)\approx67.7923\dg$ & one (prism) & $-1/2$ \\
+$5$ & $\arctan2\approx63.4349\dg$ & two ($A$, $B$) & $-\sqrt5/5$; $\sqrt5/15-2/3$ \\
+$6$ & $\arctan2\approx63.4349\dg$ & one (prism) & $-1/2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The values of $R^*_d(3)$ and the number of classes in each line are separate Lean theorems
+(Section~\ref{sec:lean}); the center inner products are evaluated from part~(iv). As $d\to\infty$,
+$R^*_d(3)\to\arctan\sqrt3=60\dg$, the Tammes radius for three caps.
+
+\section{The Lean proof}\label{sec:proof}
+
+The Lean proof is the argument of \cite[Section~3]{Announcement} in dual form. The inward unit edge normals $e_k$ of
+the $d$-gon are the vertices of its polar set $P^\ast$, and with $\tau=\tan R$ a direct computation gives
+\[
+\langle e_0,e_k\rangle=\frac{\cos(2\pi k/d)+\tau^2\cos^2(\pi/d)}{1+\tau^2\cos^2(\pi/d)} .
+\]
+This is smallest at $k=m$, where it equals
+$f(\tau)=\bigl(\cos(2\pi m/d)+\tau^2\cos^2(\pi/d)\bigr)/\bigl(1+\tau^2\cos^2(\pi/d)\bigr)$, and
+\[
+f(\tau)-\frac12=\frac{\tau^2\cos^2(\pi/d)-\bigl(1-2\cos(2\pi m/d)\bigr)}{2\bigl(1+\tau^2\cos^2(\pi/d)\bigr)} ,
+\]
+so $f(\tau)=\frac12$ exactly at $\tau=\tan R^*_d(3)$. Every element of $P^\ast$ is a nonnegative combination of at
+most three edge normals (a fan triangulation and Cramer's rule), so, when $f(\tau)\ge0$, two unit vectors in $P^\ast$
+have inner product at least $f(\tau)$, with equality at $R^*_d(3)$ only for a pair $\{e_k,e_{k+m}\}$; this is the
+inner-product form of the diameter bound on $P^\ast$ used in the polar-set lemmas of \cite[Section~3.2]{Announcement}.
+Separating great circles exist by the Hahn--Banach theorem; the cyclic separators $u_{01},u_{12},u_{20}$ satisfy
+$\langle u_{ij},u_{jk}\rangle\le-f(\tau)$, while $|u_{01}+u_{12}+u_{20}|^2\ge0$, so $f(\tau)\le\frac12$ and
+$R\le R^*_d(3)$. At equality the three separators are $120\dg$ apart and sum to zero, so the separating great circles
+are the meridians of three $120\dg$ lunes, and each $d$-gon has edges $k$ and $k+m$ on the two boundary meridians
+of its lune. A regular $d$-gon is determined by one such pair of edge normals, so each $d$-gon is one of the two
+corner models in its lune, up to a cyclic relabeling; for even $d$ the two coincide. For odd $d$ the $2^3$ corner
+patterns reduce to $A$ and $B$: a rotation by $2\pi/3$ about $W$ and the half-turns about the axes through the
+middles of the lunes reduce them to two, all three $d$-gons in the same corner or one of them flipped. The center
+inner products of part~(iv), which a congruence preserves, distinguish them. The inscribed-cap (Tammes) bound is not
+used.
+
+\section{The Lean declarations}\label{sec:lean}
+
+In Lean (project \code{NGonN3}), the theorem is the single declaration \code{n3\_ngon\_packing\_theorem}; its five
+conjuncts are the formula for $\tan R^*_d(3)$, the bound (with the hypotheses $0<R$ and $R<\pi/2$), the existence of a
+packing at $R^*_d(3)$, uniqueness for even $d$, and the two classes for odd $d$. Other names are
+\code{n3\_circumradius\_le}, \code{n3\_Rstar\_isGreatest}, \code{edge\_normal\_inner}, \code{n3\_even\_centers},
+\code{n3\_odd\_center\_dots}, \code{inradius\_Rstar\_even}, \code{inradius\_Rstar\_odd\_lt}, and, for the
+table of Section~\ref{sec:thm}, \code{Rstar\_three\_arccos}, \code{Rstar\_four\_arccos}, \code{Rstar\_five},
+\code{Rstar\_six}, \code{n3\_three\_classes}, \code{n3\_four\_unique}, \code{n3\_five\_classes}, and
+\code{n3\_six\_unique}. The separating great circles are derived in Lean from disjointness of the interiors
+(\code{exists\_separator}); they are not assumed. The proof is fully analytic and fully checked in Lean: it has no
+\code{sorry}, uses only Lean's standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound}, and
+involves no computer search and no floating-point computation. Like the pentagon formalization \code{PentagonN3}, it
+was completed on 12 November 2026 and is in the repository \cite{githubFiles}. The bound, attainment, and
+classification are also restated, with $R^*_d(3)$ written out, in a short statement file (\code{ChallengeNGon.lean})
+for mechanical comparison with the proofs.
+
+\begin{thebibliography}{9}
+
+\bibitem{Announcement}
+J.~Hass and R.~Schlafly, \emph{Maximal polygonal packings on the sphere}, manuscript, November 2026
+(\code{manuscripts/announcement/announcement.tex}).
+
+\bibitem{githubFiles}
+R.~Schlafly, Sphere Packing Github Repository, \url{https://github.com/schlafly1/sphere-packing}.
+
+\end{thebibliography}
+
+\end{document}
