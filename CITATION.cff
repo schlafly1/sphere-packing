@@ -21,3 +21,17 @@ keywords:
   - Lean
   - formal verification
   - spherical geometry
+references:
+  - type: article
+    title: Maximal Polygonal Packings on the Sphere
+    authors:
+      - family-names: Hass
+        given-names: Joel
+        orcid: https://orcid.org/0000-0002-9019-4464
+      - family-names: Schlafly
+        given-names: Roger
+        orcid: https://orcid.org/0009-0006-9524-245X
+    year: 2026
+    status: preprint
+    url: https://github.com/schlafly1/sphere-packing/blob/main/manuscripts/announcement/announcement.pdf
+    notes: Announcement manuscript, manuscripts/announcement/announcement.tex in this repository.

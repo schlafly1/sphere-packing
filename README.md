@@ -144,4 +144,4 @@ The repository is under the Apache License 2.0. See [`LICENSE`](LICENSE) and [`N
 
 Please cite the announcement and this repository, for example:
 
-> R. Schlafly, *Optimal Packings on the Sphere*, 2026, `manuscripts/announcement/announcement.tex`, this repository.
+> J. Hass and R. Schlafly, *Maximal Polygonal Packings on the Sphere*, 2026, `manuscripts/announcement/announcement.tex`, this repository.
