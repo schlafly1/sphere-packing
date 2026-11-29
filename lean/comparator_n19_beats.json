@@ -1,0 +1,8 @@
+{
+  "challenge_module": "ChallengeN19Beats",
+  "solution_module": "SolutionN19Beats",
+  "theorem_names": [
+    "SphereTriangles.N19Opt.n19opt_beats_ico"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -76,7 +76,7 @@ Build completed successfully (9075 jobs).
 ```
 
 (the job count can differ slightly). The log also has linter warnings (unused variables, deprecated tactic
-names). Warnings are not errors. `Challenge.lean` and `ChallengeNGon.lean` give warnings that declarations use
+names). Warnings are not errors. `Challenge.lean`, `ChallengeNGon.lean`, `ChallengeN19.lean`, and `ChallengeN19Beats.lean` give warnings that declarations use
 `sorry`: they hold the theorem *statements* for the Comparator tool, with `sorry` on purpose;
 `Solution.lean` and `SolutionNGon.lean` prove the same statements.
 
@@ -111,14 +111,24 @@ grep -rnw -E 'sorry|admit' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N
 grep -rn -E '^\s*axiom ' SphereTriangles RP2 NGonN3 PentagonN3 N5Pilot N5Far N5F64 N5Native
 ```
 
-**Comparator (optional, Linux only).** `lean/comparator.json` and `lean/comparator_ngon.json` compare the
-statement files `Challenge.lean` and `ChallengeNGon.lean` with the proofs. `lake comparator` needs Linux with the
+**Comparator (optional, Linux only).** `lean/comparator.json` and `lean/comparator_ngon.json`
+compare the statement files `Challenge.lean` and `ChallengeNGon.lean` with the proofs.
+The \(N=19\) Palomar submission entry is `lean/comparator_n19_beats.json`
+(`ChallengeN19Beats` / `SolutionN19Beats`, only `n19opt_beats_ico`); `SolutionN19Beats`
+is not a default Lake target, but `N19Opt.Beats` is a light library. The full collar
+configuration `lean/comparator_n19.json` is an offline check, not a Palomar entry:
+`ChallengeN19` and `SolutionN19` are not default Lake targets, because a Palomar-like
+16 CPU / 32 GiB build of `SolutionN19` OOMs. `lake comparator` needs Linux with the
 bubblewrap sandbox (`bwrap`) and an existing `/run/user` directory:
 
 ```bash
 sudo apt install bubblewrap      # we used bwrap 0.12.0 on Debian 13, x86-64
 sudo mkdir -p /run/user          # without it: "bwrap: Can't create file /run/user: Read-only file system"
 cd lean && lake comparator --config comparator.json && lake comparator --config comparator_ngon.json
+# N=19 Palomar entry (after `lake build ChallengeN19Beats SolutionN19Beats`):
+lake comparator --config comparator_n19_beats.json
+# Offline full-collar check only (not a Palomar entry; SolutionN19 OOMs at 32 GiB):
+# lake comparator --config comparator_n19.json
 ```
 
 Run it with the pinned toolchain's `bin/` first on `PATH`; each run ends with `Your solution is okay!`. Details,
