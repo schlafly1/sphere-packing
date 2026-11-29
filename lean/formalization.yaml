@@ -109,8 +109,9 @@ sources:
       For N=6, reversing one frame vector when the determinant is -1 produces a rotation and leaves the cube
       unchanged; that sign flip is not a separate Lean declaration.
     author_endorsement: "participated"
-  - title: "Optimal Packings on the Sphere"
+  - title: "Maximal Polygonal Packings on the Sphere"
     authors:
+      - "J. Hass"
       - "R. Schlafly"
     type: "other"
     location: "manuscripts/announcement/announcement.tex in this repository"
@@ -121,8 +122,8 @@ sources:
       hypotheses in the libraries NGonN3 and PentagonN3. The compared
       statements are those of ChallengeNGon.lean. Center inner products for
       the odd-n classes are Lean theorems in NGonN3 but are not compared.
-      Its theorems on two, four, five, and six regular n-gons are formalized
-      in NGonN3/Many (bounds, attainment when 3 or 4 divides n, uniqueness
+      Its theorems on four, five, and six regular n-gons, and its statement
+      on two regular n-gons (the degenerate case), are formalized in NGonN3/Many (bounds, attainment when 3 or 4 divides n, uniqueness
       for N=4 and N=6) and compared; the strictness of the bounds for other
       n, the N=5 classes, the theorem on eleven and twelve n-gons, and the
       uniqueness theorems for twenty triangles and for ten triangles on RP^2
