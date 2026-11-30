@@ -4,14 +4,18 @@
 
 Each RP^2 triangle T is drawn together with its antipode -T (lighter shade) in an orthographic
 view of the front hemisphere, so every point of RP^2 appears (once, up to the boundary circle).
-Run: python make_fig_rp2.py  (writes fig_rp2_n2.pdf, fig_rp2_n3.pdf)
+Run: python make_fig_rp2.py  (writes fig_rp2_n2.pdf, fig_rp2_n3.pdf in ../figures/)
 """
+import os
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import PolyCollection
 import matplotlib.colors as mc
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIGDIR = os.path.normpath(os.path.join(HERE, "..", "figures"))
 
 COLS = ["#1f77b4", "#ff7f0e", "#2ca02c"]
 
@@ -83,7 +87,7 @@ fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.6))
 panel(axs[0], [T0, [-v for v in mT1_shared]], view, "shared vertex (types A, A)",
       [r"$T_1$", r"$T_2$"])
 panel(axs[1], [T0, [-v for v in mT1_mixed]], view, "mixed (types A, B)", [r"$T_1$", r"$T_2$"])
-fig.tight_layout(); fig.savefig("fig_rp2_n2.pdf"); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGDIR, "fig_rp2_n2.pdf")); plt.close(fig)
 
 # N = 3: fan (three octants around e_z, one spun) and the exact pinwheel.
 s = r(20)
@@ -99,4 +103,4 @@ fig, axs = plt.subplots(1, 2, figsize=(7.0, 3.6))
 labs = [r"$T_1$", r"$T_2$", r"$T_3$"]
 panel(axs[0], fan, [0.3, 0.2, 1.0], "fan (common vertex)", labs)
 panel(axs[1], [P1, P2, P3], [1, 1, 1], "pinwheel (no shared vertex)", labs)
-fig.tight_layout(); fig.savefig("fig_rp2_n3.pdf"); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGDIR, "fig_rp2_n3.pdf")); plt.close(fig)

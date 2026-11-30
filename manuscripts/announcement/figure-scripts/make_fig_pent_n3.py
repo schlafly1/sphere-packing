@@ -13,6 +13,7 @@ these packings are rotations of the Lean models
     icosahedralPacking = (pentN, pentL0, pentL2),  mixedPacking = (pentN, pentX1, pentX3)
 of PentagonN3/Models.lean (frames copied below), and that the pentagons do not overlap.
 Run from this directory:  python3 make_fig_pent_n3.py
+Writes the PDFs into ../figures/.
 """
 import math, os
 import numpy as np
@@ -22,6 +23,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Circle
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+FIGDIR = os.path.normpath(os.path.join(HERE, "..", "figures"))
 plt.rcParams.update({"font.size": 10, "font.family": "serif", "mathtext.fontset": "cm",
                      "pdf.fonttype": 42})
 PALETTE = ["#4C72B0", "#DD8452", "#55A868"]
@@ -189,7 +191,7 @@ def draw(ax, P, d, up=None, title=None, ghost=None, labels=("$P_0$", "$P_1$", "$
         ax.set_title(title, fontsize=9.5)
 
 def save(fig, name):
-    fig.savefig(os.path.join(HERE, f"{name}.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(FIGDIR, f"{name}.pdf"), bbox_inches="tight")
     fig.savefig(os.path.join("/tmp", f"{name}.png"), bbox_inches="tight", dpi=110)
     plt.close(fig); print("wrote", name)
 

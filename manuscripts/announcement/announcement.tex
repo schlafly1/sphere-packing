@@ -39,7 +39,7 @@
 \title{Maximal Polygonal Packings on the Sphere}
 \author{Joel Hass\thanks{ORCID: \href{https://orcid.org/0000-0002-9019-4464}{0000-0002-9019-4464}} and
 Roger Schlafly\thanks{ORCID: \href{https://orcid.org/0009-0006-9524-245X}{0009-0006-9524-245X}}}
-\date{\today}
+\date{November 30, 2026}
 
 \begin{document}
 \maketitle
@@ -47,7 +47,7 @@ Roger Schlafly\thanks{ORCID: \href{https://orcid.org/0009-0006-9524-245X}{0009-0
 \begin{abstract}
 We find the first maximal packings of regular spherical polygons that do not arise from tilings, giving sharp bounds on the largest achievable area. We find all maximal packings on the 2-sphere of three regular $d$-gons, four hexagons, five squares, and eleven pentagons, along with infinite families of additional examples, among them seven regular $18k$-gons centered at the seven-point Tammes configuration. In contrast, we show that 19 of the 20 icosahedron triangles are not maximal: arbitrarily small coordinated motions enlarge them, and we certify a strict local maximum with larger triangles.
 Using a verified numerical computation, we find the maximal packing of five triangles.
-We also find the first examples of local maxima, saddle points, and anti-optimum configurations of triangles. Finally we produce the maximal packings of two and three triangles on the projective plane. Uniqueness, where it holds, is proved up to congruence. Most of these results are verified in Lean. The Lean sources, the programs, and instructions for checking them are available at  \cite{githubFiles}. 
+We also find the first examples of local maxima, saddle points, and anti-optimum configurations of triangles. Finally we produce the maximal packings of two and three triangles on the projective plane. Uniqueness, where it holds, is proved up to congruence. Most of these results are verified in Lean. The Lean sources, the programs, and the companion manuscripts are available on GitHub. 
 \end{abstract}
 \section{Introduction}\label{sec:intro}
 
@@ -100,7 +100,7 @@ dodecahedron minus one face (Theorem~\ref{thm:pent11}).}
 \label{fig:pentagons}
 \end{figure}
 
-In a more recent paper, de Oliveira Filho, Spomer, and Vallentin explored the general problem \cite{OSV2026}. They observed that ``proving maximality is substantially more difficult'' for spherical polygons than for spherical circles, and that rigorous proofs of maximality were known only when the polygons tile the sphere. In some cases they established that a given number of congruent polygons cannot be packed when the polygons exceed a specified size, though without identifying globally maximal configurations. %Fundamental questions about maximal area, packing density, and the geometry of maximal arrangements remain open even for small numbers of congruent regular spherical triangles, squares, or pentagons.
+In a more recent paper, de Oliveira Filho, Spomer, and Vallentin explored the general problem \cite{OSV2026}. They observed that ``proving maximality is substantially more difficult'' for spherical polygons than for spherical circles, and that rigorous proofs of maximality were known only when the polygons tile the sphere. In some cases they established that a given number of congruent polygons cannot be packed when the polygons exceed a specified size, though without identifying globally maximal configurations.
 
 Tilings by regular polygons are found in some degenerate cases where either $d$ or $N$ are smaller than three. For example a spherical lune is a 2-sided polygon consisting of two geodesic arcs from the north pole to the south pole of the 2-sphere. One can tile the 2-sphere with $N$ spherical lunes that each subtend an angle of $2\pi/N$ at each pole, showing that each is maximal. We can exclude these by assuming that $d \ge 3$. We can also consider the northern hemisphere to be a $d$-gon by placing $d$ vertices along the equator. Then for any value $d\ge 1$ we get a tiling of the 2-sphere that has the northern and southern hemispheres as its two tiles. For $N=2$ this is the only maximum: two regular $d$-gons with antipodal centers do not overlap for any circumradius less than $\pi/2$, so they can be arbitrarily close to hemispheres (Figure~\ref{fig:n2n4}, left), but the supremum is attained only by two hemispheres, and two open hemispheres are disjoint only if their poles are antipodal. For $d\ge3$ this is also a Lean theorem. We can exclude these cases by requiring $N \ge 3$.
 
@@ -167,7 +167,7 @@ Each of the claims listed above is rigorously proved. Some  have short proofs th
 Section~\ref{sec:defs} sets up notation and the two basic bounds.
 Section~\ref{sec:three} proves the results for three regular $d$-gons and gives the explicit packings of three
 triangles, squares, and pentagons (Section~\ref{sec:three-small}). Section~\ref{sec:tilings} treats tilings, and Section~\ref{sec:gaps} treats other maximal packings with gaps:
-triangles in a hemisphere, five squares and eleven pentagons (Section~\ref{sec:tammessharp}), nineteen triangles,
+five squares and eleven pentagons (Section~\ref{sec:tammessharp}), nineteen triangles,
 and four, five, six, eleven, and twelve regular $d$-gons (Section~\ref{sec:ngonmany}), seven regular $18k$-gons and
 the other Tammes configurations (Section~\ref{sec:tammes7}).
 Section~\ref{sec:method} describes the computer-assisted method, and Sections~\ref{sec:n3} to~\ref{sec:sq4} treat
@@ -176,7 +176,7 @@ Several kinds of claims appear, and we keep them apart throughout. A \emph{Lean 
 in the Lean~4 proof assistant with no unproved steps, while a \emph{conditional} Lean theorem is checked in Lean
 from a named hypothesis. A \emph{non-Lean proof} is a traditional proof that is not formalized. A \emph{search result}
 rests on a computer branch-and-bound search that Lean has not replayed. Anything else is a conjecture. One Lean theorem, for $N=5$, also trusts computations that Lean compiled
-and ran (\code{native\_decide}). We indicate where it appears. Section~\ref{sec:rp2} treats packings of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}). The full arguments are in the technical manuscripts
+and ran (\code{native\_decide}). We indicate where it appears. Section~\ref{sec:rp2} treats packings of a hemisphere (Section~\ref{sec:hemi}) and of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}). The full arguments are in the technical manuscripts
 \cite{ManN234,ManN5,ManSquares,ManNGonLean} and in the repository described in Section~\ref{sec:tools}.
 Appendix~\ref{app:n19} collects the verification details for nineteen triangles.
 
@@ -740,7 +740,7 @@ and fails for the octahedron.
 
 \paragraph{Triangles, $N=4$, $8$, $20$.}
 The regular tetrahedron, octahedron, and icosahedron give tilings of $S^2$ by $4$, $8$, and $20$ equilateral
-triangles with $\theta=120\dg$, $90\dg$, and $72\dg$ (three, four, and five triangles around each vertex. See Figures~\ref{fig:n2n4} and~\ref{fig:n78}).
+triangles with $\theta=120\dg$, $90\dg$, and $72\dg$ (three, four, and five triangles around each vertex). See Figures~\ref{fig:n2n4} and~\ref{fig:n78}.
 Since these packings have density $1$, the area bound \eqref{eq:area} is attained and they are maximal:
 $\theta^*(4)=120\dg$, $\theta^*(8)=90\dg$, $\theta^*(20)=72\dg$. For $N=4$ the tiling is the unique maximum, since a tiling by four triangles with $\theta=120\dg$ must have three
 triangles at each vertex. In Lean, the bound is \code{n4\_packing\_cos\_edge\_ge} (via \code{n3\_n4\_sharp\_bound}),
@@ -843,7 +843,7 @@ Theorem~\ref{thm:n20}). None of this is formalized here.
 \section{Maximal packings with gaps}\label{sec:gaps}
 
 A tiling is maximal for a trivial reason. When the maximal packing has gaps, the area bound is not sharp and a
-different argument is needed. We saw this in  packings of 3-polygons in Section~\ref{sec:three}.  We now look at packings with gaps when $N > 3$.
+different argument is needed. We saw this in packings of three polygons in Section~\ref{sec:three}.  We now look at packings with gaps when $N > 3$.
 
 \subsection{Five squares and eleven pentagons: the Tammes bound is sharp}\label{sec:tammessharp}
 
@@ -1025,7 +1025,7 @@ $\cos^2r=\cos^2R/g$. If two $d$-gons have disjoint interiors, their centers sati
 because otherwise the normalized midpoint of $c_i$ and $c_j$ lies in both inscribed caps. Equality in
 \eqref{eq:capdot} forces tangency: some edge normal of $d$-gon $i$ is a positive multiple of $c_i-c_j$, that is, the
 arc from $c_i$ to $c_j$ crosses the boundary at an edge midpoint (this is the tangency argument of
-Section~\ref{sec:tammessharp}). An $d$-gon is determined, up to a cyclic relabeling of its vertices, by its center
+Section~\ref{sec:tammessharp}). A $d$-gon is determined, up to a cyclic relabeling of its vertices, by its center
 and the direction of one edge normal. The tilings by four, six, and twelve faces give \emph{inscribed} packings of
 $d$-gons whenever the number of sides of the face divides $d$: a $d$-gon with the same inradius as a face, turned
 so that its edge midpoints include those of the face, lies in the face.
@@ -1147,7 +1147,7 @@ $5\nmid d$ the bound is not attained. For $d=5$ this is $R^*_5(11)=R^*_5(12)=\ar
 
 \begin{proof}[Proof (not Lean)]
 The inscribed caps form a packing of $12$ (or $11$) circles, so $2r$ is at most the Tammes distance $\arctan2$, which
-is maximal for $12$ points by Fejes T\'oth \cite{FejesToth43} and for $11$ points by \cite{SchutteWaerden,Danzer86,Boroczky11}
+is maximal for $12$ points by Fejes T\'oth \cite{FejesToth43} and for $11$ points by \cite{Danzer86,Boroczky11}
 (see \cite{CohnTable}). Then $\tan r\le\tan(\tfrac12\arctan2)=(\sqrt5-1)/2$, and $\tan R=\tan r/\cos(\pi/d)$. At
 equality the centers are the vertices of a regular icosahedron (minus one vertex), by the uniqueness of these Tammes
 configurations \cite{FejesToth43,Boroczky11,BHS}, and each center has at least four neighbors at distance $2r$, whose
@@ -1331,7 +1331,7 @@ triangles tiling one hemisphere and three triangles in the opposite hemisphere, 
 
 The conjectured maximum is not unique in the strict sense. In the octahedron minus one face, the three triangles of
 the incomplete hemisphere share its pole as a vertex, and one of them can be turned about that pole into the empty
-space, exactly as for the hemisphere packings of three triangles above. So uniqueness can only hold up to such
+space, exactly as for the hemisphere packings of three triangles below. So uniqueness can only hold up to such
 motions inside the incomplete hemisphere. Neither part of Conjecture~\ref{conj:n7} is proved, and neither is a Lean
 theorem. Theorem~\ref{thm:hemi} is a natural ingredient: if $\theta>90\dg$, then each closed hemisphere contains at
 most one whole triangle. The obstruction to a proof is that neither general bound is close to $90\dg$. The
@@ -1749,7 +1749,7 @@ $0.01$ radian.}
 
 \section{Packings of a hemisphere and of the projective plane}\label{sec:rp2}
 
-\subsection{Triangles in a hemisphere}
+\subsection{Triangles in a hemisphere}\label{sec:hemi}
 
 We consider a related problem of packings where all the polygons lie in a hemisphere. We give a simple proof that $90\dg$ triangles in a hemisphere are maximal, realizing half of the octahedral picture.
 
@@ -1807,7 +1807,7 @@ when $\theta>90\dg$.}
 \label{fig:hemi}
 \end{figure}
 
-\subsection{Triangles in Projective Plane}
+\subsection{Triangles in the Projective Plane}
 
 The real projective plane $\RP$ is the sphere with antipodal points identified. A triangle in $\RP$ is the image of a
 spherical triangle $T$ (which lies in an open hemisphere), and it lifts to the two triangles $T$ and $-T$. Packing $\RP$
@@ -1847,7 +1847,7 @@ $N=2$ & $\theta^*_{\RP}=90\dg$ & two octants in adjacent quarter-lunes; shared o
 $N=3$ & $\theta^*_{\RP}=90\dg$ & fans, hybrids, and pinwheels; not unique & Lean: bound, pairwise characterization and converse, classification into the three types, each type attained (Thms.~\ref{thm:rp2n3}, \ref{thm:rp2n3class}); dimensions of the families numerical \\
 $N=4$ & $\theta^*_{\RP}=90\dg$ & regular octahedron, unique & Lean (Thm.~\ref{thm:rp2n4}) \\
 $N=9$ & conjectured $72\dg$ & icosahedron minus one antipodal pair of faces & conjecture. The area bound gives only $11\pi/27\approx73.33\dg$ \\
-$N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron, unique & Lean: bound and attainment (Thm.~\ref{thm:rp2n10}); uniqueness(Thm.~\ref{thm:rp2n10unique}), not Lean \\
+$N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron, unique & Lean: bound and attainment (Thm.~\ref{thm:rp2n10}); uniqueness (Thm.~\ref{thm:rp2n10unique}), not Lean \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1968,7 +1968,7 @@ triangles share a vertex in $\RP$: $|v\cdot v'|<1$ whenever $v,v'$ are vertices 
 \end{theorem}
 
 In Lean these are \code{rp2\_n3\_sharp\_bound} (bound, and attainment by the fan), \code{rp2\_pairwise\_classification}
-with its converse \code{rp2\_of\_pairwise\_quarters} (\code{Pairwise.lean}. Also \code{rp2\_n3\_pairwise}), and
+with its converse \code{rp2\_of\_pairwise\_quarters} (\code{Pairwise.lean}; also \code{rp2\_n3\_pairwise}), and
 \code{pinwheel}, \code{pinwheel\_no\_shared\_vertex}, \code{pinwheel\_not\_fan} (\code{N3.lean}). For the pinwheel the
 vertex vectors $(-12,-3,4)$, $(57,-20,156)$, $(-388,2100,411)$ are pairwise orthogonal with determinant $4729465>0$, and
 each of the $12$ disjointness conditions is certified by an integer separating normal, for example $(-4,12,3)$ for $T_1$
@@ -2261,16 +2261,16 @@ Lean, and the symmetry and the value $72.0289377397\dg$ of the polished packing 
 about $10$~GB of memory and $5$--$10$ minutes each. The data, an independent exact check in Python, and the scripts
 are in \code{programs/n19\_triangles} and \code{programs/n19\_local} of the repository.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 
 \bibitem{Adams}
-Colin  Adams, {\em The tiling book : an introduction to the mathematical theory of tilings.} Colin Adams American Mathematical Society, 2020.
+Colin Adams, {\em The Tiling Book: An Introduction to the Mathematical Theory of Tilings}, American Mathematical Society, 2022.
 
 
 \bibitem{Adams2} Colin Adams, {\em The Rest of the Tilings of the Sphere by Regular Polygons,} Math Intelligencer 47, 252--260 (2025). https://doi.org/10.1007/s00283-025-10417-x
 
 \bibitem{Adams3} Colin Adams, Cameron Edgar, Peter Hollander, and Liza Jacoby. {\em The non-edge-to-edge tilings of the sphere by regular polygons} Discrete Comput. Geom. 72 (2024), 1029--1085.
-\bibitem{Aristotle} Aristotle. Stocks, John Leofric (ed.). "De caelo". Oxford, Clarendon Press.(1922), pp. 297b.
+\bibitem{Aristotle} Aristotle. Stocks, John Leofric (ed.). ``De caelo''. Oxford, Clarendon Press (1922), 306b.
 
 \bibitem{BHS}
 A.~V. Bondarenko, D.~P. Hardin, and E.~B. Saff, \emph{Mesh ratios for best-packing and limits of minimal energy

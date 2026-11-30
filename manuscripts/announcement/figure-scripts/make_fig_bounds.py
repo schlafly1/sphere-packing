@@ -2,13 +2,14 @@
 # Released under Apache 2.0 license as described in the file LICENSE.
 """fig_bounds.pdf: area and inscribed-circle (Tammes) bounds on theta*(N) for triangles, with the known values.
 Adapted from the earlier summary/figures/make_figures.py; only the legend wording changed.
-Usage: python3 make_fig_bounds.py   (writes fig_bounds.pdf next to this script)"""
+Usage: python3 make_fig_bounds.py   (writes fig_bounds.pdf in ../figures/)"""
 import math, os
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 HERE = os.path.dirname(os.path.abspath(__file__))
+FIGDIR = os.path.normpath(os.path.join(HERE, "..", "figures"))
 plt.rcParams.update({"font.size": 10, "font.family": "serif", "mathtext.fontset": "cm", "pdf.fonttype": 42})
 PALETTE = ["#4C72B0", "#DD8452", "#55A868", "#C44E52", "#8172B3"]
 tammes_d = {2: 180, 3: 120, 4: math.degrees(math.acos(-1 / 3)), 5: 90, 6: 90, 7: 77.8695421,
@@ -30,5 +31,5 @@ ax.annotate("96.0002$^\\circ$", (6, 96.0002), textcoords="offset points", xytext
 ax.set_xlabel("number of triangles $N$"); ax.set_ylabel("interior angle $\\theta$ (deg)")
 ax.set_xticks(Ns); ax.set_ylim(70, 185); ax.grid(alpha=0.3)
 ax.legend(fontsize=8, loc="upper right")
-fig.savefig(os.path.join(HERE, "fig_bounds.pdf"), bbox_inches="tight")
+fig.savefig(os.path.join(FIGDIR, "fig_bounds.pdf"), bbox_inches="tight")
 print("wrote fig_bounds.pdf")
