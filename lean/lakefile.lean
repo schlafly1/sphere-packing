@@ -18,6 +18,17 @@ require mathlib from git
 lean_lib «SphereTriangles» where
   globs := #[.submodules `SphereTriangles]
 
+/-- **The Palomar entry** (`comparator_all.json`): every theorem that Comparator can check within
+the Palomar budget, stated with self-contained definitions. -/
+@[default_target]
+lean_lib ChallengeAll where
+  roots := #[`ChallengeAll]
+
+/-- Proofs for `ChallengeAll`: re-exports the proved theorems (including the light target
+`N19Opt.Beats`). -/
+lean_lib SolutionAll where
+  roots := #[`SolutionAll]
+
 @[default_target]
 lean_lib Challenge where
   roots := #[`Challenge]
@@ -37,14 +48,14 @@ lean_lib SolutionNGon where
 /-- Not a default target and not a Palomar submission entry: states the full N=19
 collar theorems for an offline Comparator check (`comparator_n19.json`). A
 Palomar-like 16 CPU / 32 GiB build of `SolutionN19` exhausts memory, so this
-Challenge is kept out of the default `lake build`. The Palomar N=19 entry is
-`ChallengeN19Beats`. -/
+Challenge is kept out of the default `lake build`. The Palomar entry is
+`ChallengeAll` (`comparator_all.json`). -/
 lean_lib ChallengeN19 where
   roots := #[`ChallengeN19]
 
 /-- Not a default target: re-exports the heavy library `N19Opt`. Build `N19Opt` first with
 `../scripts/build_n19opt.sh`. Used only for the offline `comparator_n19.json` check, not
-for the Palomar N=19 submission. -/
+for the Palomar entry. -/
 lean_lib SolutionN19 where
   roots := #[`SolutionN19]
 
@@ -52,8 +63,8 @@ lean_lib SolutionN19 where
 lean_lib ChallengeN19Beats where
   roots := #[`ChallengeN19Beats]
 
-/-- Not a default target: re-exports `N19Opt.Beats`. Used by the Palomar N=19
-submission entry `comparator_n19_beats.json`. -/
+/-- Not a default target: re-exports `N19Opt.Beats`. Used by the offline configuration
+`comparator_n19_beats.json` (its theorem is also in the Palomar entry `comparator_all.json`). -/
 lean_lib SolutionN19Beats where
   roots := #[`SolutionN19Beats]
 

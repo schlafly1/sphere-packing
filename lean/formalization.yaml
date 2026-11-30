@@ -34,11 +34,16 @@ project:
     the cube faces (or five of them) when 4 divides n, and uniqueness up to
     rotation for four n-gons (3 divides n) and six n-gons (4 divides n). It also proves
     sharp bounds for equilateral triangles on the projective plane RP^2 for
-    N=1, 2, 3, 4, 10. All of these use only the standard axioms. Two Comparator
-    configurations are existing Palomar-style entries: comparator.json
-    (triangles and squares) and comparator_ngon.json (regular n-gons).
-    The Palomar-submitted N=19 entry is comparator_n19_beats.json,
-    which compares only n19opt_beats_ico. The full collar theorems are
+    N=1, 2, 3, 4, 10, and that maximizing the common circumradius of
+    congruent regular n-gons is the same problem as maximizing the smallest
+    circumradius of regular n-gons of different sizes. All of these use only
+    the standard axioms. The Palomar entry is comparator_all.json
+    (ChallengeAll / SolutionAll), which compares 70 theorems: the triangle,
+    square, and RP^2 theorems, the three N=19 theorems n19_exists,
+    ico19_not_locally_optimal, and n19opt_beats_ico, and the regular n-gon
+    and mixed-size theorems. The older configurations comparator.json,
+    comparator_ngon.json, and comparator_n19_beats.json compare subsets of
+    these and are kept as offline checks. The full collar theorems are
     Lean-checked offline through comparator_n19.json; that
     configuration is not a Palomar entry, because a Palomar-like 16 CPU
     / 32 GiB build of SolutionN19 exhausts memory and the kernel replay
@@ -120,7 +125,7 @@ sources:
       Unpublished announcement. Its theorem on three regular n-gons and
       its theorem on three regular pentagons are formalized without extra
       hypotheses in the libraries NGonN3 and PentagonN3. The compared
-      statements are those of ChallengeNGon.lean. Center inner products for
+      statements are those of ChallengeAll.lean (also ChallengeNGon.lean). Center inner products for
       the odd-n classes are Lean theorems in NGonN3 but are not compared.
       Its theorems on four, five, and six regular n-gons, and its statement
       on two regular n-gons (the degenerate case), are formalized in NGonN3/Many (bounds, attainment when 3 or 4 divides n, uniqueness
@@ -142,50 +147,58 @@ sources:
 
 status:
   scope: >-
-    Compared through comparator.json (standard axioms only): triangles N=2,
-    N=3 (bound, classification, and Class I distinct from Class II), N=4
-    (bound, attainment, uniqueness), N=5 existence and the local
-    Positivstellensatz certificate, and N=8 (bound, attainment,
-    twisted-octahedron classification, and the corner-to-corner octahedron);
-    squares N=2, N=3 (bound, attainment, equality centers, forced axis), and
-    N=6 (bound, attainment, cube classification, uniqueness up to an
-    orthogonal map). Compared through comparator_ngon.json: three regular
-    spherical n-gons for every n at least 3 (bound for 0 < R < pi/2,
-    attainment, even-n uniqueness, odd-n two classes, and R*(5) = arctan 2),
-    and two, four, five, and six regular n-gons (N=2 hemispheres; bounds
-    for N=4, 5, 6; attainment by the tetrahedron when 3 divides n and by
-    the cube when 4 divides n; optimal centers and uniqueness up to
-    rotation for N=4 and N=6). The Palomar-submitted N=19 entry is
-    comparator_n19_beats.json, which compares only n19opt_beats_ico (an
-    exact packing that beats the icosahedron minus a face). Offline
-    Lean-checked, not a Palomar entry, through comparator_n19.json: the
-    same beats theorem together with the collar theorems
-    collar_optimum, collar_inf, collar_localized, collar_strict_max,
-    and collar_isolated (an isolated strict local maximum inside an
-    explicit collar). A Palomar-like 16 CPU / 32 GiB build of
-    SolutionN19 is killed at 32.00 GiB; the kernel replay accepted the
-    full config in 23,817.87 s (6.6 h, above Palomar's 5.5 h budget)
-    with peak RSS 8,941,120 KiB (8.53 GiB). The area upper bound of
-    about 72.63 degrees is paper-only; the exact value of theta*(19) is
-    conjectural.
+    The Palomar entry comparator_all.json (ChallengeAll / SolutionAll,
+    standard axioms only) compares 70 theorems. Triangles: N=2 (degenerate
+    hemispheres), N=3 (bound, classification, and Class I distinct from
+    Class II), N=4 (bound, attainment, uniqueness), N=5 existence and the
+    local Positivstellensatz certificate, N=8 (bound, attainment,
+    twisted-octahedron classification, and the corner-to-corner octahedron),
+    and N=19 (the rational packing n19_exists, the proof that the
+    icosahedron minus a face is not a local maximum,
+    ico19_not_locally_optimal, and the exact packing n19opt_beats_ico).
+    Squares: N=2, N=3 (bound, attainment, equality centers, forced axis),
+    N=5 (sharp bound), and N=6 (bound, attainment, cube classification,
+    uniqueness up to an orthogonal map). RP^2: N=1 (and the degenerate
+    hemisphere), N=2 (sharp bound and classification), N=3 (sharp bound and
+    the fan, hybrid, and pinwheel classification), N=4 (sharp bound and the
+    octahedron), N=10 (sharp bound). Regular n-gons: three n-gons for every
+    n at least 3 (bound for 0 < R < pi/2, attainment, even-n uniqueness,
+    odd-n two classes, and R*(5) = arctan 2), and two, four, five, and six
+    n-gons (N=2 hemispheres; bounds for N=4, 5, 6; attainment by the
+    tetrahedron when 3 divides n and by the cube when 4 divides n; optimal
+    centers and uniqueness up to rotation for N=4 and N=6). Mixed sizes:
+    the congruent and smallest-of-mixed circumradius sets coincide
+    (congruent_radii_eq_mixed_min_radii, mixed_bound_iff), with the N=4,
+    5, 6 bounds and the N=4, 6 center theorems for mixed packings. The
+    older configurations comparator.json, comparator_ngon.json, and
+    comparator_n19_beats.json compare subsets of these and are offline
+    checks. Offline Lean-checked, not a Palomar entry, through
+    comparator_n19.json: n19opt_beats_ico together with the collar
+    theorems collar_optimum, collar_inf, collar_localized,
+    collar_strict_max, and collar_isolated (an isolated strict local
+    maximum inside an explicit collar). A Palomar-like 16 CPU / 32 GiB
+    build of SolutionN19 is killed at 32.00 GiB; the kernel replay
+    accepted the full config in 23,817.87 s (6.6 h, above Palomar's 5.5 h
+    budget) with peak RSS 8,941,120 KiB (8.53 GiB). The area upper bound
+    of about 72.63 degrees is paper-only; the exact value of theta*(19)
+    is conjectural.
     Lean theorems in the default build, standard axioms only, but not in a
     Comparator configuration: the N=3 triangle saddle theorems
-    (SphereTriangles.N3Saddles; the completeness of the listed tight contacts
-    is a SymPy check, not Lean), the earlier N=19 rational packing and the
-    proof that the icosahedron minus a face is not a local maximum (N19.n19_exists,
-    N19Local.ico19_not_locally_optimal), N=5 squares bound and attainment
-    (SquaresN5), three regular pentagons (PentagonN3, an earlier formalization
-    of the case n=5), and RP^2 for N=1, 2, 3, 4, 10 (RP2). Proved modulo
-    native_decide, outside the Palomar comparison, in the non-default library
-    N5NativeProof whose sources are stored as .lean1 files: N=5 uniqueness at
-    edge cosine -1/8, the sharp global bound, and GlobalToLocalReduction
-    (N5Native.FullR1.n5_unique, n5_optimal, n5_no_packing_below, n5_hRed). Not
-    formalized: N=6 and N=7 triangle global optimality, N=4 squares exact
-    optimality, N=5 squares uniqueness, N=3 square uniqueness up to
-    congruence, RP^2 N=10 uniqueness, N=20 triangle uniqueness, the
-    strictness of the four- and six-n-gon bounds when 3 (respectively 4)
-    does not divide n, the classes of five n-gons, and the theorem on eleven
-    and twelve n-gons (these are paper proofs in the announcement).
+    (SphereTriangles.N3Saddles; the completeness of the listed tight
+    contacts is a SymPy check, not Lean), three regular pentagons
+    (PentagonN3, an earlier formalization of the case n=5 of the compared
+    n-gon theorem), the family ico19_family, and supporting lemmas. Proved
+    modulo native_decide, outside the Palomar comparison, in the
+    non-default library N5NativeProof whose sources are stored as .lean1
+    files: N=5 uniqueness at edge cosine -1/8, the sharp global bound, and
+    GlobalToLocalReduction (N5Native.FullR1.n5_unique, n5_optimal,
+    n5_no_packing_below, n5_hRed). Not formalized: N=6 and N=7 triangle
+    global optimality, N=4 squares exact optimality, N=5 squares
+    uniqueness, N=3 square uniqueness up to congruence, RP^2 N=10
+    uniqueness, N=20 triangle uniqueness, the strictness of the four- and
+    six-n-gon bounds when 3 (respectively 4) does not divide n, the classes
+    of five n-gons, the theorem on eleven and twelve n-gons, and the seven
+    18k-gon Tammes packings (these are paper proofs in the announcement).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -226,11 +239,10 @@ fidelity:
     orthogonal map, not a separately formalized rotation. N=2 triangle and
     square theorems do not construct a rotation carrying an arbitrary pole to
     a coordinate axis. The N=3 triangle saddle theorems in N3Saddles rely on a
-    SymPy check that the listed tight contacts are complete. The N3Saddles,
-    N19.n19_exists, N19Local, SquaresN5, PentagonN3, and RP2 theorems are Lean
-    theorems with the standard axioms but are not compared by Comparator. The
-    Palomar-submitted N=19 statement is n19opt_beats_ico, compared through
-    comparator_n19_beats.json. The N19Opt collar theorems are Lean-checked
+    SymPy check that the listed tight contacts are complete. The N3Saddles and
+    PentagonN3 theorems are Lean theorems with the standard axioms but are not
+    compared by Comparator. The Palomar entry comparator_all.json compares
+    70 theorems, including n19opt_beats_ico. The N19Opt collar theorems are Lean-checked
     offline through comparator_n19.json and are not a Palomar entry. The
     area upper bound of about 72.63 degrees is paper-only; the exact value
     of theta*(19) is conjectural.
@@ -242,8 +254,16 @@ review:
     (docs/print_axioms.sh, 183 theorems in the default build, each depending
     only on propext, Classical.choice, and Quot.sound). lake comparator from
     Lean 4.35.0-rc2 was run by the author on comparator.json and
-    comparator_ngon.json (results in docs/LEAN.md). The Palomar-submitted
-    N=19 entry comparator_n19_beats.json was accepted on 26 November 2026
+    comparator_ngon.json (results in docs/LEAN.md). The Palomar entry
+    comparator_all.json (70 theorems) was checked on 29 November 2026 from a
+    fresh clone under a 16 CPU / 32 GiB cap: lake build of the default
+    targets 165.03 s, lake build SolutionAll 10.07 s, and lake comparator
+    --paranoid 291.91 s with the Lean paranoid kernel, lean4lean, nanoda,
+    con-leche, con-ron, and the Lean default kernel all accepting (largest
+    process 5.06 GiB; cgroup peak including page cache 16.40 GiB). #print
+    axioms for each of the 70 theorems gives propext, Classical.choice, and
+    Quot.sound. The earlier N=19 entry comparator_n19_beats.json (now an
+    offline subset) was accepted on 26 November 2026
     by the Lean kernel (18.73 s, peak 2.50 GiB) and by --paranoid
     (51.27 s, peak 2.50 GiB). The full-collar configuration
     comparator_n19.json is an offline check, not a Palomar entry: after a
@@ -268,7 +288,7 @@ alignment:
       lean: "NGonN3.ngon_bound"
       module: "NGonN3.Statements"
       status: "proved"
-      note: "Compared through comparator_ngon.json (ChallengeNGon / SolutionNGon). R*(n) is written out explicitly."
+      note: "Compared in the Palomar entry comparator_all.json (ChallengeAll / SolutionAll) and in comparator_ngon.json. R*(n) is written out explicitly."
     - source: "Three regular n-gons, attainment at R*(n)"
       lean: "NGonN3.ngon_attained"
       module: "NGonN3.Statements"
@@ -288,67 +308,67 @@ alignment:
       lean: "NGonN3.two_ngon_hemisphere"
       module: "NGonN3.Many.N2"
       status: "proved"
-      note: "Compared through comparator_ngon.json."
+      note: "Compared in comparator_all.json and comparator_ngon.json."
     - source: "Two regular n-gons with disjoint interiors have antipodal centers"
       lean: "NGonN3.two_ngon_antipodal"
       module: "NGonN3.Many.N2"
       status: "proved"
-      note: "Compared through comparator_ngon.json."
+      note: "Compared in comparator_all.json and comparator_ngon.json."
     - source: "Two antipodal regular n-gons of circumradius pi/2 form a packing"
       lean: "NGonN3.two_ngon_attained"
       module: "NGonN3.Many.N2"
       status: "proved"
-      note: "Compared through comparator_ngon.json. Includes pentagons, N=2."
+      note: "Compared in comparator_all.json and comparator_ngon.json. Includes pentagons, N=2."
     - source: "Four regular n-gons: tan R at most sqrt 2 / cos(pi/n)"
       lean: "NGonN3.four_ngon_bound"
       module: "NGonN3.Many.Cap"
       status: "proved"
-      note: "Compared through comparator_ngon.json. Inscribed-circle bound. Not attained when 3 does not divide n (paper proof, not Lean)."
+      note: "Compared in comparator_all.json and comparator_ngon.json. Inscribed-circle bound. Not attained when 3 does not divide n (paper proof, not Lean)."
     - source: "Four regular n-gons, 3 divides n: attained by the tetrahedron faces"
       lean: "NGonN3.four_ngon_attained"
       module: "NGonN3.Many.Attain"
       status: "proved"
-      note: "Compared through comparator_ngon.json."
+      note: "Compared in comparator_all.json and comparator_ngon.json."
     - source: "Four regular n-gons at the bound: centers pairwise at inner product -1/3"
       lean: "NGonN3.four_ngon_optimal_centers"
       module: "NGonN3.Many.Centers"
       status: "proved"
-      note: "Compared through comparator_ngon.json."
+      note: "Compared in comparator_all.json and comparator_ngon.json."
     - source: "Four regular n-gons, 3 divides n: any two optimal packings are congruent"
       lean: "NGonN3.four_ngon_unique"
       module: "NGonN3.Many.Unique"
       status: "proved"
-      note: "Compared through comparator_ngon.json. Congruence is a rotation in SO(3) with relabeling of polygons and cyclic relabeling of vertices."
+      note: "Compared in comparator_all.json and comparator_ngon.json. Congruence is a rotation in SO(3) with relabeling of polygons and cyclic relabeling of vertices."
     - source: "Five regular n-gons: tan R at most 1 / cos(pi/n)"
       lean: "NGonN3.five_ngon_bound"
       module: "NGonN3.Many.Cap"
       status: "proved"
-      note: "Compared through comparator_ngon.json. Attained exactly for even n, with several classes for n = 8, 12, 14 (paper proof, not Lean)."
+      note: "Compared in comparator_all.json and comparator_ngon.json. Attained exactly for even n, with several classes for n = 8, 12, 14 (paper proof, not Lean)."
     - source: "Five regular n-gons, 4 divides n: attained by the cube minus a face"
       lean: "NGonN3.five_ngon_attained"
       module: "NGonN3.Many.Cube"
       status: "proved"
-      note: "Compared through comparator_ngon.json."
+      note: "Compared in comparator_all.json and comparator_ngon.json."
     - source: "Six regular n-gons: tan R at most 1 / cos(pi/n)"
       lean: "NGonN3.six_ngon_bound"
       module: "NGonN3.Many.Cap"
       status: "proved"
-      note: "Compared through comparator_ngon.json. Not attained when 4 does not divide n (paper proof, not Lean)."
+      note: "Compared in comparator_all.json and comparator_ngon.json. Not attained when 4 does not divide n (paper proof, not Lean)."
     - source: "Six regular n-gons, 4 divides n: attained by the cube faces"
       lean: "NGonN3.six_ngon_attained"
       module: "NGonN3.Many.Cube"
       status: "proved"
-      note: "Compared through comparator_ngon.json."
+      note: "Compared in comparator_all.json and comparator_ngon.json."
     - source: "Six regular n-gons at the bound: centers plus or minus an orthonormal basis"
       lean: "NGonN3.six_ngon_optimal_centers"
       module: "NGonN3.Many.Centers"
       status: "proved"
-      note: "Compared through comparator_ngon.json."
+      note: "Compared in comparator_all.json and comparator_ngon.json."
     - source: "Six regular n-gons, 4 divides n: any two optimal packings are congruent"
       lean: "NGonN3.six_ngon_unique"
       module: "NGonN3.Many.Unique"
       status: "proved"
-      note: "Compared through comparator_ngon.json."
+      note: "Compared in comparator_all.json and comparator_ngon.json."
     - source: "Three regular pentagons, R* = arctan 2, icosahedral and mixed classes"
       lean: "PentagonN3.n3_equality_classification"
       module: "PentagonN3.Uniqueness"
@@ -398,12 +418,12 @@ alignment:
       lean: "SphereTriangles.N19.n19_exists, SphereTriangles.N19Local.ico19_not_locally_optimal"
       module: "SphereTriangles.N19, SphereTriangles.N19Local"
       status: "proved"
-      note: "Not compared. Integer facts by decide +kernel; no native_decide. The compared packing that beats the icosahedron minus a face is n19opt_beats_ico (next entries)."
+      note: "Compared in comparator_all.json. Integer facts by decide +kernel; no native_decide. The exact packing of the collar that beats the icosahedron minus a face is n19opt_beats_ico (next entry)."
     - source: "Triangles N=19, the exact packing of the collar beats the icosahedron minus a face"
       lean: "SphereTriangles.N19Opt.n19opt_beats_ico"
       module: "N19Opt.Beats"
       status: "proved"
-      note: "Palomar-submitted through comparator_n19_beats.json (ChallengeN19Beats / SolutionN19Beats). Also included in the offline comparator_n19.json check (not a Palomar entry). cFeas < 1/sqrt(5) and the vertex angle exceeds 72 degrees. Non-default library N19Opt (this theorem is a light target). Integer facts by decide +kernel; no native_decide."
+      note: "Compared in the Palomar entry comparator_all.json; also in the offline configurations comparator_n19_beats.json and comparator_n19.json. cFeas < 1/sqrt(5) and the vertex angle exceeds 72 degrees. Non-default library N19Opt (this theorem is a light target). Integer facts by decide +kernel; no native_decide."
     - source: "Triangles N=19, explicit collar around the best known packing (epsilon-bound)"
       lean: "SphereTriangles.N19Opt.collar_optimum, SphereTriangles.N19Opt.collar_inf"
       module: "N19Opt.Collar"
@@ -418,12 +438,17 @@ alignment:
       lean: "SphereTriangles.SquaresN5.n5_squares_sharp"
       module: "SphereTriangles.SquaresN5"
       status: "proved"
-      note: "Not compared. Uniqueness is a paper proof only."
+      note: "Compared in comparator_all.json. Uniqueness is a paper proof only."
     - source: "Equilateral triangles on RP^2, N=1, 2, 3, 4, 10"
       lean: "SphereTriangles.RP2.rp2_n3_classification, SphereTriangles.RP2.rp2_n10_sharp_bound"
       module: "RP2.N3Class, RP2.N10"
       status: "proved"
-      note: "Not compared. The full list is in docs/print_axioms.sh. N=10 uniqueness is not formalized."
+      note: "Compared in comparator_all.json: rp2_n1, rp2_n1_degenerate, rp2_n2_sharp_bound, rp2_cos_nonneg_of_two_le, rp2_n2_classification, rp2_n3_sharp_bound, rp2_n3_classification, rp2_n3_types_exclusive, rp2_n3_types_exist, rp2_n4_sharp_bound, rp2_n4_octahedron, rp2_n10_sharp_bound. N=10 uniqueness is not formalized."
+    - source: "Regular n-gons of different sizes: maximizing the smallest circumradius is the same problem as maximizing the common circumradius of congruent n-gons"
+      lean: "NGonN3.congruent_radii_eq_mixed_min_radii, NGonN3.mixed_bound_iff"
+      module: "NGonN3.Many.Mixed"
+      status: "proved"
+      note: "Compared in comparator_all.json, with mixed_four_ngon_bound, mixed_five_ngon_bound, mixed_six_ngon_bound, mixed_four_ngon_centers, and mixed_six_ngon_centers. Uniqueness transfers only up to the sizes of the larger polygons."
     - source: "Triangles N=5, sharp global bound and uniqueness at edge cosine -1/8"
       lean: "N5Native.FullR1.n5_optimal"
       module: "N5Native.Optimal (source stored as lean/N5Native/Optimal.lean1)"
