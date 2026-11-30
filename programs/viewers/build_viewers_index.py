@@ -71,6 +71,18 @@ GROUPS = [
   ('N = 3 pentagons, mixed', 'pentagons-n3.html#model=1', 'pentagons-n3-mixed', GL3D, 'Lean',
    'The second optimal class at arctan 2.', 'lean/PentagonN3'),
  ]),
+ ('Regular d-gons', 'Further maximal packings of congruent regular spherical polygons.', [
+  ('N = 5 hexagons', 'n5-hexagons.html', 'n5-hexagons', GL3D, 'paper + Lean bound',
+   'The unique class (2,2,2) at R = arctan(1/cos(π/6)) ≈ 49.1066°.', 'Thm. ngon56'),
+  ('N = 5 octagons, two classes', 'n5-octagons.html', 'n5-octagons', GL3D, 'paper + Lean bound',
+   'Classes (2,2,4) (cube minus a face) and (2,3,3), both at R ≈ 47.2658°.', '2 models'),
+  ('N = 5 14-gons, two classes', 'n5-14gons.html', 'n5-14gons', GL3D, 'paper + Lean bound',
+   'Classes (4,4,6) and (4,5,5) at the same maximal R ≈ 45.7273°. Discrete, not a continuous family.',
+   '2 models'),
+  ('N = 7 18-gons, Tammes-7', 'n7-18gons.html', 'n7-18gons', GL3D, 'paper (Tammes)',
+   'Unique packing from the Tammes-7 configuration, R ≈ 39.3642°, symmetry C₃ᵥ.',
+   'θ₇ ≈ 77.8695421554° · 12 contacts'),
+ ]),
  ('Projective plane RP²', 'Triangles in RP², drawn on S² with their antipodes.', [
   ('RP² packings (animated)', 'rp2.html', 'rp2', GL3D, 'Lean + numerical',
    '13 models and two continuous morph families.',

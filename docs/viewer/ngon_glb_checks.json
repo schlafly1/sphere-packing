@@ -1,0 +1,745 @@
+{
+  "models": [
+    {
+      "name": "n5_hexagons",
+      "N": 5,
+      "d": 6,
+      "R_deg": 49.106605350869096,
+      "parts": [
+        2,
+        2,
+        2
+      ],
+      "r_deg": 45.0,
+      "max_unit_err": 0.0,
+      "max_R_err": 2.220446049250313e-16,
+      "max_edge_spread": 7.771561172376096e-16,
+      "min_orient": 0.49487165930539334,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "center_deg": 180.0,
+          "circumcap_gap_deg": 81.78678929826181,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -8.21321070173819,
+          "listed_contact": true,
+          "contact_mid_margin": 2.348915402703927e-16,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -8.21321070173819,
+          "listed_contact": true,
+          "contact_mid_margin": 8.865115929175827e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -8.21321070173819,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0146536357569526e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -8.21321070173819,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0087576610494613e-16,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -8.21321070173819,
+          "listed_contact": true,
+          "contact_mid_margin": 4.53646148736883e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -8.21321070173819,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "center_deg": 119.99999999999999,
+          "circumcap_gap_deg": 21.7867892982618,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "center_deg": 120.00000000000001,
+          "circumcap_gap_deg": 21.786789298261827,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "center_deg": 119.99999999999999,
+          "circumcap_gap_deg": 21.7867892982618,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        }
+      ],
+      "n_overlap": 0,
+      "ok": true,
+      "glb": "n5_hexagons.glb",
+      "glb_bytes": 1069636
+    },
+    {
+      "name": "n5_octagons_224",
+      "N": 5,
+      "d": 8,
+      "R_deg": 47.26579039910018,
+      "parts": [
+        2,
+        2,
+        4
+      ],
+      "r_deg": 45.0,
+      "max_unit_err": 0.0,
+      "max_R_err": 1.1102230246251565e-16,
+      "max_edge_spread": 1.2212453270876722e-15,
+      "min_orient": 0.38148713966109205,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "center_deg": 180.0,
+          "circumcap_gap_deg": 85.46841920179962,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0087576610494613e-16,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0146536357569526e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "center_deg": 180.0,
+          "circumcap_gap_deg": 85.46841920179962,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 1.008757661049461e-16,
+          "status": "contact"
+        }
+      ],
+      "n_overlap": 0,
+      "ok": true,
+      "glb": "n5_octagons_224.glb",
+      "glb_bytes": 1099316
+    },
+    {
+      "name": "n5_octagons_233",
+      "N": 5,
+      "d": 8,
+      "R_deg": 47.26579039910018,
+      "parts": [
+        2,
+        3,
+        3
+      ],
+      "r_deg": 45.0,
+      "max_unit_err": 0.0,
+      "max_R_err": 2.220446049250313e-16,
+      "max_edge_spread": 1.4432899320127035e-15,
+      "min_orient": 0.38148713966109205,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "center_deg": 180.0,
+          "circumcap_gap_deg": 85.46841920179962,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0087576610494613e-16,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0146536357569526e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 6.835808657661922e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 8.865115929175827e-17,
+          "status": "contact"
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -4.531580798200373,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "center_deg": 135.00000000000003,
+          "circumcap_gap_deg": 40.468419201799655,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "center_deg": 135.0,
+          "circumcap_gap_deg": 40.46841920179963,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        }
+      ],
+      "n_overlap": 0,
+      "ok": true,
+      "glb": "n5_octagons_233.glb",
+      "glb_bytes": 1092392
+    },
+    {
+      "name": "n5_14gons_446",
+      "N": 5,
+      "d": 14,
+      "R_deg": 45.727341813478866,
+      "parts": [
+        4,
+        4,
+        6
+      ],
+      "r_deg": 45.0,
+      "max_unit_err": 0.0,
+      "max_R_err": 2.220446049250313e-16,
+      "max_edge_spread": 1.7763568394002505e-15,
+      "min_orient": 0.22244921905816692,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "center_deg": 180.0,
+          "circumcap_gap_deg": 88.54531637304227,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0146536357569526e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0087576610494613e-16,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0146536357569526e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 1.6715578222594702e-16,
+          "status": "contact"
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "center_deg": 102.85714285714286,
+          "circumcap_gap_deg": 11.40245923018512,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "center_deg": 154.28571428571428,
+          "circumcap_gap_deg": 62.831030658756546,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "center_deg": 102.85714285714286,
+          "circumcap_gap_deg": 11.40245923018512,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        }
+      ],
+      "n_overlap": 0,
+      "ok": true,
+      "glb": "n5_14gons_446.glb",
+      "glb_bytes": 1306768
+    },
+    {
+      "name": "n5_14gons_455",
+      "N": 5,
+      "d": 14,
+      "R_deg": 45.727341813478866,
+      "parts": [
+        4,
+        5,
+        5
+      ],
+      "r_deg": 45.0,
+      "max_unit_err": 0.0,
+      "max_R_err": 2.220446049250313e-16,
+      "max_edge_spread": 1.7763568394002505e-15,
+      "min_orient": 0.22244921905816692,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "center_deg": 180.0,
+          "circumcap_gap_deg": 88.54531637304227,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0146536357569526e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0087576610494613e-16,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 2.2371143170757382e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0146536357569526e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "center_deg": 90.0,
+          "circumcap_gap_deg": -1.454683626957737,
+          "listed_contact": true,
+          "contact_mid_margin": 1.0087576610494613e-16,
+          "status": "contact"
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "center_deg": 102.85714285714286,
+          "circumcap_gap_deg": 11.40245923018512,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "center_deg": 128.57142857142858,
+          "circumcap_gap_deg": 37.11674494447086,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "center_deg": 128.57142857142858,
+          "circumcap_gap_deg": 37.11674494447083,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        }
+      ],
+      "n_overlap": 0,
+      "ok": true,
+      "glb": "n5_14gons_455.glb",
+      "glb_bytes": 1306764
+    },
+    {
+      "name": "n7_18gons",
+      "N": 7,
+      "d": 18,
+      "R_deg": 39.36421869673099,
+      "parts": null,
+      "r_deg": 38.934771077711694,
+      "max_unit_err": 1.1102230246251565e-16,
+      "max_R_err": 9.992007221626409e-16,
+      "max_edge_spread": 2.525757381022231e-15,
+      "min_orient": 0.13758454302244807,
+      "pairs": [
+        {
+          "i": 0,
+          "j": 1,
+          "center_deg": 77.86954215542337,
+          "circumcap_gap_deg": -0.8588952380385947,
+          "listed_contact": true,
+          "contact_mid_margin": 3.1025683484327174e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "center_deg": 77.86954215542339,
+          "circumcap_gap_deg": -0.8588952380385819,
+          "listed_contact": true,
+          "contact_mid_margin": 4.620557058784803e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "center_deg": 77.86954215542336,
+          "circumcap_gap_deg": -0.8588952380386075,
+          "listed_contact": true,
+          "contact_mid_margin": 5.662985640836075e-17,
+          "status": "contact"
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "center_deg": 148.65377989783332,
+          "circumcap_gap_deg": 69.92534250437133,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 0,
+          "j": 5,
+          "center_deg": 133.47667794674345,
+          "circumcap_gap_deg": 54.748240553281484,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 0,
+          "j": 6,
+          "center_deg": 77.86954215542337,
+          "circumcap_gap_deg": -0.8588952380385947,
+          "listed_contact": true,
+          "contact_mid_margin": 3.706115625903871e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "center_deg": 77.86954215542339,
+          "circumcap_gap_deg": -0.8588952380385819,
+          "listed_contact": true,
+          "contact_mid_margin": 8.5895152602388e-18,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "center_deg": 77.86954215542336,
+          "circumcap_gap_deg": -0.8588952380386075,
+          "listed_contact": true,
+          "contact_mid_margin": 7.372178228966174e-17,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "center_deg": 77.86954215542337,
+          "circumcap_gap_deg": -0.8588952380385947,
+          "listed_contact": true,
+          "contact_mid_margin": 8.825595815395892e-18,
+          "status": "contact"
+        },
+        {
+          "i": 1,
+          "j": 5,
+          "center_deg": 133.47667794674345,
+          "circumcap_gap_deg": 54.748240553281484,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 1,
+          "j": 6,
+          "center_deg": 148.6537798978333,
+          "circumcap_gap_deg": 69.92534250437132,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "center_deg": 148.65377989783326,
+          "circumcap_gap_deg": 69.92534250437129,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "center_deg": 115.70659719903978,
+          "circumcap_gap_deg": 36.97815980557781,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 2,
+          "j": 5,
+          "center_deg": 77.86954215542337,
+          "circumcap_gap_deg": -0.8588952380385947,
+          "listed_contact": true,
+          "contact_mid_margin": 3.9757632641223172e-19,
+          "status": "contact"
+        },
+        {
+          "i": 2,
+          "j": 6,
+          "center_deg": 115.70659719903976,
+          "circumcap_gap_deg": 36.97815980557778,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "center_deg": 77.86954215542339,
+          "circumcap_gap_deg": -0.8588952380385819,
+          "listed_contact": true,
+          "contact_mid_margin": 3.1560413612562596e-17,
+          "status": "contact"
+        },
+        {
+          "i": 3,
+          "j": 5,
+          "center_deg": 133.47667794674345,
+          "circumcap_gap_deg": 54.748240553281484,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 3,
+          "j": 6,
+          "center_deg": 77.86954215542339,
+          "circumcap_gap_deg": -0.8588952380385819,
+          "listed_contact": true,
+          "contact_mid_margin": 4.620557058784803e-17,
+          "status": "contact"
+        },
+        {
+          "i": 4,
+          "j": 5,
+          "center_deg": 77.86954215542337,
+          "circumcap_gap_deg": -0.8588952380385947,
+          "listed_contact": true,
+          "contact_mid_margin": 5.590872755767006e-17,
+          "status": "contact"
+        },
+        {
+          "i": 4,
+          "j": 6,
+          "center_deg": 115.7065971990398,
+          "circumcap_gap_deg": 36.97815980557784,
+          "listed_contact": false,
+          "status": "circumcaps_disjoint"
+        },
+        {
+          "i": 5,
+          "j": 6,
+          "center_deg": 77.86954215542337,
+          "circumcap_gap_deg": -0.8588952380385947,
+          "listed_contact": true,
+          "contact_mid_margin": 9.170451361280194e-17,
+          "status": "contact"
+        }
+      ],
+      "n_overlap": 0,
+      "ok": true,
+      "glb": "n7_18gons.glb",
+      "glb_bytes": 1732840
+    }
+  ]
+}
