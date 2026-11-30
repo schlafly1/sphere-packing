@@ -36,5 +36,7 @@ public import NGonN3.Statements
 public meta import NGonN3.Statements
 public import NGonN3.Many.Statements
 public meta import NGonN3.Many.Statements
+public import NGonN3.Many.Mixed
+public meta import NGonN3.Many.Mixed
 
 @[expose] public section
