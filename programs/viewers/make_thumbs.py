@@ -27,6 +27,12 @@ SHOTS = [(n, f'{n}.html', '920,860', CANVAS_2D) for n in [
     ('pentagons-n3', 'pentagons-n3.html#model=0&yaw=-0.6&pitch=0.5', '1000,900', GL_PAGE),
     ('pentagons-n3-mixed', 'pentagons-n3.html#model=1&yaw=-0.6&pitch=0.5', '1000,900', GL_PAGE),
     ('rp2-n5', 'rp2-n5.html#yaw=-0.6&pitch=0.4', '1000,900', GL_PAGE),
+    ('n5-hexagons', 'n5-hexagons.html#yaw=-0.6&pitch=0.45', '1000,900', GL_PAGE),
+    ('n5-octagons', 'n5-octagons.html#model=0&yaw=-0.6&pitch=0.45', '1000,900', GL_PAGE),
+    ('n5-octagons-233', 'n5-octagons.html#model=1&yaw=-0.6&pitch=0.45', '1000,900', GL_PAGE),
+    ('n5-14gons', 'n5-14gons.html#model=0&yaw=-0.6&pitch=0.45', '1000,900', GL_PAGE),
+    ('n5-14gons-455', 'n5-14gons.html#model=1&yaw=-0.6&pitch=0.45', '1000,900', GL_PAGE),
+    ('n7-18gons', 'n7-18gons.html#yaw=-0.55&pitch=0.35', '1000,900', GL_PAGE),
 ]
 
 def save(img, box, name):

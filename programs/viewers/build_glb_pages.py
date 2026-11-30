@@ -56,6 +56,42 @@ PAGES = [
          intro='The best packing of five congruent equilateral triangles in the projective plane found by '
                'multistart search (each triangle shown with its antipode on S²). Numerical, not certified.',
          models=[('rp2_n5_best.glb', 'RP² N = 5, best found', 'From sphere-triangles/rp2/n5 in the math repo.')]),
+    dict(file='n5-hexagons.html',
+         title='Five regular hexagons on the sphere (N = 5)',
+         intro='The unique maximal packing of five congruent regular hexagons, circumradius arctan(1/cos(π/6)) '
+               '≈ 49.1066° (announcement Theorem ngon56: the bound tan R ≤ 1/cos(π/d) is Lean; attainment '
+               'for even d and uniqueness of this (2,2,2) class are paper). Auto-rotate is on.',
+         models=[('n5_hexagons.glb', 'Five hexagons, class (2,2,2)',
+                  'Centers: a pair of poles and three equatorial points 120° apart. Gold dots are contacts; '
+                  'dark dots are centers.')]),
+    dict(file='n5-octagons.html',
+         title='Five regular octagons on the sphere (N = 5)',
+         intro='The two congruence classes of maximal packings of five congruent regular octagons, both at '
+               'R = arctan(1/cos(π/8)) ≈ 47.2658°. These are discrete classes, not a continuous family. '
+               'Theorem ngon56 (paper classes; the bound is Lean). Auto-rotate is on.',
+         models=[('n5_octagons_224.glb', 'Class (2,2,4), cube minus a face',
+                  'Gaps 90°, 90°, 180°. Two antipodal pairs of centers (the five faces of a cube).'),
+                 ('n5_octagons_233.glb', 'Class (2,3,3)',
+                  'Gaps 90°, 135°, 135°. Only one antipodal pair of centers, so not congruent to the cube type.')]),
+    dict(file='n5-14gons.html',
+         title='Five regular 14-gons on the sphere (N = 5)',
+         intro='The two congruence classes of maximal packings of five congruent regular 14-gons, both at '
+               'R = arctan(1/cos(π/14)) ≈ 45.7273°. The classes correspond to the partitions 14 = 4+4+6 and '
+               '14 = 4+5+5 (announcement Theorem ngon56). They are discrete: no motion at this R deforms one '
+               'class into the other without overlap. Auto-rotate is on.',
+         models=[('n5_14gons_446.glb', 'Class (4,4,6)',
+                  'Equatorial gaps of 4, 4 and 6 steps of 360°/14 (≈ 102.86°, 102.86°, 154.29°).'),
+                 ('n5_14gons_455.glb', 'Class (4,5,5)',
+                  'Equatorial gaps of 4, 5 and 5 steps (≈ 102.86°, 128.57°, 128.57°).')]),
+    dict(file='n7-18gons.html',
+         title='Seven regular 18-gons on the sphere (N = 7)',
+         intro='The unique maximal packing of seven congruent regular 18-gons. The centers are the Tammes-7 '
+               'configuration (Schütte–van der Waerden; unique by Danzer), symmetry C<sub>3v</sub>. '
+               'The bound is the Tammes bound: tan R = √(1−2 cos 80°)/cos(π/18), so R ≈ 39.3642°, and the '
+               'inradius is θ<sub>7</sub>/2 with θ<sub>7</sub> ≈ 77.8695421554°. Paper, not Lean. The 120° '
+               'contact center sits at the north pole. Auto-rotate is on.',
+         models=[('n7_18gons.glb', 'Seven 18-gons, Tammes-7',
+                  'Twelve contacts (gold). The four contact triangles have angles 80°. Every multiple of 18 sides attains the same inradius.')]),
 ]
 
 TEMPLATE = r'''<!DOCTYPE html>
