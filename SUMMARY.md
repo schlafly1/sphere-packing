@@ -49,13 +49,13 @@ Manuscript: `manuscripts/squares.md` and `manuscripts/squares.tex`, together wit
 | tail | 25,117,144 | 36 | 2026-11-03 |
 | tail2 | 2,793,246 | 0 | 2026-11-04 |
 
-`n4_verify_chain.py` on NumPy 2.4.1 prints `CHAIN OK`. The theorem is
+`n4_verify_chain.py` on NumPy 2.4.1 prints `CHAIN OK`. The computational result (not a theorem) is
 \[
 R^*\le R_{\mathrm{opt}}(4)<\mathrm{fl}(R^*)+0.01=1.0734400235777521,
 \]
-with the paper lemmas (gauge, caps, Tammes for four points, motion, monotonicity, compactness) and with the `ivsmax` rounding gap recorded in `manuscripts/squares.md`. There is no per-leaf kill certificate. Exact maximality is open.
+with the paper lemmas (gauge, caps, Tammes for four points, motion, monotonicity, compactness) and with the `ivsmax` rounding gap recorded in `manuscripts/squares.md`. There is no per-leaf kill certificate. Exact maximality is a conjecture and is open.
 
-The local collar shipped in `results/squares/n4_local_iv.json` has \(\rho_w=0.016169038107441098\). An earlier development note quoted \(9.733\times 10^{-3}\); the manuscript follows the JSON. The \(0.01\) theorem does not use the collar.
+The local collar shipped in `results/squares/n4_local_iv.json` has \(\rho_w=0.016169038107441098\). An earlier development note quoted \(9.733\times 10^{-3}\); the manuscript follows the JSON. The \(0.01\) result does not use the collar.
 
 ## Equilateral triangles, \(N=20\)
 
