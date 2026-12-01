@@ -72,9 +72,11 @@ for competitors, and the generators of the Lean library `N19Opt` (`cert3`, `cert
 `u ≥ us`, and only `ws`, unique up to gauge, could reach `us`; `cert7`: the separating planes behind `collar_strict_max`:
 `ws` is a packing, an isolated strict local maximum within the collar). See [`n19_local/README.md`](n19_local/README.md).
 
-## Six triangles, local certificate only
+## Six triangles
 
-`programs/n6/n6_local.py` is self-contained. It is not a global proof. The archived run took about \(1296\) seconds in its Stage 2. The script writes `n6_local_out.json` next to itself unless `N6_LOCAL_OUT` is set. The published log is `results/n6/n6_local.json`, and its `rigor_note` says the arithmetic is not interval arithmetic. The global search script is not included. `results/n6/n6_far.json` records that the candidate-angle search is incomplete.
+`programs/n6/n6_local.py` is self-contained. It is not a global proof. The archived run took about \(1296\) seconds in its Stage 2. The script writes `n6_local_out.json` next to itself unless `N6_LOCAL_OUT` is set. The published log is `results/n6/n6_local.json`, and its `rigor_note` says the arithmetic is not interval arithmetic.
+
+`programs/n6/n6_far.py` is the global search script that produced `results/n6/n6_far.json`. The published log records an incomplete search at the candidate angle, and finished runs at \(99^\circ\), \(98^\circ\), \(97^\circ\), and \(96.5^\circ\) that the announcement no longer relies on: the program contains the same unsound \(t_1\)-root pruning cut as the withdrawn \(N=5\) far search (see `docs/HISTORY.md` and the announcement section on six triangles). Its `__main__` starts those searches and can write `programs/results/n6_far.json`; it is not a smoke test, and it should not be invoked as a program. Importing the module needs the archived helpers `n5_far.py`, `n5_bnb.py`, `n5_stage.py`, `n5_pair.py`, and `spheretri.py` in this directory. The first four are the files formerly under `programs/n5/`, kept here only as dependencies of `n6_far.py`, not a revival of the \(N=5\) search. `spheretri.py` imports SciPy, which is not listed in `requirements.txt`.
 
 ## Symmetry orders
 
