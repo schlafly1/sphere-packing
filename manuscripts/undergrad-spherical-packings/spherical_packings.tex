@@ -1,0 +1,517 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\dg}{^\circ}
+
+\title{Packing Regular Polygons on a Sphere}
+% NOTE FOR THE AUTHOR: Joel Hass coauthored the announcement "Maximal Polygonal Packings on the
+% Sphere" on which much of this article draws. Whether to list him as a coauthor of this article,
+% or only to acknowledge him, is for the author to decide. The author line below lists
+% Roger Schlafly alone, and the acknowledgment at the end is a placeholder.
+\author{Roger Schlafly\\ \small Real Software}
+\date{Draft, December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How large can $N$ congruent regular polygons be, if they are placed on a sphere without
+overlapping? Starting from circle packings in the plane and the Tammes problem for circles on a
+sphere, we prove that three equilateral spherical triangles can be no larger than the faces of a
+regular tetrahedron, and that there are exactly two ways to achieve this. We show how a solution of
+the Tammes problem sometimes, but not always, gives the best packing of polygons, and we end with
+pictures of the best packings known for five and for nineteen triangles.
+\end{abstract}
+
+\section{Introduction}
+
+How should you place $N$ equal round patches on a ball so that they are as large as possible?
+Questions like this are \emph{packing problems}, among the oldest in geometry. We look at a version
+that has received less attention: packing congruent \emph{regular polygons}, such as equilateral
+triangles or squares, on a sphere. A polygon, unlike a circle, can be turned about its center, so the
+problem has an extra twist. We assume only vector algebra (dot products) and no spherical geometry.
+
+\section{Packing in the plane}\label{sec:plane}
+
+The \emph{density} of a packing is the fraction of the space that the pieces cover. For equal
+circles of radius $\frac12$ in the plane, the square arrangement puts each circle in a $1\times1$ square,
+with density $\pi/4\approx0.785$, and the hexagonal arrangement puts each circle in a regular hexagon of
+area $\sqrt3/2$, with density $\pi/\sqrt{12}\approx0.907$ (Figure~\ref{fig:planar}). That no packing of
+equal circles does better is a classical theorem~\cite{FejesTothBook}. Polygons can do better still:
+equilateral triangles, squares, and regular hexagons \emph{tile} the plane, with density one. On a
+sphere, however, congruent regular polygons tile only for a few special numbers $N$, and otherwise
+the best packing is a real puzzle.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_planar.pdf}
+\caption{Packings in the plane: equal circles in the square and hexagonal arrangements, and a tiling
+by equilateral triangles.}
+\label{fig:planar}
+\end{figure}
+
+\section{The Tammes problem}\label{sec:tammes}
+
+We work on the unit sphere $S^2=\{x\in\mathbb R^3:|x|=1\}$. The distance between two points $x,y$
+of $S^2$ is the angle between them,
+\[
+d(x,y)=\arccos(x\cdot y)\in[0,\pi],
+\]
+which is the length of the shortest path on the sphere from $x$ to $y$. This distance satisfies the
+triangle inequality $d(x,z)\le d(x,y)+d(y,z)$. A \emph{cap} of radius $r$ about a point $c$ is the set
+of points within distance $r$ of $c$, that is, a round patch.
+
+In 1930 the Dutch botanist P.~M.~L. Tammes studied how the pores on pollen grains spread
+out~\cite{Tammes1930}. The \emph{Tammes problem} asks: \emph{place $N$ points on the sphere so that
+the smallest distance $\psi$ between two of them is as large as possible}; equivalently, place $N$ caps
+of radius $\psi/2$ with disjoint interiors. Write $\psi_N$ for the largest $\psi$. For $N=2$ the answer is
+two antipodal points, $\psi_2=180\dg$, and $N=3$ is almost as easy.
+
+\begin{theorem}[Tammes, $N=3$]\label{thm:tammes3}
+Three points on $S^2$ have some pair at distance at most $120\dg$, and equality holds only for
+three equally spaced points on a great circle.
+\end{theorem}
+
+\begin{proof}
+Let $c_0,c_1,c_2$ be unit vectors whose pairwise distances are all at least $\psi$, so
+$c_i\cdot c_j\le\cos\psi$ for $i\ne j$. Then
+\[
+0\le|c_0+c_1+c_2|^2=3+2(c_0\cdot c_1+c_1\cdot c_2+c_2\cdot c_0)\le3+6\cos\psi,
+\]
+so $\cos\psi\ge-\tfrac12$, that is, $\psi\le120\dg$. If $\psi=120\dg$ then $c_0+c_1+c_2=0$, so the
+three points lie in a plane through the origin, on a great circle, $120\dg$ apart.
+\end{proof}
+
+Larger $N$ are much harder. L.~Fejes T\'oth solved $N=3,4,6,12$ in 1943~\cite{FejesToth43}: for
+$N=4$, $6$, $12$ the answers are the vertices of the regular tetrahedron, octahedron, and icosahedron
+(Figure~\ref{fig:tammes}). Sch\"utte and van der Waerden solved $N=5$ to $9$~\cite{SchutteWaerden},
+Danzer $10$ and $11$~\cite{Danzer86} (see also~\cite{Boroczky11}), Musin and Tarasov $13$ and $14$ with
+computer help~\cite{MusinTarasov13,MusinTarasov}, and Robinson $24$~\cite{Robinson24}. Cohn's
+table~\cite{CohnTable} keeps an up-to-date list. Some values:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+$N$ & 3 & 4 & 5 & 6 & 7 & 8 & 12 \\
+\midrule
+$\psi_N$ & $120\dg$ & $109.47\dg$ & $90\dg$ & $90\dg$ & $77.87\dg$ & $74.86\dg$ & $63.43\dg$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Notice that $\psi_5=\psi_6$. For $N=5$ one can take the two poles and three points on the equator,
+and the equatorial points can slide as long as they stay at least $90\dg$ apart, so the best
+arrangement need not be unique. This flexibility will matter in Section~\ref{sec:fromtammes}.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_tammes.pdf}
+\caption{Solutions of the Tammes problem, drawn as caps of radius $\psi_N/2$ that touch but do not
+overlap.}
+\label{fig:tammes}
+\end{figure}
+
+\section{Spherical polygons}\label{sec:sphere}
+
+\paragraph{Great circles, lunes, and Girard's theorem.}
+A \emph{great circle} is the intersection of $S^2$ with a plane through the origin; it plays the role
+of a line. For a unit vector $n$, the \emph{hemisphere} $H(n)=\{x\in S^2:x\cdot n\ge0\}$ is bounded by
+the great circle perpendicular to $n$, its \emph{pole}. Two half great circles from a point $P$ to $-P$
+bound a \emph{lune} (Figure~\ref{fig:girard}a). If their angle at $P$ is $\alpha$, the lune is the
+fraction $\alpha/(2\pi)$ of the sphere, so its area is $2\alpha$. A \emph{spherical triangle} is bounded by
+arcs of three great circles, and its angles add up to more than $\pi$.
+
+\begin{theorem}[Girard]
+A spherical triangle with angles $\alpha,\beta,\gamma$ has area $\alpha+\beta+\gamma-\pi$.
+\end{theorem}
+
+\begin{proof}
+Extend the sides to full great circles. At $A$ they bound a lune of angle $\alpha$ containing the
+triangle, and an antipodal lune containing the antipodal triangle; together these have area $4\alpha$.
+Do the same at $B$ and $C$ (Figure~\ref{fig:girard}b). The three pairs of lunes cover the
+triangle and its antipode three times each, and every other point of the sphere exactly once. Hence
+$4\alpha+4\beta+4\gamma=4\pi+2\cdot2\,\mathrm{Area}$, which is the claim.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.495\textwidth]{fig_girard.pdf}\hfill
+\includegraphics[width=0.495\textwidth]{fig_anatomy.pdf}
+\caption{(a) A lune. (b) The three lunes at the vertices of a spherical triangle $ABC$. (c) A
+regular spherical pentagon with center $C$, vertex $V$, side midpoint $M$, and its inscribed cap. (d) A
+triangle $P$ with $\theta=120\dg$ and its polar triangle $P^*$, whose vertices are the inward normals of
+the sides of $P$ and whose sides have length $180\dg-\theta=60\dg$.}
+\label{fig:girard}\label{fig:anatomy}
+\end{figure}
+
+\paragraph{Regular spherical polygons.}
+A \emph{regular spherical $d$-gon} has $d$ equal sides and $d$ equal angles. It has a center $C$, and
+its vertices lie on a circle about $C$ of radius $R$, the \emph{circumradius}; we take $0<R<90\dg$. Its
+\emph{inradius} $r$ is the distance from $C$ to the midpoint $M$ of a side, and its \emph{inscribed
+cap}, the cap of radius $r$ about $C$, touches the boundary of the polygon exactly at the $d$ midpoints
+of the sides (Figure~\ref{fig:anatomy}c). Write $\theta$ for the interior angle. Cutting the
+$d$-gon from its center into $d$ triangles and applying Girard's theorem to each gives
+\begin{equation}\label{eq:area}
+\mathrm{Area}=d\theta-(d-2)\pi .
+\end{equation}
+An \emph{equilateral} spherical triangle has area $3\theta-\pi$, so $\theta>60\dg$. Tiny triangles
+are nearly flat, with $\theta$ just above $60\dg$; an octant of the sphere has $\theta=90\dg$; a face of
+the regular tetrahedron, pushed out onto the sphere, has $\theta=120\dg$ and side $a$ with
+$\cos a=-\frac13$ ($a\approx109.47\dg$); and as $\theta\to180\dg$ the triangle fills a hemisphere
+(Figure~\ref{fig:triangles}). For fixed $d$, the quantities $R$, $r$, $\theta$, $a$, and the area all
+increase together, so any of them measures ``the size.'' The right triangle $CMV$ of
+Figure~\ref{fig:anatomy}c, with angle $\pi/d$ at $C$, gives relations such as $\tan r=\cos\frac{\pi}{d}\tan
+R$ and $\cos\frac\theta2=\sin\frac\pi d\cos r$~\cite{HassSchlafly}.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.74\textwidth]{fig_triangles.pdf}
+\caption{Equilateral spherical triangles get ``fatter'' as they grow; the area is $3\theta-\pi$.}
+\label{fig:triangles}
+\end{figure}
+
+\begin{definition}
+A \emph{packing} of $N$ regular $d$-gons is a set of $N$ congruent regular spherical $d$-gons on $S^2$
+whose interiors are pairwise disjoint. It is \emph{maximal} if there is no packing of $N$ regular
+$d$-gons with larger polygons.
+\end{definition}
+
+So ``maximal'' refers to the size of the pieces. Write $\theta^*(N)$ for the largest angle of $N$
+packed triangles. Since their total area is $N(3\theta-\pi)\le4\pi$,
+\begin{equation}\label{eq:areabound}
+\theta^*(N)\le60\dg+\frac{240\dg}{N},
+\end{equation}
+with equality only for a tiling. The regular tetrahedron, octahedron, and icosahedron give tilings by
+$4$, $8$, and $20$ triangles, so $\theta^*(4)=120\dg$, $\theta^*(8)=90\dg$, and $\theta^*(20)=72\dg$.
+For three triangles, \eqref{eq:areabound} only says $\theta^*(3)\le140\dg$.
+
+\paragraph{Polarity.}
+A spherical triangle $T$ with all sides shorter than $180\dg$ is the intersection of three
+hemispheres, $T=H(n_1)\cap H(n_2)\cap H(n_3)$, where $n_k$ is the \emph{inward unit normal} of side
+$k$: the pole of the great circle through that side, on the same side as $T$. The \emph{polar set} of
+$T$ is
+\[
+T^*=\{u\in S^2: u\cdot x\ge0\text{ for every }x\in T\},
+\]
+the set of poles of the hemispheres that contain $T$ (Figure~\ref{fig:anatomy}d).
+
+\begin{lemma}\label{lem:polar}
+Let $T$ be an equilateral spherical triangle with angle $\theta$, and let
+$\ell=\pi-\theta$.
+\begin{enumerate}
+\item[(a)] $T^*$ is the spherical triangle with vertices $n_1,n_2,n_3$: every $u\in T^*$ is
+$u=\lambda_1n_1+\lambda_2n_2+\lambda_3n_3$ with all $\lambda_k\ge0$.
+\item[(b)] $n_i\cdot n_j=\cos\ell$ for $i\ne j$.
+\item[(c)] If $\theta\ge90\dg$, any two points of $T^*$ are at distance at most $\ell$, and two points
+of $T^*$ are at distance exactly $\ell$ only if they are two different vertices $n_i,n_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The $n_k$ are linearly independent, so $u=\sum\lambda_kn_k$. The vertex $v$ of $T$ opposite
+side $k$ lies on the other two sides, so $v\cdot n_j=0$ for $j\ne k$ and $v\cdot n_k>0$. If $u\in T^*$,
+then $0\le u\cdot v=\lambda_k\,(n_k\cdot v)$, so $\lambda_k\ge0$.
+
+(b) Let $t_1,t_2$ be unit tangent vectors along two sides at a vertex, so $t_1\cdot t_2=\cos\theta$.
+The inward normals of these sides point along $t_2-\cos\theta\,t_1$ and $t_1-\cos\theta\,t_2$, both of
+length $\sin\theta$; expanding the dot product gives
+$n_1\cdot n_2=-\cos\theta\sin^2\theta/\sin^2\theta=\cos(\pi-\theta)$.
+
+(c) Here $\cos\ell\ge0$. Let $x=\sum\lambda_in_i$ and $y=\sum\mu_jn_j$ be unit vectors in $T^*$ with
+$\lambda_i,\mu_j\ge0$. By (b), and since $n_i\cdot n_i=1\ge\cos\ell$,
+\[
+x\cdot y=\sum_{i,j}\lambda_i\mu_j\,n_i\cdot n_j\ \ge\ \cos\ell\,\Bigl(\sum_i\lambda_i\Bigr)\Bigl(\sum_j\mu_j\Bigr)
+\ \ge\ \cos\ell\,|x|\,|y|=\cos\ell,
+\]
+because $|x|\le\sum\lambda_i$ by the triangle inequality, and similarly for $y$. So
+$d(x,y)\le\ell$. If $d(x,y)=\ell$ and $\ell<90\dg$, all these inequalities are equalities.
+Equality in $|x|\le\sum\lambda_i$ forces $x$ to be a single vertex $n_i$, likewise $y=n_j$, and then
+$n_i\cdot n_j=\cos\ell<1$ forces $i\ne j$.
+\end{proof}
+
+\section{Three triangles}\label{sec:three}
+
+Removing a face of the tetrahedral tiling leaves three triangles with $\theta=120\dg$, covering
+three quarters of the sphere. Can three triangles be larger? The area bound allows $140\dg$. We show
+that $120\dg$ is the maximum, but that the tetrahedron is not the only way to reach it. We need two
+more facts. First, \emph{two triangles with disjoint interiors are separated by a great
+circle}: some unit vector $u$ has $T_1\subset H(u)$ and $T_2\subset H(-u)$. This is the separating plane
+theorem for the convex cones $\{tx:t\ge0,\ x\in T_i\}$ in $\mathbb R^3$; the plane passes through the
+origin because both cones contain it. Second, for any $x,y,z\in S^2$ the sum $d(x,y)+d(y,z)+d(z,x)$ is
+at most $2\pi$, because
+\[
+d(y,z)\le d(y,-x)+d(-x,z)=(\pi-d(x,y))+(\pi-d(x,z)).
+\]
+
+\begin{theorem}\label{thm:three}
+If three congruent equilateral spherical triangles have disjoint interiors, then their angle
+satisfies $\theta\le120\dg$. If $\theta=120\dg$, then there is a pair of antipodal points $\pm W$ such
+that the three great half-circles from $W$ to $-W$ at $120\dg$ spacing cut the sphere into three
+$120\dg$ lunes, each triangle lies in its own lune, and each triangle has a vertex at $W$ or at $-W$,
+with two of its sides along the two edges of its lune.
+\end{theorem}
+
+\begin{proof}
+If $\theta<90\dg$ there is nothing to prove, so let $\theta\ge90\dg$ and put $\ell=\pi-\theta\le90\dg$.
+Call the triangles $T_1,T_2,T_3$. For each pair $i\ne j$ choose a separating unit vector $u_{ij}$ with
+$T_i\subset H(u_{ij})$ and $T_j\subset H(-u_{ij})$, and set $u_{ji}=-u_{ij}$. Then $u_{ij}\in T_i^*$ for all
+$i\ne j$. Since $u_{21}$ and $u_{23}$ both lie in $T_2^*$, Lemma~\ref{lem:polar}(c) gives
+$d(u_{21},u_{23})\le\ell$. Since $u_{21}=-u_{12}$, the triangle inequality gives
+\[
+\pi=d(u_{12},u_{21})\le d(u_{12},u_{23})+d(u_{23},u_{21})\le d(u_{12},u_{23})+\ell .
+\]
+So $d(u_{12},u_{23})\ge\pi-\ell=\theta$, and in the same way (using $T_3^*$ and $T_1^*$)
+$d(u_{23},u_{31})\ge\theta$ and $d(u_{31},u_{12})\ge\theta$. The three points $u_{12},u_{23},u_{31}$
+are the vertices of a spherical triangle whose sides add up to at most $2\pi$. Hence $3\theta\le2\pi$,
+that is, $\theta\le120\dg$.
+
+Now let $\theta=120\dg$, so $\ell=60\dg$. All the inequalities above are equalities. In particular the
+three distances among $u_{12},u_{23},u_{31}$ are all $120\dg$, so as in the proof of
+Theorem~\ref{thm:tammes3} the three points are equally spaced on a great circle $G$. Let $\pm W$ be the
+poles of $G$. Each separating great circle (the one perpendicular to $u_{ij}$) passes through $\pm W$.
+The triangle $T_2$ lies in $H(u_{21})\cap H(u_{23})$, which is a lune with corners $\pm W$; since
+$u_{21}\cdot u_{23}=\cos60\dg$, its angle is $180\dg-60\dg=120\dg$. The same holds for $T_1$ and $T_3$,
+and the three lunes have disjoint interiors and cover the sphere.
+
+Moreover $d(u_{21},u_{23})=\ell$, so by Lemma~\ref{lem:polar}(c), $u_{21}$ and $u_{23}$ are inward
+normals of two different sides of $T_2$. Thus two sides of $T_2$ lie on the two great circles that
+bound its lune. Two sides of a triangle meet at a vertex, and these great circles meet only at $\pm W$,
+so $T_2$ has a vertex at $W$ or at $-W$, with two sides along the edges of the lune. The same holds
+for $T_1$ and $T_3$.
+\end{proof}
+
+Conversely, any such choice is a packing, since the lunes have disjoint interiors. Each triangle is
+fixed by its lune and its corner, $W$ or $-W$, so there are $2^3=8$ choices, and up to rotation,
+reflection, and relabeling exactly two classes (Figure~\ref{fig:n3}). In \emph{Class~I} all three
+triangles have a vertex at $W$: the tetrahedron minus a face. In \emph{Class~II} one triangle is flipped
+to the other corner of its lune. In Class~I the point $W$ lies in all three triangles, while in
+Class~II no point does, so the classes are not congruent. Explicitly, with $W=(0,0,1)$ and
+\[
+B_0=\Bigl(\tfrac{\sqrt2}{3},-\tfrac{\sqrt6}{3},-\tfrac13\Bigr),\quad
+B_1=\Bigl(\tfrac{\sqrt2}{3},\tfrac{\sqrt6}{3},-\tfrac13\Bigr),\quad
+B_2=\Bigl(-\tfrac{2\sqrt2}{3},0,-\tfrac13\Bigr),
+\]
+Class~I consists of $WB_0B_1$, $WB_1B_2$, $WB_2B_0$, and Class~II replaces the first by its mirror
+image in the equator; every side has $\cos a=-\frac13$. In Class~II the flipped triangle touches each
+neighbor along an arc of length $\arccos(7/9)\approx38.94\dg$.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_n3.pdf}\\[3pt]
+\includegraphics[width=0.64\textwidth]{fig_n3_map.pdf}
+\caption{The two maximal packings of three triangles, $\theta=120\dg$. Top: in Class~I (the
+tetrahedron minus a face) all three triangles meet at the north pole; in Class~II the blue triangle has
+been flipped to the south pole. White regions are uncovered; each packing covers $3/4$ of the sphere.
+Bottom: the same packings on an equal-area map (longitude against height $z$). Dashed lines bound the
+three $120\dg$ lunes, and each triangle fills one corner of its lune.}
+\label{fig:n3}\label{fig:n3map}
+\end{figure}
+
+\begin{remark}
+The same polar-set argument works for three regular $d$-gons with $d$ odd: in a maximal packing each
+$d$-gon has area exactly $\pi$, and again there are exactly two classes~\cite{HassSchlafly}. For three
+pentagons the maximal circumradius is $\arctan2\approx63.43\dg$. For $d$ even the answer comes from
+the Tammes problem, as we explain next.
+\end{remark}
+
+\section{From the Tammes problem to polygons}\label{sec:fromtammes}
+
+Every polygon contains its inscribed cap, so if $N$ polygons with inradius $r$ are packed, so are
+their caps, and $2r\le\psi_N$. When is this bound attained? Suppose two inscribed caps touch at a point
+$P$. A polygon's inscribed cap touches its boundary only at side midpoints, so if $P$ were not a side
+midpoint of the first polygon, then $P$ and all points near it would be interior to that polygon, and
+some of them lie inside the other cap, hence inside the other polygon. So \emph{every contact point is
+a side midpoint of both polygons}. Both sides then lie on the great circle through $P$ perpendicular to
+the arc joining the centers, and that circle separates the two polygons.
+
+This gives a recipe: center a regular $d$-gon of inradius $\psi_N/2$ at each point of a Tammes
+configuration, turned so that the directions from its center to its contact points all point at side
+midpoints. Since side midpoints point in directions $360\dg/d$ apart, this works only when the angles
+between contact directions at each center are multiples of $360\dg/d$. Touching polygons are then
+separated, and pairs that do not touch must still be checked. When it all works, the packing is
+maximal, since larger polygons would have overlapping inscribed caps.
+
+\begin{theorem}\label{thm:three-even}
+For $d$ even, three congruent regular $d$-gons with disjoint interiors have inradius at most
+$60\dg$. Equality holds only when the centers are $120\dg$ apart on a great circle and each pair of
+polygons shares a full side.
+\end{theorem}
+
+\begin{proof}
+The bound is $2r\le\psi_3=120\dg$, from Theorem~\ref{thm:tammes3}. At equality the centers are $120\dg$
+apart on a great circle, and each center touches the other two caps in opposite directions, $180\dg$
+apart. For $d$ even, $180\dg$ is a multiple of $360\dg/d$, so the recipe applies, and every pair of
+polygons touches. The contact rule fixes how each polygon is turned, up to a symmetry of the polygon.
+\end{proof}
+
+For three squares this is a prism around the equator (Figure~\ref{fig:tammespolys}). In the
+tetrahedral configuration the contact directions at each point are $120\dg$ apart, so four $d$-gons
+work when $3\mid d$ (four triangles, four hexagons); in the octahedral one they are $90\dg$ apart, so six
+$d$-gons work when $4\mid d$ (the cube, six octagons). For five points the flexibility of
+Section~\ref{sec:tammes} lets the equatorial $d$-gons be placed correctly for every even $d$; five
+squares form the cube minus a face. The icosahedron gives twelve $d$-gons when $5\mid d$, the
+eleven-point solution gives eleven pentagons (the dodecahedron minus a face), and seven $d$-gons work
+when $18\mid d$~\cite{HassSchlafly}.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.72\textwidth]{fig_tammes_polys.pdf}
+\caption{Top: Tammes configurations, drawn as caps of radius $\psi_N/2$. Bottom: regular polygons
+with these caps as inscribed caps (shown lightly), turned so that every contact point of two caps is a
+side midpoint of both polygons. Each bottom picture is a maximal packing.}
+\label{fig:tammespolys}
+\end{figure}
+
+\paragraph{When it fails.}
+For triangles, the condition says that the angles between contact directions must be multiples of
+$120\dg$. This holds for the tetrahedron, but not for three or five points (some center has two contacts
+$180\dg$ apart), six points ($90\dg$), or twelve points ($72\dg$). For triangles the inscribed caps give the bound
+$\theta^*(N)\le2\arccos\bigl(\frac{\sqrt3}{2}\cos\frac{\psi_N}{2}\bigr)$. For three triangles this is
+about $128.68\dg$, but the truth is $120\dg$ (Theorem~\ref{thm:three}). For five triangles it is about
+$104.48\dg$, better than the area bound $108\dg$, but still not sharp. Figure~\ref{fig:bounds} compares
+the two bounds with the known maxima.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.46\textwidth]{fig_bounds.pdf}
+\caption{Upper bounds on $\theta^*(N)$ for $N$ triangles, from area \eqref{eq:areabound} and from
+inscribed caps, with the known maxima. Where the maximum is known, the cap bound is sharp only for
+$N=2,4$.}
+\label{fig:bounds}
+\end{figure}
+
+\section{Five and nineteen triangles}\label{sec:pictures}
+
+
+\paragraph{Five triangles.}
+The best packing of five triangles (Figure~\ref{fig:n5}) has $\cos\theta=-\frac17$, so
+$\theta=\arccos(-\frac17)\approx98.2132\dg$, side $\cos a=-\frac18$, and circumradius exactly $60\dg$. Two
+triangles are centered at the north and south poles, and three are centered on the equator, $120\dg$
+apart. All of the vertices have coordinates in $\mathbb Q(\sqrt3)$, and the packing covers about
+$79.6\%$ of the sphere. It is the unique maximal packing of five triangles, up to congruence. The
+proof that nothing is better is a large computer search, and it has been checked in the Lean proof
+assistant with the help of compiled code (Lean's \texttt{native\_decide}), which adds the compiler and
+the hardware to what must be trusted~\cite{HassSchlafly,Repo}. The inscribed caps have radius about $40.89\dg$,
+and since the centers are at least $90\dg$ apart, no two of them touch (Figure~\ref{fig:n5}, right):
+the triangles block one another with their corners and sides instead.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.64\textwidth]{fig_n5.pdf}
+\caption{The maximal packing of five triangles, $\theta=\arccos(-1/7)\approx98.21\dg$, from two sides.
+Right: the inscribed caps, of radius about $40.89\dg$, are far from a Tammes packing.}
+\label{fig:n5}
+\end{figure}
+
+\paragraph{Nineteen triangles.}
+Twenty triangles tile the sphere as the icosahedron, with $\theta=72\dg$. Removing one face leaves
+$19$ triangles and a hole, and it is natural to guess that nothing better is possible. That guess is
+wrong: by moving many triangles a little at once, all of them can be made larger.
+Figure~\ref{fig:n19} shows a packing of $19$ triangles with $\theta\approx72.0289\dg$, with a three-fold
+rotational symmetry and no mirror symmetry. Lean has checked that the icosahedron minus a face is not even a local maximum,
+and that an exact packing of 19 triangles with $\theta>72\dg$ exists; a separate, much longer Lean
+check shows that the best packing near it is a strict local maximum. The packing shown is conjectured
+to be maximal; the area bound \eqref{eq:areabound} gives only $\theta^*(19)\le60\dg+240\dg/19\approx72.63\dg$.
+
+\begin{figure}[htb]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_n19.pdf}
+\caption{Nineteen triangles. Left: the larger packing, $\theta\approx72.0289\dg$ (numerical
+coordinates). Right: the icosahedron minus a face, $\theta=72\dg$, with the hole at the bottom.
+Corresponding triangles have the same colors.}
+\label{fig:n19}
+\end{figure}
+
+\section{Further reading}
+
+Many cases remain open, even for triangles: six and seven triangles, and a proof that the packing of
+Figure~\ref{fig:n19} is maximal. Tarnai and G\'asp\'ar studied packings of pentagons~\cite{TarnaiGaspar},
+and de Oliveira Filho, Spomer, and Vallentin gave bounds for general spherical
+polygons~\cite{OSV2026}. Full proofs of the results above are in~\cite{HassSchlafly}. Many of them,
+including Theorems~\ref{thm:three} and~\ref{thm:three-even}, the case of three $d$-gons with $d$ odd,
+and the classification of the two maximal packings of three triangles, have been verified in the
+Lean proof assistant. Lean sources, programs, and interactive 3D pictures are at
+\url{https://github.com/schlafly1/sphere-packing}~\cite{Repo}.
+
+\paragraph{Acknowledgment.} % PLACEHOLDER: to be completed by the author.
+This article is based on joint work with Joel Hass~\cite{HassSchlafly}. [Further acknowledgments to be
+added.]
+
+\begin{thebibliography}{99}\footnotesize
+
+\bibitem{Boroczky11}
+K.~B\"or\"oczky, The problem of Tammes for $n=11$, \emph{Studia Sci. Math. Hungar.} \textbf{18} (1983),
+165--171.
+
+\bibitem{CohnTable}
+H.~Cohn, Table of spherical codes, \url{https://spherical-codes.org}.
+
+\bibitem{Danzer86}
+L.~Danzer, Finite point-sets on $S^2$ with minimum distance as large as possible, \emph{Discrete Math.}
+\textbf{60} (1986), 3--66.
+
+\bibitem{FejesToth43}
+L.~Fejes T\'oth, \"Uber eine Absch\"atzung des k\"urzesten Abstandes zweier Punkte eines auf einer
+Kugelfl\"ache liegenden Punktsystems, \emph{Jber. Deutsch. Math.-Verein.} \textbf{53} (1943), 66--68.
+
+\bibitem{FejesTothBook}
+L.~Fejes T\'oth, \emph{Lagerungen in der Ebene auf der Kugel und im Raum}, Springer, Berlin, 1953.
+
+\bibitem{HassSchlafly}
+J.~Hass and R.~Schlafly, Maximal polygonal packings on the sphere, announcement, 2026,
+\url{https://github.com/schlafly1/sphere-packing} (\texttt{manuscripts/announcement}).
+
+\bibitem{MusinTarasov13}
+O.~R. Musin and A.~S. Tarasov, The strong thirteen spheres problem, \emph{Discrete Comput. Geom.}
+\textbf{48} (2012), 128--141.
+
+\bibitem{MusinTarasov}
+O.~R. Musin and A.~S. Tarasov, The Tammes problem for $N=14$, \emph{Exp. Math.} \textbf{24} (2015),
+460--468.
+
+\bibitem{OSV2026}
+F.~M. de Oliveira Filho, A.~Spomer, and F.~Vallentin, Bounding the density of spherical polygon
+packings, arXiv:2604.21451, 2026.
+
+\bibitem{Robinson24}
+R.~M. Robinson, Arrangements of 24 points on a sphere, \emph{Math. Ann.} \textbf{144} (1961), 17--48.
+
+\bibitem{Repo}
+R.~Schlafly, Sphere packing repository, \url{https://github.com/schlafly1/sphere-packing}.
+
+\bibitem{SchutteWaerden}
+K.~Sch\"utte and B.~L. van der Waerden, Auf welcher Kugel haben 5, 6, 7, 8 oder 9 Punkte mit
+Mindestabstand Eins Platz?, \emph{Math. Ann.} \textbf{123} (1951), 96--124.
+
+\bibitem{Tammes1930}
+P.~M.~L. Tammes, On the origin of number and arrangement of the places of exit on the surface of
+pollen-grains, \emph{Recueil des travaux botaniques n\'eerlandais} \textbf{27} (1930), 1--84.
+
+\bibitem{TarnaiGaspar}
+T.~Tarnai and Zs.~G\'asp\'ar, Packing of equal regular pentagons on a sphere, \emph{Proc. R. Soc.
+Lond. A} \textbf{457} (2001), 1043--1058.
+
+\end{thebibliography}
+\end{document}
