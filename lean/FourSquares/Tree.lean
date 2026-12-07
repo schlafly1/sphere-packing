@@ -19,8 +19,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import Mathlib.Data.Real.Basic
-public meta import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
+public meta import Mathlib.Basic.Real.Basic
 
 
 @[expose] public section

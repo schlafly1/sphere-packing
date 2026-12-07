@@ -433,7 +433,11 @@ theorem circumradius_lt_R0_add (H : CertificateFacts)
     (hRT : RT ≤ R0 + 1 / 100) ... : circumradius s t < R0 + 1 / 100
 \end{verbatim}
 \code{FourSquares/Axioms.lean} prints the axioms of the main declarations.
-BUILDRESULT
+The library was built on December 6, 2026, under WSL (Ubuntu) on a Windows 11 workstation, with Lean v4.35.0-rc2 and Mathlib v4.35.0-rc2, by \code{lake exe cache get} followed by \code{lake build FourSquares}.
+The build finished with no errors and no warnings in the \code{FourSquares} files.
+The only warnings came from older modules of the repository that it imports.
+Each of the six declarations listed in \code{Axioms.lean} depends only on the standard axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+There is no \code{sorry}, no \code{axiom} declaration and no \code{native\_decide}.
 
 The hypothesis \code{hRT} is kept explicit because it is a $3.55\times10^{-16}$ margin between two transcendental numbers.
 It is checked by the interval enclosures in \code{n4\_const.py}.

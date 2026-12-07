@@ -52,7 +52,7 @@ lemma pair_pos {s t s' t' a b : ℝ} (hs : 0 < s) (hs' : 0 < s') (ht : 0 ≤ t) 
         rw [e1]; have := mul_pos htp h1; have := mul_nonneg hd ha.le; linarith
       have p2 : 0 < t' * (s * a + (-t) * b) := by
         rw [e2]; have := mul_pos htp h2; have := mul_nonneg hd ha.le; linarith
-      exact ⟨pos_of_mul_pos_right p1 ht'.le, pos_of_mul_pos_right p2 ht'.le⟩
+      exact ⟨pos_of_mul_pos_right p1 ht'p.le, pos_of_mul_pos_right p2 ht'p.le⟩
     · subst ht0
       have : 0 < s * a := mul_pos hs ha
       constructor <;> linarith
@@ -61,7 +61,7 @@ lemma pair_pos {s t s' t' a b : ℝ} (hs : 0 < s) (hs' : 0 < s') (ht : 0 ≤ t) 
     have ht0 : t = 0 := by
       have : s' * t ≤ 0 := by linarith
       have : t ≤ 0 := by
-        by_contra hc; push_neg at hc; have := mul_pos hs' hc; linarith
+        by_contra hc; have := mul_pos hs' (not_le.mp hc); linarith
       linarith
     subst ht0
     have : 0 < s * a := mul_pos hs ha

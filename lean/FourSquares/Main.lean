@@ -125,7 +125,7 @@ theorem circumradius_lt_RT (H : CertificateFacts) {s t : ℝ} (hs : 0 < s) (ht :
     (hst : s ^ 2 + t ^ 2 = 1) (Q : Fin 4 → RegSquare) (hQ : IsPacking4 s t Q) :
     circumradius s t < RT := by
   by_contra h
-  push_neg at h
+  rw [not_lt] at h
   exact no_packing_of_tan_le H hs ht (tan_le_of_RT_le hs ht hst h) Q hQ
 
 /-- **Conditional near-maximal bound.** With the interval fact `R_T ≤ R₀ + 1/100`

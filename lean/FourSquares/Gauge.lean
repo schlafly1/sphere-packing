@@ -29,6 +29,8 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 public meta import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Analysis.Real.Pi.Bounds
+public meta import Mathlib.Analysis.Real.Pi.Bounds
 
 
 @[expose] public section
