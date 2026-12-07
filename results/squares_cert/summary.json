@@ -1,0 +1,172 @@
+{
+ "description": "Four-squares certified search at eta = 1/100 (cyber1, Dec 1-5, 2026) and its replay. Counts are from the replay of every certificate; see README.md.",
+ "eta": "1/100",
+ "RT": 1.0734400235777517,
+ "RT_hex": "0x1.12ccf7237be1bp+0",
+ "RT_rational": "4834344090189339/2^52",
+ "pdepth": 4,
+ "R0_enclosure": [
+  1.063440023577752,
+  1.0634400235777524
+ ],
+ "R0_plus_eta_enclosure": [
+  1.0734400235777517,
+  1.0734400235777526
+ ],
+ "two_r_enclosure": [
+  1.832074890090395,
+  1.8320748900903965
+ ],
+ "tammes_enclosure": [
+  1.910633236249018,
+  1.9106332362490193
+ ],
+ "domain": [
+  [
+   1.832074890090395,
+   1.9106332362490193
+  ],
+  [
+   0.0,
+   1.570796326794897
+  ],
+  [
+   0.0,
+   1.570796326794897
+  ],
+  [
+   1.832074890090395,
+   3.1415926535897936
+  ],
+  [
+   0.0,
+   3.1415926535897936
+  ],
+  [
+   0.0,
+   1.570796326794897
+  ],
+  [
+   1.832074890090395,
+   3.1415926535897936
+  ],
+  [
+   0.0,
+   6.283185307179588
+  ],
+  [
+   0.0,
+   1.570796326794897
+  ]
+ ],
+ "passes": {
+  "pass0_main": {
+   "files": 4096,
+   "nodes": 61712678,
+   "survivors": 92,
+   "bytes": 5927719404,
+   "replay_cpu_seconds": 252407.78,
+   "node_cap": 5000000,
+   "leaves": {
+    "split": 30854291,
+    "cap": 1204595,
+    "minpair": 507245,
+    "overlap": 2786453,
+    "pairref": 26360002,
+    "survivor": 92,
+    "feasible": 0
+   },
+   "records": 362223510,
+   "max_chunk_nodes": 5000019
+  },
+  "pass1_tail1": {
+   "files": 736,
+   "nodes": 16120390,
+   "survivors": 26,
+   "bytes": 1528404742,
+   "replay_cpu_seconds": 74203.3,
+   "node_cap": 1000000,
+   "leaves": {
+    "split": 8059827,
+    "cap": 296343,
+    "minpair": 173533,
+    "overlap": 741245,
+    "pairref": 6849416,
+    "survivor": 26,
+    "feasible": 0
+   },
+   "records": 92643116,
+   "max_chunk_nodes": 1000015
+  },
+  "pass2_tail2": {
+   "files": 208,
+   "nodes": 828382,
+   "survivors": 0,
+   "bytes": 77148224,
+   "replay_cpu_seconds": 4002.0,
+   "node_cap": 3000000,
+   "leaves": {
+    "split": 414087,
+    "cap": 23238,
+    "minpair": 13031,
+    "overlap": 34171,
+    "pairref": 343855,
+    "survivor": 0,
+    "feasible": 0
+   },
+   "records": 4724333,
+   "max_chunk_nodes": 147665
+  }
+ },
+ "total": {
+  "files": 5040,
+  "nodes": 78661450,
+  "open_boxes_passed_on": 118,
+  "final_open_boxes": 0,
+  "bytes": 7533272370,
+  "replay_cpu_seconds": 330613.08
+ },
+ "search": {
+  "started": "2026-12-01T11:39:33-08:00",
+  "finished": "2026-12-05T18:48:28-08:00",
+  "workers": 26,
+  "machine": "cyber1 (Windows 11), Python 3 conda env \"math\"",
+  "status_json_node_counter": 78661433,
+  "node_counter_note": "The running counter in run/status.json is 17 below the per-chunk total: the first start (11:39:33) completed 20 one-node pass-0 chunks but persisted the counter only after the third; on restart the other 17 chunks were skipped as complete and never re-counted."
+ },
+ "replay": {
+  "started": "2026-12-05T21:07:23-08:00",
+  "finished": "2026-12-06T02:34:37-08:00",
+  "workers": 24,
+  "accepted_original": 5037,
+  "failed_original": 3,
+  "failed": [
+   "pass1_tail1/chunk_00073.n4c",
+   "pass1_tail1/chunk_00074.n4c",
+   "pass1_tail1/chunk_00076.n4c"
+  ],
+  "failure": "embedded header+tree sha256 does not match the trailer (zeroed byte ranges 0-88818, 0-105298, 121005-339108)",
+  "regenerated": {
+   "73": {
+    "nodes": 10597,
+    "survivors": 0,
+    "sha256": "3bcc6e63e85a351ec7e407879fa61f51d52f2e653878b0d23ac3fe8049ee9f16",
+    "bytes": 965302
+   },
+   "74": {
+    "nodes": 7739,
+    "survivors": 0,
+    "sha256": "67fd14365e04d2bd8c331dee3c54d15ff246923b9a5b5ae48ffac72775b838e3",
+    "bytes": 585070
+   },
+   "76": {
+    "nodes": 455397,
+    "survivors": 0,
+    "sha256": "a6677fe66b9c74f3bc2aa6381328722e7d0a16bca5707dcda20520770392744f",
+    "bytes": 45556902
+   }
+  },
+  "regenerated_match_original_sidecars": true,
+  "chain_check": "ok (chain_check.json)"
+ }
+}

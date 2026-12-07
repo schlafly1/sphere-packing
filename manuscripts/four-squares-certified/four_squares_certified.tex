@@ -1,0 +1,491 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{newunicodechar}
+\newunicodechar{∀}{\ensuremath{\forall}}
+\newunicodechar{∃}{\ensuremath{\exists}}
+\newunicodechar{∧}{\ensuremath{\wedge}}
+\newunicodechar{¬}{\ensuremath{\neg}}
+\newunicodechar{ℝ}{\ensuremath{\mathbb{R}}}
+\newunicodechar{→}{\ensuremath{\to}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\emergencystretch=3em
+\makeatletter
+\DeclareRobustCommand{\code}[1]{%
+  \begingroup\ttfamily
+  \def\_{\textunderscore\allowbreak}%
+  #1\endgroup}
+\makeatother
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ropt}{R_{\mathrm{opt}}}
+\newcommand{\RT}{R_T}
+
+\title[A certified bound for four spherical squares]{Four Congruent Regular Spherical Squares:\\ A Certified Upper Bound}
+\author{Roger Schlafly}
+\date{December 6, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Ropt(4)$ be the largest circumradius of four congruent regular spherical squares on the unit sphere with pairwise disjoint interiors.
+An explicit packing with the symmetry of the Klein four-group has circumradius $R_0=\arctan\sqrt{1+\sqrt5}\approx 60.9306^\circ$.
+We prove
+\[
+R_0\;\le\;\Ropt(4)\;<\;\RT\;\le\;R_0+\tfrac{1}{100},
+\]
+where $\RT=4834344090189339/2^{52}\approx 61.5036^\circ$ is the greatest double-precision number below $R_0+1/100$.
+The upper bound is a computer proof.
+An interval branch-and-bound search in outward-rounded arithmetic recorded $5040$ certificate files with $78{,}661{,}450$ search nodes, about $7.5$~GB in all, and a separate replay program accepted every file.
+A short Lean~4 library proves that the certificate facts, stated as explicit hypotheses, imply the bound.
+The certificate facts themselves are checked by Python programs outside Lean, not by Lean and not by \code{native\_decide}.
+We state precisely which steps are proved in Lean, which are checked by computer, and which are paper lemmas.
+Exact maximality, $\Ropt(4)=R_0$, remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A regular spherical square of circumradius $R\in(0,\pi/2)$ is the spherical polygon whose four vertices lie at angular distance $R$ from a center $c\in S^2$ and are spaced $90^\circ$ apart around it.
+Its sides are arcs of great circles.
+We ask how large $N$ congruent regular squares can be if their interiors are pairwise disjoint.
+Write $\Ropt(N)$ for the supremum of the circumradius.
+For $N=6$ the answer is the cube, and the companion paper~\cite{squares} proves the cases $N=3,5,6$ in Lean.
+The case $N=4$ is harder because the conjectured optimum is not a face of a polyhedron with an obvious symmetry argument.
+
+The conjectured optimum for $N=4$ is the $D_2$ packing of Figure~\ref{fig:d2}.
+Let $\tau=(\sqrt5-1)/2$ and
+\[
+R_0=\arctan\sqrt{1+\sqrt5},\qquad \cos^2R_0=\sqrt5-2=\tau^3,\qquad R_0\approx 1.06344002357775\approx 60.9306251^\circ .
+\]
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.78\textwidth]{fig_d2_packing.pdf}
+\caption{The $D_2$ packing of four regular spherical squares at circumradius $R_0$, seen from two directions.
+Every pair of squares meets along part of an edge.
+The white regions are the uncovered part of the sphere.}\label{fig:d2}
+\end{figure}
+
+\begin{theorem}\label{thm:main}
+Let $\RT=4834344090189339\cdot 2^{-52}=1.0734400235777517\ldots$.
+Then $R_0\le\Ropt(4)<\RT$, and $\RT<R_0+1/100$.
+\end{theorem}
+
+The lower bound is the explicit packing (Section~\ref{sec:lower}).
+The upper bound has three parts.
+\begin{enumerate}
+\item A reduction, proved in Lean: certain certificate facts imply that no packing has circumradius $\RT$ or more (Section~\ref{sec:lean}).
+\item The certificate facts, checked by computer outside Lean: a three-pass interval branch-and-bound search that left no open box, and an independent replay of every certificate (Sections~\ref{sec:tests}--\ref{sec:replay}).
+\item Paper lemmas: the gauge reduction, the motion lemma, and Tammes' theorem for four points (Sections~\ref{sec:gauge} and~\ref{sec:tests}).
+\end{enumerate}
+Table~\ref{tab:status} lists every ingredient with its status.
+The bound $\RT<R_0+1/100$ is itself an interval fact checked outside Lean; the gap is $R_0+1/100-\RT\approx 3.55\times10^{-16}$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Status & Ingredient \\
+\midrule
+Lean (standard axioms only) &
+Coverage of a certificate tree; soundness of multi-pass certificates; shrinking a square about its center preserves a packing; the reduction from the certificate facts to $\Ropt(4)<\RT$, and to $\Ropt(4)<R_0+1/100$ given $\RT\le R_0+1/100$. \\
+Computer, outside Lean &
+The certified search and its certificates; the replay of all $5040$ certificates; the chain check that the three passes cover the gauge domain; the enclosures of $R_0$, $\RT$, $2r_T$, $\arccos(-1/3)$ and $\pi$; the exact check of the $D_2$ packing in $\mathbb{Q}(\sqrt2,\sqrt\tau)$. \\
+Paper &
+The gauge reduction (rotation, reflection, relabeling, closest pair); the inscribed-cap bound; Tammes' theorem for $N=4$; the motion lemma used by the kill tests; soundness of IEEE~754 rounding and of \code{mpmath.iv} for $\sin$, $\cos$, $\tan$ and $\arctan$. \\
+Not claimed &
+$\Ropt(4)=R_0$; any \code{native\_decide} proof; any Lean statement of the kill tests. \\
+\bottomrule
+\end{tabularx}
+\caption{What is proved where.}\label{tab:status}
+\end{table}
+
+An earlier search~\cite{squares} reached the same kind of bound with the test radius $\mathrm{fl}(R_0)+0.01$, which is two units in the last place above our $\RT$ and about $9\times10^{-17}$ above $R_0+1/100$.
+That run kept no per-leaf certificates, so its kills could not be replayed.
+The run described here was designed to be replayed: every kill in the search is recorded with its witness, and a separate program re-proves each one from the file.
+
+\section{Squares, packings, and shrinking}\label{sec:squares}
+
+We use the model of~\cite{squares} and of the Lean file \code{SquaresN3.lean}.
+A square is a center $c\in S^2$ with an orthonormal tangent frame $(e_1,e_2)$ at $c$.
+Let $r$ be the inradius, and write $s=\sin r$ and $t=\cos r$.
+The four inward edge normals are $s\,c\pm t\,e_1$ and $s\,c\pm t\,e_2$, and the open square is
+\[
+Q^\circ=\{x\in\mathbb{R}^3: t\,|x\cdot e_i|< s\,(x\cdot c),\ i=1,2\}.
+\]
+Its vertices are the normalizations of $t\,c+s(\pm e_1\pm e_2)$, so the circumradius $R$ satisfies
+\[
+\cos^2R=\frac{t^2}{1+s^2},\qquad \tan R=\sqrt2\,\tan r .
+\]
+The open cap of radius $r$ about $c$ lies in $Q^\circ$.
+Four squares form a \emph{packing} if their open interiors are pairwise disjoint.
+Disjoint inscribed caps force every pair of centers to be at least $2r$ apart.
+
+\begin{lemma}[Shrinking; Lean, \code{FourSquares.IsPacking4.shrink}]\label{lem:shrink}
+Let $0<s,s'$ and $0\le t,t'$ with $s't\le st'$.
+For a square with center $c$ and frame $(e_1,e_2)$, the open square with parameters $(s',t')$ lies in the open square with parameters $(s,t)$.
+Hence a packing with parameters $(s,t)$ is also a packing with parameters $(s',t')$.
+\end{lemma}
+
+\begin{proof}
+Write $a=x\cdot c$ and $b=x\cdot e_i$.
+If $s'a\pm t'b>0$ then $a>0$.
+If $t'>0$, then $t'(sa\pm tb)=t(s'a\pm t'b)+(st'-s't)\,a$; both terms are nonnegative, and one is positive.
+If $t'=0$, then $t=0$ and $sa>0$.
+\end{proof}
+
+The condition $s't\le st'$ says $\tan r'\le\tan r$, that is, $R'\le R$.
+So if a packing exists at some circumradius $R\ge\RT$, then one exists at $\RT$.
+It is therefore enough to show that no packing exists at $\RT$.
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+The four squares of Figure~\ref{fig:d2} are regular of circumradius $R_0$ and have pairwise disjoint interiors.
+Hence $R_0\le\Ropt(4)$.
+\end{proposition}
+
+Square~$0$ has vertices $(a,b,-a)$, $(-d,-e,-c)$, $(-c,-e,-d)$ and $(-a,b,a)$, where $a=\tau/\sqrt2$, $b=\sqrt\tau$, $c=\sqrt2(2-\tau)/2$, $d=\sqrt2(2-3\tau)/2$ and $e=(2-3\tau)/\sqrt\tau$.
+Squares $1$, $2$ and $3$ are its images under $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$ and $\mathrm{diag}(-1,-1,1)$.
+The program \code{programs/squares/n4\_upper\_exact.py} checks the proposition exactly in the field $\mathbb{Q}(\sqrt2,\sqrt\tau)$ of degree~$8$, deciding the signs of nonzero elements with a $200$-bit enclosure.
+This is a computer check outside Lean.
+The Lean library of Section~\ref{sec:lean} does not formalize the lower bound.
+
+\section{The gauge and the search domain}\label{sec:gauge}
+
+A packing has nine degrees of freedom after the rotation group is removed.
+We label the squares so that $(0,1)$ is a closest pair of centers, and rotate so that $c_0$ is the north pole and $c_1$ lies on the meridian $\varphi=0$.
+The coordinates are
+\[
+x=(\theta_1,\psi_0,\psi_1,\theta_2,\varphi_2,\psi_2,\theta_3,\varphi_3,\psi_3)\in\mathbb{R}^9 .
+\]
+With $R_z$ and $R_y$ the rotations about the $z$- and $y$-axes, the frame of square $k$ is
+\[
+F_0=R_z(\psi_0),\quad F_1=R_y(\theta_1)R_z(\psi_1),\quad F_k=R_z(\varphi_k)R_y(\theta_k)R_z(\psi_k)\ (k=2,3),
+\]
+and the center is $c_k=F_k e_z$.
+In the model square the vertices lie at azimuths $0,\pi/2,\pi,3\pi/2$.
+In the Lean model of Section~\ref{sec:squares} they lie on the diagonals of the frame, so the Lean frame is $F_k R_z(\pi/4)$.
+Both describe the same square.
+
+\begin{lemma}[Gauge; paper]\label{lem:gauge}
+If there is a packing at circumradius $\RT$, there is one whose coordinates lie in
+\[
+D=[2r_T,\arccos(-\tfrac13)]\times[0,\tfrac\pi2]^2\times[2r_T,\pi]\times[0,\pi]\times[0,\tfrac\pi2]\times[2r_T,\pi]\times[0,2\pi]\times[0,\tfrac\pi2],
+\]
+with $c_i\cdot c_j\le\cos\theta_1$ for every pair $i\ne j$.
+Here $\tan r_T=\tan\RT/\sqrt2$.
+\end{lemma}
+
+\begin{proof}[Sketch]
+Choose a closest pair and label it $(0,1)$.
+Rotate $c_0$ to the north pole and $c_1$ to the meridian $\varphi=0$.
+Reflecting in the $xz$-plane maps regular squares to regular squares, so we may take $\varphi_2\in[0,\pi]$.
+A quarter turn of the frame does not change a square, so each spin may be taken in $[0,\pi/2]$.
+The inscribed caps give $\theta_1,\theta_2,\theta_3\ge 2r_T$.
+Tammes' theorem for four points~\cite{SvdW,FT} gives $\theta_1\le\arccos(-1/3)$.
+\end{proof}
+
+At $\RT$ the inradius is $r_T\approx 0.9160374450$, so $2r_T\approx 104.9702^\circ$, while $\arccos(-1/3)\approx 109.4712^\circ$.
+The search uses binary64 enclosures with outward rounding:
+\begin{gather*}
+2r_T\in[1.832074890090395,\ 1.8320748900903965],\\
+\arccos(-\tfrac13)\in[1.910633236249018,\ 1.9106332362490193],\\
+\pi\in[3.141592653589793,\ 3.1415926535897936].
+\end{gather*}
+The root box takes the lower end of $2r_T$ and the upper ends of $\arccos(-1/3)$, $\pi/2$, $\pi$ and $2\pi$, so it contains $D$.
+No fixed padding such as $10^{-12}$ is used.
+
+\begin{remark}
+If $2r(R)>\arccos(-1/3)$ the gauge domain is empty: the inscribed caps already contradict Tammes' theorem.
+This happens for every $R>\arctan2\approx 63.435^\circ$, for instance at $R_0+1/20$.
+The search is needed only for $R_0<R\le\arctan 2$.
+\end{remark}
+
+\section{Kill tests and the arithmetic}\label{sec:tests}
+
+The search splits boxes $B\subset D$ until each box is \emph{killed}, that is, proved to contain no admissible configuration.
+All four tests compare a configuration at the floating-point midpoint $m$ of $B$ with every configuration in $B$.
+
+\begin{lemma}[Motion; paper]\label{lem:motion}
+A rotation by angle $\delta$ about an axis moves a point at angle $\alpha$ from the axis by at most $|\delta|\sin\alpha$, and the displacements of successive rotations add.
+Hence for every $x\in B$ the center of square $k$ is within $c_k(B)$ of its position at $m$, and every point of the closed square at angular distance at most $\RT$ from its center is within $s_k(B)$ of its position at $m$, where
+\begin{align*}
+c_0&=0, & s_0&=h_{\psi_0}\sin\RT,\\
+c_1&=h_{\theta_1}, & s_1&=h_{\theta_1}+h_{\psi_1}\sin\RT,\\
+c_k&=h_{\theta_k}+h_{\varphi_k}\max_{\theta\in[\theta_k^-,\theta_k^+]}\sin\theta, &
+s_k&=h_{\theta_k}+h_{\varphi_k}\max_{\theta\in[\theta_k^--\RT,\ \theta_k^++\RT]\cap[0,\pi]}\sin\theta+h_{\psi_k}\sin\RT,
+\end{align*}
+for $k=2,3$, with $h_v$ the half-width of $B$ in the variable $v$ about $m$, rounded up.
+\end{lemma}
+
+The tests are the following.
+\begin{description}
+\item[cap] For some pair, $c_i(m)\cdot c_j(m)>\cos\bigl(2r_T-(c_i+c_j)\bigr)$ with $c_i+c_j<2r_T$.
+Then the centers are closer than $2r_T$ throughout $B$, so the inscribed caps meet.
+The test compares cosines, using $\cos 2r=(1-u)/(1+u)$ and $\sin 2r=2\sqrt u/(1+u)$ with $u=\tan^2\RT/2$, so no interval $\arccos$ is needed.
+\item[minpair] For some pair $(i,j)\ne(0,1)$, the same test with $2r_T$ replaced by the lower end of $\theta_1$ on $B$.
+Then $(0,1)$ is not a closest pair anywhere in $B$.
+\item[overlap] A recorded witness point $p\in\mathbb{R}^3$ satisfies $(p\cdot N)/|p|>\sin\min(s_k,\pi/2)$ for all eight edge normals $N$ of squares $i$ and $j$ at $m$, with $s_k$ the budget of the square that owns $N$.
+Then $p$ lies in both open squares throughout $B$.
+\item[pairref] A recorded sub-tree splits $B$ only in the variables of squares $i$ and $j$, to depth at most $4$, and every sub-leaf is a cap or overlap leaf for the pair $(i,j)$.
+\end{description}
+Witness points and split points are \emph{proposals}: they are found in floating point, and only the interval test decides.
+
+\begin{definition}\label{def:arith}
+The arithmetic is \emph{sound} if each interval operation ($+$, $-$, $\times$, $/$, $\sqrt{\ }$, $\sin$, $\cos$, $\tan$, $\arctan$) contains the exact value of the real operation at every point of its arguments, every binary64 word read from a certificate denotes that exact dyadic rational, and the constant enclosures contain $\pi$, $\pi/2$ and $2\pi$.
+\end{definition}
+
+The interval type \code{n4\_iv.py} meets this definition under two trusted hypotheses.
+The basic operations are the platform's IEEE~754 binary64 operations, correctly rounded to nearest, then widened by one unit in the last place on each side.
+The functions $\sin$, $\cos$, $\tan$ and $\arctan$ are computed by \code{mpmath.iv} at $80$ bits from exact binary64 endpoints, and the endpoints are then rounded outward to binary64.
+The constants $R_0$ and $\arccos(-1/3)=\pi-\arctan\sqrt8$ are computed the same way.
+The test radius $\RT$ is the lower end of the enclosure of $R_0+1/100$, so $\RT\le R_0+1/100$.
+Here $1/100$ is the exact rational, not the double nearest to $0.01$.
+The earlier search~\cite{squares} formed $\theta\pm\RT$ in floating point before the interval sine; in this search those sums are interval operations.
+
+\section{The search and the certificates}\label{sec:search}
+
+The search \code{n4\_bb\_cert.py} visits boxes depth-first.
+At each box it tries cap and minpair, then overlap, then pairref.
+If no test succeeds, it splits the box at the binary64 midpoint of the variable of largest weighted width, preferring variables of squares whose pairs are still undecided.
+A box still open at the node cap is recorded as a \emph{survivor} and passed to the next pass.
+No box was ever reported feasible.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_passes.pdf}
+\caption{The three passes.
+The root box is pre-split $12$ times into $4096$ chunks.
+Each box left open at the node cap is split $3$ more times into $8$ chunks for the next pass.}\label{fig:passes}
+\end{figure}
+
+\paragraph{Certificate format.}
+Each chunk is written as one file in the format \code{N4CERT01} (\code{n4\_certfmt.py}).
+The header stores $\eta=1/100$ as a fraction, the bit pattern of $\RT$, the enclosures of $R_0$, $R_0+\eta$, $\pi$, $\pi/2$, $2\pi$, $2r_T$ and $\arccos(-1/3)$, the pair-refinement depth, the chunk index, and the root box as nine pairs of binary64 words.
+The tree follows in depth-first preorder.
+A split record holds the variable and the split point as a binary64 word.
+A leaf record holds its kind, the pair $(i,j)$, and for an overlap leaf the witness point.
+A pairref leaf holds its sub-tree.
+A trailer holds the record counts and the SHA-256 digest of the header and tree, and a sidecar file holds the SHA-256 digest of the whole file.
+
+\paragraph{The run.}
+The search ran on a Windows~11 workstation (cyber1) with $26$ worker processes at below-normal priority, from 11:39 AM PST on December~1, 2026 to 6:48 PM PST on December~5.
+Node caps were $5\times10^6$, $10^6$ and $3\times10^6$ for passes $0$, $1$ and $2$.
+Table~\ref{tab:passes} gives the results, taken from the replay of every file.
+A \emph{node} is a box of the main tree, either split or killed; the records of pairref sub-trees are not counted as nodes.
+In each pass the number of leaves exceeds the number of splits by the number of chunks.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+ & pass 0 & pass 1 & pass 2 & total \\
+\midrule
+chunks (files) & $4096$ & $736$ & $208$ & $5040$ \\
+nodes & $61{,}712{,}678$ & $16{,}120{,}390$ & $828{,}382$ & $78{,}661{,}450$ \\
+splits & $30{,}854{,}291$ & $8{,}059{,}827$ & $414{,}087$ & $39{,}328{,}205$ \\
+cap leaves & $1{,}204{,}595$ & $296{,}343$ & $23{,}238$ & $1{,}524{,}176$ \\
+minpair leaves & $507{,}245$ & $173{,}533$ & $13{,}031$ & $693{,}809$ \\
+overlap leaves & $2{,}786{,}453$ & $741{,}245$ & $34{,}171$ & $3{,}561{,}869$ \\
+pairref leaves & $26{,}360{,}002$ & $6{,}849{,}416$ & $343{,}855$ & $33{,}553{,}273$ \\
+open boxes (survivors) & $92$ & $26$ & $0$ & $118$ \\
+records, incl.\ sub-trees & $362{,}223{,}510$ & $92{,}643{,}116$ & $4{,}724{,}333$ & $459{,}590{,}959$ \\
+bytes & $5{,}927{,}719{,}404$ & $1{,}528{,}404{,}742$ & $77{,}148{,}224$ & $7{,}533{,}272{,}370$ \\
+\bottomrule
+\end{tabular}
+\caption{The certified search at $\eta=1/100$.}\label{tab:passes}
+\end{table}
+
+Figure~\ref{fig:chunks} shows the work per chunk.
+Of the $4096$ pass-$0$ chunks, $3728$ die at the root with a single leaf.
+Every chunk with more than $1000$ nodes has an index between $2561$ and $3065$.
+The $92$ open boxes of pass~$0$ come from only $6$ chunks, with indices from $2816$ to $2936$, which reached the node cap.
+Figure~\ref{fig:kills} shows that most leaves are pairref leaves.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_chunk_nodes.pdf}
+\caption{Nodes per chunk in each pass, on a log scale.
+Crosses mark chunks that reached the node cap (dotted line) and were passed to the next pass.}\label{fig:chunks}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{fig_kill_counts.pdf}
+\caption{Leaves of each kind, by pass.}\label{fig:kills}
+\end{figure}
+
+\section{The replay and the chain check}\label{sec:replay}
+
+The replay programs read only a certificate file.
+They recompute $R_0$, $\RT$, $\pi$, $2r_T$, $\arccos(-1/3)$ and the domain from the exact expressions, and check that the recorded $\RT$ is at most the fresh enclosure of $R_0+1/100$.
+They rebuild every box from the recorded splits, checking that each split point lies in its parent interval, and re-prove every leaf from its recorded witness.
+They do not search, propose witnesses, or choose split variables.
+A leaf is accepted if it dies by any test, including a test cheaper than the one recorded.
+The streaming replay \code{n4\_replay\_stream.py} also checks the sidecar digest of the whole file, the embedded digest of the header and tree, and the record counts in the trailer, and it rebuilds the survivor boxes from the splits.
+The original replay \code{n4\_replay.py} loads the tree into memory and makes the same leaf checks.
+
+The replay is independent of the search in what it reads: it uses the file, not the search.
+It is \emph{not} an independent implementation.
+Both replay programs import the same interval module \code{n4\_iv.py} and the same kill tests \code{n4\_kills.py} as the search.
+A bug shared by those modules would not be caught.
+An independent checker in C or Rust with MPFR is future work (Section~\ref{sec:future}).
+
+The full replay ran on cyber1 with $24$ workers from 9:07 PM PST on December~5 to 2:34 AM PST on December~6, at roughly $200$ to $280$ nodes per second per worker, about $92$ CPU-hours in all.
+It accepted $5037$ of the $5040$ files.
+The other three failed the digest check at the start, before any leaf was examined (Section~\ref{sec:repair}).
+
+The chain check \code{n4\_chain\_check.py} works from the replay results.
+It checks that the $4096$ pass-$0$ roots are distinct, merge exactly into one box, and that this box equals the freshly computed root box.
+It checks that the $92$ pass-$0$ survivors are exactly tiled by the $736$ pass-$1$ roots, $8$ to a survivor, that the $26$ pass-$1$ survivors are exactly tiled by the $208$ pass-$2$ roots, and that pass~$2$ has no survivors.
+It checks that every header has the same $\eta$, $\RT$ and pair-refinement depth, and that the survivor boxes rebuilt by the replay equal the survivor lists recorded by the search.
+With the three repaired files in place it reported no problems.
+
+\section{Three damaged certificates and their repair}\label{sec:repair}
+
+Pass-$1$ chunks $73$, $74$ and $76$ failed the replay with ``embedded header+tree sha256 does not match the trailer''.
+Each file had its recorded length, and each contained one run of zero bytes:
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+chunk & bytes & zeroed byte range & nodes & survivors \\
+\midrule
+$73$ & $965{,}302$ & $0$--$88{,}818$ & $10{,}597$ & $0$ \\
+$74$ & $585{,}070$ & $0$--$105{,}298$ & $7{,}739$ & $0$ \\
+$76$ & $45{,}556{,}902$ & $121{,}005$--$339{,}108$ & $455{,}397$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+We rebuilt the $736$ pass-$1$ root boxes from the pass-$0$ survivors by the deterministic $3$-level split, and reran the search on those three boxes into a separate folder, leaving the damaged files in place.
+The search is deterministic, and each regenerated file is identical to the damaged one outside the zeroed range.
+The SHA-256 digest of each regenerated file equals the digest that the original run wrote in its sidecar when it finished the file.
+So the regenerated files are byte-for-byte the files the search wrote.
+Both replay programs accepted all three, with no survivors, and the chain check then passed for the merged set of $5040$ files.
+
+The zeroed ranges are what one expects if a second writer truncated a file while the first writer still held it open: the first writer's later bytes land at their old offsets, and the gap reads as zeros.
+Shortly after 8:30 PM PST on December~4, just after pass~$1$ began, a monitoring script mistakenly started a second copy of the search, which was stopped within minutes.
+On restart the search reopens for writing any chunk file that lacks a valid certificate, which truncates a file that another process is still writing.
+Chunks $74$ and $73$ were finished by the first copy at 8:40 and 8:51 PM, and chunk $76$, a long chunk, was finished at 6:44 AM on December~5, so all three were most likely being written when the second copy started.
+The log file of the search, which the second copy also recreated, shows a zero-filled gap of the same kind.
+This explanation is very likely but not proved.
+It does not affect the result: every file in the final set passed its digest checks and the full leaf replay.
+
+\section{The node count}\label{sec:count}
+
+The search's status file reports $78{,}661{,}433$ nodes, while the per-chunk records and the replay give $78{,}661{,}450$, which is $17$ more.
+The difference is in the running counter, not in the certificates.
+The first start of the search, at 11:39:33 AM PST on December~1, finished $20$ pass-$0$ chunks of one node each in about two seconds and then stopped with a memory error.
+It saved the counter to disk after each of its first three chunks, and after that only every $15$ seconds, so the saved counter was $3$.
+The restart at 11:41:50 AM read that counter and skipped the $20$ chunks as complete, because their certificates were valid.
+The other $17$ were never added to the counter.
+The per-chunk sidecar files sum to $78{,}661{,}450$, and the replay counted exactly the same number, pass by pass.
+
+\section{The Lean reduction}\label{sec:lean}
+
+The folder \code{lean/FourSquares} of the repository is a Lean~4 library (Lean \code{v4.35.0-rc2}, Mathlib \code{v4.35.0-rc2}) built on the square model \code{SphereTriangles.SquaresN3.RegSquare} and the rotations \code{rotZ} and \code{rotY} of \code{SphereTriangles.PoseCell}.
+It has no \code{sorry}, no \code{axiom}, and no \code{native\_decide}.
+\begin{description}
+\item[\code{Tree.lean}] Boxes in $\mathbb{R}^9$, certificate trees with split records and leaves (\code{cap}, \code{minpair}, \code{overlap}, \code{pairref}, \code{survivor}), and multi-pass certificates.
+\code{CTree.cover}: the leaves of a tree cover its root box, for any split points.
+\code{PassCertified.excluded}: if every non-survivor leaf box excludes a predicate, and every survivor box is certified by the next pass, the root box excludes the predicate.
+\item[\code{Packing.lean}] Packings of four squares, \code{interior\_mono} and \code{IsPacking4.shrink} (Lemma~\ref{lem:shrink}), and the circumradius $\arccos\bigl(t/\sqrt{1+s^2}\bigr)$.
+\item[\code{Gauge.lean}] The constants $R_0$, $\RT=4834344090189339/2^{52}$, $r_T$, $s_T$, $t_T$; the gauge squares in the coordinates of Section~\ref{sec:gauge}; admissibility (a packing with $(0,1)$ a closest pair); and the true domain $D$.
+\item[\code{Main.lean}] The structure of certificate facts and the theorems.
+\end{description}
+
+The certificate facts are the fields of one structure:
+\begin{verbatim}
+structure CertificateFacts where
+  gauge : ∀ Q : Fin 4 → RegSquare, IsPacking4 sT tT Q →
+    ∃ x, trueDomain.Mem x ∧ Admissible sT tT x          -- paper
+  root : Box                                            -- computer
+  root_contains : ∀ x, trueDomain.Mem x → root.Mem x    -- computer
+  certified : PassCertified (Admissible sT tT) 2 root   -- computer
+\end{verbatim}
+The field \code{certified} says that there are three passes of trees, as in Figure~\ref{fig:passes}, whose non-survivor leaf boxes contain no admissible configuration.
+That is the content of the $5040$ files and the replay, and it rests on Lemma~\ref{lem:motion} and Definition~\ref{def:arith}.
+The theorems are
+\begin{verbatim}
+theorem no_packing_at_RT (H : CertificateFacts) (Q : Fin 4 → RegSquare) :
+    ¬ IsPacking4 sT tT Q
+theorem circumradius_lt_RT (H : CertificateFacts) {s t : ℝ} (hs : 0 < s)
+    (ht : 0 ≤ t) (hst : s ^ 2 + t ^ 2 = 1) (Q : Fin 4 → RegSquare)
+    (hQ : IsPacking4 s t Q) : circumradius s t < RT
+theorem circumradius_lt_R0_add (H : CertificateFacts)
+    (hRT : RT ≤ R0 + 1 / 100) ... : circumradius s t < R0 + 1 / 100
+\end{verbatim}
+\code{FourSquares/Axioms.lean} prints the axioms of the main declarations.
+BUILDRESULT
+
+The hypothesis \code{hRT} is kept explicit because it is a $3.55\times10^{-16}$ margin between two transcendental numbers.
+It is checked by the interval enclosures in \code{n4\_const.py}.
+
+\section{Trust base}\label{sec:trust}
+
+The bound $\Ropt(4)<\RT$ depends on the following, beyond the Lean kernel and Mathlib.
+\begin{enumerate}
+\item The paper lemmas: the gauge reduction (Lemma~\ref{lem:gauge}), with Tammes' theorem for four points and the inscribed-cap bound, and the motion lemma (Lemma~\ref{lem:motion}).
+\item The soundness of the interval arithmetic: IEEE~754 binary64 on the workstation, widened by one unit in the last place, and \code{mpmath.iv} for the elementary functions and the constants.
+\item The correctness of \code{n4\_kills.py} as an implementation of the four tests, and of the replay programs as readers of the format.
+\item The correspondence between the Python model and the Lean model: the variable order, the frames $F_k$, the turn by $\pi/4$, and the meaning of a leaf box.
+\end{enumerate}
+Items 2 and 3 are shared by the search and the replay.
+The replay protects against corrupted files, against errors in recording, and against any kill that the search accepted on a weaker test than the one recorded.
+It does not protect against an error in the shared test code.
+
+\section{Future work}\label{sec:future}
+
+\paragraph{An independent checker.}
+A checker in C or Rust using MPFR with directed rounding, reading only the \code{N4CERT01} files and the manifest, would remove the dependence on \code{mpmath} and on the shared Python test code.
+It would re-implement the motion budgets, the cap and minpair cosine tests, the overlap test, and the pairref walk, and it would recompute every constant.
+
+\paragraph{A Lean checker.}
+A true Lean proof of the certificate facts would port the four kill tests to Lean over a verified interval arithmetic, prove them sound against the gauge squares of \code{Gauge.lean}, and prove the motion lemma.
+The certificate could then be checked either by the kernel or with \code{native\_decide}, which would add trust in the Lean compiler.
+The scale is the obstacle: $78.7$ million main-tree nodes and $459.6$ million records, $7.5$~GB of certificates, each leaf needing several interval evaluations of $\sin$ and $\cos$.
+A first step would be to check a sample of certificates, such as the $20$ one-node chunks and a few hundred pass-$2$ chunks, in Lean.
+None of this is done, and nothing in this paper is a \code{native\_decide} proof.
+
+\paragraph{Exact maximality.}
+Proving $\Ropt(4)=R_0$ would need two more pieces: exclusion of all packings with $R_0<R<\RT$ away from the $D_2$ packing, and a local rigidity theorem near it.
+The earlier development~\cite{squares} has an interval certificate for a local collar about $R_0$, which is not part of the present proof.
+
+\section{Data and reproduction}\label{sec:data}
+
+The repository \href{https://github.com/schlafly1/sphere-packing}{\code{schlafly1/sphere-packing}} contains the programs (\code{programs/squares\_cert}), the Lean library (\code{lean/FourSquares}), and the run summary (\code{results/squares\_cert}).
+The certificates themselves, $7.5$~GB, are not in the repository.
+The file \code{results/squares\_cert/manifest.sha256.txt} lists the SHA-256 digest, size, node count and survivor count of each of the $5040$ certificate files; its own SHA-256 digest is
+\begin{center}
+\code{5d66afafdd5dd773975f2acf9ab4be9546e9ace110e5f55c75780afd383e8bab}.
+\end{center}
+To reproduce the search, run \code{n4\_run\_full.py --eta 0.01 --nsplit 12} with the default caps; to check a set of certificates, run \code{n4\_replay\_all.py} (which calls \code{n4\_replay\_stream.py} on each file) and then \code{n4\_chain\_check.py} on its results.
+The search is deterministic, so a rerun should reproduce the digests in the manifest.
+
+\begin{thebibliography}{9}
+\bibitem{FT} L.~Fejes T\'oth, \emph{Lagerungen in der Ebene, auf der Kugel und im Raum}, Springer, Berlin, 1953.
+\bibitem{IEEE} IEEE Standard for Floating-Point Arithmetic, IEEE Std 754-2019.
+\bibitem{mpmath} The mpmath development team, \emph{mpmath: a Python library for arbitrary-precision floating-point arithmetic}, \url{https://mpmath.org}.
+\bibitem{squares} R.~Schlafly, \emph{Congruent regular spherical squares for $N=3$ and $N=4$}, manuscript \code{manuscripts/squares.tex} in \code{schlafly1/sphere-packing}, 2026.
+\bibitem{SvdW} K.~Sch\"utte and B.~L.~van der Waerden, Auf welcher Kugel haben 5, 6, 7, 8 oder 9 Punkte mit Mindestabstand Eins Platz?, \emph{Math.\ Ann.}\ \textbf{123} (1951), 96--124.
+\bibitem{lean} L.~de~Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{CADE-28}, LNCS 12699, Springer, 2021, 625--635.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,90 @@
+{
+ "ok": true,
+ "problems": [],
+ "info": {
+  "pass_dirs": {
+   "pass1_tail1": 736,
+   "pass0_main": 4096,
+   "pass2_tail2": 208
+  },
+  "pass_nodes": {
+   "pass1_tail1": 16120390,
+   "pass0_main": 61712678,
+   "pass2_tail2": 828382
+  },
+  "pass_survivors": {
+   "pass1_tail1": 26,
+   "pass0_main": 92,
+   "pass2_tail2": 0
+  },
+  "eta_RT_pdepth_set": [
+   "('1/100', 1.0734400235777517, 4)"
+  ],
+  "pass0_union_box": [
+   [
+    1.832074890090395,
+    1.9106332362490193
+   ],
+   [
+    0.0,
+    1.570796326794897
+   ],
+   [
+    0.0,
+    1.570796326794897
+   ],
+   [
+    1.832074890090395,
+    3.1415926535897936
+   ],
+   [
+    0.0,
+    3.1415926535897936
+   ],
+   [
+    0.0,
+    1.570796326794897
+   ],
+   [
+    1.832074890090395,
+    3.1415926535897936
+   ],
+   [
+    0.0,
+    6.283185307179588
+   ],
+   [
+    0.0,
+    1.570796326794897
+   ]
+  ],
+  "pass0->pass1": {
+   "parents": 92,
+   "roots": 736,
+   "roots_per_parent_min": 8,
+   "roots_per_parent_max": 8
+  },
+  "pass1->pass2": {
+   "parents": 26,
+   "roots": 208,
+   "roots_per_parent_min": 8,
+   "roots_per_parent_max": 8
+  },
+  "final_open_boxes_pass2": 0,
+  "survjson_vs_replay_pass0_main": {
+   "survjson": 92,
+   "replay": 92,
+   "equal": true
+  },
+  "survjson_vs_replay_pass1_tail1": {
+   "survjson": 26,
+   "replay": 26,
+   "equal": true
+  },
+  "survjson_vs_replay_pass2_tail2": {
+   "survjson": 0,
+   "replay": 0,
+   "equal": true
+  }
+ }
+}

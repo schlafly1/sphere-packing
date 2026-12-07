@@ -79,6 +79,13 @@ lean_lib NGonN3 where
 lean_lib PentagonN3 where
   globs := #[.andSubmodules `PentagonN3]
 
+/-- Four squares: the conditional reduction behind the certified bound
+`R_opt(4) < R_T ≤ R₀ + 1/100` (light; no `native_decide`). The certificate facts are explicit
+fields of `FourSquares.CertificateFacts`, checked outside Lean. See `FourSquares/README.md`. -/
+@[default_target]
+lean_lib FourSquares where
+  globs := #[.andSubmodules `FourSquares]
+
 @[default_target]
 lean_lib RP2 where
   globs := #[.submodules `RP2]
