@@ -28,7 +28,10 @@ v4.36.0), because `../lean` is on Lean v4.35.0-rc2 and has no `native_decide`.
 
 ## Building
 
+The four hand-written sources are stored as `FourSqRealfp/*.lean1` (Palomar requires every `.lean` file in a submitted repository to be a module; these use plain `import`, and the package uses `native_decide`, so it is outside the Palomar entry).  `restore.sh` renames them to `.lean` (`restore.sh --undo` reverses it).
+
 ```
+./restore.sh                                # .lean1 -> .lean
 ./setup.sh                                  # realfp 7920c89 into .lake/realfp
 ./gen_pilot.sh /path/to/campaign/w2         # writes FourSqRealfp/Pilot4c and chain.json
 lake build FourSqRealfp.Axioms

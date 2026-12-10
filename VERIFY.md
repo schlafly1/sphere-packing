@@ -179,6 +179,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 2 squares | `SquaresN2.n2_squares_antipodal`, `SquaresN2.n2_squares_attained` | unconditional |
 | N = 3 squares: cos²R ≥ 1/7, the right prism, with forced spins | `SquaresN3.n3_squares_bound`, `n3_squares_attained`, `n3_squares_equality_centres`, `n3_squares_forced_axis` | unconditional |
 | N = 4 squares: R* = arctan √(1+√5) within 0.01 | — | numerical (interval search) |
+| N = 4 squares: R_opt(4) < R_T ≤ R0 + 1/100, R_T = 4834344090189339/2^52 | `FourSquares.not_admissible_of_atomCover`, `no_packing_at_RT_realfp`, `circumradius_lt_RT_realfp`, `circumradius_lt_R0_add_realfp` (default build); `FourSqRealfp.circumradius_lt_RT`, `circumradius_lt_R0_add'` (`lean-realfp/`) | conditional on the paper `GaugeLemma`; the `lean/` theorems also take `AtomCover` and the box facts as hypotheses (standard axioms); the `lean-realfp` theorems discharge them, with 11 `native_decide` axioms for `AtomCover` (not in the default build, not in the Palomar entry) |
 | N = 5 squares: cos²R ≥ 1/3, cube minus a face | `SquaresN5.n5_squares_bound`, `n5_squares_attained`, `n5_squares_sharp` | unconditional; uniqueness paper only |
 | N = 6 squares: the cube, unique | `SquaresN6.n6_squares_bound`, `n6_squares_attained`, `n6_squares_cube`, `n6_squares_unique` | unconditional |
 | Three regular n-gons, any n ≥ 3: bound, attainment, classes | `NGonN3.n3_ngon_packing_theorem`, `NGonN3.ngon_bound`, `ngon_attained`, `ngon_even_unique`, `ngon_odd_two_classes` | unconditional |
