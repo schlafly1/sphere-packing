@@ -187,6 +187,8 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | Three regular pentagons: R* = arctan 2, two classes | `PentagonN3.n3_regular_pentagon_sharp`, `PentagonN3.n3_equality_classification` | unconditional |
 | RP², N = 1, 2, 3, 4, 10: sharp bounds; N = 2, 3 classifications; N = 4 octahedron | `RP2.rp2_n1`, `RP2.rp2_n2_sharp_bound`, `RP2.rp2_n2_classification`, `RP2.rp2_n3_sharp_bound`, `RP2.rp2_n3_classification`, `RP2.rp2_n4_sharp_bound`, `RP2.rp2_n4_octahedron`, `RP2.rp2_n10_sharp_bound` | unconditional |
 
+**Four squares and Palomar.** The `lean-realfp` theorems in the N = 4 squares row above use `native_decide` (11 axioms) and sources that are plain `import`, not Lean modules. The approved Palomar entry is pinned to commit c7ad38e, so later pushes do not affect it. A future Palomar submission would need the `lean-realfp` files converted to modules or excluded. See [`lean-realfp/README.md`](lean-realfp/README.md).
+
 The full list of 199 checked names (183 in the default build, plus 16 N = 5 checker theorems) is in `docs/print_axioms.sh` (including `N19Local.ico19_family` and
 `ico19_not_locally_optimal`). More detail per theorem is in
 [`docs/LEAN.md`](docs/LEAN.md).

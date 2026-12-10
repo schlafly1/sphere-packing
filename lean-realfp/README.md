@@ -26,12 +26,13 @@ v4.36.0), because `../lean` is on Lean v4.35.0-rc2 and has no `native_decide`.
 * Everything else (the link from `Admissible` to the atoms, the box, the shrinking argument) is
   in `../lean/FourSquares` with standard axioms only.
 
+## Palomar
+
+The approved Palomar entry (`lean/comparator_all.json`) is pinned to commit c7ad38e, so later pushes do not affect it.  A future Palomar submission would need the files of this package converted to Lean's module system (the four hand-written sources and the generated campaign files under `FourSqRealfp/Pilot4c/` use plain `import`) or excluded, and `native_decide` is not permitted there.
+
 ## Building
 
-The four hand-written sources are stored as `FourSqRealfp/*.lean1` (Palomar requires every `.lean` file in a submitted repository to be a module; these use plain `import`, and the package uses `native_decide`, so it is outside the Palomar entry).  `restore.sh` renames them to `.lean` (`restore.sh --undo` reverses it).
-
 ```
-./restore.sh                                # .lean1 -> .lean
 ./setup.sh                                  # realfp 7920c89 into .lake/realfp
 ./gen_pilot.sh /path/to/campaign/w2         # writes FourSqRealfp/Pilot4c and chain.json
 lake build FourSqRealfp.Axioms
