@@ -12,3 +12,9 @@ public import FourSquares.Gauge
 public meta import FourSquares.Gauge
 public import FourSquares.Main
 public meta import FourSquares.Main
+public import FourSquares.Link
+public meta import FourSquares.Link
+public import FourSquares.RealfpAtoms
+public meta import FourSquares.RealfpAtoms
+public import FourSquares.RealfpMain
+public meta import FourSquares.RealfpMain

@@ -58,11 +58,11 @@ theorem no_packing_at_RT (H : CertificateFacts) (Q : Fin 4 → RegSquare) :
 
 /-- No packing whose squares are at least as large as the test squares
     (`tan R ≥ tan R_T`, written without division so that `t = 0` is allowed). -/
-theorem no_packing_of_tan_le (H : CertificateFacts) {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t)
-    (hR : Real.tan RT * t ≤ Real.sqrt 2 * s) (Q : Fin 4 → RegSquare) :
+theorem no_packing_of_tan_le_of (h0 : ∀ Q : Fin 4 → RegSquare, ¬ IsPacking4 sT tT Q) {s t : ℝ}
+    (hs : 0 < s) (ht : 0 ≤ t) (hR : Real.tan RT * t ≤ Real.sqrt 2 * s) (Q : Fin 4 → RegSquare) :
     ¬ IsPacking4 s t Q := by
   intro hQ
-  apply no_packing_at_RT H Q
+  apply h0 Q
   refine hQ.shrink hs sT_pos ht tT_pos.le ?_
   -- s_T t = t_T (tan R_T / √2) t ≤ t_T s
   rw [sT_eq]
@@ -72,6 +72,13 @@ theorem no_packing_of_tan_le (H : CertificateFacts) {s t : ℝ} (hs : 0 < s) (ht
   rw [this]
   have := mul_le_mul_of_nonneg_left h2 tT_pos.le
   linarith [mul_comm s tT]
+
+/-- No packing whose squares are at least as large as the test squares
+    (`tan R ≥ tan R_T`, written without division so that `t = 0` is allowed). -/
+theorem no_packing_of_tan_le (H : CertificateFacts) {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t)
+    (hR : Real.tan RT * t ≤ Real.sqrt 2 * s) (Q : Fin 4 → RegSquare) :
+    ¬ IsPacking4 s t Q :=
+  no_packing_of_tan_le_of (no_packing_at_RT H) hs ht hR Q
 
 /-- From `cos R ≥ … ` to `tan R ≥ tan R_T`: if `R_T ≤ circumradius s t`, then
     `tan R_T · t ≤ √2 · s`. -/
@@ -121,12 +128,19 @@ lemma tan_le_of_RT_le {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t) (hst : s ^ 2 + t ^
 
 /-- **Conditional upper bound at the test radius.** Every packing of four congruent regular
     spherical squares has circumradius `< R_T`. -/
-theorem circumradius_lt_RT (H : CertificateFacts) {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t)
-    (hst : s ^ 2 + t ^ 2 = 1) (Q : Fin 4 → RegSquare) (hQ : IsPacking4 s t Q) :
-    circumradius s t < RT := by
+theorem circumradius_lt_RT_of (h0 : ∀ Q : Fin 4 → RegSquare, ¬ IsPacking4 sT tT Q) {s t : ℝ}
+    (hs : 0 < s) (ht : 0 ≤ t) (hst : s ^ 2 + t ^ 2 = 1) (Q : Fin 4 → RegSquare)
+    (hQ : IsPacking4 s t Q) : circumradius s t < RT := by
   by_contra h
   rw [not_lt] at h
-  exact no_packing_of_tan_le H hs ht (tan_le_of_RT_le hs ht hst h) Q hQ
+  exact no_packing_of_tan_le_of h0 hs ht (tan_le_of_RT_le hs ht hst h) Q hQ
+
+/-- **Conditional upper bound at the test radius.** Every packing of four congruent regular
+    spherical squares has circumradius `< R_T`. -/
+theorem circumradius_lt_RT (H : CertificateFacts) {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t)
+    (hst : s ^ 2 + t ^ 2 = 1) (Q : Fin 4 → RegSquare) (hQ : IsPacking4 s t Q) :
+    circumradius s t < RT :=
+  circumradius_lt_RT_of (no_packing_at_RT H) hs ht hst Q hQ
 
 /-- **Conditional near-maximal bound.** With the interval fact `R_T ≤ R₀ + 1/100`
     (checked outside Lean: `R₀ + 1/100 − R_T ≈ 3.55 × 10⁻¹⁶`), every packing of four congruent
