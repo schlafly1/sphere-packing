@@ -36,3 +36,4 @@ import N6.Wedge.Defs
 import N6.Wedge.Check
 import N6.Wedge.Local
 import N6.Global.Pose
+import N6.Global.Cap
