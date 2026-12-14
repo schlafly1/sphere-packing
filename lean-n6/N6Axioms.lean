@@ -15,6 +15,10 @@ import N6
 #print axioms N6.Exist.zeroE1
 #print axioms N6.Exist.zeroC
 #print axioms N6.Exist.zeroE2
+#print axioms N6.Flex.famInc_eq
+#print axioms N6.Flex.flex
+#print axioms N6.Flex.dsym_c5_pos
+#print axioms N6.Flex.inc_zero
 #print axioms N6.n6_main
 #print axioms N6.n6_nonempty_iff
 #print axioms N6.n6_angle

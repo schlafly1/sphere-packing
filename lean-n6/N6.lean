@@ -14,4 +14,8 @@ import N6.Exist.Rot
 import N6.Exist.Atoms
 import N6.Exist.AtomsSound
 import N6.Exist.Antiprism
+import N6.Flex.Family
+import N6.Flex.Flex
+import N6.Flex.Body
+import N6.Flex.Dsym
 import N6.Statement

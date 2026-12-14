@@ -32,6 +32,8 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Exist/Rot.lean` | rotations as `IsRot`, the half-turn `C2u`, rotZ algebra |
 | `N6/Exist/Atoms.lean`, `AtomsSound.lean` | interval enclosures (13 atoms) at starParam; strict incidences and far-pair planes (`native_decide`) |
 | `N6/Exist/Antiprism.lean` | b6: exact contacts (E1, C₂-fixed edge, E2) and `antiprism_packing : ∃ P : TrianglePacking 6 cosEdgeStar, …antiprismVerts` |
+| `N6/Flex/Family.lean` | b3 algebra: along the D3 family every active incidence is E1, 0 or c₀·E2 (`famInc_eq`) |
+| `N6/Flex/Flex.lean`, `Body.lean`, `Dsym.lean` | b3 analysis: body-coordinate Jacobian `Jb` (18×15), flex `dsym`, `flex : J·d_sym = 0`, `dsym_c5_pos`, `inc_zero` |
 | `N6/Statement.lean` | `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25` (approved statement; not yet proved) |
 | `N6Axioms.lean` | `#print axioms` audit |
 | `scripts/KFind.lean` | untrusted certificate search (`lake lean scripts/KFind.lean`, about 6 min) |
@@ -44,6 +46,10 @@ Proved (axioms: propext, Classical.choice, Quot.sound, plus two `native_decide` 
 
 Proved (b6; same axioms plus `native_decide` axioms `atoms_ok` and `incOK_true`):
 `Exist.antiprism_packing` — the D3 antiprism is a `TrianglePacking 6 cosEdgeStar`.
+
+Proved (b3; native_decide axioms `cert64_ok`, `dom12_ok`, `atoms_ok`, `dom_ok`, resp. `dsym_check`):
+`Flex.flex` (J·d_sym = 0 for all 18 active incidences, i.e. rank J ≤ 14), `Flex.dsym_c5_pos`
+(d_sym(c₅) > 0), `Flex.inc_zero` (g_m(0) = 0). `Flex.famInc_eq` uses the standard axioms only.
 
 Proved with the standard axioms only: `Center.existsUnique_of_check`, `e1_denote`, `e2_denote`,
 `dE_denote`, `Shrink.exists_shrink`, `Shrink.nonempty_of_lt`, `Exist.zeroE1`, `zeroC`, `zeroE2`.
