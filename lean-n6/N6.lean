@@ -31,3 +31,4 @@ import N6.Psatz.CertDefs
 import N6.Psatz.CertChk
 import N6.Psatz.Centre
 import N6.Statement
+import N6.Wedge.Geom
