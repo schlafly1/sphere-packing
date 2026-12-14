@@ -1,0 +1,44 @@
+# lean-n6: N=6 congruent spherical triangles (Lean 4.36)
+
+Copyright (c) 2026 Roger Schlafly. Apache-2.0 (see the repository LICENSE).
+
+Work in progress (phase 1) toward a Lean proof that the D3 antiprism q*(6) is the optimal packing of
+six congruent equilateral spherical triangles, at interior angle θ* ≈ 96.000227945755°.
+
+## Pins
+
+* Lean `leanprover/lean4:v4.36.0` (`lean-toolchain`).
+* realfp: `github.com/schlafly1/realfp` at commit **710c5a45fd5d9336ed8a5c5d2f5cb7189e475d57**
+  (main, 2026-12-14), subdirectory `RealFPMathlib` (git require in `lakefile.lean`).
+* Mathlib v4.36.0 (`fc4f59e`), pinned transitively through realfp's `RealFPMathlib/lake-manifest.json`.
+
+Build: `lake exe cache get` (Mathlib), then `lake build` (default target `N6`) and
+`lake build N6Axioms` for the axiom audit. realfp's core and the needed `RealFPMathlib` modules
+are built from source on first use. The N6 modules themselves take about 3 min with
+`LEAN_NUM_THREADS=2` (about 2 min of it is the `native_decide` Krawczyk check).
+
+## Layout
+
+| file | content |
+|---|---|
+| `N6/SphereTriangles/{Basic,PoseCell,RotEuler,N5Collar,N5Pinning}.lean` | vendored from `lean/SphereTriangles` (commit 7cac3e1), ported from 4.35 + module system to 4.36 without it; otherwise unchanged |
+| `N6/Packing.lean` | `TrianglePacking n`, `CongruentToVerts`, `edgeCosOfAngle` |
+| `N6/Defs.lean` | rotations, `refVerts`, `R0`, `T0`, `E1`, `E2`, `Dfold`, `StarBox`, `IsAntiprismParam`, `c2Axis`, `C2` |
+| `N6/Center/Exprs.lean` | realfp `IExpr`s for E1, E2, D and the proofs that they denote the definitions |
+| `N6/Center/KrawSound.lean` | from a Krawczyk check to `∃! p, IsAntiprismParam p` (D via `hasDerivAt_denote`) |
+| `N6/Center/Kraw.lean` | the binary64 Krawczyk certificate, checked by `native_decide`; `antiprismParam_existsUnique` |
+| `N6/Star.lean` | `starParam`, `thetaStar`, `cosEdgeStar`, `thetaStar_deg`, π/3 < θ* < π, θ_t < θ*, `frameD3`, `antiprismVerts`, `bodyVerts` |
+| `N6/Shrink.lean` | N5Shrink generalized to `TrianglePacking n` |
+| `N6/Statement.lean` | `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25` (approved statement; not yet proved) |
+| `N6Axioms.lean` | `#print axioms` audit |
+| `scripts/KFind.lean` | untrusted certificate search (`lake lean scripts/KFind.lean`, about 6 min) |
+
+## Status
+
+Proved (axioms: propext, Classical.choice, Quot.sound, plus two `native_decide` axioms
+`cert64_ok` and `dom12_ok`): `antiprismParam_existsUnique`, `thetaStar_deg`, `thetaT_lt_thetaStar`,
+`pi_div_three_lt_thetaStar`, `thetaStar_lt_pi`. Proved with the standard axioms only:
+`Center.existsUnique_of_check`, `e1_denote`, `e2_denote`, `dE_denote`, `Shrink.exists_shrink`,
+`Shrink.nonempty_of_lt`.
+
+Remaining `sorry` (all in `N6/Statement.lean`): `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25`.
