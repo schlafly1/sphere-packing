@@ -22,6 +22,10 @@ import N6
 #print axioms N6.Flex.Jb_bounds
 #print axioms N6.Flex.lam_ker
 #print axioms N6.Flex.lam_pos
+#print axioms N6.Psatz.gm_taylor
+#print axioms N6.Psatz.gN2
+#print axioms N6.Psatz.gN3
+#print axioms N6.Psatz.lam_lin
 #print axioms N6.n6_main
 #print axioms N6.n6_nonempty_iff
 #print axioms N6.n6_angle

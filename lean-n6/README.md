@@ -35,6 +35,8 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Flex/Family.lean` | b3 algebra: along the D3 family every active incidence is E1, 0 or c₀·E2 (`famInc_eq`) |
 | `N6/Lambda/JBounds.lean` | b4: rational enclosures (±2e-9) of the 18×15 Jacobian `Jb`, checked by realfp over a tightened atom box (`atoms_ok2`, `j_ok`) |
 | `N6/Lambda/Lambda.lean` | b4: exact multiplier `lam` (4 coordinates fixed, 14 from a verified 14×14 interval solve `lin_ok`), `lam_ker : Jᵀλ = 0`, `lam_pos : λ > 0.0301` |
+| `N6/Psatz/Taylor.lean` | b5 analytic core: ray derivatives of g_m as word sums, |g⁽ⁿ⁾| ≤ L1ⁿ|N||V|, third-order Taylor with Lagrange remainder (`gm_taylor`) |
+| `N6/Psatz/Coef.lean` | b5: Taylor coefficients J1 = -J, Hm, Cm in the 15 body coordinates (`gN1`–`gN3`), λ·J1 = 0 (`lam_lin`) |
 | `N6/Flex/Flex.lean`, `Body.lean`, `Dsym.lean` | b3 analysis: body-coordinate Jacobian `Jb` (18×15), flex `dsym`, `flex : J·d_sym = 0`, `dsym_c5_pos`, `inc_zero` |
 | `N6/Statement.lean` | `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25` (approved statement; not yet proved) |
 | `N6Axioms.lean` | `#print axioms` audit |
@@ -60,6 +62,11 @@ Proved (b4; native_decide axioms as `#print axioms` lists in `N6Axioms.lean`, ad
 `j_ok`, `lin_ok`, `lbnds_cover`): `Flex.lam_ker` (Σ_m λ_m J_m,(b,q) = 0 for all 15 body coordinates;
 the c₅ row comes from `flex` and `dsym_c5_pos`), `Flex.lam_pos` (every λ_m > 0.0301; the plan's
 0.0302 is slightly too strong, numerically min λ ≈ 0.0301869).
+
+b5 in progress: proved `Psatz.gm_taylor` (axioms of `inc_zero`: cert64_ok, dom12_ok, atoms_ok, dom_ok): |g_m(x) − (P1 + P2/2 + P3/6)| ≤
+|N||V| L1⁴/24 with L1 the ℓ¹ norm of the coordinates of T_i, T_j, and `gN1`–`gN3` identifying P1, P2, P3
+with J1·x, xᵀHm x, Cm[x,x,x]; `lam_lin` (Σ λ_m J1_m·x = 0) uses b4's axioms. Still to do for b5: interval
+enclosures of the word coefficients, the multiplier K0 and the PD certificate, the wedge side condition.
 
 Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS
 watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile passes `-M8500` as a

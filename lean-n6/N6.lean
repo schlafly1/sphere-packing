@@ -20,4 +20,6 @@ import N6.Flex.Body
 import N6.Flex.Dsym
 import N6.Lambda.JBounds
 import N6.Lambda.Lambda
+import N6.Psatz.Taylor
+import N6.Psatz.Coef
 import N6.Statement
