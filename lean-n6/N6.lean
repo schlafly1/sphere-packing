@@ -22,4 +22,12 @@ import N6.Lambda.JBounds
 import N6.Lambda.Lambda
 import N6.Psatz.Taylor
 import N6.Psatz.Coef
+import N6.Psatz.Data
+import N6.Psatz.KC
+import N6.Psatz.KC3A
+import N6.Psatz.KC3B
+import N6.Psatz.QI
+import N6.Psatz.CertDefs
+import N6.Psatz.CertChk
+import N6.Psatz.Centre
 import N6.Statement

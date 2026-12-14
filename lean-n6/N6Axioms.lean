@@ -26,6 +26,13 @@ import N6
 #print axioms N6.Psatz.gN2
 #print axioms N6.Psatz.gN3
 #print axioms N6.Psatz.lam_lin
+#print axioms N6.Psatz.kc2_mem
+#print axioms N6.Psatz.kc3_mem
+#print axioms N6.Psatz.objC_ok
+#print axioms N6.Psatz.objS_ok
+#print axioms N6.Psatz.final_ok
+#print axioms N6.Psatz.qfAM_nonpos
+#print axioms N6.Psatz.psatz_centre
 #print axioms N6.n6_main
 #print axioms N6.n6_nonempty_iff
 #print axioms N6.n6_angle
