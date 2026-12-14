@@ -8,8 +8,9 @@ six congruent equilateral spherical triangles, at interior angle θ* ≈ 96.0002
 ## Pins
 
 * Lean `leanprover/lean4:v4.36.0` (`lean-toolchain`).
-* realfp: `github.com/schlafly1/realfp` at commit **710c5a45fd5d9336ed8a5c5d2f5cb7189e475d57**
-  (main, 2026-12-14), subdirectory `RealFPMathlib` (git require in `lakefile.lean`).
+* realfp: `github.com/schlafly1/realfp` at commit **3507a009bfdaa6edf8fac1b7bf1d7b2f8d4a3603**
+  (branch wip-wleaf, pinned with Roger's approval on 2026-12-14; not merged to realfp main; previously
+  710c5a45 on main), subdirectory `RealFPMathlib` (git require in `lakefile.lean`).
 * Mathlib v4.36.0 (`fc4f59e`), pinned transitively through realfp's `RealFPMathlib/lake-manifest.json`.
 
 Build: `lake exe cache get` (Mathlib), then `lake build` (default target `N6`) and
@@ -48,6 +49,12 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Wedge/Check.lean` | wedge: 36 realfp checks that the other two edge dots are ≥ 1/100 on the box (`w_pos`) |
 | `N6/Wedge/Local.lean` | **wedge side condition `gm_nonneg`** (packing with body angles ≤ 0.04363324 ⇒ all g_m ≥ 0) and **`local_H`** (local_L25 with |c| ≤ 2.5° instead of 60°) |
 | `N6/Flex/Flex.lean`, `Body.lean`, `Dsym.lean` | b3 analysis: body-coordinate Jacobian `Jb` (18×15), flex `dsym`, `flex : J·d_sym = 0`, `dsym_c5_pos`, `inc_zero` |
+| `N6/Center/Kraw128.lean` | precision-128 Krawczyk (realfp I128Kraw) on a box of radius 1e-25 around exact.json's zero: `starParam_bsT` |
+| `N6/Global/Pose.lean` | a1: equilateral triangles are rotations of `triC c` (`pose`), packings under rotations and the mirror |
+| `N6/Global/Cap.lean`, `Euler.lean` | a2 tools: cap test, centre separation `centre_dot_le`, ZYZ Euler angles, spin/azimuth reductions, mirror |
+| `N6/Local/WProb.lean` | the wleaf local problem `PL` (gen_local.py mirrored with wexpr's constructors) and its box `bsL` |
+| `N6/Local/Denote.lean`, `Body.lean` | the expressions of `PL` denote refVerts, frameD3 and the body frames |
+| `N6/Local/FromCert.lean` | **`local_L25_of_cert`**: local_L25 from the certificate's conclusion (∀ ys ∈ bsL, WHolds PL [] ys) |
 | `N6/Statement.lean` | `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25` (approved statement; not yet proved) |
 | `N6Axioms.lean` | `#print axioms` audit |
 | `scripts/KFind.lean` | untrusted certificate search (`lake lean scripts/KFind.lean`, about 6 min) |
@@ -84,7 +91,13 @@ lin_ok, asel_ok, final_ok, kc2_ok, kc3_okA, kc3_okB, lb_ok, nv_ok, objC_ok, objS
 Wedge done: `Wedge.gm_nonneg` (packing whose body angles all lie in [-0.04363324, 0.04363324] ⇒ g_m ≥ 0 for all m)
 and `Wedge.local_H` (same hypotheses as `local_L25` but |c| ≤ deg 2.5 ⇒ x = 0, for any edge cosine).
 Axioms: the standard three plus the psatz_centre native_decide axioms and rb_ok, nb_ok, vb_ok, w_ok. No sorry.
-`local_L25` itself (|c| ≤ 60°) still needs c3 (the c2 local-problem replay, which needs new realfp features).
+`local_L25` (|c| ≤ 60°): `LocalW.local_L25_of_cert` proves it from the hypothesis `∀ ys, InBoxes ys bsL → WHolds PL [] ys`
+(what math's wleaf certificate local25w.hex proves); no sorry, axioms: standard three plus native_decide axioms.
+The parameter slots use `Center.starParam_bsT` (precision-128 Krawczyk, native_decide `cert128_ok`, `subT`).
+Not yet discharged: the replay `proveW … (by native_decide)` of the 78 MB tree. Lean's `problemTextW PL` is not
+byte-equal to local25w.problem: tapes and outputs agree (checked on slot 0), but realfp's `tapeQOf` does not
+deduplicate side conditions (slot 0: 41,446 conds vs 148, same set), and building one block takes about 3 min in
+the interpreter.
 
 Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS
 watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile passes `-M8500` as a

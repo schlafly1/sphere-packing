@@ -39,3 +39,5 @@ import N6
 #print axioms N6.n6_nonempty_iff
 #print axioms N6.n6_angle
 #print axioms N6.local_L25
+#print axioms N6.Center.starParam_bsT
+#print axioms N6.LocalW.local_L25_of_cert

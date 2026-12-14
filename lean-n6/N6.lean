@@ -39,3 +39,7 @@ import N6.Wedge.Local
 import N6.Global.Pose
 import N6.Global.Cap
 import N6.Global.Euler
+import N6.Local.WProb
+import N6.Local.Denote
+import N6.Local.Body
+import N6.Local.FromCert
