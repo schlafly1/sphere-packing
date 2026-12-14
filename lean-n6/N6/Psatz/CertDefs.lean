@@ -64,11 +64,11 @@ def symI (F : Fin 15 → Fin 15 → QI) (r s : Fin 15) : QI := qmul (qof (1 / 2)
 
 def QrawI (r s : Fin 15) : QI :=
   qadd (qneg (qsum 18 fun m => qmul (qof (K0Q m r)) (J1I m s)))
-    (qmul (qof (-1 / 2)) (qsum 18 fun m => qmul (lamQI m) (HmI m r s)))
+    (qmul (qof (-1 / 2)) (qsum 18 fun m => qmul (lamF m) (HmI m r s)))
 
 def CrawI (j r s : Fin 15) : QI :=
   qadd (qmul (qof (1 / 2)) (qsum 18 fun m => qmul (qof (K0Q m j)) (HmI m r s)))
-    (qmul (qof (1 / 6)) (qsum 18 fun m => qmul (lamQI m) (CmI m r s j)))
+    (qmul (qof (1 / 6)) (qsum 18 fun m => qmul (lamF m) (CmI m r s j)))
 
 def plusI (γ k : ℚ) (F : Fin 15 → Fin 15 → QI) (r s : Fin 15) : QI := qadd (qof (Bq γ k r s)) (F r s)
 def minusI (γ k : ℚ) (F : Fin 15 → Fin 15 → QI) (r s : Fin 15) : QI :=
@@ -81,14 +81,14 @@ def toBox (F : Fin 15 → Fin 15 → QI) : IMat :=
 /-! ### Scalars -/
 
 /-- Coordinates selected by incidence m (indicator). -/
-def selQ (m : Fin 18) (r : Fin 15) : ℚ := if (pre m r).isSome then 1 else 0
+def selQ (m : Fin 18) (r : Fin 15) : ℚ := if (preF m r).isSome then 1 else 0
 def nsQ (m : Fin 18) : ℚ := ∑ r, selQ m r
 def L1dQ (m : Fin 18) : ℚ := ∑ r, selQ m r * |dQ r|
 def ndQ : ℚ := ∑ r, dQ r ^ 2
 def kwQ (m : Fin 18) : ℚ := wQ * ∑ j, |K0Q m j|
 /-- Upper bound for |N||V|/24. -/
 def c4Q : ℚ := 99552 / (24 * 10 ^ 5)
-def omQ (m : Fin 18) : ℚ := ((lamQI m).2 + kwQ m) * c4Q * (wQ * nsQ m) ^ 2
+def omQ (m : Fin 18) : ℚ := ((lamF m).2 + kwQ m) * c4Q * (wQ * nsQ m) ^ 2
 def alQ (m : Fin 18) : ℚ := (1 + 1 / tQ m) * nsQ m
 def beQ (m : Fin 18) : ℚ := (1 + tQ m) * L1dQ m ^ 2 / ndQ ^ 2 - alQ m / ndQ
 def GamQ : ℚ :=
@@ -108,14 +108,14 @@ theorem symI_mem {F : Fin 15 → Fin 15 → QI} {A : Fin 15 → Fin 15 → ℝ}
 
 theorem QrawI_mem (r s : Fin 15) : (QrawI r s).Mem (Qraw r s) := by
   have := mem_add (mem_neg (mem_sum _ _ fun m => mem_smul (c := K0Q m r) (J1I_mem m s)))
-    (mem_smul (c := -1 / 2) (mem_sum _ _ fun m => mem_mul (lam_mem m) (HmI_mem kc2_mem m r s)))
+    (mem_smul (c := -1 / 2) (mem_sum _ _ fun m => mem_mul (lamF_mem m) (HmI_mem kc2_mem m r s)))
   simp only [QrawI, Qraw]; convert this using 1; push_cast; ring
 
 theorem CrawI_mem (h3 : ∀ m u u' u'', (kc3I m u u' u'').Mem (kc3 m u u' u'')) (j r s : Fin 15) :
     (CrawI j r s).Mem (Craw j r s) := by
   have := mem_add
     (mem_smul (c := 1 / 2) (mem_sum _ _ fun m => mem_smul (c := K0Q m j) (HmI_mem kc2_mem m r s)))
-    (mem_smul (c := 1 / 6) (mem_sum _ _ fun m => mem_mul (lam_mem m) (CmI_mem h3 m r s j)))
+    (mem_smul (c := 1 / 6) (mem_sum _ _ fun m => mem_mul (lamF_mem m) (CmI_mem h3 m r s j)))
   simp only [CrawI, Craw]; convert this using 1; push_cast; ring
 
 theorem toBox_mem {F : Fin 15 → Fin 15 → QI} {A : Matrix (Fin 15) (Fin 15) ℝ}

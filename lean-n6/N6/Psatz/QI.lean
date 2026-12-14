@@ -96,6 +96,21 @@ def pre (m : Fin 18) (r : Fin 15) : Option U6 :=
   else if (incs m).1 ≠ 0 ∧ r.val / 3 = (incs m).1.val - 1 then some (1, ⟨r.val % 3, by omega⟩)
   else none
 
+theorem getD_ofFn {α : Type} {n : ℕ} (f : Fin n → α) (i : ℕ) (h : i < n) (d : α) :
+    (Array.ofFn f).getD i d = f ⟨i, h⟩ := by
+  rw [Array.getD_eq_getD_getElem?, Array.getElem?_ofFn]
+  simp [h]
+
+/-- Memo table of pre (the interpreter evaluates vector literals slowly). -/
+def preArr : Array (Option U6) :=
+  Array.ofFn (n := 270) fun i => pre ⟨i.val / 15, by omega⟩ ⟨i.val % 15, by omega⟩
+
+def preF (m : Fin 18) (r : Fin 15) : Option U6 := preArr.getD (15 * m.val + r.val) none
+
+theorem preF_eq (m : Fin 18) (r : Fin 15) : preF m r = pre m r := by
+  rw [preF, preArr, getD_ofFn _ _ (by omega)]
+  congr 1 <;> ext <;> simp only <;> omega
+
 def aselOK : Bool :=
   (List.finRange 18).all fun m => allU fun u => (List.finRange 15).all fun r =>
     decide (((if u.1 = 0 then (incs m).2.2.1 else (incs m).1) ≠ 0 ∧
@@ -137,15 +152,16 @@ theorem Cm_eq (m : Fin 18) (r s t : Fin 15) :
   simp only [sum_asel]
 
 def HmI (m : Fin 18) (r s : Fin 15) : QI :=
-  (pre m r).elim (qof 0) fun u => (pre m s).elim (qof 0) fun u' => kc2I m u u'
+  (preF m r).elim (qof 0) fun u => (preF m s).elim (qof 0) fun u' => kc2I m u u'
 
 def CmI (m : Fin 18) (r s t : Fin 15) : QI :=
-  (pre m r).elim (qof 0) fun u => (pre m s).elim (qof 0) fun u' => (pre m t).elim (qof 0)
+  (preF m r).elim (qof 0) fun u => (preF m s).elim (qof 0) fun u' => (preF m t).elim (qof 0)
     fun u'' => kc3I m u u' u''
 
 theorem HmI_mem (h2 : ∀ m u u', (kc2I m u u').Mem (kc2 m u u')) (m : Fin 18) (r s : Fin 15) :
     (HmI m r s).Mem (Hm m r s) := by
   rw [Hm_eq, HmI]
+  simp only [preF_eq]
   rcases pre m r with _ | u
   · exact mem_zero
   rcases pre m s with _ | u'
@@ -155,6 +171,7 @@ theorem HmI_mem (h2 : ∀ m u u', (kc2I m u u').Mem (kc2 m u u')) (m : Fin 18) (
 theorem CmI_mem (h3 : ∀ m u u' u'', (kc3I m u u' u'').Mem (kc3 m u u' u'')) (m : Fin 18)
     (r s t : Fin 15) : (CmI m r s t).Mem (Cm m r s t) := by
   rw [Cm_eq, CmI]
+  simp only [preF_eq]
   rcases pre m r with _ | u
   · exact mem_zero
   rcases pre m s with _ | u'
@@ -201,6 +218,16 @@ theorem lam_mem (m : Fin 18) : (lamQI m).Mem (lam m) := by
     rw [lamQI_dep, lam_dep]
     exact xs14_bounds c _ _ (h c)
   · rw [lamQI_fr, lam_fr]; exact mem_of _
+
+/-- Memo table of the λ enclosures. -/
+def lamArr : Array QI := Array.ofFn lamQI
+
+def lamF (m : Fin 18) : QI := lamArr.getD m.val (0, 0)
+
+theorem lamF_mem (m : Fin 18) : (lamF m).Mem (lam m) := by
+  have h : lamF m = lamQI m := by
+    rw [lamF, lamArr, getD_ofFn _ _ m.isLt]
+  rw [h]; exact lam_mem m
 
 /-! ### The norms in the remainder -/
 
