@@ -34,3 +34,4 @@ import N6.Statement
 import N6.Wedge.Geom
 import N6.Wedge.Defs
 import N6.Wedge.Check
+import N6.Wedge.Local

@@ -33,6 +33,8 @@ import N6
 #print axioms N6.Psatz.final_ok
 #print axioms N6.Psatz.qfAM_nonpos
 #print axioms N6.Psatz.psatz_centre
+#print axioms N6.Wedge.gm_nonneg
+#print axioms N6.Wedge.local_H
 #print axioms N6.n6_main
 #print axioms N6.n6_nonempty_iff
 #print axioms N6.n6_angle
