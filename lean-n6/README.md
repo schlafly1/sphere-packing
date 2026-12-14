@@ -33,6 +33,8 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Exist/Atoms.lean`, `AtomsSound.lean` | interval enclosures (13 atoms) at starParam; strict incidences and far-pair planes (`native_decide`) |
 | `N6/Exist/Antiprism.lean` | b6: exact contacts (E1, C₂-fixed edge, E2) and `antiprism_packing : ∃ P : TrianglePacking 6 cosEdgeStar, …antiprismVerts` |
 | `N6/Flex/Family.lean` | b3 algebra: along the D3 family every active incidence is E1, 0 or c₀·E2 (`famInc_eq`) |
+| `N6/Lambda/JBounds.lean` | b4: rational enclosures (±2e-9) of the 18×15 Jacobian `Jb`, checked by realfp over a tightened atom box (`atoms_ok2`, `j_ok`) |
+| `N6/Lambda/Lambda.lean` | b4: exact multiplier `lam` (4 coordinates fixed, 14 from a verified 14×14 interval solve `lin_ok`), `lam_ker : Jᵀλ = 0`, `lam_pos : λ > 0.0301` |
 | `N6/Flex/Flex.lean`, `Body.lean`, `Dsym.lean` | b3 analysis: body-coordinate Jacobian `Jb` (18×15), flex `dsym`, `flex : J·d_sym = 0`, `dsym_c5_pos`, `inc_zero` |
 | `N6/Statement.lean` | `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25` (approved statement; not yet proved) |
 | `N6Axioms.lean` | `#print axioms` audit |
@@ -53,5 +55,14 @@ Proved (b3; native_decide axioms `cert64_ok`, `dom12_ok`, `atoms_ok`, `dom_ok`, 
 
 Proved with the standard axioms only: `Center.existsUnique_of_check`, `e1_denote`, `e2_denote`,
 `dE_denote`, `Shrink.exists_shrink`, `Shrink.nonempty_of_lt`, `Exist.zeroE1`, `zeroC`, `zeroE2`.
+
+Proved (b4; native_decide axioms as `#print axioms` lists in `N6Axioms.lean`, adding `atoms_ok2`,
+`j_ok`, `lin_ok`, `lbnds_cover`): `Flex.lam_ker` (Σ_m λ_m J_m,(b,q) = 0 for all 15 body coordinates;
+the c₅ row comes from `flex` and `dsym_c5_pos`), `Flex.lam_pos` (every λ_m > 0.0301; the plan's
+0.0302 is slightly too strong, numerically min λ ≈ 0.0301869).
+
+Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS
+watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile passes `-M8500` as a
+weak (untraced) Lean arg.
 
 Remaining `sorry` (all in `N6/Statement.lean`): `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25`.

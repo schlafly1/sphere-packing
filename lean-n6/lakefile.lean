@@ -10,6 +10,7 @@ v4.36.0 (fc4f59e) through realfp's lake-manifest.json. -/
 
 package «n6lean» where
   moreLeanArgs := #["-DautoImplicit=false"]
+  weakLeanArgs := #["-M8500"]
   moreLinkArgs := #["-lm"]
   allowNonModules := true
 

@@ -19,6 +19,9 @@ import N6
 #print axioms N6.Flex.flex
 #print axioms N6.Flex.dsym_c5_pos
 #print axioms N6.Flex.inc_zero
+#print axioms N6.Flex.Jb_bounds
+#print axioms N6.Flex.lam_ker
+#print axioms N6.Flex.lam_pos
 #print axioms N6.n6_main
 #print axioms N6.n6_nonempty_iff
 #print axioms N6.n6_angle

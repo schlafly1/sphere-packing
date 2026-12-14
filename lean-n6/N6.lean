@@ -18,4 +18,6 @@ import N6.Flex.Family
 import N6.Flex.Flex
 import N6.Flex.Body
 import N6.Flex.Dsym
+import N6.Lambda.JBounds
+import N6.Lambda.Lambda
 import N6.Statement
