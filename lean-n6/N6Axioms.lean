@@ -11,6 +11,10 @@ import N6
 #print axioms N6.Center.e2_denote
 #print axioms N6.Shrink.exists_shrink
 #print axioms N6.Shrink.nonempty_of_lt
+#print axioms N6.Exist.antiprism_packing
+#print axioms N6.Exist.zeroE1
+#print axioms N6.Exist.zeroC
+#print axioms N6.Exist.zeroE2
 #print axioms N6.n6_main
 #print axioms N6.n6_nonempty_iff
 #print axioms N6.n6_angle

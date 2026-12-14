@@ -2,7 +2,7 @@
 
 Copyright (c) 2026 Roger Schlafly. Apache-2.0 (see the repository LICENSE).
 
-Work in progress (phase 1) toward a Lean proof that the D3 antiprism q*(6) is the optimal packing of
+Work in progress (phase 2) toward a Lean proof that the D3 antiprism q*(6) is the optimal packing of
 six congruent equilateral spherical triangles, at interior angle θ* ≈ 96.000227945755°.
 
 ## Pins
@@ -29,6 +29,9 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Center/Kraw.lean` | the binary64 Krawczyk certificate, checked by `native_decide`; `antiprismParam_existsUnique` |
 | `N6/Star.lean` | `starParam`, `thetaStar`, `cosEdgeStar`, `thetaStar_deg`, π/3 < θ* < π, θ_t < θ*, `frameD3`, `antiprismVerts`, `bodyVerts` |
 | `N6/Shrink.lean` | N5Shrink generalized to `TrianglePacking n` |
+| `N6/Exist/Rot.lean` | rotations as `IsRot`, the half-turn `C2u`, rotZ algebra |
+| `N6/Exist/Atoms.lean`, `AtomsSound.lean` | interval enclosures (13 atoms) at starParam; strict incidences and far-pair planes (`native_decide`) |
+| `N6/Exist/Antiprism.lean` | b6: exact contacts (E1, C₂-fixed edge, E2) and `antiprism_packing : ∃ P : TrianglePacking 6 cosEdgeStar, …antiprismVerts` |
 | `N6/Statement.lean` | `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25` (approved statement; not yet proved) |
 | `N6Axioms.lean` | `#print axioms` audit |
 | `scripts/KFind.lean` | untrusted certificate search (`lake lean scripts/KFind.lean`, about 6 min) |
@@ -37,8 +40,12 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 
 Proved (axioms: propext, Classical.choice, Quot.sound, plus two `native_decide` axioms
 `cert64_ok` and `dom12_ok`): `antiprismParam_existsUnique`, `thetaStar_deg`, `thetaT_lt_thetaStar`,
-`pi_div_three_lt_thetaStar`, `thetaStar_lt_pi`. Proved with the standard axioms only:
-`Center.existsUnique_of_check`, `e1_denote`, `e2_denote`, `dE_denote`, `Shrink.exists_shrink`,
-`Shrink.nonempty_of_lt`.
+`pi_div_three_lt_thetaStar`, `thetaStar_lt_pi`.
+
+Proved (b6; same axioms plus `native_decide` axioms `atoms_ok` and `incOK_true`):
+`Exist.antiprism_packing` — the D3 antiprism is a `TrianglePacking 6 cosEdgeStar`.
+
+Proved with the standard axioms only: `Center.existsUnique_of_check`, `e1_denote`, `e2_denote`,
+`dE_denote`, `Shrink.exists_shrink`, `Shrink.nonempty_of_lt`, `Exist.zeroE1`, `zeroC`, `zeroE2`.
 
 Remaining `sorry` (all in `N6/Statement.lean`): `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25`.

@@ -10,4 +10,8 @@ import N6.Center.Exprs
 import N6.Center.KrawSound
 import N6.Center.Kraw
 import N6.Star
+import N6.Exist.Rot
+import N6.Exist.Atoms
+import N6.Exist.AtomsSound
+import N6.Exist.Antiprism
 import N6.Statement
