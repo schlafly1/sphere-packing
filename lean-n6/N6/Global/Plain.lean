@@ -99,4 +99,9 @@ theorem xholds_box0 {c : ℝ} {x : Fin 5 → ℝ × ℝ × ℝ} (hB : Box0R c x)
     simp only [n6Prob, List.mem_singleton] at hF
     exact Or.inr (hF ▸ hh)
 
+/-- In the box0 gauge every two centres are at least 2r apart (a4 caps input). -/
+theorem pair_sep {c : ℝ} {x : Fin 5 → ℝ × ℝ × ℝ} (hB : Box0R c x) (i j : Fin 6) (hij : i ≠ j) :
+    dot (centreN x i) (centreN x j) ≤ cos2r c :=
+  (hB.closest i j hij).trans (hB.cap 0)
+
 end N6.Global

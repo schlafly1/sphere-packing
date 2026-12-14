@@ -52,6 +52,8 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Center/Kraw128.lean` | precision-128 Krawczyk (realfp I128Kraw) on a box of radius 1e-25 around exact.json's zero: `starParam_bsT` |
 | `N6/Global/Pose.lean` | a1: equilateral triangles are rotations of `triC c` (`pose`), packings under rotations and the mirror |
 | `N6/Global/Cap.lean`, `Euler.lean` | a2 tools: cap test, centre separation `centre_dot_le`, ZYZ Euler angles, spin/azimuth reductions, mirror |
+| `N6/Global/Normal.lean` | **a2 `normal`**: every packing of 6 triangles is congruent to one in the real box0 gauge `Box0R` (T_0 at the pole, spin 0; (T_0,T_1) closest; t_1 ≤ π/2; ψ_1 ∈ [0,π/3]; ψ_k ∈ [0,2π); σ_k ∈ [0,2π/3); cos t_k ≤ cos 2r; t_2 ≤ … ≤ t_5) |
+| `N6/Global/Plain.lean` | **a3 `plain_not_holds`**: in the box0 gauge no closest-pair or order atom of realfp's `n6Prob` holds; `xholds_box0` (XHolds ⇒ tab atom or collar family); `pair_sep` |
 | `N6/Local/WProb.lean` | the wleaf local problem `PL` (gen_local.py mirrored with wexpr's constructors) and its box `bsL` |
 | `N6/Local/Denote.lean`, `Body.lean` | the expressions of `PL` denote refVerts, frameD3 and the body frames |
 | `N6/Local/FromCert.lean` | **`local_L25_of_cert`**: local_L25 from the certificate's conclusion (∀ ys ∈ bsL, WHolds PL [] ys) |
@@ -102,5 +104,8 @@ the interpreter.
 Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS
 watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile passes `-M8500` as a
 weak (untraced) Lean arg.
+
+a2 and a3 (standard axioms only): `Global.normal`, `Global.plain_not_holds`, `Global.xholds_box0`. Not yet: the
+box0 bit bounds (Box0R ⊆ box0Bits6, needs zlo ≤ 2r(θ_t) and outward π endpoints), a4 (tab atoms), a5 (collar/C6).
 
 Remaining `sorry` (all in `N6/Statement.lean`): `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25`.
