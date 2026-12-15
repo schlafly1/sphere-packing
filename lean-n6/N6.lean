@@ -57,3 +57,5 @@ import N6.Tab.Main
 import N6.Global.Box
 import N6.Global.Fam
 import N6.Global.Glue
+import N6.Global.C6Data
+import N6.Global.C6

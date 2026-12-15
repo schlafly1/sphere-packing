@@ -54,3 +54,5 @@ import N6
 #print axioms N6.Global.disjoint_of_congr
 #print axioms N6.Global.global_fam
 #print axioms N6.Global.global_rows
+#print axioms N6.Global.C6.c6_row
+#print axioms N6.Global.C6.a5_near
