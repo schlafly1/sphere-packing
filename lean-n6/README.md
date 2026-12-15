@@ -57,6 +57,8 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Tab/Cross.lean` | a4 geometry: `not_disjoint_of_cross` (two edges crossing transversally ⇒ interiors meet) |
 | `N6/Tab/Pair.lean`, `Atoms.lean` | a4: pair frame (A = Rz(a)·tri, B = Ry(z)·Rz(b+π)·tri), float vertices tF, denotation of all 15 witness atoms of `PairTab.qs`; **`anyHolds_overlap`**: AnyHolds qs [a, b, z] ⇒ the exact pair triangles `PA a`, `PB b z` at c_t overlap |
 | `N6/Tab/ObANum.lean`, `ObA.lean` | a4 Obligation A: exact sin R, cos R, (√3/2) sin R at θ_t within 2^-49 of the binary64 constants (realfp evalI, native_decide); every atom dot product moves by ≤ 10·2^-48 ≪ 2^-40 |
+| `N6/Tab/Frame.lean` | a4 (i): pair frame `frame_eq` (G = Rz(-β)·F_iᵀ carries the pair to Rz(a)·tri, Ry(w)·Rz(b+π)·tri, bearings via Complex.arg), cyclic relabeling mod 2π/3, **`pair_transport`** |
+| `N6/Tab/CapNum.lean`, `Main.lean` | a4 (ii) caps (cos zlo > cos 2r(θ_t), margin ≈ 9e-17, dyadic 128-bit evalQ), (v) w = π hemispheres, **`tab_overlap`**: in Box0R at c_t a holding tab atom (table qs = PairTab.qs, hdr6) makes two gauge triangles overlap |
 | `N6/Local/WProb.lean` | the wleaf local problem `PL` (gen_local.py mirrored with wexpr's constructors) and its box `bsL` |
 | `N6/Local/Denote.lean`, `Body.lean` | the expressions of `PL` denote refVerts, frameD3 and the body frames |
 | `N6/Local/FromCert.lean` | **`local_L25_of_cert`**: local_L25 from the certificate's conclusion (∀ ys ∈ bsL, WHolds PL [] ys) |
@@ -113,10 +115,11 @@ watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile p
 weak (untraced) Lean arg.
 
 a2 and a3 (standard axioms only): `Global.normal`, `Global.plain_not_holds`, `Global.xholds_box0`. Not yet: the
-box0 bit bounds (Box0R ⊆ box0Bits6, needs zlo ≤ 2r(θ_t) and outward π endpoints), the rest of a4, a5 (collar/C6).
+box0 bit bounds (Box0R ⊆ box0Bits6, needs zlo ≤ 2r(θ_t) and outward π endpoints), a5 (collar/C6).
 
-a4 witness atoms (proved): `Tab.anyHolds_overlap` (all 15 atoms of `PairTab.qs`, with Obligation A); axioms: standard
-three plus 8 native_decide axioms (ObANum enclosures). Remaining for a4: the pair-frame transport from TabHolds'
-axis values (s, Y, X) to (a, b, w) mod 2π/3, the caps case w ≤ zlo, and the w = π case.
+**a4 proved**: `Tab.tab_overlap` (Box0R c_t x, a tab atom of n6Prob holding with a table whose qs = PairTab.qs and
+header hdr6 ⇒ ∃ i ≠ j, the gauge triangles T_i, T_j overlap). Pieces: witness atoms with Obligation A
+(`anyHolds_overlap`), pair frame (`pair_transport`), caps, w = π. Axioms: standard three plus 10 native_decide
+axioms (ObANum enclosures, CapN.g128, CapN.zlo_eq).
 
 Remaining `sorry` (all in `N6/Statement.lean`): `n6_main`, `n6_nonempty_iff`, `n6_angle`.

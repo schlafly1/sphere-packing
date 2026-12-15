@@ -51,3 +51,6 @@ import N6.Tab.Pair
 import N6.Tab.ObANum
 import N6.Tab.ObA
 import N6.Tab.Atoms
+import N6.Tab.Frame
+import N6.Tab.CapNum
+import N6.Tab.Main

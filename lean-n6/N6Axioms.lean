@@ -47,3 +47,5 @@ import N6
 #print axioms N6.local_L25
 #print axioms N6.Tab.not_disjoint_of_cross
 #print axioms N6.Tab.anyHolds_overlap
+#print axioms N6.Tab.pair_transport
+#print axioms N6.Tab.tab_overlap
