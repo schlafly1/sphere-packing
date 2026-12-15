@@ -50,3 +50,4 @@ import N6
 #print axioms N6.Tab.pair_transport
 #print axioms N6.Tab.tab_overlap
 #print axioms N6.Global.box0_kmem
+#print axioms N6.Global.fam_near
