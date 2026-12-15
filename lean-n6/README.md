@@ -54,6 +54,9 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Global/Cap.lean`, `Euler.lean` | a2 tools: cap test, centre separation `centre_dot_le`, ZYZ Euler angles, spin/azimuth reductions, mirror |
 | `N6/Global/Normal.lean` | **a2 `normal`**: every packing of 6 triangles is congruent to one in the real box0 gauge `Box0R` (T_0 at the pole, spin 0; (T_0,T_1) closest; t_1 ≤ π/2; ψ_1 ∈ [0,π/3]; ψ_k ∈ [0,2π); σ_k ∈ [0,2π/3); cos t_k ≤ cos 2r; t_2 ≤ … ≤ t_5) |
 | `N6/Global/Plain.lean` | **a3 `plain_not_holds`**: in the box0 gauge no closest-pair or order atom of realfp's `n6Prob` holds; `xholds_box0` (XHolds ⇒ tab atom or collar family); `pair_sep` |
+| `N6/Tab/Cross.lean` | a4 geometry: `not_disjoint_of_cross` (two edges crossing transversally ⇒ interiors meet) |
+| `N6/Tab/Pair.lean`, `Atoms.lean` | a4: pair frame (A = Rz(a)·tri, B = Ry(z)·Rz(b+π)·tri), float vertices tF, denotation of all 15 witness atoms of `PairTab.qs`; **`anyHolds_overlap`**: AnyHolds qs [a, b, z] ⇒ the exact pair triangles `PA a`, `PB b z` at c_t overlap |
+| `N6/Tab/ObANum.lean`, `ObA.lean` | a4 Obligation A: exact sin R, cos R, (√3/2) sin R at θ_t within 2^-49 of the binary64 constants (realfp evalI, native_decide); every atom dot product moves by ≤ 10·2^-48 ≪ 2^-40 |
 | `N6/Local/WProb.lean` | the wleaf local problem `PL` (gen_local.py mirrored with wexpr's constructors) and its box `bsL` |
 | `N6/Local/Denote.lean`, `Body.lean` | the expressions of `PL` denote refVerts, frameD3 and the body frames |
 | `N6/Local/FromCert.lean` | **`local_L25_of_cert`**: local_L25 from the certificate's conclusion (∀ ys ∈ bsL, WHolds PL [] ys) |
@@ -110,6 +113,10 @@ watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile p
 weak (untraced) Lean arg.
 
 a2 and a3 (standard axioms only): `Global.normal`, `Global.plain_not_holds`, `Global.xholds_box0`. Not yet: the
-box0 bit bounds (Box0R ⊆ box0Bits6, needs zlo ≤ 2r(θ_t) and outward π endpoints), a4 (tab atoms), a5 (collar/C6).
+box0 bit bounds (Box0R ⊆ box0Bits6, needs zlo ≤ 2r(θ_t) and outward π endpoints), the rest of a4, a5 (collar/C6).
+
+a4 witness atoms (proved): `Tab.anyHolds_overlap` (all 15 atoms of `PairTab.qs`, with Obligation A); axioms: standard
+three plus 8 native_decide axioms (ObANum enclosures). Remaining for a4: the pair-frame transport from TabHolds'
+axis values (s, Y, X) to (a, b, w) mod 2π/3, the caps case w ≤ zlo, and the w = π case.
 
 Remaining `sorry` (all in `N6/Statement.lean`): `n6_main`, `n6_nonempty_iff`, `n6_angle`.

@@ -45,3 +45,5 @@ import N6
 #print axioms N6.Global.xholds_box0
 #print axioms N6.LocalW.cert_ok
 #print axioms N6.local_L25
+#print axioms N6.Tab.not_disjoint_of_cross
+#print axioms N6.Tab.anyHolds_overlap

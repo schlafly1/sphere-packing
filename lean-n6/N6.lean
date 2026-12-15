@@ -46,3 +46,8 @@ import N6.Local.Denote
 import N6.Local.Body
 import N6.Local.FromCert
 import N6.Local.Cert
+import N6.Tab.Cross
+import N6.Tab.Pair
+import N6.Tab.ObANum
+import N6.Tab.ObA
+import N6.Tab.Atoms
