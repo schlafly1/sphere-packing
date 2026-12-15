@@ -1,0 +1,529 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,keepspaces=true,
+  literate={θ}{{$\theta$}}1 {ℝ}{{$\mathbb{R}$}}1 {∃}{{$\exists$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1
+  {∧}{{$\wedge$}}1 {↔}{{$\leftrightarrow$}}1 {≤}{{$\le$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+  {π}{{$\pi$}}1 {≠}{{$\ne$}}1 {×}{{$\times$}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tri}{\mathrm{tri}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\ts}{\theta^{*}}
+\newcommand{\oq}{\textquotedblleft}
+
+\title{Six congruent equilateral triangles on the sphere:\\ a formally verified optimality proof}
+\author{Roger Schlafly}
+\date{December 14, 2026 (draft)}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+We determine the largest equilateral spherical triangle of which six congruent copies can be placed on the
+unit sphere with pairwise disjoint interiors. The maximal interior angle is
+$\ts \approx 96.0002279457552^\circ$, attained by a configuration with dihedral symmetry $D_3$ that we call the
+$D_3$ antiprism $q^*(6)$, and every optimal configuration is congruent to it. The proof combines a
+global interval branch-and-bound computation, which shows that every packing at a slightly smaller angle
+lies within $2.5^\circ$ of a copy of $q^*(6)$, with a local analysis near $q^*(6)$: a second interval
+certificate on a collar and a multiplier (Positivstellensatz-style) argument at the center. The whole
+argument, including the statement, is formalized in Lean~4 with Mathlib. The two large interval certificates
+and a number of smaller numerical checks are discharged with Lean's \lean{native\_decide}, so the result is
+kernel-checked modulo the correctness of the Lean compiler and of the compiled interval-arithmetic checkers.
+We describe the mathematics, the certificates, the formalization and its trust base, and how to reproduce
+the computation.
+\end{abstract}
+
+\section{Introduction}
+
+Let $\tri(\theta)$ denote a closed equilateral spherical triangle on the unit sphere $S^2$ with interior
+angle $\theta$, where $\pi/3<\theta<\pi$. We ask for the largest $\theta$ such that six congruent copies
+of $\tri(\theta)$ can be placed on $S^2$ with pairwise disjoint interiors, and for the configurations that attain it.
+Packing problems of this kind are close relatives of the Tammes problem for points and of
+Fejes T\'oth's problems for congruent caps; see \cite{FejesToth1953} for background.
+
+\begin{theorem}[Main theorem, informal]\label{thm:main}
+Let $\ts\approx 96.0002279457552^\circ$ be the angle defined in Section~\ref{sec:statement}.
+\begin{enumerate}[label=(\alph*)]
+\item There is a packing of six congruent copies of $\tri(\ts)$, namely the $D_3$ antiprism $q^*(6)$.
+\item For $\theta>\ts$ there is no packing of six congruent copies of $\tri(\theta)$.
+\item Every packing of six congruent copies of $\tri(\ts)$ is congruent to $q^*(6)$, by an isometry of $\R^3$
+  fixing the origin (proper or improper), a relabeling of the triangles, and a relabeling of the
+  vertices of each triangle.
+\end{enumerate}
+\end{theorem}
+
+The statement is proved in Lean~4 \cite{Lean4} on top of Mathlib \cite{Mathlib}. The formal statement, which
+we reproduce in Section~\ref{sec:statement}, is phrased in terms of the edge cosine $c$ rather than the angle;
+smaller $c$ means larger triangles.
+
+The proof is computer-assisted. Its overall shape is standard for problems of this kind:
+\begin{enumerate}
+\item \emph{Global step.} Fix $\theta_t=\ts-10^{-10}$ (in fact a specific binary64 number). Every packing
+  at $\theta_t$ is, after a normalization, within $2.5^\circ$ (in the positions of all six triangle centers)
+  of a copy of $q^*(6)$. This is a branch-and-bound computation over a 15-dimensional box, certified with
+  outward-rounded interval arithmetic.
+\item \emph{Local step.} Near $q^*(6)$ there is no other packing at $\ts$. This splits into a \emph{collar}
+  certificate (a second branch-and-bound computation, in body coordinates around $q^*(6)$) and a
+  \emph{center} argument on a small box around $q^*(6)$. There the configuration has a first-order flex, so
+  a second- and third-order analysis is needed.
+\item \emph{Combination.} A shrinking argument transfers the global step from $\theta_t$ to all
+  $\theta\ge\ts$, and the local step then gives (b) and (c).
+\end{enumerate}
+
+\paragraph{What is proved, and how.}
+We keep three levels separate throughout.
+\begin{itemize}
+\item \emph{Kernel-checked}: all of the geometry, the reductions, the soundness theorems of the interval
+  checkers, the Taylor and multiplier argument at the center, the shrinking argument, and the final
+  assembly. These are ordinary Lean proofs.
+\item \emph{Checked by \lean{native\_decide}}: 823 Boolean computations, each asserting that a checker
+  returns \lean{true} on concrete data. Among them are the global campaign (772 of them) and the replay of the
+  local collar certificate (one). Lean records each as an axiom. To accept them one must trust the Lean
+  compiler, the C compiler, and the C interval kernels and tape walkers that evaluate the checkers.
+\item \emph{Numerical only}: digits of $\ts$ beyond those proved in Lean, and statements about
+  how the certificates were found. Nothing in the formal proof depends on these.
+\end{itemize}
+
+\paragraph{Related work.}
+The formal proof of the Kepler conjecture \cite{Hales2017} is the main precedent for combining a large
+certified computation with a formal proof. The interval methods we use are classical
+\cite{Moore1966}. The existence and uniqueness of the parameters of $q^*(6)$ is certified by Krawczyk's
+test \cite{Krawczyk1969}. The interval arithmetic and certificate checkers come from the library
+\emph{realfp}, developed alongside this project (\url{https://github.com/schlafly1/realfp}). Companion
+manuscripts in the same repository treat the analogous results for $N\le 5$ triangles.
+
+\section{Definitions and statement}\label{sec:statement}
+
+All vectors are in $\R^3$ with the standard dot product.
+
+\begin{definition}
+A \emph{spherical triangle} is a triple $(v_0,v_1,v_2)$ of unit vectors with $\det(v_0,v_1,v_2)>0$.
+Its edge normals are $n_k=v_{k+1}\times v_{k+2}$ (indices mod 3), and its \emph{open interior} is
+$\{x\in S^2: n_k\cdot x>0 \text{ for } k=0,1,2\}$. Two triangles have \emph{disjoint interiors} if their open
+interiors are disjoint. A triangle is \emph{equilateral with edge cosine $c$} if
+$v_0\cdot v_1=v_1\cdot v_2=v_2\cdot v_0=c$. A \emph{packing} of $n$ triangles with edge cosine $c$ is a family of
+$n$ equilateral triangles with edge cosine $c$ and pairwise disjoint interiors.
+\end{definition}
+
+By the spherical law of cosines, the equilateral triangle with interior angle $\theta$ has edge cosine
+$c(\theta)=\cos\theta/(1-\cos\theta)$, a decreasing function on $(\pi/3,\pi)$.
+
+\paragraph{The antiprism.}
+Let $\tri(\theta)$ be the reference triangle with center $e_z$ and vertices at azimuths $0$, $2\pi/3$, $4\pi/3$:
+\[
+v_0=(s,0,\gamma),\quad v_1=(-s/2,\tfrac{\sqrt3}{2}s,\gamma),\quad v_2=(-s/2,-\tfrac{\sqrt3}{2}s,\gamma),
+\qquad s=\sqrt{2(1-c(\theta))/3},\ \gamma=\sqrt{1-s^2}.
+\]
+For parameters $(\theta,t,\varphi)$ put $R_0=R_y(t)R_z(\varphi)$ and $T_0=R_0\tri(\theta)$. Define
+\begin{itemize}
+\item $E_1(\theta,t,\varphi)=\big((R_0v_1)\times(R_0v_2)\big)\cdot R_z(-2\pi/3)R_0v_1$. It vanishes when the vertex
+  $R_z(-2\pi/3)R_0v_1$ of the rotated copy lies on the great circle through the edge $(1,2)$ of $T_0$.
+\item $E_2(\theta,t,\varphi)$. It vanishes when $T_0$ touches its image under the half-turn $C_2$ about a
+  horizontal axis $u$ determined by $R_0n_2$. The explicit formula is in \lean{N6/Defs.lean}.
+\item $D=\det\partial(E_1,E_2)/\partial(t,\varphi)$, the fold condition.
+\end{itemize}
+The frames of $q^*(6)$ are
+\[
+R_0,\ R_{120}R_0,\ R_{240}R_0,\ C_2R_0,\ R_{120}C_2R_0,\ R_{240}C_2R_0,
+\]
+where $R_{120}=R_z(2\pi/3)$ and $C_2=2uu^{\mathsf T}-I$. Triangle $k$ of $q^*(6)$ is the $k$-th frame applied to $\tri(\theta)$.
+
+\begin{proposition}[Lean: \lean{antiprismParam\_existsUnique}]\label{prop:kraw}
+In the rational box
+$\theta\in[1.675520060317,\,1.675520060320]$, $t\in[1.027863342291,\,1.027863342294]$,
+$\varphi\in[0.454251462301,\,0.454251462304]$ there is exactly one solution of $E_1=E_2=D=0$.
+\end{proposition}
+
+The proof is a Krawczyk test \cite{Krawczyk1969} in binary64 interval arithmetic. $D$ is built from
+symbolic derivatives whose soundness is proved in Lean, and the test itself is one \lean{native\_decide} check.
+We write $(\ts,t^*,\varphi^*)$ for this solution, $c^*=c(\ts)$, and $q^*(6)$ for the configuration with these
+parameters. Lean proves $96.0002279456^\circ<\ts<96.0002279459^\circ$ (\lean{thetaStar\_deg}). An
+independent arbitrary-precision computation (arb, Krawczyk on a box of radius $10^{-80}$) gives
+$\ts=96.000227945755203110934617840\ldots^\circ$. The formal proof does not use these further digits.
+
+\paragraph{The formal statement.}
+The following is the content of \lean{lean-n6/N6/Statement.lean}, unchanged from the approved statement draft.
+\begin{lstlisting}
+theorem n6_main :
+    (∃ P : TrianglePacking 6 cosEdgeStar, ∀ i k, (P.triangles i).v k = antiprismVerts i k) ∧
+    (∀ c, c < cosEdgeStar → IsEmpty (TrianglePacking 6 c)) ∧
+    (∀ P : TrianglePacking 6 cosEdgeStar, CongruentToVerts P antiprismVerts)
+
+theorem n6_nonempty_iff (c : ℝ) :
+    Nonempty (TrianglePacking 6 c) ↔ cosEdgeStar ≤ c ∧ c < 1
+
+theorem n6_angle {θ : ℝ} (h1 : π / 3 < θ) (h2 : θ < π) :
+    Nonempty (TrianglePacking 6 (edgeCosOfAngle θ)) ↔ θ ≤ thetaStar
+\end{lstlisting}
+Here \lean{cosEdgeStar} is $c^*$, \lean{thetaStar} is $\ts$ (defined as the first coordinate of the unique
+solution of Proposition~\ref{prop:kraw}), and \lean{antiprismVerts} are the vertices of $q^*(6)$.
+\lean{CongruentToVerts P V} says that there are a map $R:\R^3\to\R^3$ preserving dot products, a permutation
+$\sigma$ of the six triangles and permutations $\tau_i$ of the vertices with $V_{\sigma i,\tau_i k}=R(v_{i,k})$.
+
+\section{The antiprism and its contacts}\label{sec:antiprism}
+
+The configuration $q^*(6)$ has 30 vertex-on-great-circle coincidences. Eighteen of them are \emph{interior
+incidences}, where a vertex $p$ of $T_i$ lies on the great circle of edge $a$ of $T_j$, strictly inside the edge.
+For these we define the \emph{incidence functions}
+\[
+g_{ipja}=-N_j[a]\cdot V_i[p],
+\]
+where $V_i[p]$ is vertex $p$ of $T_i$ and $N_j[a]$ is the unnormalized normal of edge $a$ of $T_j$. Thus
+$g<0$ means the vertex is strictly on the inner side of that edge.
+
+Along the $D_3$-symmetric family, each of the 18 incidence functions is identically $E_1$, $0$, or a constant
+multiple of $E_2$ (Lean: \lean{famInc\_eq}). Hence at $(\ts,t^*,\varphi^*)$ all 18 vanish exactly, and $q^*(6)$
+is a packing (\lean{Exist.antiprism\_packing}). Unit length and orientation are exact algebra, the 18 contacts
+are exact, and strict interval inequalities separate the remaining pairs.
+
+\section{Outline of the proof}\label{sec:outline}
+
+Let $\theta_t$ be the binary64 number \texttt{0x3ffaceee1f66e2f6}, so $\theta_t=3772935759425915/2^{51}
+\approx \ts-1.0000001\times10^{-10}$. Lean proves $\theta_t<\ts$. All global data are computed at $\theta_t$.
+The proof has four parts.
+\begin{description}
+\item[Global$(\theta_t)$.] Every packing of six triangles at $\theta_t$ is congruent, by an explicit normalization,
+  to one in which all six triangle centers lie within $2.5^\circ$ of the centers of an exact copy of $q^*(6)$
+  (Lean: \lean{Global.a5\_ct}).
+\item[Local $L(2.5^\circ)$.] Write the triangles of a configuration at $\ts$ in body coordinates around $q^*(6)$:
+  $T_0=R_{D_3}[0]\tri(\ts)$ and $T_k=R_{D_3}[k]R_x(a_k)R_y(b_k)R_z(c_k)\tri(\ts)$ for $k=1,\dots,5$. If
+  $|a_k|,|b_k|\le 2.5^\circ$ and $|c_k|\le 60^\circ$ and the six triangles form a packing, then $x=0$
+  (Lean: \lean{local\_L25}).
+\item[Shrink.] Let $P$ be a packing at $\theta$ and let $\theta'<\theta$. Replace each triangle by the concentric
+  triangle of angle $\theta'$ with the same frame. The result is a packing whose closed triangles lie in the open
+  triangles of $P$ (Lean: \lean{Final.shrinkP}).
+\item[Combination.] Given a packing at $\ts$, shrink it to $\theta_t$ and apply Global$(\theta_t)$. Then transfer the
+  normalizing isometry back to $\ts$, write the result in body coordinates, and apply $L(2.5^\circ)$.
+  For $\theta>\ts$, shrinking to $\ts$ produces $q^*(6)$, whose triangles touch. But the shrunken closed
+  triangles lie in disjoint open triangles, a contradiction.
+\end{description}
+
+\section{Configuration space, symmetry and gauge}\label{sec:gauge}
+
+A configuration of six congruent equilateral triangles is a 6-tuple of rotations applied to the reference
+triangle, up to cyclic relabeling of each triangle's vertices. This is an $18$-dimensional space. Every equilateral
+triangle with edge cosine $c$ is $Q\tri(\theta)$ for a rotation $Q$, up to a cyclic relabeling (Lean:
+\lean{Global.pose}), and a mirrored packing is again a packing.
+
+We write triangle $k$ as $F_k\tri(\theta)$ with ZYZ Euler angles $F_k=R_z(\psi_k)R_y(t_k)R_z(\sigma_k)$. Its center
+is $(\sin t_k\cos\psi_k,\sin t_k\sin\psi_k,\cos t_k)$, and $\sigma_k$ is defined modulo $2\pi/3$.
+Dividing by the rotation group removes three dimensions. The \emph{box0 gauge} (Lean: \lean{Global.normal})
+is as follows.
+\begin{itemize}
+\item $T_0$ is at the north pole with spin $0$.
+\item $(T_0,T_1)$ is a closest pair of centers.
+\item $t_1\le\pi/2$, because any five unit vectors include two with nonnegative dot product.
+\item $\psi_1\in[0,\pi/3]$, using the rotations by $2\pi/3$ about the pole and the mirror $y\mapsto -y$.
+\item $\sigma_k\in[0,2\pi/3)$ and $\psi_k\in[0,2\pi)$.
+\item $t_k\ge 2r(\theta_t)$, where $r$ is the inradius, because inscribed disks are disjoint.
+\item $t_2\le t_3\le t_4\le t_5$.
+\end{itemize}
+This leaves 15 variables $(t_k,\psi_k,\sigma_k)_{k=1}^5$ in an explicit box \lean{box0}. Its binary64 endpoints
+are proved to contain the real gauge region by outward rounding (\lean{Global.box0\_kmem}).
+
+\section{The global certificate}\label{sec:global}
+
+\subsection{The problem}
+The global problem is a disjunction of \emph{atoms} over the 15 gauge variables, stated at $\theta_t$
+(problem file \texttt{n6.problem}, FNV-1a hash \texttt{7f22e4c5bf7fbd96}):
+\begin{itemize}
+\item 14 \emph{closest-pair} atoms $d_{ij}-t_1<0$ for pairs other than $(0,1)$, and 3 \emph{order} atoms
+  $t_k-t_{k+1}>0$. Each contradicts the gauge.
+\item 15 \emph{tab} atoms, one per pair of triangles. Take a pair at center distance $w$ with relative spins
+  $a,b$ (spin minus bearing, modulo $2\pi/3$). The atom holds if $w$ is below a tabulated touching distance
+  $L(a,b)$ and one of 15 \emph{witness atoms} holds. The witness atoms are 6 vertex-in-triangle atoms and
+  9 edge-crossing atoms, each with margin $2^{-40}$. The table \texttt{tab\_d2} has $1200\times1200$ cells of
+  width $0.1^\circ$ in $(a,b)$. For each cell, a separate certified computation shows that some witness atom
+  holds on $[z_{\mathrm{lo}},L]\times\text{cell}$. A refined table (\texttt{tab\_d2f}) is used for the hardest roots.
+\item One \emph{collar family} of 4,320 rows, one per labeled copy of $q^*(6)$ in the gauge: 6 choices of the
+  pole triangle, 3 spins, 2 reflections and 120 orderings of the rest. Only 720 rows are distinct. A row holds if
+  every center $k$ has $\cos d(c_k,\text{row}_k)\ge c_W$, i.e.\ is within the collar $W$ of the row.
+\end{itemize}
+The claim is that on all of \lean{box0} some atom holds. A tab atom means two triangles overlap, and a
+closest-pair or order atom contradicts the gauge. So for a packing only the collar family can hold.
+
+\subsection{Certificate format and checking}
+The certificate is a bisection tree over the box, written in realfp's grid certificate format.
+Each leaf names an atom that holds on the whole leaf box. This is verified by evaluating the atom's expression
+tape in binary64 interval arithmetic with directed rounding. The checker is a Boolean function written in
+Lean (\lean{checkGridX} and its batched variants), with a soundness theorem proved in Lean. For speed,
+compiled code evaluates it: an \lean{implemented\_by} attribute delegates it to a C tape walker, and the
+\lean{native\_decide} results are therefore only as reliable as that code. The soundness theorem turns
+\oq\lean{checker = true}'' into \oq for every real point of the box, some atom holds.''
+
+\subsection{The computation}
+The campaign was run in stages:
+\begin{enumerate}
+\item a pass-0 split of \lean{box0} (1,161,395 jobs) leaving 46,572 open roots;
+\item a bulk stage over 187 shards at collar $W=2.0^\circ$: 635,114,394 nodes in about 13.7 CPU hours, closing
+  46,562 roots;
+\item reruns of 5 roots near the caps (71,244,489 nodes), so that the bulk and cap stages together used
+  706,358,883 nodes;
+\item multi-pass fine chains, with the refined table and a $2.5^\circ$ collar, for the 5 roots near the
+  antiprism (roots 7035, 7042, 7043, 8643, 8651).
+\end{enumerate}
+The $2.0^\circ$ bulk claim is weakened to $2.5^\circ$ in Lean (\lean{n6\_claim\_weaken}). The certificate data
+(about 2.88\,GB of chunks) are embedded in 1,413 generated Lean modules, and the whole campaign becomes one
+theorem in realfp:
+\begin{lstlisting}
+theorem RealFP.N6.NDFull.n6_campaign_box0 :
+    ∀ xs : List ℝ, KMem (box0Bits6.map fun p => (⟨p.1, p.2⟩ : KI)) xs →
+      XHolds (n6Prob { collar := c25 }) [tab_d2] xs
+\end{lstlisting}
+It rests on 772 \lean{native\_decide} checks: 654 over the campaign chunks, 51 for the pair table, and 67 for
+the refinement table.
+
+\subsection{From atoms to geometry}
+The N6 formalization interprets each atom geometrically.
+\begin{itemize}
+\item Closest-pair and order atoms contradict the gauge (\lean{Global.plain\_not\_holds}).
+\item A holding tab atom yields two overlapping triangles (\lean{Tab.tab\_overlap}). This needs four things.
+  The first is the pair frame (\lean{Tab.pair\_transport}): the pair is congruent to $A=R_z(a)\tri$ at the pole
+  and $B=R_y(w)R_z(b+\pi)\tri$. The second is the geometric meaning of the witness atoms: a vertex strictly inside
+  the other triangle, or two edges crossing transversally (\lean{Tab.not\_disjoint\_of\_cross}). The third is the
+  cap and hemisphere cases. The fourth is \emph{Obligation A}: the witness atoms use binary64 values of $\sin R$,
+  $\cos R$ and $\tfrac{\sqrt3}{2}\sin R$, which are within $2^{-49}$ of the exact values, so each dot product moves
+  by at most $10\cdot2^{-48}\ll2^{-40}$.
+\item A holding collar row puts all centers within $2.5^\circ$ of the corresponding exact copy of $q^*(6)$.
+  The rows are binary64 approximations. Lean checks in 128-bit dyadic arithmetic (\lean{c6\_ok}) that each row is
+  within $2^{-36}$ per component of the exact copy
+  $S^{\mathrm{refl}}R_z(-2\pi m/3)\,\mathrm{frame}_a^{\mathsf T}\,\mathrm{frame}_{\sigma(k)}e_z$
+  (\lean{Global.C6.c6\_row}).
+\end{itemize}
+Together these give Global$(\theta_t)$ (\lean{Global.a5\_ct}).
+
+\section{The local collar certificate}\label{sec:local}
+
+\subsection{Reduction to a box}
+In body coordinates, the center of $T_k$ is $R_{D_3}[k]\,E\,e_z$ with $E=R_x(a)R_y(b)R_z(c)$ and
+$E e_z=(\sin b,-\sin a\cos b,\cos a\cos b)$. So the geodesic distance $d$ to the reference center satisfies
+$\cos d=\cos a\cos b$, and $|a|,|b|\le d$. The spin $c$ is defined modulo $2\pi/3$, so it can be taken in
+$[-60^\circ,60^\circ]$. Hence $L(2.5^\circ)$ reduces to the box
+\[
+B=\{x\in\R^{15}: |a_k|,|b_k|\le 2.5^\circ,\ |c_k|\le 60^\circ,\ k=1,\dots,5\}.
+\]
+
+\subsection{The local problem}
+The local problem \lean{PL} has 18 variables: the 15 body coordinates and the three parameters
+$(\theta,t,\varphi)$. The parameters are never split. Their boxes are binary64 hulls of a 128-bit Krawczyk
+enclosure of $(\ts,t^*,\varphi^*)$ (\lean{Center.starParam\_bsT}). The atoms of \lean{PL} are:
+\begin{itemize}
+\item 90 conjunctive \emph{vin} atoms, one for each ordered pair $i\ne j$ and vertex $p$. Each says that
+  $g_{ipja}\le -2^{-1074}$ for all $a=0,1,2$, i.e.\ vertex $p$ of $T_i$ is strictly inside $T_j$.
+\item one hand-off atom $H$: $|c_k|\le w_c$ for all $k$, where $w_c=\mathrm{RD}(2.5^\circ)$.
+\end{itemize}
+The problem text (17,019,952 bytes, SHA-256 \texttt{847257a4\ldots61b5}) is produced by a Python generator
+(\texttt{gen\_local.py}). Lean builds the same problem from its own definitions (\lean{problemTextW PL}), and the
+two texts are byte-identical. Lean also proves that the expressions of \lean{PL} denote the real
+geometric quantities (\lean{N6/Local/Denote.lean}, \lean{Body.lean}).
+
+\subsection{Weighted leaves}
+Plain interval leaves would need far too many boxes near $q^*(6)$, where the configuration is tight. The
+certificate therefore also uses \emph{weighted-combination leaves} (wleaf). Such a leaf names a few terms; each term is a conjunctive vin atom, one designated \emph{slack} component $h_m$ of it (an incidence function), and a dyadic weight $w_m>0$. On the leaf box the checker proves that every other component (the \emph{guards}) of each named atom holds, and that $\sum_m w_m h_m<0$, using a centered or second-order interval enclosure of the combined function. Then at every point some $h_m$ is negative, so that term's atom holds: a vertex is strictly inside another triangle. The weights come from the linearized and LP leaves of the arb computation described below. The soundness of this leaf type, of the conjunctive atoms and of the fixed parameters is proved in realfp (branch \texttt{wip-wleaf}).
+
+\subsection{Production and checking}
+The tree was produced in two phases. First, an arbitrary-precision branch and bound (arb ball arithmetic, 15
+dimensions, 1,024 tasks) found leaves of vin, linearized and LP-weighted types. An independent Python verifier
+rechecked it: 277,982 boxes and 3,068,617 slabs with no failures, and its negative tests were rejected.
+Second, a C producer (\texttt{wprod.c}) re-derived each task's leaves in realfp's binary64 interval arithmetic
+and emitted them in the wleaf format, checking each task with realfp's checker \lean{rfg\_check\_w}. The
+assembled certificate \texttt{local25w.hex} has 313,216,988 bits (78,304,248 bytes of hex), with SHA-256
+\texttt{1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c}. A single-pass check of the whole tree
+over the full box took 1,503\,s.
+
+In Lean, the theorem
+\begin{lstlisting}
+theorem cert_ok : checkGridWT DL 0 hexL ((boxes bsL).map toIC) = true := by native_decide
+\end{lstlisting}
+runs the same checker under \lean{native\_decide} (about 1,740\,s), and \lean{proveW} turns it into the statement
+that every point of \lean{bsL} satisfies some atom of \lean{PL}. The theorem \lean{local\_L25\_of\_cert} then
+gives a dichotomy. Either a vertex is strictly inside another triangle, which is impossible in a packing
+(\lean{Wedge.not\_disjoint\_of\_vertex}), or $x$ lies in the hand-off box $H$. The certificate file is not
+part of the Lean sources. It is read with \lean{include\_str}, and its SHA-256 is also checked inside Lean
+(\lean{hex\_sha}). Soundness does not need the digest, since \lean{cert\_ok} is a statement about the file actually read.
+
+\section{The center}\label{sec:center}
+
+It remains to show that the only packing in the hand-off box
+$H=\{|a_k|,|b_k|,|c_k|\le 0.04363324\}$ (about $2.5^\circ$) is $x=0$ (Lean: \lean{Psatz.psatz\_centre},
+\lean{Wedge.local\_H}). Interval subdivision alone fails here, because $q^*(6)$ is not infinitesimally rigid.
+
+\paragraph{Wedge side condition.}
+Take any of the 18 interior incidences. On $H$, the vertex $p$ of $T_i$ lies strictly inside the \emph{other two}
+edge half-spaces of $T_j$ (36 interval checks with margin $1/100$). So if $g_m<0$, the vertex is strictly inside
+$T_j$ and the interiors meet. Hence a packing in $H$ has $g_m(x)\ge0$ for all 18 $m$ (\lean{Wedge.gm\_nonneg}).
+
+\paragraph{First order.}
+Let $J$ be the $18\times15$ Jacobian of $(g_m)$ at $x=0$. The $D_3$-symmetric flex direction $d_{\mathrm{sym}}$
+satisfies $Jd_{\mathrm{sym}}=0$ with $d_{\mathrm{sym}}\neq0$ (from $D=0$), so $\operatorname{rank}J\le14$ (\lean{Flex.flex}).
+A vector $\lambda$ with $J^{\mathsf T}\lambda=0$ is constructed exactly. Four coordinates are fixed rationals,
+the other fourteen come from a verified $14\times14$ interval solve, and the fifteenth equation follows from the
+flex relation. Every $\lambda_m>0.0301$ (\lean{Flex.lam\_ker}, \lean{Flex.lam\_pos}).
+
+\paragraph{Taylor expansion.}
+Along rays $s\mapsto g_m(sx)$, each derivative of $R_xR_yR_z$ inserts a generator of norm 1. This gives explicit
+word-sum formulas for the derivatives and a bound $|g_m^{(n)}|\le L_1^n|N||V|$. A third-order Taylor
+expansion with Lagrange remainder follows (\lean{Psatz.gm\_taylor}).
+
+\paragraph{The multiplier argument.}
+Let $\Lambda=\lambda+K_0x$ for a fixed matrix $K_0$. On $H$, $\Lambda>0$, so at a packing in $H$ we have
+$0\le\sum_m\Lambda_mg_m(x)$. Since $\lambda^{\mathsf T}J=0$, the linear term cancels and
+\[
+\sum_m\Lambda_mg_m=-x^{\mathsf T}Qx+\sum_jx_j\,x^{\mathsf T}C_jx+\sum_m\frac{(K_0x)_m}{6}\sum_jx_j\,x^{\mathsf T}S_{mj}x+\sum_m\Lambda_mR_m .
+\]
+Each cubic object and slice $T$ is dominated by $B=\gamma I+k\,dd^{\mathsf T}$, via two positive-definiteness checks
+$B\pm T\succ0$. The remainder is bounded by $L_1^4|N||V|/24$ with $L_1^2\le\alpha|x|^2+\beta(d\cdot x)^2$. This gives
+$\sum_m\Lambda_mg_m\le-x^{\mathsf T}Mx$ with $M=Q_s-\Gamma I-K\,dd^{\mathsf T}$, and $M$ is positive definite
+by an interval Cholesky check. Hence $x=0$.
+
+The certificate constants (word-coefficient enclosures, $K_0$, $d$, $\gamma$, $k$, $\Gamma$, $K$) come from
+an untrusted floating-point search (\texttt{psatz.py}, converted by \texttt{b5gen.py}). Lean checks them by realfp
+interval computations and rational arithmetic, all under \lean{native\_decide}. Combining this with the wedge
+condition gives \lean{Wedge.local\_H}, and adding the collar certificate gives $L(2.5^\circ)$.
+
+\section{Shrinking and the final assembly}\label{sec:final}
+
+\paragraph{Frame-preserving shrink.} For $c<c'<1$, the closed triangle $F\tri(c')$ lies in the open triangle
+$F\tri(c)$ (\lean{Final.shrinkP}). Here $c$ is the edge cosine, so $c<c'$ means $\tri(c)$ is the larger triangle.
+
+\paragraph{Uniqueness at $\ts$ (\lean{star\_congr}).}
+Let $P$ be a packing at $c^*$ and shrink it to $c_t=c(\theta_t)$. By Global$(\theta_t)$ there are an isometry and a copy
+$(a,\mathrm{refl},m,\sigma)$ such that all centers are within $2.5^\circ$ of the copy. In a fixed frame, the vertices
+of $\tri(c)$ are determined linearly by those at another edge cosine (Lean: \lean{transfer}), so the congruence
+carries back to $c^*$. Put $D=S^{\mathrm{refl}}R_z(-2\pi m/3)$ and $B=\mathrm{frame}_0\,D^{\mathsf T}$. Then every
+triangle $k$ becomes $\mathrm{frame}_{\pi(k)}O_k\tri(c^*)$ with $O_0=I$ and $(O_k)_{22}\ge\cos2.5^\circ$. XYZ angles with a
+spin reduction give body coordinates in $B$, and $L(2.5^\circ)$ forces them to be zero, so $P\cong q^*(6)$.
+
+\paragraph{Nonexistence above $\ts$ (\lean{star\_empty}).}
+Let $P$ be a packing at $c<c^*$. Its shrink to $c^*$ is congruent to $q^*(6)$. In $q^*(6)$, vertex $1$ of
+triangle $0$ lies in closed triangle $1$ ($E_1=0$, together with two interval sign checks, \lean{contact\_ok}). But the
+shrunken closed triangles lie in the disjoint open triangles of $P$, a contradiction.
+
+The remaining statements \lean{n6\_nonempty\_iff} and \lean{n6\_angle} follow from shrinking, the existence of
+$q^*(6)$, the monotonicity of $c(\theta)$, and $\pi/3<\ts<\pi$.
+
+\section{The Lean formalization}\label{sec:lean}
+
+\subsection{Layout}
+The project \texttt{lean-n6} uses Lean \texttt{v4.36.0}, Mathlib \texttt{v4.36.0} (commit \texttt{fc4f59e}), and realfp
+at commit \texttt{c437938} (branch \texttt{wip-wleaf}, subdirectory \texttt{RealFPMathlib}). Table~\ref{tab:lines}
+lists the N6 sources at commit \texttt{729c3db} of \texttt{schlafly1/sphere-packing}, branch \texttt{wip-lean-n6}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lrrl}
+\toprule
+directory & files & lines & content\\
+\midrule
+\texttt{SphereTriangles} & 5 & 648 & vendored basic definitions from the $N=5$ proof\\
+top level & 5 & 487 & packings, definitions, $\ts$, shrink, statement\\
+\texttt{Center} & 4 & 300 & Krawczyk enclosures of $(\ts,t^*,\varphi^*)$\\
+\texttt{Exist} & 4 & 825 & $q^*(6)$ is a packing\\
+\texttt{Flex}, \texttt{Lambda} & 6 & 1{,}012 & contacts, Jacobian, flex, multiplier $\lambda$\\
+\texttt{Psatz} & 10 & 1{,}605 & Taylor expansion and center certificate\\
+\texttt{Wedge} & 5 & 386 & wedge side condition, $H$\\
+\texttt{Global} & 11 & 6{,}131 & gauge, atoms, collar rows (incl.\ 4{,}446 lines of generated data)\\
+\texttt{Tab} & 8 & 1{,}212 & tab atoms imply overlap\\
+\texttt{Local} & 5 & 565 & local problem, certificate replay\\
+\texttt{Final} & 5 & 761 & shrink, $D_3$, Euler angles, assembly\\
+\midrule
+total & 68 & 13{,}932 & about 9{,}440 hand-written\\
+\bottomrule
+\end{tabular}
+\caption{Lean sources of the N6 library (\texttt{wc -l}). Generated data: \lean{Global/C6Data.lean}
+(4,446 lines), \lean{Psatz/Data.lean} and \lean{Wedge/Data.lean}. Not counted: realfp itself and realfp's
+generated campaign modules.}\label{tab:lines}
+\end{table}
+
+\subsection{Axioms}
+For each of \lean{n6\_main}, \lean{n6\_nonempty\_iff} and \lean{n6\_angle}, \lean{\#print axioms} lists 826 axioms:
+\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}, and 823 auxiliary axioms created by
+\lean{native\_decide}.
+\begin{center}\small
+\begin{tabular}{lrl}
+\toprule
+origin & count & content\\
+\midrule
+\texttt{RealFPGridN6NDGen} & 654 & global campaign chunks, open-box and link checks\\
+\texttt{RealFPGridN6FineGen} & 67 & refined pair-table certificate\\
+\texttt{RealFPGridN6TabGen} & 51 & pair-table certificate\\
+\texttt{N6} & 51 & Krawczyk, enclosures, $\lambda$, center, wedge, rows, \lean{cert\_ok}, \lean{contact\_ok}\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is no \lean{sorryAx} and no other axiom. The N6 sources contain no \lean{sorry}, \lean{admit} or
+\lean{axiom} declarations. The local theorem \lean{local\_L25} alone uses 25 \lean{native\_decide} axioms.
+
+\subsection{Trust base}
+\begin{center}\small
+\begin{tabular}{p{0.24\textwidth}p{0.68\textwidth}}
+\toprule
+level & what is trusted\\
+\midrule
+kernel-checked & Lean's kernel and the three standard axioms. This covers the definitions, the statement, all of the
+geometry and analysis, the checker soundness theorems, and the glue.\\
+\lean{native\_decide} & In addition: the Lean compiler and runtime, the C compiler, and the compiled code that
+evaluates the 823 Boolean checks. This includes realfp's C interval kernels (directed rounding, with
+correctly rounded transcendental functions from CORE-MATH), the C tape walkers \texttt{grid\_x.c} and
+\texttt{grid\_w.c} reached through \lean{implemented\_by}, the C math library, and IEEE~754 hardware.\\
+outside checks & None is needed for the theorem. The C producers, the Python generators, the arb computations
+and the Python verifier only produced or cross-checked the certificates.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The certificate files are inputs, not trusted components. A wrong or corrupted certificate makes a check return
+\lean{false} and the build fail. It cannot make a false statement provable. What has to be trusted is the
+evaluation of the checker.
+
+\section{Compute statistics and reproduction}\label{sec:repro}
+
+\begin{center}\small
+\begin{tabular}{lr}
+\toprule
+item & value\\
+\midrule
+global bulk and cap stages & 706{,}358{,}883 nodes; bulk 13.7 CPU h\\
+campaign data embedded in Lean & 2{,}879{,}421{,}267 bytes in 1{,}413 generated modules\\
+build of \lean{RealFPGridN6NDFull} (2 threads) & 69 min, 3.9 GB peak RSS per process\\
+local certificate & 313{,}216{,}988 bits, 1{,}024 tasks\\
+single-pass C check of local certificate & 1{,}503 s, 0.25 GB RSS\\
+Lean module with \lean{cert\_ok} & about 1{,}757 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+Times are for a 4-core cloud machine with 15\,GB of memory and no GPU. The repository folder \texttt{n6/} gives
+exact steps. They are: install the pinned toolchain; fetch Mathlib's cache; generate realfp's campaign, table and
+refinement modules from the hosted campaign data (the generators check the SHA-256 of every input); fetch the
+local certificate and check its SHA-256; build \lean{N6} and the axiom audit; and run \lean{\#print axioms}. The
+folder also contains the producers, problem generators, manifests and checksums used to regenerate both certificates.
+
+\section{Remarks}
+\begin{enumerate}
+\item The formal proof pins $\ts$ only to about ten significant digits. The value $96.000227945755203111^\circ$ quoted
+  elsewhere comes from an arbitrary-precision computation outside Lean.
+\item The trust base includes compiled code (\lean{native\_decide}). A kernel-only check of the campaign is
+  not feasible at this size.
+\item The realfp commit used is on a work-in-progress branch (\texttt{wip-wleaf}) that has not yet been merged into
+  realfp's main branch.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{FejesToth1953} L.~Fejes T\'oth, \emph{Lagerungen in der Ebene, auf der Kugel und im Raum}, Springer-Verlag, Berlin, 1953.
+\bibitem{Hales2017} T.~Hales et al., \emph{A formal proof of the Kepler conjecture}, Forum Math. Pi \textbf{5} (2017), e2, 1--29.
+\bibitem{Krawczyk1969} R.~Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969), 187--201.
+\bibitem{Lean4} L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in: Automated Deduction -- CADE 28, Lecture Notes in Comput. Sci. \textbf{12699}, Springer, 2021, 625--635.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+\bibitem{Moore1966} R.~E. Moore, \emph{Interval Analysis}, Prentice-Hall, Englewood Cliffs, NJ, 1966.
+\end{thebibliography}
+
+\end{document}

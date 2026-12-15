@@ -1,0 +1,30 @@
+{
+ "units": 1076,
+ "missing": 0,
+ "tasks_structure_checked": 1024,
+ "kinds": {
+  "vin": 11462,
+  "lin": 40294,
+  "split": 138479,
+  "lp": 85938,
+  "psatz": 1809
+ },
+ "totals": {
+  "node_or_structure_failures": 0,
+  "nodes": 277982,
+  "slabs": 3068617,
+  "slab_nodes": 266520,
+  "vin_recorded_ok": 11462,
+  "fbbt_steps": 26911809,
+  "box_emptied_by_own_fbbt": 53714,
+  "own_C_inside_cert_C": 140288,
+  "lp_recorded_ok": 72518
+ },
+ "failures": [],
+ "nfail_units": 0,
+ "core_seconds": 7415.7,
+ "stage1_domain.json": true,
+ "wedge.json": true,
+ "ALL_OK": true,
+ "verifier_sha256": "850259817c9c12fae1676044e6bf3e257b1f13cb63910386e30a5ebaf9dc4cd1"
+}

@@ -1,0 +1,16 @@
+# Principal N=6 artifacts (sha256 of the file bytes unless noted). Box paths are where they were produced.
+1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c  local25w.hex            (local wleaf certificate, 78,304,248 bytes; box: /workspace/n6proto/wleaf/final/local25w.hex)
+847257a4b972027aa4a9bb81c069196f5613fb1ede4bb95713e57f2c297e61b5  local25w.problem        (local problem, 17,019,952 bytes, fnv1a64 46c49fbcddc8891d; regenerate with local/wleaf/run_gen.py)
+2e4c4f9990b8227c8857643d6f74a8f294b39cd97e15a7c2a81ea640382c9893  n6.problem              (global bulk problem, fnv 7f22e4c5bf7fbd96; in global/)
+7bd8e7d5aa98efde8394061c31718fb88d2583f255e895ee9700b449d6c19170  tab_d2.table            (pair table, 23,043,863 bytes; format sha (bytes before trailer) 9c8719bd5b785a80f3e619957505a1457ed91a549377a06f5d84f374f88dadaa)
+0922e0aced5fdf56653326cecad86bd111122b1583b4584feb45a0ff4ff4ac7a  tab_fine_v2.refine      (refinement table, 31,297,697 bytes; body sha 42be4b53b893f8972d5a7f0525b7605d9541e3ed7f674f8b435fca7c4a11a491)
+226e6edd9d72aba2e5f2dd0f7cee6180c4c38bd7446bb6ecd687f20398c076a0  n6_best.json            (antiprism vertices used for the 4,320 collar rows; in global/)
+a54d2a10c995f940d3b08ffdeba7cc7812d1348e3e6372214507f0810bbd1855  bulk/pass0/cuts.chunk
+eb028f278ce691c43ca498147511fc7fb524a49928dab2939f6406e07090d5f5  bulk/pass0/cuts.roots
+8d41b2a86f6c3a26ef739844e75f3b63592fffbc8d48d4d18d93b027fd59d6d0  bulk/nearroots/stage2_roots.txt
+6a696b25b6106067efc1ebc2cc0ee4d13bac3f630a9e261389911bb20cfeb144  bulk/caproots/manifest.txt
+e273ebb7a5a19297ff4c603f40998f49ac81c24d572da57f0d148f0ee5df90e9  bulk/nearroots/manifest.txt
+a9d7386d5f2f955523fad5f29d789d7f4be375428f380d211830071ad5f9b1ca  bulk/nearroots/fine/manifest.txt
+5998626d989ac89a938895edd45bd55d05776c01b41d6c33b2e81edb3e55d8ae  bulk/MANIFESTS.txt
+# Full input lists: campaign_inputs.sha256 (57,778 files, 2,909,688,890 bytes, every file realfp's grid/n6/gen_ndfull.py reads),
+# tab_jobs.sha256 (50 files), fine_jobs.sha256 (134 files), local25_arb_tree.sha256 (2,052 files), wleaf_task_trees.sha256 (1,024 files).

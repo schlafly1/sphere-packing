@@ -1,0 +1,56 @@
+{
+ "shard": 133,
+ "roots": [
+  33250,
+  33500
+ ],
+ "problem_fnv": "7f22e4c5bf7fbd96",
+ "rows_sha256": "226e6edd9d72aba2e5f2dd0f7cee6180c4c38bd7446bb6ecd687f20398c076a0",
+ "closed": 250,
+ "unresolved": [],
+ "nodes": 1485670,
+ "bits": 17723580,
+ "cpu_secs_closed": 88.09,
+ "cpu_secs_unresolved": 0,
+ "nodes_unresolved": 0,
+ "chunk_bytes": 4632895,
+ "verify_lean": {
+  "tested": 250,
+  "accepted": 250,
+  "rejected": 0,
+  "ok": true,
+  "line": "lean rfg_check_x: 250 trees, 250 accepted, 0 rejected, 2.8 s"
+ },
+ "selfcheck": {
+  "roots": 2,
+  "leaves": 7457,
+  "checked": 300,
+  "bad": 0,
+  "kinds": {
+   "plain": 149,
+   "tab": 151
+  },
+  "secs": 0.3,
+  "roots_idx": [
+   33355,
+   33367
+  ]
+ },
+ "selfcheck_ok": true,
+ "manifest_txt_sha256": "5557a9d3d4a3548510abbe2fffa8494babd1354ccbb0ec07e21b1d7bd62f9133",
+ "wall": 3.5,
+ "remote_host": "g700",
+ "remote_json": {
+  "roots": [
+   33250,
+   33500
+  ],
+  "nodes": 1485670,
+  "failed_roots": 0,
+  "bits": 17723580,
+  "secs": 88.09,
+  "slow_trig": 28169155,
+  "quad": 459945
+ },
+ "remote_trees_sha256": "2bd378f430da7dc90dc59f84540def4ec9733185b6f6648a04d16a6b250e2240"
+}

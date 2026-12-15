@@ -1,0 +1,23 @@
+#!/bin/sh
+# pack_release_assets.sh OUT_DIR - pack the hosted N=6 assets from the build machine's tree (box paths).
+# Not run yet: the release n6-data-v1 has not been created; creating it needs Roger's approval.
+set -eu
+O=${1:?usage: pack_release_assets.sh OUT_DIR}; mkdir -p "$O"
+HERE=$(cd "$(dirname "$0")/.." && pwd)
+P=/workspace/n6proto
+xz -T0 -9 -c $P/wleaf/final/local25w.hex > "$O/local25w.hex.xz"
+# campaign: exactly the files gen_ndfull.py reads, split into two tars (check each is under 2 GiB)
+awk '{print "bulk/"$2}' "$HERE/checksums/campaign_inputs.sha256" > "$O/campaign.list"
+n=$(wc -l < "$O/campaign.list"); h=$((n / 2))
+head -n $h "$O/campaign.list" > "$O/c1.list"; tail -n +$((h + 1)) "$O/campaign.list" > "$O/c2.list"
+tar -C $P/producer -cf "$O/n6-campaign-part1.tar" -T "$O/c1.list"
+tar -C $P/producer -cf "$O/n6-campaign-part2.tar" -T "$O/c2.list"
+T=$(mktemp -d); mkdir -p $T/tables
+cp $P/producer/data/tab_d2.table $P/producer/data/fine/tab_fine_v2.refine $T/tables/
+cp -r /workspace/realfp-notes/n6mvs/tabcheck/jobs $T/tables/tabjobs
+cp -r /var/tmp/n6fine/jobs $T/tables/finejobs
+tar -C $T -cf "$O/n6-tables.tar" tables
+tar -C $P/local25 -cf "$O/local25-arb-tree.tar" cert_W2.5_wc2.5
+rm -rf "$T" "$O"/*.list
+(cd "$O" && sha256sum local25w.hex.xz n6-campaign-part*.tar n6-tables.tar local25-arb-tree.tar > ASSETS.sha256)
+ls -l "$O"

@@ -1,0 +1,159 @@
+{
+ "problem_fnv": "7f22e4c5bf7fbd96",
+ "rows_sha256": "226e6edd9d72aba2e5f2dd0f7cee6180c4c38bd7446bb6ecd687f20398c076a0",
+ "note": "cap-root reruns; originals stay in shard manifests as status cap",
+ "roots": [
+  {
+   "k": 7273,
+   "ok": true,
+   "nodes": 15971701,
+   "bits": 195447552,
+   "cpu_secs": 664.4385,
+   "nodecap": null,
+   "verify_lean": {
+    "tested": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "line": "lean rfg_check_x: 1 trees, 1 accepted, 0 rejected, 10.8 s"
+   },
+   "selfcheck": {
+    "roots": 1,
+    "leaves": 7985851,
+    "checked": 150,
+    "bad": 0,
+    "kinds": {
+     "tab": 121,
+     "plain": 29
+    },
+    "secs": 76.4
+   },
+   "file": "chunks/p1_007273.chunk",
+   "sha256": "b6131372935160abf92d930ba9527bbe4dbcd29649f773f0175f99b27abf0e0a",
+   "chunk_bytes": 48862694,
+   "trees_sha256": "9effe29b04d6bca510949ec5dd8175c010dbc0fc2632090df0670f04cafe8b61",
+   "status": "closed"
+  },
+  {
+   "k": 7280,
+   "ok": true,
+   "nodes": 13141651,
+   "bits": 159799632,
+   "cpu_secs": 594.4292,
+   "nodecap": null,
+   "verify_lean": {
+    "tested": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "line": "lean rfg_check_x: 1 trees, 1 accepted, 0 rejected, 8.5 s"
+   },
+   "selfcheck": {
+    "roots": 1,
+    "leaves": 6570826,
+    "checked": 150,
+    "bad": 0,
+    "kinds": {
+     "tab": 125,
+     "plain": 25
+    },
+    "secs": 59.1
+   },
+   "file": "chunks/p1_007280.chunk",
+   "sha256": "ca5462cce972735fc3dbfd66c577601bbf7fcfa9f228ba4506261cd9b3d828f7",
+   "chunk_bytes": 39950714,
+   "trees_sha256": "165ae0df46c2e81eb993e65b08c02bccd8bfa85fd709b6384992b36d9cc61aeb",
+   "status": "closed"
+  },
+  {
+   "k": 8883,
+   "ok": true,
+   "nodes": 11905101,
+   "bits": 144855220,
+   "cpu_secs": 572.435,
+   "nodecap": null,
+   "verify_lean": {
+    "tested": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "line": "lean rfg_check_x: 1 trees, 1 accepted, 0 rejected, 7.7 s"
+   },
+   "selfcheck": {
+    "roots": 1,
+    "leaves": 5952551,
+    "checked": 150,
+    "bad": 0,
+    "kinds": {
+     "tab": 138,
+     "plain": 11,
+     "fam": 1
+    },
+    "secs": 55.0
+   },
+   "file": "chunks/p1_008883.chunk",
+   "sha256": "994edbdb70c024e363e4b508d5c0e081b2c654c32402de9cbcdb6ab62bb49563",
+   "chunk_bytes": 36214611,
+   "trees_sha256": "1b1a4d8ffd33768f4820f1565e3603cc87d3d474bf1e7efa1010da9ee5e9a4cc",
+   "status": "closed"
+  },
+  {
+   "k": 8891,
+   "ok": true,
+   "nodes": 18819319,
+   "bits": 230515528,
+   "cpu_secs": 941.8776,
+   "nodecap": null,
+   "verify_lean": {
+    "tested": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "line": "lean rfg_check_x: 1 trees, 1 accepted, 0 rejected, 13.1 s"
+   },
+   "selfcheck": {
+    "roots": 1,
+    "leaves": 9409660,
+    "checked": 150,
+    "bad": 0,
+    "kinds": {
+     "tab": 131,
+     "plain": 19
+    },
+    "secs": 88.2
+   },
+   "file": "chunks/p1_008891.chunk",
+   "sha256": "8ba73d026dbaa09578fec666516b4cd48c3b4f3f20d44bda75e32dd52e6bec88",
+   "chunk_bytes": 57629688,
+   "trees_sha256": "d38cd495eaaa6643735f05516176ca7fdc7033dd461f4bcb1f310a4563c33e23",
+   "status": "closed"
+  },
+  {
+   "k": 13283,
+   "ok": true,
+   "nodes": 11406717,
+   "bits": 141358440,
+   "cpu_secs": 476.8221,
+   "nodecap": null,
+   "verify_lean": {
+    "tested": 1,
+    "accepted": 1,
+    "rejected": 0,
+    "line": "lean rfg_check_x: 1 trees, 1 accepted, 0 rejected, 7.6 s"
+   },
+   "selfcheck": {
+    "roots": 1,
+    "leaves": 5703359,
+    "checked": 150,
+    "bad": 0,
+    "kinds": {
+     "tab": 125,
+     "plain": 25
+    },
+    "secs": 53.0
+   },
+   "file": "chunks/p1_013283.chunk",
+   "sha256": "eb04887af5fce7d7f0901683b7b768ba664eb30eb27d2f948c0daba59dfc52c9",
+   "chunk_bytes": 35340418,
+   "trees_sha256": "d023ef4ac7a8882fe49f0a268b4855f404af03ed85d7770fdb1acaea719f16c7",
+   "status": "closed"
+  }
+ ],
+ "manifest_txt_sha256": "6a696b25b6106067efc1ebc2cc0ee4d13bac3f630a9e261389911bb20cfeb144"
+}
