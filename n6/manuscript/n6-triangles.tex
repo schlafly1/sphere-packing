@@ -493,6 +493,7 @@ evaluation of the checker.
 item & value\\
 \midrule
 global bulk and cap stages & 706{,}358{,}883 nodes; bulk 13.7 CPU h\\
+regenerating all campaign data (byte-identical) & about 22 CPU h\\
 campaign data embedded in Lean & 2{,}879{,}421{,}267 bytes in 1{,}413 generated modules\\
 build of \lean{RealFPGridN6NDFull} (2 threads) & 69 min, 3.9 GB peak RSS per process\\
 local certificate & 313{,}216{,}988 bits, 1{,}024 tasks\\
@@ -505,8 +506,17 @@ Times are for a 4-core cloud machine with 15\,GB of memory and no GPU.
 
 The repository folder \texttt{n6/} gives exact steps to reproduce the proof. The local certificate (18.6\,MB as an
 xz stream) and the arb tree it was derived from (42.5\,MB, in three parts) are committed there in compressed
-form, with SHA-256 sums of both the compressed and the decompressed data. Only the global campaign data, about
-2.9\,GB, must be fetched separately. The steps are: install the pinned toolchain; fetch Mathlib's cache; generate
+form, with SHA-256 sums of both the compressed and the decompressed data, and so are the pair table, the refinement
+table and their job files (13.2\,MB compressed). The global campaign data, about 2.9\,GB in 57,778 files, are not
+stored: a script clones realfp at the pinned commit, builds the three producers (byte-identical to the binaries
+used in the campaign), and reruns pass~0, the 187 bulk shards, the 5 cap roots, the near roots and the fine chains
+in the original order with the original parameters. The producers are single threaded and use directed-rounding
+interval arithmetic with no random choices, so the output is identical byte for byte to the original; the script
+checks every file against the recorded SHA-256 sums. A full run takes about 22 CPU hours. Pass~0, both files, two
+complete shards, random samples from every stage, one cap root and all near and fine tops were checked this way.
+Only the shard manifests, which record wall-clock times, are taken from the repository; they are checked by
+digest. Hosting the data is therefore optional. The steps are: install the pinned toolchain; fetch Mathlib's
+cache; regenerate (or download) the campaign data; generate
 realfp's campaign, table and refinement modules from the campaign data (the generators check the SHA-256 of every
 input); restore the local certificate and check its SHA-256; build \lean{N6} and the axiom audit; and run
 \lean{\#print axioms}. The folder also contains the producers, problem generators, manifests and checksums used to

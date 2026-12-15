@@ -1,0 +1,8 @@
+# n6/global/data: compressed table inputs (unpack: scripts/regen_campaign.py --stage tables). sha256 of the uncompressed files and of the stored files.
+7bd8e7d5aa98efde8394061c31718fb88d2583f255e895ee9700b449d6c19170  tab_d2.table
+0922e0aced5fdf56653326cecad86bd111122b1583b4584feb45a0ff4ff4ac7a  tab_fine_v2.refine
+fddc0e89986c9358bb9385d719029e6f48212842253271730e259f08d3854f8b  tab_d2.table.xz
+6f9e9d7894945cd46a48896ee76ea728cd2ccd37eba3673b5c1ff01abf3b533b  tab_fine_v2.refine.xz
+c55457995efffa37e916963ebbd31ed7e3dab79ce31047a115663fe6d9445637  tabjobs.tar.xz
+744ca2cd0386c0eea2c5fd09b1bd288e03a11ea5e038ba675a61bc9f5e04bc29  finejobs.tar.xz
+6e0427b12d0f458ddb45cc032d1ef1791d9e0e7938ecaa3523ae4ad53de0cdae  fine_proto_overlay.txt

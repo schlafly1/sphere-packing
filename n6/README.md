@@ -19,33 +19,34 @@ The theorem is formalized in Lean 4 in [`../lean-n6`](../lean-n6) as `N6.n6_main
 | `manuscript/` | the paper (LaTeX source and PDF) |
 | `audit/` | `#print axioms` file and its output (Dec 14, 2026, from the built tree) |
 | `checksums/` | SHA-256 of every input: `SHA256SUMS` (main artifacts), `campaign_inputs.sha256` (all 57,778 files read by realfp's campaign generator), `tab_jobs.sha256`, `fine_jobs.sha256`, `local25_arb_tree.sha256`, `wleaf_task_trees.sha256` |
-| `global/` | global problem `n6.problem`, `n6_best.json`, `CONVENTIONS.md` with its checks, producer sources (`producer-src/`: `gen_problem.py`, `n6prod*.c`, `mkchunk.py`, self-checks), and the bulk-run summary and manifests (`bulk/`: `SUMMARY.json`, `MANIFESTS.txt`, 187 shard manifests, cap-root and near-root manifests) |
+| `global/` | global problem `n6.problem`, `n6_best.json`, `CONVENTIONS.md` with its checks, producer sources (`producer-src/`: `gen_problem.py`, `n6prod*.c`, `mkchunk.py`, self-checks), the compressed table inputs (`data/`), and the bulk-run summary and manifests (`bulk/`: `SUMMARY.json`, `MANIFESTS.txt`, 187 shard manifests, cap-root and near-root manifests) |
 | `local/wleaf/` | local collar certificate: problem generator (`gen_local.py`, `wexpr.py`, `run_gen.py`), task export, C producer `wprod.c`, build script `mk.sh`, run scripts, assembler, `provenance.json` (each task's producer version and flags), check log |
 | `local/local25/` | arb local computation: `exact.py` (θ* to about 70 digits), `frames.py`, `psatz.py` (center multiplier; the source for `lean-n6/scripts/b5gen.py`), branch and bound `local_bnb.py`, `run_local.py`, and the independent verifier `verify2/verify_tree2.py` |
 | `local/data/` | **the local certificate** `local25w.hex.xz` (18,591,504 B) and **the arb local tree** `local25_arb_tree.tar.xz.part00..02` (42,490,880 B in 3 parts), with `SHA256SUMS` (compressed and decompressed) |
-| `scripts/` | `unpack_local_cert.sh` (restore the exact hex Lean checks), `unpack_arb_tree.sh`, `regenerate_local_cert.sh` (rebuild the local certificate from scratch), `fetch_assets.sh` (download and verify the hosted campaign data), `pack_release_assets.sh`, `verify_campaign_inputs.sh` |
+| `scripts/` | `unpack_local_cert.sh` (restore the exact hex Lean checks), `unpack_arb_tree.sh`, `regenerate_local_cert.sh` (rebuild the local certificate from scratch), `regenerate_campaign.sh` (rebuild the 2.9 GB campaign data byte for byte; driver `regen_campaign.py`), `verify_campaign_inputs.sh`, and `fetch_assets.sh` / `pack_release_assets.sh` (optional data release) |
 
-### In git (compressed), and what still needs hosting
+### What is in git, and what is regenerated
 
 The local certificate (78,304,248 B, sha256 `1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c`)
 and the arb local tree (2,052 files, 57,569,280 B as a tar) are committed in `local/data/` as xz streams, with the tree
 split into parts under 20 MB. `scripts/unpack_local_cert.sh` and `scripts/unpack_arb_tree.sh` restore them and
 check every sha256. They need only Python 3's `lzma` module, not the `xz` tool.
 
-Only the **global campaign data** still need hosting:
+The table inputs are committed in `global/data/` as xz streams, listed in `global/data/SHA256SUMS`:
 
-| asset | size | sha256 / list |
+| file | stored size | content |
 |---|---|---|
-| global campaign data (the `bulk/` files read by `gen_ndfull.py`) | 2,909,688,890 B, 57,778 files | `checksums/campaign_inputs.sha256` |
-| `tab_d2.table` + 50 table job files | 23 MB + 16 MB | `SHA256SUMS`, `tab_jobs.sha256` |
-| `tab_fine_v2.refine` + 66 fine job files | 31 MB + 16 MB | `SHA256SUMS`, `fine_jobs.sha256` |
+| `tab_d2.table.xz` | 5,693,988 B | coarse pair table, 23,043,863 B (body sha256 `9c8719bd…`) |
+| `tab_fine_v2.refine.xz` | 7,072,428 B | refinement table, 31,297,697 B (body sha256 `42be4b53…`) |
+| `tabjobs.tar.xz` | 289,552 B | the 50 table job files (`checksums/tab_jobs.sha256`) |
+| `finejobs.tar.xz` | 123,000 B | the 66 fine job files (`checksums/fine_jobs.sha256`) |
+| `fine_proto_overlay.txt` | 0.2 MB | the 4,802 provisional fine-table values used to search the 12 fine tops (producer guidance only, see below) |
 
-**Proposed hosting (not yet created):** a GitHub release of this repository, tag `n6-data-v1`, with the assets
-`n6-campaign-part1.tar`, `n6-campaign-part2.tar` (each under GitHub's 2 GiB per-asset limit), `n6-tables.tar` and
-`ASSETS.sha256`. `scripts/pack_release_assets.sh` makes them, and `scripts/fetch_assets.sh` downloads them from
-`https://github.com/schlafly1/sphere-packing/releases/download/n6-data-v1/` and checks every file against
-`checksums/`. A Zenodo deposit would also work and would give a DOI. Until a release exists, these data are only on
-the build machine.
+The **global campaign data** (2,909,688,890 B, 57,778 files, listed in `checksums/campaign_inputs.sha256`) are not
+stored. `scripts/regenerate_campaign.sh` rebuilds them **byte for byte** from this folder and realfp, in about
+22 CPU hours (see "Regenerating the certificates"). So hosting is optional. The proposed GitHub release `n6-data-v1`
+(made by `scripts/pack_release_assets.sh`, read by `scripts/fetch_assets.sh`) would only be a convenience for
+readers who would rather download 2.9 GB than compute it. It has not been created.
 
 Soundness does not depend on the checksums. Every certificate is an *input* to a checker whose result Lean
 uses, so a corrupted file makes the build fail; it cannot prove anything false. The checksums are there so that
@@ -53,7 +54,7 @@ you rebuild exactly what we built.
 
 ## Replicating the Lean proof
 
-Requirements: Linux x86-64, a C compiler, git, Python 3, curl, xz, 16 GB of RAM, and about 25 GB of free disk:
+Requirements: Linux x86-64 (with FMA), gcc, git, Python 3 with numpy and mpmath, 16 GB of RAM, and about 25 GB of free disk:
 2.8 GB of generated campaign sources, 5.6 GB of oleans and 6.0 GB of generated C under realfp's build tree, plus
 Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 
@@ -71,12 +72,15 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    **c437938d247818013cb9f352789774e637c6beb5** (branch `wip-wleaf`, not merged to realfp main), subdirectory
    `RealFPMathlib`. Lake checks it out under `.lake/packages/realfp_mathlib`.
 
-3. **Hosted data.**
+3. **Campaign data.**
    ```sh
-   sh ../n6/scripts/fetch_assets.sh DATA_DIR   # downloads, unpacks, checks every sha256
+   sh ../n6/scripts/regenerate_campaign.sh DATA_DIR -j 8   # about 22 CPU hours; checks every sha256
    ```
    This gives `DATA_DIR/bulk/` (campaign data) and `DATA_DIR/tables/` (`tab_d2.table`, `tab_fine_v2.refine`,
-   `tabjobs/`, `finejobs/`). Use an absolute path for `DATA_DIR`.
+   `tabjobs/`, `finejobs/`). Use an absolute path for `DATA_DIR`. To try it first, `--sample 6` reruns 6 random jobs
+   per stage (one cap root) in about 20 minutes, and `--stage tables` alone takes seconds. `--shards A:B` limits the
+   bulk stage to shards A..B-1, so the work can be split across machines. If a data release exists,
+   `sh ../n6/scripts/fetch_assets.sh DATA_DIR` gives the same two directories.
 
 4. **Generate realfp's campaign modules.** These are gitignored in realfp. Run from the realfp checkout:
    ```sh
@@ -87,9 +91,9 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    cd ../../..
    ```
    Each generator stops on any SHA-256 mismatch: the table format sha `9c8719bd…`, the refinement body sha
-   `42be4b53…`, and every manifest, root list and chunk. You can regenerate the job files instead of downloading
-   them, with `grid/n6/tab.py jobs` and `grid/n6/fine_jobs.py` (see realfp's `docs/N6-tabcert.md` and
-   `docs/N6-fine.md`). This needs realfp's `realfp-grid` binary.
+   `42be4b53…`, and every manifest, root list and chunk. The job files are committed (`global/data/`). They can also be rebuilt
+   with `grid/n6/tab.py jobs` and `grid/n6/fine_jobs.py` (see realfp's `docs/N6-tabcert.md` and
+   `docs/N6-fine.md`). This needs realfp's `realfp-grid` binary, and byte identity of rebuilt job files has not been tested.
 
 5. **Local certificate.**
    ```sh
@@ -122,14 +126,51 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 
 Lean checks the certificates, so you do not need to regenerate them to check the proof. To rebuild them from scratch:
 
-* **Global campaign.** The problem is `global/n6.problem` (made by `global/producer-src/gen_problem.py`; conventions
-  in `global/CONVENTIONS.md`). The producers are `global/producer-src/n6prod.c` (bulk), `n6prod_near.c` and
-  `n6prod_fine.c` (near and fine roots), and `mkchunk.py` writes the chunks. Drivers and finalizers are in
-  `global/bulk/`, and statistics are in `global/bulk/SUMMARY.json`. Pass 0 has 1,161,395 jobs and leaves 46,572
-  roots. The bulk stage used 635,114,394 nodes and 13.7 CPU hours. The 5 cap reruns used 71,244,489 nodes, for a
-  total of 706,358,883. The 5 near roots went through fine chains. These scripts were written for the build machine.
-  They find its producer working tree through the environment variable `N6PROTO`, with the layout
-  `N6PROTO/producer/{src,data,bulk}`, and a realfp checkout through `REALFP`.
+* **Global campaign.** `sh n6/scripts/regenerate_campaign.sh WORK -j N` (driver `scripts/regen_campaign.py`) clones
+  realfp at c437938, builds `n6prod`, `n6prod_near` and `n6prod_fine` from `global/producer-src/`, and reruns the
+  campaign in its original order with its original parameters. Every output is compared with
+  `checksums/campaign_inputs.sha256`, and the script ends with `verify_campaign_inputs.sh`. The stages and their costs
+  (measured Dec 14, 2026 on an 8-vCPU x86-64 box, gcc 14.2.0, at nice 19):
+
+  | stage | what | cost |
+  |---|---|---|
+  | problem | checks `global/n6.problem` against realfp's `grid/n6/n6.problem` (sha256 `2e4c4f99…`, emitted by Lean) and derives the 2.5° problem | seconds |
+  | tables | unpacks and checks `global/data/`, builds the dense float64 tables the producers read | seconds |
+  | bulk | pass 0 (`n6prod --top 20 --depth 0` on box0, then `mkchunk.py`), then 187 shards of 250 roots, node cap 10^7 | pass 0: 235 s; shards: 635,114,394 nodes, about 13.7 CPU h |
+  | cap | the 5 capped roots without a cap | 71,244,489 nodes, about 1.5 CPU h (root 13283: 850 s) |
+  | near | tops (`n6prod_near --subtop 14`) below the 5 near roots and the 11 hard subroots, then 5,924 leaves | 94.8 M nodes, about 2.4 CPU h |
+  | fine | 12 fine tops (`n6prod_fine --subtop 12`), v2 reruns of the fine-using job records of tops 3 and 11, then 4,878 leaves | 103.8 M nodes, about 4.3 CPU h |
+
+  Total: about 22 CPU hours, about 3 hours of wall time with 8 parallel jobs, and about 4 GB of disk.
+
+  *Why the output is identical.* The producers are single threaded, use realfp's directed-rounding interval
+  kernels (CORE-MATH, `-ffp-contract=off`), and use no random numbers. The clock only feeds the `secs` statistic,
+  which is not in any chunk. The binaries the script builds are byte-identical to the ones the campaign used.
+  Three things are taken from the repository rather than recomputed:
+  1. The 187 shard `manifest.json` files. They record wall-clock times. `gen_ndfull.py` checks them by sha256, and
+     each one's `manifest_txt_sha256` is checked against the regenerated `manifest.txt`.
+  2. The shape of the near and fine stages: which subroots needed a second top, and which leaves went to the fine
+     stage. This is read from the committed manifests instead of being re-derived from the original capped attempts.
+     The content of every chunk is recomputed.
+  3. The search table for the 12 fine tops. It differed from v2 in 4,802 cells, which were later lowered and
+     recertified. `global/data/fine_proto_overlay.txt` restores those cells for the top search only. Every record
+     is still checked by Lean against v2.
+
+  The pair and refinement tables come from the numpy rig computation. They are committed inputs, not recomputed,
+  and Lean certifies every cell.
+
+  *Tested so far* (from a fresh clone):
+  - pass 0: both files identical;
+  - bulk: 6 random roots, plus 2 complete shards with matching `manifest.txt` sha256;
+  - cap: root 13283;
+  - near: `stage2_roots.txt`, all 16 top chunks and 46 random leaves;
+  - fine: all 12 top chunks and 46 random leaves.
+
+  Every file was byte-identical. Byte identity has been tested only on x86-64 with gcc 14.2.0, and the build uses
+  `-mfma`. If another platform gives a different file, the Lean generators stop at the sha256 check.
+
+  The original drivers and finalizers in `global/bulk/` were written for the build machine. They find its producer
+  tree through `N6PROTO` (layout `N6PROTO/producer/{src,data,bulk}`) and realfp through `REALFP`.
 * **Local collar certificate.** From a fresh clone, run
   ```sh
   sh n6/scripts/regenerate_local_cert.sh WORK_DIR -j 4
