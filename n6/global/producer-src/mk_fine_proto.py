@@ -1,6 +1,7 @@
+import os
 import numpy as np, hashlib, sys
-T = np.fromfile('/workspace/n6proto/producer/data/tab_d2.table.f64', '<f8').reshape(1200, 1200)
-z = np.load('/workspace/n6proto/strong/global/rig/fine/fine_h0025.npz')
+T = np.fromfile((os.environ['N6PROTO'] + '/producer/data/tab_d2.table.f64'), '<f8').reshape(1200, 1200)
+z = np.load((os.environ['N6PROTO'] + '/strong/global/rig/fine/fine_h0025.npz'))
 FL = np.repeat(np.repeat(T, 4, axis=0), 4, axis=1)
 I, J, lf = z['I'], z['J'], z['lower_fine']
 for a in range(4):

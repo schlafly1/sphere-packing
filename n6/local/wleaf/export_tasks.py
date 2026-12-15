@@ -3,7 +3,7 @@
 Record per node: lo[15] hi[15] clo[15] chi[15] (f64), parent kind nt (i32), nt x (i p j a (i8) w (f64)).
 kind: 0 split, 1 psatz, 2 vin (a = -1), 3 lin (w = 1), 4 fbbt (w = 1), 5 lp (HiGHS weights)."""
 import sys, struct, pickle, numpy as np, os
-SRC = '/workspace/n6proto/local25/cert_W2.5_wc2.5'
+SRC = os.environ.get('ARB_TREE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'local25', 'cert_W2.5_wc2.5'))
 def export(t, outdir):
     d = dict(np.load(f'{SRC}/t{t:05d}.npz')); info = pickle.load(open(f'{SRC}/t{t:05d}_info.pkl', 'rb'))
     n = len(d['kind']); out = [struct.pack('<i', n)]

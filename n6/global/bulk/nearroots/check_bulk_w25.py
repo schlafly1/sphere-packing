@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verify bulk-shard trees (rebuilt from the pass-1 chunks, every STEPth closed root + all cap roots) against the 2.5 deg problem with verify_lean."""
 import os, sys, glob, subprocess, json, hashlib
-B = '/workspace/n6proto/producer/bulk'; P = '/workspace/n6proto/producer'; STEP = int(sys.argv[1]); OFF = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+B = (os.environ['N6PROTO'] + '/producer/bulk'); P = (os.environ['N6PROTO'] + '/producer'); STEP = int(sys.argv[1]); OFF = int(sys.argv[2]) if len(sys.argv) > 2 else 0
 out = B + '/nearroots/check/bulk_w25_step%d_off%d' % (STEP, OFF); os.makedirs(B + '/nearroots/check', exist_ok=True)
 files = sorted(glob.glob(B + '/shards/s*/p1_*.chunk')) + sorted(glob.glob(B + '/caproots/chunks/p1_*.chunk'))
 n = 0; tested = 0; kept = []

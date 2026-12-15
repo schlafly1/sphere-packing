@@ -3,10 +3,11 @@
 Domain (problem box, split variables): a_k, b_k in [-W, W], c_k in [-C60, C60]. Stage-1 box S = local25 top.pkl 'start'.
 The top of the full tree cuts c_1 at S.lo (slab below = root 0), then at S.hi (slab above = root 1), then c_2 ... c_5.
 Slab 2m+side has c_k (k = m+1) outside S, c_1..c_{k-1} already inside S, c_{k+1}..c_5 over the whole domain."""
+import os
 import pickle, json, numpy as np, struct
 P = json.load(open('local25w.problem.json'))
 box = [[struct.unpack('>d', bytes.fromhex(a))[0], struct.unpack('>d', bytes.fromhex(b))[0]] for a, b in P['box'][:15]]
-top = pickle.load(open('/workspace/n6proto/local25/cert_W2.5_wc2.5/top.pkl', 'rb'))
+top = pickle.load(open(os.environ.get('ARB_TREE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'local25', 'cert_W2.5_wc2.5')) + '/top.pkl', 'rb'))
 slo, shi = top['start']
 for q in range(15):
     assert box[q][0] <= slo[q] and shi[q] <= box[q][1], q

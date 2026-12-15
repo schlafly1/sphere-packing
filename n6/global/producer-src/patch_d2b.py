@@ -1,5 +1,6 @@
+import os
 
-p='/workspace/n6proto/producer/src/n6prod.c'
+p=(os.environ['N6PROTO'] + '/producer/src/n6prod.c')
 s=open(p).read()
 def rep(old,new,cnt=1):
     global s

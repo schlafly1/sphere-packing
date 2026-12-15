@@ -104,7 +104,7 @@ def fnv1a64(b):
     return h
 
 def main(out):
-    E = json.load(open('/workspace/n6proto/local25/exact.json'))
+    E = json.load(open(os.environ.get('LOCAL25', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'local25')) + '/exact.json'))
     mpmath.mp.prec = 400
     def hull(s):
         mid, rad = s.strip('[]').split('+/-')

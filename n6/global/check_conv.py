@@ -5,7 +5,7 @@ problem data/qs.problem, and the family rows, and compares them with direct geom
 import sys, os, math, json, itertools, hashlib, struct
 import numpy as np
 sys.dont_write_bytecode = True
-P = '/workspace/n6proto'
+P = os.environ['N6PROTO']
 sys.path.insert(0, P); sys.path.insert(0, P + '/producer/src')
 import pairtable as PT
 import n6defs as N

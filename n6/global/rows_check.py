@@ -1,9 +1,10 @@
 
+import os
 import sys, math, itertools, collections
-sys.path.insert(0,'/workspace/n6proto/conventions'); 
+sys.path.insert(0,(os.environ['N6PROTO'] + '/conventions')); 
 import numpy as np
 sys.dont_write_bytecode=True
-sys.path.insert(0,'/workspace/n6proto/producer/src')
+sys.path.insert(0,(os.environ['N6PROTO'] + '/producer/src'))
 import n6defs as N
 CP = N.all_copies()
 key = lambda r: tuple(np.round(CP[r].ravel(), 8))
@@ -19,10 +20,10 @@ print('classes with several a:', collections.Counter(len({dec(r)[0] for r in v})
 print('classes with several m:', collections.Counter(len({dec(r)[2] for r in v}) for v in grp.values()))
 # which triangles lie on the 3-fold axis and what the orbit structure is
 import json
-V=np.array(json.load(open('/workspace/n6proto/strong/global/rig/n6_best.json'))['vertices']); C=np.array([v.sum(0)/np.linalg.norm(v.sum(0)) for v in V])
+V=np.array(json.load(open((os.environ['N6PROTO'] + '/strong/global/rig/n6_best.json')))['vertices']); C=np.array([v.sum(0)/np.linalg.norm(v.sum(0)) for v in V])
 print(np.round(C@C.T,4))
 # table symmetry
-T=np.fromfile('/workspace/n6proto/producer/data/tab_d2.table.f64',dtype='<f8').reshape(1200,1200)
+T=np.fromfile((os.environ['N6PROTO'] + '/producer/data/tab_d2.table.f64'),dtype='<f8').reshape(1200,1200)
 print('table: max|L-L^T|', np.abs(T-T.T).max(), ' max|L(i,j)-L(n-1-i,n-1-j)|', np.abs(T-T[::-1,::-1]).max(), ' min', T.min(), 'max', T.max())
 # theta_t vs theta*
 th=N.THETA; ts=math.radians(96.000227945755203110934617840390807)

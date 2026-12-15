@@ -2,6 +2,7 @@
 """c6_rows.py - rigorous (arb) version of answers/test_rows_exact.py (obligation C6): every binary64 family row center
 of problem5.txt is within a certified geodesic distance of the matching EXACT labeled copy of q*(6) (from exact.json's
 Krawczyk enclosure).  Also computes the binary64 collar constants c_W = RU(cos(W - 1e-9 - eps)), eps = 1e-9."""
+import os
 import sys, json, itertools, struct
 sys.dont_write_bytecode = True
 import numpy as np
@@ -30,7 +31,7 @@ for a in range(6):
             rest = [k for k in range(6) if k != a]
             for perm in itertools.permutations(rest): EX.append([cen[k] for k in perm])
 def b2f(h): return struct.unpack('>d', bytes.fromhex(h))[0]
-L = open('/workspace/n6proto/producer/data/problem5.txt').read().split('\n'); e = L.index('end')
+L = open(os.environ['N6PROTO'] + '/producer/data/problem5.txt').read().split('\n'); e = L.index('end')
 FR = np.array([[b2f(h) for h in line.split()[0::2]] for line in L[e - 4320:e]])
 UF = np.stack([np.sin(FR[:, 0::2]) * np.cos(FR[:, 1::2]), np.sin(FR[:, 0::2]) * np.sin(FR[:, 1::2]), np.cos(FR[:, 0::2])], -1)
 UE = np.array([[[float(c.mid()) for c in cc] for cc in row] for row in EX])

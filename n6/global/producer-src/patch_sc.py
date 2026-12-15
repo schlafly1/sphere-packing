@@ -1,5 +1,6 @@
+import os
 
-p='/workspace/n6proto/producer/src/selfcheck.py'
+p=(os.environ['N6PROTO'] + '/producer/src/selfcheck.py')
 s=open(p).read()
 def rep(old,new):
     global s

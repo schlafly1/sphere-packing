@@ -1,5 +1,5 @@
 import numpy as np, hashlib, shutil, sys, os
-os.chdir('/workspace/n6proto/producer'); sys.path.insert(0, '/workspace/realfp-n6mvs/grid/n6'); from n6ref import bits
+os.chdir((os.environ['N6PROTO'] + '/producer')); sys.path.insert(0, (os.environ['REALFP'] + '/grid/n6')); from n6ref import bits
 z = np.load('data/fine/cert/lower_v2.npz')
 shutil.copy('data/fine/tab_fine_v1.f64', 'data/fine/tab_fine_v2.f64')
 V = np.memmap('data/fine/tab_fine_v2.f64', '<f8', 'r+', shape=(4800, 4800)); V[z['I'], z['J']] = z['L']; V.flush()

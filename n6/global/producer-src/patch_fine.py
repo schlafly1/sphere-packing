@@ -1,5 +1,6 @@
+import os
 import re
-s = open('/workspace/n6proto/producer/src/n6prod_near.c').read()
+s = open((os.environ['N6PROTO'] + '/producer/src/n6prod_near.c')).read()
 def rep(a, b, cnt=1):
     global s
     assert s.count(a) == cnt, (a, s.count(a)); s = s.replace(a, b)
@@ -57,4 +58,4 @@ rep('''  f = fopen(argv[3], "rb"); if (!f) die("roots");''', '''  if (FINE) { if
 rep('st_nodes = st_split = st_cut = st_plain = st_tab = st_fam = st_fail = 0;', 'st_nodes = st_split = st_cut = st_plain = st_tab = st_fam = st_fail = 0; st_fine = 0;')
 rep('''plain %ld tab %ld fam %ld fail %ld''', '''plain %ld tab %ld fam %ld fine %ld fail %ld''')
 rep('''st_plain, st_tab, st_fam, st_fail, st_maxd, BT.n''', '''st_plain, st_tab, st_fam, st_fine, st_fail, st_maxd, BT.n''')
-open('/workspace/n6proto/producer/src/n6prod_fine.c', 'w').write(s); print('ok')
+open((os.environ['N6PROTO'] + '/producer/src/n6prod_fine.c'), 'w').write(s); print('ok')

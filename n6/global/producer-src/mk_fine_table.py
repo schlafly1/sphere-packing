@@ -4,13 +4,14 @@ Refined coarse cell (i, j) carries sub x sub entries L_f(4i+a, 4j+b) = max(fine 
 per fine cell by src/fine_cert.py (realfp-grid batch on tab.py cell boxes of the N = 4800 grid). Also writes the dense
 N x N f64 the producer loads (unrefined cells inherit L(i, j)) and checks the two agree.
 usage: mk_fine_table.py OUT_PREFIX [--lower CELLS.npz]  (--lower: set failed cells back to the coarse value)"""
+import os
 import sys, hashlib, numpy as np
-sys.path.insert(0, '/workspace/realfp-n6mvs/grid/n6'); from n6ref import bits
-P = '/workspace/n6proto/producer'
+sys.path.insert(0, (os.environ['REALFP'] + '/grid/n6')); from n6ref import bits
+P = (os.environ['N6PROTO'] + '/producer')
 coarse_raw = open(P + '/data/tab_d2.table', 'rb').read(); k = coarse_raw.rindex(b'# sha256 '); csha = coarse_raw[k + 9:].strip().decode()
 assert hashlib.sha256(coarse_raw[:k]).hexdigest() == csha
 T = np.fromfile(P + '/data/tab_d2.table.f64', '<f8').reshape(1200, 1200)
-z = np.load('/workspace/n6proto/strong/global/rig/fine/fine_h0025.npz'); I, J, lf = z['I'], z['J'], z['lower_fine']; S = 4
+z = np.load((os.environ['N6PROTO'] + '/strong/global/rig/fine/fine_h0025.npz')); I, J, lf = z['I'], z['J'], z['lower_fine']; S = 4
 order = np.lexsort((J, I)); I, J, lf = I[order], J[order], lf[order]
 V = np.maximum(lf, T[I, J][:, None, None])
 if len(sys.argv) > 3 and sys.argv[2] == '--lower':

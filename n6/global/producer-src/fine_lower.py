@@ -3,7 +3,7 @@
 Ladder: L - d for d in DELTAS (never below the coarse parent value); a cell that fails every rung falls back to the coarse value
 (inherited, covered by tab_d2's own certificate). Writes data/fine/cert/lower_v2.npz (I, J, L_new, rung) and the v2 dense file."""
 import numpy as np, subprocess, os, sys, shutil
-P = '/workspace/n6proto/producer'; os.chdir(P)
+P = (os.environ['N6PROTO'] + '/producer'); os.chdir(P)
 F = np.fromfile('data/fine/cert/failed_v1.i32', '<i4').reshape(-1, 2)
 T = np.fromfile('data/tab_d2.table.f64', '<f8').reshape(1200, 1200)
 V1 = np.memmap('data/fine/tab_fine_v1.f64', '<f8', 'r', shape=(4800, 4800))

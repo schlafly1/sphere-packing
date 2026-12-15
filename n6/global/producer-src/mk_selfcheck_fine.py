@@ -1,4 +1,5 @@
-s = open('/workspace/n6proto/producer/src/selfcheck.py').read()
+import os
+s = open((os.environ['N6PROTO'] + '/producer/src/selfcheck.py')).read()
 def rep(a, b):
     global s
     assert s.count(a) == 1, a; s = s.replace(a, b)
@@ -13,4 +14,4 @@ rep("            nl = int(f['plain']) + int(f['tab']) + int(f['fam'])\n         
     "            if 'plain' in f:\n                nl = int(f['plain']) + int(f['tab']) + int(f['fam']) + int(f.get('fine', 0))\n                assert len(leaves) == nl, (k, len(leaves), nl)\n                assert sum(1 for x in leaves if x[0] == 'fine') == int(f.get('fine', 0))\n            fl = [x for x in leaves if x[0] == 'fine'] if A.all_fine else []; ot = [x for x in leaves if x[0] != 'fine'] if A.all_fine else leaves\n            sel = fl + (ot if len(ot) <= A.max_leaves_per_root else rnd.sample(ot, A.max_leaves_per_root))")
 rep("    tot['secs'] = round(time.time() - t0, 1)", "    tot['secs'] = round(time.time() - t0, 1)\n    if A.fine and A.cells_out: np.array(sorted(USED), dtype='<i4').reshape(-1, 2).tofile(A.cells_out); tot['fine_cells_used'] = len(USED)")
 s = s.replace("def main():", "FINEL = None; COARSE_UP = None; SUBF = 4; USED = None\ndef main():", 1)
-open('/workspace/n6proto/producer/src/selfcheck_fine.py', 'w').write(s); print('ok')
+open((os.environ['N6PROTO'] + '/producer/src/selfcheck_fine.py'), 'w').write(s); print('ok')

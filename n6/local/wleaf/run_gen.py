@@ -30,7 +30,7 @@ if __name__ == '__main__':
     # replicate gen_local.main, substituting worker output for the slot loop
     import json as _j, mpmath
     from gen_local import mpq
-    E = _j.load(open('/workspace/n6proto/local25/exact.json'))
+    E = _j.load(open(os.environ.get('LOCAL25', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'local25')) + '/exact.json'))
     mpmath.mp.prec = 400
     def hull(st):
         mid, rad = st.strip('[]').split('+/-')

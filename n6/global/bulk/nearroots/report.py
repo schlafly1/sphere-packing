@@ -1,5 +1,5 @@
 import json, glob, hashlib, os
-os.chdir('/workspace/n6proto/producer/bulk/nearroots')
+os.chdir((os.environ['N6PROTO'] + '/producer/bulk/nearroots'))
 m = json.load(open('manifest.json'))
 for r in m['roots']:
     p1 = r['pass1']; l2 = r['l2_leaf_stats']

@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import run_bulk as rb
 from run_bulk import B, P, PROB, TABT, ROOTS, DEPTHS, NEAR, SHARD, CAP, PFNV, ROWS_SHA, DEP, N, chunk_text, log
-RR = '/workspace/n6proto/remote_results'
+RR = (os.environ['N6PROTO'] + '/remote_results')
 def find_remote(s):
     hits = [(h, f'{RR}/{h}/out/s{s:03d}') for h in sorted(os.listdir(RR)) if os.path.isdir(f'{RR}/{h}/out') and os.path.exists(f'{RR}/{h}/out/s{s:03d}.trees')]
     assert len(hits) == 1, (s, hits); return hits[0]

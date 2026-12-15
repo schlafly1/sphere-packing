@@ -5,11 +5,11 @@ Fine cell (I, J) of the N = 4800 grid: box a in [RD(I*hlo_f), RU((I+1)*hhi_f)], 
 usage: fine_cert.py CELLS.i32 VALUES.f64(dense 4800^2) OUT.npz [--threads K] [--chunk C]
 Writes OUT.npz: I, J, L (the value certified), ok (bool), cert_hex_len; failures listed. Restartable per chunk (OUT.parts/)."""
 import sys, os, argparse, subprocess, hashlib, numpy as np
-REPO = '/workspace/realfp-n6mvs'; sys.path.insert(0, REPO + '/grid/n6')
+REPO = os.environ['REALFP']; sys.path.insert(0, REPO + '/grid/n6')
 from tab import cell_box, qs_template, header_vals, fnv64
 from n6ref import bits, unbits
 ap = argparse.ArgumentParser(); ap.add_argument('cells'); ap.add_argument('values'); ap.add_argument('out'); ap.add_argument('--threads', type=int, default=8); ap.add_argument('--chunk', type=int, default=4000)
-ap.add_argument('--qs', default='/workspace/n6proto/producer/data/qs.problem'); ap.add_argument('--bin', default=REPO + '/grid/build/realfp-grid')
+ap.add_argument('--qs', default=(os.environ['N6PROTO'] + '/producer/data/qs.problem')); ap.add_argument('--bin', default=REPO + '/grid/build/realfp-grid')
 A = ap.parse_args()
 N = 4800; hlo, hhi = header_vals(N, 2, 3); assert (bits(hlo), bits(hhi)) == ('3f3c987103b761f4', '3f3c987103b761f6')
 ZLO = unbits('3ff60277ac037689'); assert fnv64(open(A.qs, 'rb').read()) == '4a3c710c65d40894'

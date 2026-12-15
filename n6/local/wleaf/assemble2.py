@@ -5,6 +5,7 @@ assemble.py - one extended format-5 tree for the whole local domain (problem box
   then local25's 1023 top bisections (explicit or midpoint cuts), then the 1,024 task trees (DIR/tNNNNN.hex).
 Every subtree uses only cuts and leaves (no plain splits), so it is independent of the level l.
 usage: assemble.py TASKDIR OUT.hex"""
+import os
 import sys, json, pickle, struct, numpy as np
 TASKDIR, OUT = sys.argv[1], sys.argv[2]
 DS = 15
@@ -28,7 +29,7 @@ def sub(fn_hex, fn_json):
     bits.append(b[:n]); NB[0] += n
 P = json.load(open('local25w.problem.json'))
 box = np.array([[struct.unpack('>d', bytes.fromhex(a))[0], struct.unpack('>d', bytes.fromhex(b))[0]] for a, b in P['box'][:DS]])
-top = pickle.load(open('/workspace/n6proto/local25/cert_W2.5_wc2.5/top.pkl', 'rb'))
+top = pickle.load(open(os.environ.get('ARB_TREE', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'local25', 'cert_W2.5_wc2.5')) + '/top.pkl', 'rb'))
 slo, shi = top['start']
 split_of = {}
 for (lo, hi, q, m) in top['top']: split_of[(tuple(lo), tuple(hi))] = (int(q), float(m))

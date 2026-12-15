@@ -1,5 +1,5 @@
 import os, numpy as np, shutil, subprocess, hashlib
-os.chdir('/workspace/n6proto/producer/bulk/nearroots'); P = '/workspace/n6proto/producer'
+os.chdir((os.environ['N6PROTO'] + '/producer/bulk/nearroots')); P = (os.environ['N6PROTO'] + '/producer')
 open12 = [(7035,218,43),(7042,251,182),(7042,251,198),(7042,251,240),(7042,251,252),(8643,487,90),(8643,487,91),(8643,487,93),(8651,861,169),(8651,861,177),(8651,861,243),(8651,861,251)]
 d = 'remote_open12/n6remote'; shutil.rmtree('remote_open12', ignore_errors=True); os.makedirs(d)
 D = 15; boxes = []; deps = []

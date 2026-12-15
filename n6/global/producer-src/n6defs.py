@@ -6,7 +6,7 @@ from fractions import Fraction as F
 import mpmath as mp
 mp.mp.prec = 300
 HERE = os.path.dirname(os.path.abspath(__file__))
-RIG = '/workspace/n6proto/strong/global/rig'
+RIG = (os.environ['N6PROTO'] + '/strong/global/rig')
 
 def b2f(h): return struct.unpack('>d', bytes.fromhex(h))[0]
 def f2b(x): return struct.pack('>d', x).hex()
