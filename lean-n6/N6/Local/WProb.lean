@@ -90,7 +90,7 @@ def slots : List (Nat × Nat × Nat) :=
 
 def STRICT : Rat := -(1 / 2 ^ 1074)
 /-- wc = RD(2.5 deg) as a binary64 (3fa657184ae74486). -/
-def wcQ : Rat := 786026416892047 / 18014398509481984
+def wcQ : Rat := 3144105667568195 / 72057594037927936
 
 def vinAtom (s : Nat × Nat × Nat) : XAtom :=
   .conj ((List.range 3).map fun a =>

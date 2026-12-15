@@ -96,10 +96,14 @@ Axioms: the standard three plus the psatz_centre native_decide axioms and rb_ok,
 `local_L25` (|c| ≤ 60°): `LocalW.local_L25_of_cert` proves it from the hypothesis `∀ ys, InBoxes ys bsL → WHolds PL [] ys`
 (what math's wleaf certificate local25w.hex proves); no sorry, axioms: standard three plus native_decide axioms.
 The parameter slots use `Center.starParam_bsT` (precision-128 Krawczyk, native_decide `cert128_ok`, `subT`).
-Not yet discharged: the replay `proveW … (by native_decide)` of the 78 MB tree. Lean's `problemTextW PL` is not
-byte-equal to local25w.problem: tapes and outputs agree (checked on slot 0), but realfp's `tapeQOf` does not
-deduplicate side conditions (slot 0: 41,446 conds vs 148, same set), and building one block takes about 3 min in
-the interpreter.
+**local_L25 is proved** (`N6/Statement.lean`, statement unchanged): `LocalW.local_L25_of_cert LocalW.cert_L`.
+`N6/Local/Cert.lean` replays math's tree: `cert_ok : checkGridWT DL 0 hexL … = true` by native_decide (realfp's C
+checker rfg_check_w, = checkGridW by rfl; trusted: compiler, c/grid_w.c with grid_x.c, libm), then `proveW`. The
+78 MB tree is not committed: `scripts/fetch_local25w.sh` puts it at `certs/local25w.hex` (gitignored) and checks
+sha256 1bd88fa2…e88c; `hex_sha` re-checks it in Lean. Timings (box, 3 threads): cert_ok evaluation 1,740 s, kernel
+2.4 s, module 1,757 s. realfp pin c437938 (wip-wleaf): wleaf problems use deduplicated side conditions and
+shared-DAG tapes; Lean's `problemTextW PL` is byte-identical to math's local25w.problem (sha256 847257a4…61b5,
+fnv 46c49fbcddc8891d), built in 7.1 s. `wcQ` was corrected to math's wc = 3fa657184ae74486.
 
 Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS
 watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile passes `-M8500` as a
@@ -108,4 +112,4 @@ weak (untraced) Lean arg.
 a2 and a3 (standard axioms only): `Global.normal`, `Global.plain_not_holds`, `Global.xholds_box0`. Not yet: the
 box0 bit bounds (Box0R ⊆ box0Bits6, needs zlo ≤ 2r(θ_t) and outward π endpoints), a4 (tab atoms), a5 (collar/C6).
 
-Remaining `sorry` (all in `N6/Statement.lean`): `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25`.
+Remaining `sorry` (all in `N6/Statement.lean`): `n6_main`, `n6_nonempty_iff`, `n6_angle`.

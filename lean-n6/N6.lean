@@ -45,3 +45,4 @@ import N6.Local.WProb
 import N6.Local.Denote
 import N6.Local.Body
 import N6.Local.FromCert
+import N6.Local.Cert

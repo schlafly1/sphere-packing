@@ -7,6 +7,7 @@ The N=6 main theorem and the local theorem L(2.5°), exactly as in the approved 
 (/var/tmp/n6plan/scratch/N6Statement.lean; namespace N6Plan → N6). Proofs are pending (phase 2+).
 -/
 import N6.Star
+import N6.Local.Cert
 
 namespace N6
 
@@ -27,6 +28,6 @@ theorem local_L25 (x : Fin 5 → ℝ × ℝ × ℝ)
     (hx : ∀ k, |(x k).1| ≤ deg 2.5 ∧ |(x k).2.1| ≤ deg 2.5 ∧ |(x k).2.2| ≤ deg 60)
     (P : TrianglePacking 6 cosEdgeStar) (hP : ∀ k p, (P.triangles k).v p = bodyVerts x k p) :
     x = 0 :=
-  sorry
+  LocalW.local_L25_of_cert LocalW.cert_L x hx P hP
 
 end N6
