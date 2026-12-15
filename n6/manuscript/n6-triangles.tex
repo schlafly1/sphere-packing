@@ -501,11 +501,19 @@ Lean module with \lean{cert\_ok} & about 1{,}757 s\\
 \bottomrule
 \end{tabular}
 \end{center}
-Times are for a 4-core cloud machine with 15\,GB of memory and no GPU. The repository folder \texttt{n6/} gives
-exact steps. They are: install the pinned toolchain; fetch Mathlib's cache; generate realfp's campaign, table and
-refinement modules from the hosted campaign data (the generators check the SHA-256 of every input); fetch the
-local certificate and check its SHA-256; build \lean{N6} and the axiom audit; and run \lean{\#print axioms}. The
-folder also contains the producers, problem generators, manifests and checksums used to regenerate both certificates.
+Times are for a 4-core cloud machine with 15\,GB of memory and no GPU.
+
+The repository folder \texttt{n6/} gives exact steps to reproduce the proof. The local certificate (18.6\,MB as an
+xz stream) and the arb tree it was derived from (42.5\,MB, in three parts) are committed there in compressed
+form, with SHA-256 sums of both the compressed and the decompressed data. Only the global campaign data, about
+2.9\,GB, must be fetched separately. The steps are: install the pinned toolchain; fetch Mathlib's cache; generate
+realfp's campaign, table and refinement modules from the campaign data (the generators check the SHA-256 of every
+input); restore the local certificate and check its SHA-256; build \lean{N6} and the axiom audit; and run
+\lean{\#print axioms}. The folder also contains the producers, problem generators, manifests and checksums used to
+make both certificates. A script rebuilds the local certificate from scratch: it clones realfp at the pinned
+commit, builds the producer, regenerates the problem file and checks its digest, reruns all 1,024 tasks, and checks
+the assembled tree. The rebuilt tree is not bit-for-bit identical to the committed one, since producer versions
+and search choices differ, but it must pass the same checker.
 
 \section{Remarks}
 \begin{enumerate}

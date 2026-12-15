@@ -22,25 +22,30 @@ The theorem is formalized in Lean 4 in [`../lean-n6`](../lean-n6) as `N6.n6_main
 | `global/` | global problem `n6.problem`, `n6_best.json`, `CONVENTIONS.md` with its checks, producer sources (`producer-src/`: `gen_problem.py`, `n6prod*.c`, `mkchunk.py`, self-checks), and the bulk-run summary and manifests (`bulk/`: `SUMMARY.json`, `MANIFESTS.txt`, 187 shard manifests, cap-root and near-root manifests) |
 | `local/wleaf/` | local collar certificate: problem generator (`gen_local.py`, `wexpr.py`, `run_gen.py`), task export, C producer `wprod.c`, build script `mk.sh`, run scripts, assembler, `provenance.json` (each task's producer version and flags), check log |
 | `local/local25/` | arb local computation: `exact.py` (θ* to about 70 digits), `frames.py`, `psatz.py` (center multiplier; the source for `lean-n6/scripts/b5gen.py`), branch and bound `local_bnb.py`, `run_local.py`, and the independent verifier `verify2/verify_tree2.py` |
-| `scripts/` | `fetch_assets.sh` (download and verify the hosted data), `pack_release_assets.sh` (how to pack the assets), `verify_campaign_inputs.sh` |
+| `local/data/` | **the local certificate** `local25w.hex.xz` (18,591,504 B) and **the arb local tree** `local25_arb_tree.tar.xz.part00..02` (42,490,880 B in 3 parts), with `SHA256SUMS` (compressed and decompressed) |
+| `scripts/` | `unpack_local_cert.sh` (restore the exact hex Lean checks), `unpack_arb_tree.sh`, `regenerate_local_cert.sh` (rebuild the local certificate from scratch), `fetch_assets.sh` (download and verify the hosted campaign data), `pack_release_assets.sh`, `verify_campaign_inputs.sh` |
 
-### Not in git (too large); to be hosted
+### In git (compressed), and what still needs hosting
+
+The local certificate (78,304,248 B, sha256 `1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c`)
+and the arb local tree (2,052 files, 57,569,280 B as a tar) are committed in `local/data/` as xz streams, with the tree
+split into parts under 20 MB. `scripts/unpack_local_cert.sh` and `scripts/unpack_arb_tree.sh` restore them and
+check every sha256. They need only Python 3's `lzma` module, not the `xz` tool.
+
+Only the **global campaign data** still need hosting:
 
 | asset | size | sha256 / list |
 |---|---|---|
-| `local25w.hex` (local certificate) | 78,304,248 B | `1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c` |
 | global campaign data (the `bulk/` files read by `gen_ndfull.py`) | 2,909,688,890 B, 57,778 files | `checksums/campaign_inputs.sha256` |
 | `tab_d2.table` + 50 table job files | 23 MB + 16 MB | `SHA256SUMS`, `tab_jobs.sha256` |
 | `tab_fine_v2.refine` + 66 fine job files | 31 MB + 16 MB | `SHA256SUMS`, `fine_jobs.sha256` |
-| arb local tree `cert_W2.5_wc2.5/` (input to the wleaf producer) | 56 MB, 2,052 files | `local25_arb_tree.sha256` |
 
 **Proposed hosting (not yet created):** a GitHub release of this repository, tag `n6-data-v1`, with the assets
-`local25w.hex.xz`, `n6-campaign-part1.tar`, `n6-campaign-part2.tar` (each under GitHub's 2 GiB per-asset limit),
-`n6-tables.tar`, `local25-arb-tree.tar` and `ASSETS.sha256`. `scripts/pack_release_assets.sh` makes them, and
-`scripts/fetch_assets.sh` downloads them from
+`n6-campaign-part1.tar`, `n6-campaign-part2.tar` (each under GitHub's 2 GiB per-asset limit), `n6-tables.tar` and
+`ASSETS.sha256`. `scripts/pack_release_assets.sh` makes them, and `scripts/fetch_assets.sh` downloads them from
 `https://github.com/schlafly1/sphere-packing/releases/download/n6-data-v1/` and checks every file against
-`checksums/`. A Zenodo deposit would also work and would give a DOI. Until a release exists, the data are only on
-the build machine, under `/workspace/n6proto/producer/bulk` and `/workspace/n6proto/wleaf/final`.
+`checksums/`. A Zenodo deposit would also work and would give a DOI. Until a release exists, these data are only on
+the build machine.
 
 Soundness does not depend on the checksums. Every certificate is an *input* to a checker whose result Lean
 uses, so a corrupted file makes the build fail; it cannot prove anything false. The checksums are there so that
@@ -70,8 +75,8 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    ```sh
    sh ../n6/scripts/fetch_assets.sh DATA_DIR   # downloads, unpacks, checks every sha256
    ```
-   This gives `DATA_DIR/bulk/` (campaign data), `DATA_DIR/tables/` (`tab_d2.table`, `tab_fine_v2.refine`,
-   `tabjobs/`, `finejobs/`) and `DATA_DIR/local25w.hex`. Use an absolute path for `DATA_DIR`.
+   This gives `DATA_DIR/bulk/` (campaign data) and `DATA_DIR/tables/` (`tab_d2.table`, `tab_fine_v2.refine`,
+   `tabjobs/`, `finejobs/`). Use an absolute path for `DATA_DIR`.
 
 4. **Generate realfp's campaign modules.** These are gitignored in realfp. Run from the realfp checkout:
    ```sh
@@ -88,7 +93,8 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 
 5. **Local certificate.**
    ```sh
-   LOCAL25W_SRC=DATA_DIR/local25w.hex sh scripts/fetch_local25w.sh   # copies to certs/local25w.hex, checks sha256
+   sh ../n6/scripts/unpack_local_cert.sh                                   # restores n6/local/data/local25w.hex, checks sha256
+   LOCAL25W_SRC=../n6/local/data/local25w.hex sh scripts/fetch_local25w.sh  # copies it to certs/local25w.hex, checks sha256 again
    ```
 
 6. **Build.**
@@ -121,14 +127,28 @@ Lean checks the certificates, so you do not need to regenerate them to check the
   `n6prod_fine.c` (near and fine roots), and `mkchunk.py` writes the chunks. Drivers and finalizers are in
   `global/bulk/`, and statistics are in `global/bulk/SUMMARY.json`. Pass 0 has 1,161,395 jobs and leaves 46,572
   roots. The bulk stage used 635,114,394 nodes and 13.7 CPU hours. The 5 cap reruns used 71,244,489 nodes, for a
-  total of 706,358,883. The 5 near roots went through fine chains. These scripts were written for the build machine
-  and contain its absolute paths (`/workspace/n6proto/...`), so adjust those before running.
-* **Local collar certificate.** See `local/wleaf/FINAL_README.md`. In short: `run_gen.py` writes the problem
-  (sha `847257a4…`); `export_tasks.py` converts the arb tree into tasks; `mk.sh` builds `wprod` against a realfp
-  checkout; then run `run_full.sh 5`, `rerun_v4.sh` and `assemble2.py full final/local25w.hex`, and do a final
-  whole-tree check with `rfg_check_w` (1,503 s). Producer versions differ only in how they search, and
-  `provenance.json` records each task's version and flags. Rebuilding all tasks with the current `wprod.c` gives a
-  valid tree, but not necessarily a bit-identical one.
+  total of 706,358,883. The 5 near roots went through fine chains. These scripts were written for the build machine.
+  They find its producer working tree through the environment variable `N6PROTO`, with the layout
+  `N6PROTO/producer/{src,data,bulk}`, and a realfp checkout through `REALFP`.
+* **Local collar certificate.** From a fresh clone, run
+  ```sh
+  sh n6/scripts/regenerate_local_cert.sh WORK_DIR -j 4
+  ```
+  This does the following:
+  - unpacks the arb tree;
+  - clones realfp at c437938 into `WORK_DIR/realfp` and builds realfp's C kernels and the producer `wprod`
+    (needs gcc, git and the Lean v4.36.0 toolchain for `lean.h`);
+  - regenerates `local25w.problem` and checks its sha256 (`847257a4…`);
+  - exports the 1,024 tasks;
+  - produces the 10 Stage-1 slabs and all task trees with `wprod` (v4) in parallel. Task 868 gets
+    `--fdepth 26 --slabsearch 24 --active 48`, and rejected tasks are retried with stronger flags;
+  - assembles `WORK_DIR/final/local25w.hex` and checks the whole tree with `rfg_check_w`.
+
+  Options: `--upto problem`, `--tasks "736 942"`. Expect about 2 h of producing with 5 workers (task 935, the
+  center, alone took about 74 min) and 25 min for the final check. **The regenerated hex will differ bit for bit
+  from the committed certificate**, which mixes producer versions v1, v3 and v4 (see `local/wleaf/provenance.json`).
+  It must still be accepted by the checker. The exact hex that Lean checks is the committed one, restored by
+  `scripts/unpack_local_cert.sh`. Background: `local/wleaf/FINAL_README.md`.
 * **arb local tree.** Use `local/local25/run_local.py` (Python with numpy, scipy, mpmath and python-flint); see
   `local/local25/README.md`.
 

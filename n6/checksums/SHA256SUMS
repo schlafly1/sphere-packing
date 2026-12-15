@@ -1,5 +1,5 @@
 # Principal N=6 artifacts (sha256 of the file bytes unless noted). Box paths are where they were produced.
-1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c  local25w.hex            (local wleaf certificate, 78,304,248 bytes; box: /workspace/n6proto/wleaf/final/local25w.hex)
+1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c  local25w.hex            (local wleaf certificate, 78,304,248 bytes; in the repo as local/data/local25w.hex.xz)
 847257a4b972027aa4a9bb81c069196f5613fb1ede4bb95713e57f2c297e61b5  local25w.problem        (local problem, 17,019,952 bytes, fnv1a64 46c49fbcddc8891d; regenerate with local/wleaf/run_gen.py)
 2e4c4f9990b8227c8857643d6f74a8f294b39cd97e15a7c2a81ea640382c9893  n6.problem              (global bulk problem, fnv 7f22e4c5bf7fbd96; in global/)
 7bd8e7d5aa98efde8394061c31718fb88d2583f255e895ee9700b449d6c19170  tab_d2.table            (pair table, 23,043,863 bytes; format sha (bytes before trailer) 9c8719bd5b785a80f3e619957505a1457ed91a549377a06f5d84f374f88dadaa)
