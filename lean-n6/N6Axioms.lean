@@ -51,3 +51,6 @@ import N6
 #print axioms N6.Tab.tab_overlap
 #print axioms N6.Global.box0_kmem
 #print axioms N6.Global.fam_near
+#print axioms N6.Global.disjoint_of_congr
+#print axioms N6.Global.global_fam
+#print axioms N6.Global.global_rows
