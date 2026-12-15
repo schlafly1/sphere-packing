@@ -8,15 +8,25 @@ six congruent equilateral spherical triangles, at interior angle θ* ≈ 96.0002
 ## Pins
 
 * Lean `leanprover/lean4:v4.36.0` (`lean-toolchain`).
-* realfp: `github.com/schlafly1/realfp` at commit **3507a009bfdaa6edf8fac1b7bf1d7b2f8d4a3603**
-  (branch wip-wleaf, pinned with Roger's approval on 2026-12-14; not merged to realfp main; previously
-  710c5a45 on main), subdirectory `RealFPMathlib` (git require in `lakefile.lean`).
+* realfp: `github.com/schlafly1/realfp` at commit **d098711d2ceb4ce24531daba70d822679787e139**
+  (d098711, the merge of branch wip-wleaf into realfp main on 2026-12-14, approved by Roger; its tree is identical to wip-wleaf
+  c437938, which was the pin before the merge; earlier pins: 3507a00 on wip-wleaf, 710c5a45 on main), subdirectory
+  `RealFPMathlib` (git require in `lakefile.lean`). No realfp tag or version is involved yet.
 * Mathlib v4.36.0 (`fc4f59e`), pinned transitively through realfp's `RealFPMathlib/lake-manifest.json`.
 
 Build: `lake exe cache get` (Mathlib), then `lake build` (default target `N6`) and
 `lake build N6Axioms` for the axiom audit. realfp's core and the needed `RealFPMathlib` modules
 are built from source on first use. The N6 modules themselves take about 3 min with
 `LEAN_NUM_THREADS=2` (about 2 min of it is the `native_decide` Krawczyk check).
+
+### Generated campaign modules and the certificate (not in git)
+
+* The realfp campaign modules (`RealFPGridN6TabGen`, `RealFPGridN6FineGen`, `RealFPGridN6NDGen`; about 3 GB) are generated from the
+  campaign data and are gitignored. How to regenerate and build them (inputs, sha256 values, commands, build time and memory) is in
+  realfp's [`docs/n6-rebuild.md`](https://github.com/schlafly1/realfp/blob/main/docs/n6-rebuild.md).
+* The 78 MB wleaf certificate `certs/local25w.hex` is not committed. `scripts/fetch_local25w.sh` fetches it; **its public location is to come
+  from math** (the certificate will be published split and compressed, with sha256 values). Until then `fetch_local25w.sh` is unchanged and the
+  certificate comes from math.
 
 ## Layout
 
@@ -117,7 +127,7 @@ The parameter slots use `Center.starParam_bsT` (precision-128 Krawczyk, native_d
 checker rfg_check_w, = checkGridW by rfl; trusted: compiler, c/grid_w.c with grid_x.c, libm), then `proveW`. The
 78 MB tree is not committed: `scripts/fetch_local25w.sh` puts it at `certs/local25w.hex` (gitignored) and checks
 sha256 1bd88fa2…e88c; `hex_sha` re-checks it in Lean. Timings (box, 3 threads): cert_ok evaluation 1,740 s, kernel
-2.4 s, module 1,757 s. realfp pin c437938 (wip-wleaf): wleaf problems use deduplicated side conditions and
+2.4 s, module 1,757 s. realfp pin c437938 (wip-wleaf; now the merge d098711 on main, same tree): wleaf problems use deduplicated side conditions and
 shared-DAG tapes; Lean's `problemTextW PL` is byte-identical to math's local25w.problem (sha256 847257a4…61b5,
 fnv 46c49fbcddc8891d), built in 7.1 s. `wcQ` was corrected to math's wc = 3fa657184ae74486.
 
