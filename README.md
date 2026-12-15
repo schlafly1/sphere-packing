@@ -4,9 +4,13 @@ This repository holds the manuscripts, Lean 4 proofs, computer checks, and 3D vi
 
 **Interactive 3D viewers:** [all packings, animated](https://schlafly1.github.io/sphere-packing/docs/viewer/viewers.html) on GitHub Pages, for example [seven 18-gons](https://schlafly1.github.io/sphere-packing/docs/viewer/n7-18gons.html), [five hexagons](https://schlafly1.github.io/sphere-packing/docs/viewer/n5-hexagons.html), [five 14-gons](https://schlafly1.github.io/sphere-packing/docs/viewer/n5-14gons.html), and [19 triangles](https://schlafly1.github.io/sphere-packing/docs/viewer/n19.html).
 
+**Spherical Packing Explorer:** an interactive page that rotates the packings and shows the polygons, incircles, center graphs, and contacts: [`docs/viewer/Tammes_Interactive_Spheres.html`](docs/viewer/Tammes_Interactive_Spheres.html) ([open the rendered page](https://schlafly1.github.io/sphere-packing/docs/viewer/Tammes_Interactive_Spheres.html) on GitHub Pages). It is a single self-contained HTML file.
+
 **Palomar registry:** the Lean entry `lean/comparator_all.json` (70 theorems, standard axioms only) was approved on December 4, 2026 as [Palomar entry PALOMAR-2026-12-04-000061](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000061&version=1).
 
-Start with the announcement [`manuscripts/announcement/announcement.pdf`](manuscripts/announcement/announcement.pdf) (source [`announcement.tex`](manuscripts/announcement/announcement.tex)), which covers every result here. A shorter note on triangles and squares only is [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)). Companion notes are in [`manuscripts/`](manuscripts/) (`n234-triangles`, `n5-triangles`, `squares`, `n19-triangles` on the \(N=19\) strict local maximum, and `three-polygons-lean` on the Lean form of the theorem for three regular polygons). A step-by-step verification guide is [`VERIFY.md`](VERIFY.md).
+**arXiv:** the announcement, J. Hass and R. Schlafly, *Maximal Polygonal Packings on the Sphere*, is [arXiv:2612.01131](https://arxiv.org/abs/2612.01131) (v1, December 1, 2026). The repository copy [`manuscripts/announcement/announcement.pdf`](manuscripts/announcement/announcement.pdf) (source [`announcement.tex`](manuscripts/announcement/announcement.tex), dated November 30, 2026) is **version 1 (v1)**, the text posted as arXiv v1, and is frozen; the git tag [`arxiv-v1`](https://github.com/schlafly1/sphere-packing/tree/arxiv-v1) marks the commit where it reached this form. Later changes go into a separate draft for v2, not into these files. See [`manuscripts/announcement/README.md`](manuscripts/announcement/README.md).
+
+Start with the announcement (v1) [`manuscripts/announcement/announcement.pdf`](manuscripts/announcement/announcement.pdf), which covers every result here. A shorter note on triangles and squares only is [`summary/summary.pdf`](summary/summary.pdf) (source [`summary/summary.tex`](summary/summary.tex)). Companion notes are in [`manuscripts/`](manuscripts/) (`n234-triangles`, `n5-triangles`, `squares`, `n19-triangles` on the \(N=19\) strict local maximum, and `three-polygons-lean` on the Lean form of the theorem for three regular polygons). A step-by-step verification guide is [`VERIFY.md`](VERIFY.md).
 
 ## Status of the results
 
@@ -150,4 +154,4 @@ The repository is under the Apache License 2.0. See [`LICENSE`](LICENSE) and [`N
 
 Please cite the announcement and this repository, for example:
 
-> J. Hass and R. Schlafly, *Maximal Polygonal Packings on the Sphere*, 2026, `manuscripts/announcement/announcement.tex`, this repository.
+> J. Hass and R. Schlafly, *Maximal Polygonal Packings on the Sphere*, arXiv:2612.01131 [math.MG], 2026, https://arxiv.org/abs/2612.01131 (v1; repository copy `manuscripts/announcement/announcement.tex`, tag `arxiv-v1`).
