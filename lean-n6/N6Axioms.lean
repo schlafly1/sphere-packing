@@ -57,3 +57,8 @@ import N6
 #print axioms N6.Global.C6.c6_row
 #print axioms N6.Global.C6.a5_near
 #print axioms N6.Global.a5_ct
+#print axioms N6.Final.star_congr
+#print axioms N6.Final.star_empty
+#print axioms N6.n6_main
+#print axioms N6.n6_nonempty_iff
+#print axioms N6.n6_angle
