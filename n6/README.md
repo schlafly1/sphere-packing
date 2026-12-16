@@ -15,7 +15,7 @@ The theorem is formalized in Lean 4 in [`../lean-n6`](../lean-n6) as `N6.n6_main
 
 | path | content |
 |---|---|
-| `../lean-n6/` | the Lean project: statement, proofs, certificate replay (commit 729c3db on branch wip-lean-n6) |
+| `../lean-n6/` | the Lean project: statement, proofs, certificate replay (on `main`; developed on branches wip-lean-n6 and wip-n6-writeup) |
 | `manuscript/` | the paper (LaTeX source and PDF) |
 | `audit/` | `#print axioms` file and its output (Dec 14, 2026, from the built tree) |
 | `checksums/` | SHA-256 of every input: `SHA256SUMS` (main artifacts), `campaign_inputs.sha256` (all 57,778 files read by realfp's campaign generator), `tab_jobs.sha256`, `fine_jobs.sha256`, `local25_arb_tree.sha256`, `wleaf_task_trees.sha256` |
@@ -64,12 +64,13 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 2. **Sources.**
    ```sh
    git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
-   git checkout wip-n6-writeup        # contains wip-lean-n6 at 729c3db
+   # main contains lean-n6/ and n6/
    cd lean-n6
    lake exe cache get                 # Mathlib v4.36.0 (fc4f59e) oleans
    ```
    `lakefile.lean` and `lake-manifest.json` pin realfp (https://github.com/schlafly1/realfp) at
-   **c437938d247818013cb9f352789774e637c6beb5** (branch `wip-wleaf`, not merged to realfp main), subdirectory
+   **d098711d2ceb4ce24531daba70d822679787e139** (d098711, the merge of branch `wip-wleaf` into realfp `main`;
+   its tree is identical to c437938, which the regeneration scripts still check out), subdirectory
    `RealFPMathlib`. Lake checks it out under `.lake/packages/realfp_mathlib`.
 
 3. **Campaign data.**

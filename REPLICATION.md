@@ -1,6 +1,6 @@
 # Replicating the four-squares and six-triangles results
 
-Draft, December 15, 2026, on branch `wip-replication`. Copyright (c) 2026 Roger Schlafly. Apache-2.0 (see `LICENSE`).
+Draft, December 15, 2026. Copyright (c) 2026 Roger Schlafly. Apache-2.0 (see `LICENSE`).
 
 This guide tells an outside reader how to rebuild and check two results:
 
@@ -22,10 +22,8 @@ and the four-squares bound is also conditional on a paper lemma.
 
 ## Status of this guide
 
-* The four-squares sources are on `main`. The six-triangles sources are on the branches
-  `wip-lean-n6` and `wip-n6-writeup`, which are not merged into `main` yet. This branch,
-  `wip-replication`, merges both (merge commits 546d06e for `wip-n6-writeup` at ef8a3e0, and
-  7534d60 for `wip-lean-n6` at 7059758), so every file named here is on this branch.
+* Both results' sources are on `main`: `lean-realfp/` for four squares, and `lean-n6/` and `n6/` for six
+  triangles (developed on the branches `wip-lean-n6` and `wip-n6-writeup`, merged through `wip-replication`).
 * The checker choice for the N=6 certificates (Section 3.6) is still being built by the Lean side.
   Everything in that section that is marked **TODO (pending lean)** is not settled.
 * Items marked **TODO** elsewhere are gaps found in the audit, with the proposed fix.
@@ -54,7 +52,6 @@ Get the sources:
 
 ```sh
 git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
-git checkout wip-replication      # until this branch is merged; afterwards use main
 ```
 
 ## 2. Four squares
@@ -88,7 +85,7 @@ git checkout wip-replication      # until this branch is merged; afterwards use 
 | realfp campaign tool and scripts (`grid/build.sh`, `grid/pilot/foursq/run_widest.sh`, `grid/campaign_chain_check.py`, `grid/campaign_lean.py`) | yes, in realfp at `7920c89` |
 | the campaign data `w2` itself | **no**: not stored in either repository. Regenerate it (step 2). |
 | checksums of the original `w2` chunk files | **no** (only the problem file sha256 `8b89b33b…b446`, checked by `run_widest.sh`) |
-| recorded `#print axioms` output | **no** committed file; `FourSqRealfp/Axioms.lean` prints it |
+| recorded `#print axioms` output | **no**: pending, see step 5 |
 | step-by-step instructions | only the three-line "Building" block in `lean-realfp/README.md`, which assumes you already have the campaign directory |
 
 ### 2.3 Steps
@@ -136,7 +133,10 @@ git checkout wip-replication      # until this branch is merged; afterwards use 
    * No `sorryAx`.
    * The final theorems still take `hgauge : FourSquares.GaugeLemma` as a hypothesis; axioms do not show hypotheses.
 
-   **TODO:** add the recorded output as `lean-realfp/axioms_output.txt` so readers can compare.
+   **PENDING:** no captured `#print axioms` output for `FourSqRealfp.circumradius_lt_RT` has been found in
+   the repository or in earlier build logs on the development machines, so none is committed here. The list
+   above is the expected output as described in `README.md` and `lean-realfp/README.md`. A recorded output
+   will be added when one is available. Until then, check the printed axioms against the list above.
 
 ### 2.4 Trust base for four squares
 
@@ -164,8 +164,8 @@ There is no paper hypothesis: unlike four squares, the N=6 theorem is unconditio
 
 | path | present? |
 |---|---|
-| `lean-n6/` Lean project (statement, proofs, certificate replay, `N6Axioms.lean`) | yes, on `wip-lean-n6`, `wip-n6-writeup` and this branch; **not on `main`** |
-| `n6/` manuscript, replication README, checksums, scripts | yes, on `wip-n6-writeup` and this branch; **not on `main`** |
+| `lean-n6/` Lean project (statement, proofs, certificate replay, `N6Axioms.lean`) | yes, on `main` |
+| `n6/` manuscript, replication README, checksums, scripts | yes, on `main` |
 | local certificate `local25w.hex` (78,304,248 B, sha256 `1bd88fa2…e88c`) | yes, compressed as `n6/local/data/local25w.hex.xz` (18.6 MB) |
 | arb local tree (2,052 files) | yes, `n6/local/data/local25_arb_tree.tar.xz.part00..02` |
 | table inputs (pair table, refinement, job files) | yes, `n6/global/data/` (xz) |
@@ -187,8 +187,6 @@ The detailed version is [`n6/README.md`](n6/README.md), section "Replicating the
    lake exe cache get          # Mathlib v4.36.0 oleans
    ```
    Lake checks out realfp `d098711` under `.lake/packages/realfp_mathlib`.
-   (`n6/README.md` still says to check out `wip-n6-writeup` and pins realfp `c437938`. That commit has
-   the same tree as `d098711`, which is on realfp `main`. **TODO:** update those lines.)
 
 2. **Campaign data.**
    ```sh
@@ -299,8 +297,4 @@ Until then, use the C path in Section 3.3.
 | "Proofs are pending (phase 2+)" header | `lean-n6/N6/Statement.lean` | lean |
 | default source `/workspace/n6proto/wleaf/final/local25w.hex` | `lean-n6/scripts/fetch_local25w.sh` | lean |
 | hard-coded `/var/tmp/n6lean` and `/var/tmp/n6merge-fresh` | `lean-n6/scripts/lbuild.sh`, `lbuildr.sh` | lean |
-| `wip-n6-writeup`, realfp `c437938` on `wip-wleaf` | `n6/README.md` | math |
-| realfp pin "3507a00" in the Pins section | `lean-n6/README.md` on `wip-n6-writeup` only; fixed on `wip-lean-n6` at 7059758 | math / lean |
 | campaign data "still to be announced" | realfp `docs/n6-rebuild.md` | lean |
-| N=6 triangles row says "Numerical only … Global optimality is open"; open questions list "a finished global search for six triangles" | `README.md` on `main` | math, after Roger decides |
-| realfp commit `c437938` "not yet merged" | `n6/manuscript/n6-triangles.tex`, Remark 3 | math, needs Roger's OK to edit the manuscript |
