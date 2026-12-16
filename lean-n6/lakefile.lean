@@ -24,3 +24,23 @@ lean_lib N6 where
 /-- Axiom audit (not a default target). -/
 lean_lib N6Axioms where
   roots := #[`N6Axioms]
+
+/-! Pure-checker choices for the local certificate (N6Pure/README.md). None is a default target, and
+nothing in N6 imports them. -/
+
+/-- Smoke test of both choices on one small subtree (no certificate file needed). -/
+lean_lib N6PureSmoke where
+  roots := #[`N6Pure.Smoke]
+
+/-- The certificate tree for the pure choices (needs certs/local25w.hex). -/
+lean_lib N6PureCert where
+  roots := #[`N6Pure.Cert]
+
+/-- Choice (3): the pure checker on the full certificate with the C interval kernels (normal build). -/
+lean_lib N6PureC where
+  roots := #[`N6Pure.CheckC]
+
+/-- Choice (2): the pure checker on the full certificate with the pure-Lean interval backend
+    (`IV64_BACKEND=pure`, in its own checkout). -/
+lean_lib N6PureLean where
+  roots := #[`N6Pure.CheckLean]
