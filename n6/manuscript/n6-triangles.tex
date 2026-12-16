@@ -417,8 +417,8 @@ $q^*(6)$, the monotonicity of $c(\theta)$, and $\pi/3<\ts<\pi$.
 
 \subsection{Layout}
 The project \texttt{lean-n6} uses Lean \texttt{v4.36.0}, Mathlib \texttt{v4.36.0} (commit \texttt{fc4f59e}), and realfp
-at commit \texttt{c437938} (branch \texttt{wip-wleaf}, subdirectory \texttt{RealFPMathlib}). Table~\ref{tab:lines}
-lists the N6 sources at commit \texttt{729c3db} of \texttt{schlafly1/sphere-packing}, branch \texttt{wip-lean-n6}.
+at commit \texttt{10a6f77} (realfp's main branch, subdirectory \texttt{RealFPMathlib}). Table~\ref{tab:lines}
+lists the N6 sources in \texttt{lean-n6/} of \texttt{schlafly1/sphere-packing} (on \texttt{main}).
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{lrrl}
@@ -531,8 +531,10 @@ and search choices differ, but it must pass the same checker.
   elsewhere comes from an arbitrary-precision computation outside Lean.
 \item The trust base includes compiled code (\lean{native\_decide}). A kernel-only check of the campaign is
   not feasible at this size.
-\item The realfp commit used, \texttt{c437938} on the branch \texttt{wip-wleaf}, has since been merged into
-  realfp's main branch as \texttt{d098711}, which has the same tree. The Lean project now pins \texttt{d098711}.
+\item The realfp commit first used, \texttt{c437938} on the branch \texttt{wip-wleaf}, was merged into
+  realfp's main branch as \texttt{d098711}, which has the same tree. The Lean project now pins \texttt{10a6f77}
+  on realfp's main branch, which adds the pure-Lean checker for the local certificate and leaves the C kernels
+  and the grid code unchanged.
 \end{enumerate}
 
 \begin{thebibliography}{9}
