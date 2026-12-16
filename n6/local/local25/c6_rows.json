@@ -1,0 +1,16 @@
+{
+ "rows": 4320,
+ "distinct_exact_rows_hit": 720,
+ "max_row_to_exact_geodesic_rad_upper": 1.7239653538585117e-15,
+ "eps": 1e-09,
+ "cW_2.0": {
+  "cos_Weff": "[0.9993908270888947214124637 +/- 2.93e-26]",
+  "RU_bits": "3feffb0278c89d3d",
+  "RN_bits": "3feffb0278c89d3c"
+ },
+ "cW_2.5": {
+  "cos_Weff": "[0.9990482216690965351362918 +/- 2.43e-26]",
+  "RU_bits": "3feff833f9e64369",
+  "RN_bits": "3feff833f9e64368"
+ }
+}

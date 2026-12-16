@@ -1,0 +1,9 @@
+# N=6 local data committed in n6/local/data (sha256). Restore with n6/scripts/unpack_local_cert.sh and n6/scripts/unpack_arb_tree.sh.
+87ce58e6e83fe22582e1fb7973c970094a3b0d2cce424f858b8d286410f4be9d  local25w.hex.xz
+60280dbce32a785c1d6f8fdbe2338efdaac797edc7b64f938165974ce8515a9a  local25_arb_tree.tar.xz.part00
+e66fa0ab85d75e9a93320d9b836da5a02d1ee20f79298286a3724ae8ab91f55f  local25_arb_tree.tar.xz.part01
+293dc44c3fbd8e8a4db297b3d416793aae74289a4b1f04d067f944232d5108e5  local25_arb_tree.tar.xz.part02
+479f3dee9eb088135f07518e390c1138b5524a4c8c3aa1923d17487f3888e57b  local25_arb_tree.tar.xz   (concatenation of the parts)
+# decompressed:
+1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c  local25w.hex   (78,304,248 bytes)
+30cbd631b4a179c90aa4de955b526ca6c4a7c87d10e8781830a7fcd45518228b  local25_arb_tree.tar   (57,569,280 bytes; per-file list in ../../checksums/local25_arb_tree.sha256)

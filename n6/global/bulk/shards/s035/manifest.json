@@ -1,0 +1,51 @@
+{
+ "shard": 35,
+ "roots": [
+  8750,
+  9000
+ ],
+ "problem_fnv": "7f22e4c5bf7fbd96",
+ "rows_sha256": "226e6edd9d72aba2e5f2dd0f7cee6180c4c38bd7446bb6ecd687f20398c076a0",
+ "closed": 248,
+ "unresolved": [
+  [
+   8883,
+   "cap"
+  ],
+  [
+   8891,
+   "cap"
+  ]
+ ],
+ "nodes": 11415730,
+ "bits": 144618008,
+ "cpu_secs_closed": 814.18,
+ "cpu_secs_unresolved": 1456.19,
+ "nodes_unresolved": 20000136,
+ "chunk_bytes": 36356002,
+ "verify_lean": {
+  "tested": 248,
+  "accepted": 248,
+  "rejected": 0,
+  "ok": true,
+  "line": "lean rfg_check_x: 248 trees, 248 accepted, 0 rejected, 14.1 s"
+ },
+ "selfcheck": {
+  "roots": 2,
+  "leaves": 18598,
+  "checked": 300,
+  "bad": 0,
+  "kinds": {
+   "tab": 206,
+   "plain": 94
+  },
+  "secs": 0.4,
+  "roots_idx": [
+   8936,
+   8968
+  ]
+ },
+ "selfcheck_ok": true,
+ "manifest_txt_sha256": "f257639783e8c5e8c97e5dc15fb073de3f3d4494644a5c199d92c73b5f03c188",
+ "wall": 2286.6
+}

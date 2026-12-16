@@ -1,0 +1,85 @@
+{
+ "problem": "data/lean/n6.problem",
+ "problem_fnv": "7f22e4c5bf7fbd96",
+ "table": "data/tab_d2.table",
+ "table_sha256": "9c8719bd5b785a80f3e619957505a1457ed91a549377a06f5d84f374f88dadaa",
+ "collar": "3feffb0278c89d3d",
+ "rows_source": "n6_best.json",
+ "rows_sha256": "226e6edd9d72aba2e5f2dd0f7cee6180c4c38bd7446bb6ecd687f20398c076a0",
+ "pass0": {
+  "pass_": 0,
+  "problem_fnv": "7f22e4c5bf7fbd96",
+  "rows_source": "n6_best.json",
+  "rows_sha256": "226e6edd9d72aba2e5f2dd0f7cee6180c4c38bd7446bb6ecd687f20398c076a0",
+  "chunk": "bulk/pass0/cuts.chunk",
+  "chunk_sha256": "a54d2a10c995f940d3b08ffdeba7cc7812d1348e3e6372214507f0810bbd1855",
+  "roots": "bulk/pass0/cuts.roots",
+  "roots_sha256": "eb028f278ce691c43ca498147511fc7fb524a49928dab2939f6406e07090d5f5",
+  "jobs": 1161395,
+  "opens": 46572,
+  "splits": 81016,
+  "cuts": 1126950,
+  "depth_min": 23,
+  "depth_max": 86
+ },
+ "roots": 46572,
+ "shards_done": 187,
+ "unresolved": [
+  [
+   7035,
+   "near"
+  ],
+  [
+   7042,
+   "near"
+  ],
+  [
+   7043,
+   "near"
+  ],
+  [
+   7273,
+   "cap"
+  ],
+  [
+   7280,
+   "cap"
+  ],
+  [
+   8643,
+   "near"
+  ],
+  [
+   8651,
+   "near"
+  ],
+  [
+   8883,
+   "cap"
+  ],
+  [
+   8891,
+   "cap"
+  ],
+  [
+   13283,
+   "cap"
+  ]
+ ],
+ "chunk_check_failures": [],
+ "nodes": 635114394,
+ "bits": 7947834380,
+ "chunk_bytes": 2024566551,
+ "cpu_closed": 45515.71999999997,
+ "cpu_unres": 3824.2599999999998,
+ "closed": 46562,
+ "chunks": 46572,
+ "verify_tested": 46562,
+ "verify_accepted": 46562,
+ "verify_rejected": 0,
+ "sc_roots": 374,
+ "sc_leaves": 586684,
+ "sc_checked": 45433,
+ "sc_bad": 0,
+ "cpu_hours": 13.706
+}

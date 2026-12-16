@@ -1,0 +1,16 @@
+{
+ "pass_": 0,
+ "problem_fnv": "7f22e4c5bf7fbd96",
+ "rows_source": "n6_best.json",
+ "rows_sha256": "226e6edd9d72aba2e5f2dd0f7cee6180c4c38bd7446bb6ecd687f20398c076a0",
+ "chunk": "bulk/pass0/cuts.chunk",
+ "chunk_sha256": "a54d2a10c995f940d3b08ffdeba7cc7812d1348e3e6372214507f0810bbd1855",
+ "roots": "bulk/pass0/cuts.roots",
+ "roots_sha256": "eb028f278ce691c43ca498147511fc7fb524a49928dab2939f6406e07090d5f5",
+ "jobs": 1161395,
+ "opens": 46572,
+ "splits": 81016,
+ "cuts": 1126950,
+ "depth_min": 23,
+ "depth_max": 86
+}
