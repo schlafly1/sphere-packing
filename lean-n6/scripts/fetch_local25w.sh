@@ -1,7 +1,8 @@
 #!/bin/bash
 # Put math's wleaf certificate at certs/local25w.hex (gitignored) and check its sha256.
 # Source: $LOCAL25W_SRC; default: the compressed certificate committed in this repository at
-# ../n6/local/data/local25w.hex.xz (on the branches that carry n6/), or the restored plain file
+# ../n6/local/data/local25w.hex.xz (committed on sphere-packing main since 4c5cac1; not on
+# wip-lean-n6 itself), or the restored plain file
 # ../n6/local/data/local25w.hex if it is present. LOCAL25W_SRC may name a plain .hex or an .xz file
 # (decompressed with python3's lzma module, as n6/scripts/unpack_local_cert.sh does).
 set -e

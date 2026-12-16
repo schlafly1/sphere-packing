@@ -8,9 +8,10 @@ six congruent equilateral spherical triangles, at interior angle θ* ≈ 96.0002
 ## Pins
 
 * Lean `leanprover/lean4:v4.36.0` (`lean-toolchain`).
-* realfp: `github.com/schlafly1/realfp` at commit **d098711d2ceb4ce24531daba70d822679787e139**
-  (d098711, the merge of branch wip-wleaf into realfp main on 2026-12-14, approved by Roger; its tree is identical to wip-wleaf
-  c437938, which was the pin before the merge; earlier pins: 3507a00 on wip-wleaf, 710c5a45 on main), subdirectory
+* realfp: `github.com/schlafly1/realfp` at commit **10a6f77a27cbd12a6318419138ac1131904808cb**
+  (10a6f77, realfp main, which includes wip-purecheck: the proved tape validator, needed by `N6/Local/PureValid`;
+  previous pin: d098711, the merge of branch wip-wleaf into realfp main on 2026-12-14, approved by Roger; its tree is identical to
+  wip-wleaf c437938; earlier pins: 3507a00 on wip-wleaf, 710c5a45 on main), subdirectory
   `RealFPMathlib` (git require in `lakefile.lean`). No realfp tag or version is involved yet.
 * Mathlib v4.36.0 (`fc4f59e`), pinned transitively through realfp's `RealFPMathlib/lake-manifest.json`.
 
@@ -26,7 +27,7 @@ are built from source on first use. The N6 modules themselves take about 3 min w
   realfp's [`docs/n6-rebuild.md`](https://github.com/schlafly1/realfp/blob/main/docs/n6-rebuild.md).
 * The 78 MB wleaf certificate `certs/local25w.hex` is not committed in `lean-n6/`. It is committed compressed as
   `n6/local/data/local25w.hex.xz` (18,591,504 B, sha256 87ce58e6…be9d) in sphere-packing under `n6/local/data/`, with `SHA256SUMS`
-  (on the branches that carry `n6/`, e.g. wip-n6-writeup and wip-replication; not on wip-lean-n6 itself).
+  (sphere-packing `main`, since 4c5cac1; not on wip-lean-n6 itself, so use a `main` checkout or copy `n6/local/data/`).
   `scripts/fetch_local25w.sh` decompresses it by default (or takes `LOCAL25W_SRC`), puts it at `certs/local25w.hex` and checks
   sha256 1bd88fa2…e88c.
 
