@@ -27,7 +27,7 @@ and the four-squares bound is also conditional on a paper lemma.
 * The checker choice for the N=6 local certificate (Section 3.6) is partly done: the Lean theorems of the
   pure-Lean path are committed, but the compiled runner for the full certificate is not, and the full pure run
   is pending. Items marked **pending** are not settled.
-* This draft is on branch `wip-replication2`, which is not merged into `main`.
+* This guide is on `main` (the `wip-replication2` changes were merged into `main` at 6fe8eec).
 
 ## 1. Prerequisites
 
@@ -350,9 +350,9 @@ Time, all figures from lean:
 
 | item | where | status |
 |---|---|---|
-| Pins section still names realfp `d098711`, while `lakefile.lean` requires `10a6f77` | `lean-n6/README.md` | lean |
-| certificate note still names branches wip-n6-writeup and wip-replication | `lean-n6/README.md` | lean; `n6/` is now on `main` |
-| location note names branches wip-n6-writeup and wip-replication, not `main` | realfp `docs/n6-rebuild.md` at `10a6f77` | lean |
+| Pins section named realfp `d098711`, while `lakefile.lean` requires `10a6f77` | `lean-n6/README.md` | fixed by lean in f9266ec, now on `main` |
+| certificate note named branches wip-n6-writeup and wip-replication | `lean-n6/README.md` | fixed by lean in f9266ec, now on `main`; the note points to `n6/local/data` on `main` |
+| location note named branches wip-n6-writeup and wip-replication, not `main` | realfp `docs/n6-rebuild.md` | fixed on realfp `main` at 540f7fb, which points to sphere-packing `main`; the lean-n6 pin is still `10a6f77`, which has the old wording |
 | compiled runner for the full pure-Lean check of the local certificate | not committed | pending (lean) |
 | full pure-Lean run on spark2 | not reported | pending (lean) |
 | recorded `#print axioms` output for `FourSqRealfp.circumradius_lt_RT` | `lean-realfp/` | pending; needs a build (Section 2.3, step 5) |
