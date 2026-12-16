@@ -1,0 +1,64 @@
+n6_best.json sha256 226e6edd theta_deg 96.0002279457552
+
+== 0. JSON vertices: orientation, size
+ triple product V0.(V1xV2) per triangle (>0 = counterclockwise seen from outside): [0.986, 0.986, 0.986, 0.986, 0.986, 0.986]
+ max | vertex . center - cos R(theta*) | 4.440892098500626e-16
+ cos(edge) from vertices -0.09463952166141976  formula cosA/(1-cosA) = -0.09463952166141977
+ triangle-centre pairwise distances (deg), sorted: [79.6162, 79.6162, 79.6162, 89.2804, 89.2804, 89.2804] ... (2r* = 78.8162 )
+
+== 1. family rows = n6defs.all_copies, as written in the problem text
+ CP shape (4320, 5, 3)
+ problem rows == all_copies (t,psi) bit-exactly: True
+ distinct (t,psi) rows (rounded 1e-9): 720  distinct (t,psi,spin) rows: 720
+ row r -> (a, refl, m, perm index) = divmod chain 6 x 2 x 3 x 120; e.g. r=0 (0, 0, 0, 0) r=4319 (5, 1, 2, 119) r=1000 (1, 0, 2, 40)
+
+== 2. rows -> triangles: frame Rz(psi) Ry(t) Rz(sigma) reproduces the copy vertices (as sets)
+ max distance between rebuilt vertices and copy vertices (rows sampled every 37): 1.680072297996111e-15  pole triangle (vertex 0 on +x, spin 0): 6.661338147750939e-16
+
+== 3. tab-atom outputs at the antiprism vs direct geometry
+ max |w - d|, max spin-rel error (mod 120 deg) for a and b over 8 copies x 15 pairs: {'w': 3.9968028886505635e-15, 'a': np.float64(3.552713678800501e-15), 'b': np.float64(3.552713678800501e-15)}
+ copy r=0, per pair (i,j): w, a(deg mod 120), b(deg mod 120), table L (theta_t), sampled dmin(theta*) - w   [contacts have dmin-w ~ 0]
+  (0,1) w=1.670571852 a= 14.2025 b= 37.8509 L=1.669547  dmin-w=-1.08e-12  w-L=+0.0010  <-- contact
+  (0,2) w=1.670571852 a= 37.8509 b= 14.2025 L=1.669547  dmin-w=-1.08e-12  w-L=+0.0010  <-- contact
+  (0,3) w=1.389564773 a= 69.6374 b= 69.6374 L=1.389107  dmin-w=-1.64e-12  w-L=+0.0005  <-- contact
+  (0,4) w=1.558237700 a= 93.6921 b= 93.6921 L=1.556819  dmin-w=-2.10e-12  w-L=+0.0014  <-- contact
+  (0,5) w=3.028211766 a=114.0642 b=114.0642 L=1.899303  dmin-w=-1.13e+00  w-L=+1.1289
+  (1,2) w=1.670571852 a= 14.2025 b= 37.8509 L=1.669547  dmin-w=-1.08e-12  w-L=+0.0010  <-- contact
+  (1,3) w=3.028211766 a=114.0642 b=114.0642 L=1.899303  dmin-w=-1.13e+00  w-L=+1.1289
+  (1,4) w=1.389564773 a= 69.6374 b= 69.6374 L=1.389107  dmin-w=-1.64e-12  w-L=+0.0005  <-- contact
+  (1,5) w=1.558237700 a= 93.6921 b= 93.6921 L=1.556819  dmin-w=-2.10e-12  w-L=+0.0014  <-- contact
+  (2,3) w=1.558237700 a= 93.6921 b= 93.6921 L=1.556819  dmin-w=-2.10e-12  w-L=+0.0014  <-- contact
+  (2,4) w=3.028211766 a=114.0642 b=114.0642 L=1.899303  dmin-w=-1.13e+00  w-L=+1.1289
+  (2,5) w=1.389564773 a= 69.6374 b= 69.6374 L=1.389107  dmin-w=-1.64e-12  w-L=+0.0005  <-- contact
+  (3,4) w=1.670571852 a= 37.8509 b= 14.2025 L=1.669547  dmin-w=-1.08e-12  w-L=+0.0010  <-- contact
+  (3,5) w=1.670571852 a= 14.2025 b= 37.8509 L=1.669547  dmin-w=-1.08e-12  w-L=+0.0010  <-- contact
+  (4,5) w=1.670571852 a= 37.8509 b= 14.2025 L=1.669547  dmin-w=-1.08e-12  w-L=+0.0010  <-- contact
+
+== 4. orientation / sign sensitivity: random pairs, table-frame overlap vs real overlap (theta_t)
+ pairs in band: 9978  overlapping: 6406  mismatches (table-frame overlap vs real, convention as in pairExprs): 0
+   wrong convention a -> -a, b -> -b (mirror both)       mismatches: 0
+   wrong convention swap a and b                         mismatches: 0
+   wrong convention a -> a+pi/3 (wrong zero)             mismatches: 2607
+   wrong convention bearing sign flipped (a=s+beta)      mismatches: 1690
+
+== 5. qs.problem witness atoms vs direct formula and vs exact overlap
+ qs atoms: 15
+ max |tape atom - direct formula| over 400 random (a,b,z): 1.4432899320127035e-15 ; points where some atom >= 2^-40: 206 ; of those NOT overlapping (exact separating-plane test): 0
+
+== 6. collar constants in the two problem files
+  lean/n6.problem c_W bits 3feffb0278c89d3d W_eff(deg) = 1.9999998854082832  -> W = W_eff + 1e-9 rad + eps(1e-9 rad): 2.0
+  fine/n6_w25_fine.problem c_W bits 3feff833f9e64369 W_eff(deg) = 2.4999998854082492  -> W = W_eff + 1e-9 rad + eps(1e-9 rad): 2.5
+  near25/n6_w25.problem c_W bits 3feff833f9e64369 W_eff(deg) = 2.4999998854082492  -> W = W_eff + 1e-9 rad + eps(1e-9 rad): 2.5
+
+== 7. more sign tests (only one spin negated / X,Y swapped / pole-triangle bearing) at theta_t
+   a -> -a only                               mismatches: 1798 of 9978
+   b -> -b only                               mismatches: 1798 of 9978
+   bearing = atan2(X,Y) (axes swapped)        mismatches: 2150 of 9978
+   spin measured clockwise (a = -s - beta)    mismatches: 1805 of 9978
+
+== 8. worked example: copy row r=0, pair (1,2)
+  x = (t1,psi1,sig1, t2,psi2,sig2, ...) deg: [95.7167, 105.7975, 97.8509, 95.7167, 202.1491, 74.2025]
+  tape: w=1.670571851922  s0=1.707820 Y0=0.988919 X0=0.110080  s1=1.295078 Y1=-0.988919 X1=0.110080
+  beta12 = atan2(Y0,X0) = 83.648371 deg ; a = s0 - beta12 = 14.202506 deg (mod 120 = 14.202506)
+  direct geometry: d=1.670571851922  A-vertex azimuths (deg mod 120): [14.202506]  B (deg mod 120): [37.850877]
+  tape a (deg mod 120) 14.202506, b (deg mod 120) 37.850877

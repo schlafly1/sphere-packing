@@ -1,0 +1,9 @@
+start Mon Dec 14 12:07:46 PST 2026
+935 accepted in pilot2 Mon Dec 14 12:46:46 PST 2026
+{"task": 935, "local25_nodes": 104019, "built": 1, "accepted": 1, "bits": 114188743, "produce_s": 4462.299, "check_s": 483.707, "leaves_vin_centre": 270, "cuts_split": 52009, "cuts_slab": 838901, "cuts_mid": 52444, "slab_fail": 353920, "leaves_own": 52006, "leaves_fallback": 145, "splits_fallback": 435, "fallback_fail": 0, "slab_searches": 0, "tests": 10362846, "tests_ok": 891322, "tau": 0, "l0": 20}
+{"out": "final/local25w.hex", "bits": 313216988, "hexchars": 78304247}
+assembled Mon Dec 14 12:46:49 PST 2026
+1bd88fa23785fe9a17302c1a961930f5a0616cc4b27ed5cd4f13e839993ee88c  final/local25w.hex
+-rw-r--r-- 1 box box 78304248 Dec 14 12:46 final/local25w.hex
+{"checkroot": "final/local25w.hex", "hexchars": 78304247, "l0": 0, "accepted": 1, "check_s": 1502.89}
+check exit 0 Mon Dec 14 13:11:53 PST 2026
