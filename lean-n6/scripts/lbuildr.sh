@@ -1,6 +1,7 @@
 #!/bin/bash
-# As lbuild.sh, in directory $LDIR (default: the realfp clone's RealFPMathlib).
-cd "${LDIR:-/var/tmp/n6merge-fresh/RealFPMathlib}"
+# As lbuild.sh, in directory $LDIR (default: this checkout's realfp package
+# .lake/packages/realfp_mathlib/RealFPMathlib; override with LDIR).
+cd "${LDIR:-$(dirname "$0")/../.lake/packages/realfp_mathlib/RealFPMathlib}"
 export PATH=$HOME/.elan/bin:$PATH
 export LEAN_NUM_THREADS=3
 ( while true; do

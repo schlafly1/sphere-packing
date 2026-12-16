@@ -24,9 +24,11 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 * The realfp campaign modules (`RealFPGridN6TabGen`, `RealFPGridN6FineGen`, `RealFPGridN6NDGen`; about 3 GB) are generated from the
   campaign data and are gitignored. How to regenerate and build them (inputs, sha256 values, commands, build time and memory) is in
   realfp's [`docs/n6-rebuild.md`](https://github.com/schlafly1/realfp/blob/main/docs/n6-rebuild.md).
-* The 78 MB wleaf certificate `certs/local25w.hex` is not committed. `scripts/fetch_local25w.sh` fetches it; **its public location is to come
-  from math** (the certificate will be published split and compressed, with sha256 values). Until then `fetch_local25w.sh` is unchanged and the
-  certificate comes from math.
+* The 78 MB wleaf certificate `certs/local25w.hex` is not committed in `lean-n6/`. It is committed compressed as
+  `n6/local/data/local25w.hex.xz` (18,591,504 B, sha256 87ce58e6…be9d) in sphere-packing under `n6/local/data/`, with `SHA256SUMS`
+  (on the branches that carry `n6/`, e.g. wip-n6-writeup and wip-replication; not on wip-lean-n6 itself).
+  `scripts/fetch_local25w.sh` decompresses it by default (or takes `LOCAL25W_SRC`), puts it at `certs/local25w.hex` and checks
+  sha256 1bd88fa2…e88c.
 
 ## Layout
 
@@ -130,6 +132,13 @@ sha256 1bd88fa2…e88c; `hex_sha` re-checks it in Lean. Timings (box, 3 threads)
 2.4 s, module 1,757 s. realfp pin c437938 (wip-wleaf; now the merge d098711 on main, same tree): wleaf problems use deduplicated side conditions and
 shared-DAG tapes; Lean's `problemTextW PL` is byte-identical to math's local25w.problem (sha256 847257a4…61b5,
 fnv 46c49fbcddc8891d), built in 7.1 s. `wcQ` was corrected to math's wc = 3fa657184ae74486.
+
+Pure-Lean local certificate (2026-12-15): `N6/Local/PureValid.lean` gives `tapes_valid`
+(`builderValid DLV (genWits DLV) = true`, native_decide), `builderOK_L : BuilderOK DLV`, and `cert_L_pure`:
+if realfp's pure-Lean checker accepts the tree (`checkGridWPureF DLV 0 hexL … = true`), then `WHolds PL [] ys` on every
+box of `bsL`, via realfp's `proveWPure_valid`. Its hypothesis is left open: the full 78 MB tree has not been run through
+`checkGridWPureF` in this build, and `local_L25` still rests on `cert_L` (C checker). Axioms of the three theorems: propext,
+Classical.choice, Quot.sound, `tapes_valid._native.native_decide.ax_1_1`. No sorry.
 
 Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS
 watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile passes `-M8500` as a

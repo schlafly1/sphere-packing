@@ -1,6 +1,6 @@
 #!/bin/bash
 # lake build with a 9 GB RSS watchdog on lean processes (ulimit -v breaks Lean's thread creation).
-cd /var/tmp/n6lean
+cd "$(dirname "$0")/.."   # the lean-n6 directory (was hard-coded /var/tmp/n6lean)
 export PATH=$HOME/.elan/bin:$PATH
 export LEAN_NUM_THREADS=3
 ( while true; do
