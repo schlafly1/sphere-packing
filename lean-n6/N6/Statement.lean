@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 /-
 The N=6 main theorem and the local theorem L(2.5°), exactly as in the approved statement draft
-(/var/tmp/n6plan/scratch/N6Statement.lean; namespace N6Plan → N6). Proofs are pending (phase 2+).
+(/var/tmp/n6plan/scratch/N6Statement.lean; namespace N6Plan → N6). All three theorems are proved (see N6.Final.Main and the axiom audit N6Axioms.lean).
 -/
 import N6.Star
 import N6.Local.Cert
