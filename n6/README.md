@@ -69,8 +69,9 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    lake exe cache get                 # Mathlib v4.36.0 (fc4f59e) oleans
    ```
    `lakefile.lean` and `lake-manifest.json` pin realfp (https://github.com/schlafly1/realfp) at
-   **d098711d2ceb4ce24531daba70d822679787e139** (d098711, the merge of branch `wip-wleaf` into realfp `main`;
-   its tree is identical to c437938, which the regeneration scripts still check out), subdirectory
+   **10a6f77a27cbd12a6318419138ac1131904808cb** (10a6f77, realfp `main`; it contains d098711, the merge of branch
+   `wip-wleaf`, whose tree is identical to c437938. Compared with d098711, 10a6f77 adds the pure-Lean W checker,
+   documentation and experimental files, and leaves `c/`, `RealFPMathlib/c/` and `grid/` unchanged), subdirectory
    `RealFPMathlib`. Lake checks it out under `.lake/packages/realfp_mathlib`.
 
 3. **Campaign data.**
@@ -98,8 +99,7 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 
 5. **Local certificate.**
    ```sh
-   sh ../n6/scripts/unpack_local_cert.sh                                   # restores n6/local/data/local25w.hex, checks sha256
-   LOCAL25W_SRC=../n6/local/data/local25w.hex sh scripts/fetch_local25w.sh  # copies it to certs/local25w.hex, checks sha256 again
+   sh scripts/fetch_local25w.sh   # decompresses ../n6/local/data/local25w.hex.xz to certs/local25w.hex, checks sha256
    ```
 
 6. **Build.**
@@ -107,8 +107,7 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    LEAN_NUM_THREADS=2 lake build N6        # the whole proof
    lake build N6Axioms                     # axiom audit (#print axioms for about 60 theorems)
    ```
-   `scripts/lbuild.sh` wraps `lake build` with a 9 GB per-process memory watchdog. Its first line does
-   `cd /var/tmp/n6lean`; change that to your checkout. Approximate times: the campaign library
+   `scripts/lbuild.sh` wraps `lake build` with a 9 GB per-process memory watchdog; it runs in `lean-n6/`. Approximate times: the campaign library
    `RealFPGridN6NDFull` takes 69 min at 2 threads (3.9 GB peak per process); the table and refinement
    certificates take about 10 min; `N6.Local.Cert` (the `cert_ok` replay) takes about 29 min; the other N6 modules
    take a few minutes; and the realfp core, if not cached, takes a few more.
@@ -128,7 +127,7 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 Lean checks the certificates, so you do not need to regenerate them to check the proof. To rebuild them from scratch:
 
 * **Global campaign.** `sh n6/scripts/regenerate_campaign.sh WORK -j N` (driver `scripts/regen_campaign.py`) clones
-  realfp at c437938, builds `n6prod`, `n6prod_near` and `n6prod_fine` from `global/producer-src/`, and reruns the
+  realfp at 10a6f77, builds `n6prod`, `n6prod_near` and `n6prod_fine` from `global/producer-src/`, and reruns the
   campaign in its original order with its original parameters. Every output is compared with
   `checksums/campaign_inputs.sha256`, and the script ends with `verify_campaign_inputs.sh`. The stages and their costs
   (measured Dec 14, 2026 on an 8-vCPU x86-64 box, gcc 14.2.0, at nice 19):
@@ -178,7 +177,7 @@ Lean checks the certificates, so you do not need to regenerate them to check the
   ```
   This does the following:
   - unpacks the arb tree;
-  - clones realfp at c437938 into `WORK_DIR/realfp` and builds realfp's C kernels and the producer `wprod`
+  - clones realfp at 10a6f77 into `WORK_DIR/realfp` and builds realfp's C kernels and the producer `wprod`
     (needs gcc, git and the Lean v4.36.0 toolchain for `lean.h`);
   - regenerates `local25w.problem` and checks its sha256 (`847257a4…`);
   - exports the 1,024 tasks;

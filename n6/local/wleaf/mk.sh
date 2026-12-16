@@ -2,8 +2,8 @@
 # mk.sh - build wprod (the local-certificate producer, which also contains realfp's checker rfg_check_w)
 # into ./clib of the CURRENT directory (the work directory). No lake build is needed.
 #   REALFP      root of a realfp checkout containing RealFPMathlib/c/grid_w.c (default ./realfp).
-#               regenerate_local_cert.sh clones https://github.com/schlafly1/realfp and checks out c437938
-#               (branch wip-wleaf), the commit lean-n6 pins; grid_w.c first appeared at 3507a00 on that branch.
+#               regenerate_local_cert.sh clones https://github.com/schlafly1/realfp and checks out 10a6f77
+#               (realfp main), the commit lean-n6 pins; grid_w.c first appeared at 3507a00 on that branch.
 #   LEAN_PREFIX Lean v4.36.0 toolchain prefix (default: $(lean --print-prefix)); wprod links libleanshared and
 #               uses lean.h because grid_w.c/grid_x.c are written against Lean's C runtime.
 set -eu

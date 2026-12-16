@@ -1,7 +1,7 @@
 #!/bin/sh
 # regenerate_campaign.sh WORK [-j N] [--stage problem|tables|bulk|cap|near|fine|all] [--sample K] [--seed S]
 #
-# Rebuilds the N=6 global campaign data byte for byte from this repository: clones realfp at c437938 into WORK/realfp,
+# Rebuilds the N=6 global campaign data byte for byte from this repository: clones realfp at 10a6f77 (realfp main, the commit lean-n6 pins) into WORK/realfp,
 # builds the producers (n6prod, n6prod_near, n6prod_fine) into WORK/clib, then runs the campaign in its original order
 # with its original parameters (pass 0, 187 bulk shards, 5 cap-root reruns, 5 near roots, 12 fine chains).
 # Output: WORK/bulk (for gen_ndfull.py --bulk) and WORK/tables (for gen_tabcert.py / gen_finecert.py), checked file by

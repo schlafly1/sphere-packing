@@ -8,9 +8,10 @@ six congruent equilateral spherical triangles, at interior angle θ* ≈ 96.0002
 ## Pins
 
 * Lean `leanprover/lean4:v4.36.0` (`lean-toolchain`).
-* realfp: `github.com/schlafly1/realfp` at commit **d098711d2ceb4ce24531daba70d822679787e139**
-  (d098711, the merge of branch wip-wleaf into realfp main on 2026-12-14, approved by Roger; its tree is identical to wip-wleaf
-  c437938, which was the pin before the merge; earlier pins: 3507a00 on wip-wleaf, 710c5a45 on main), subdirectory
+* realfp: `github.com/schlafly1/realfp` at commit **10a6f77a27cbd12a6318419138ac1131904808cb**
+  (10a6f77, realfp main, which includes wip-purecheck: the proved tape validator, needed by `N6/Local/PureValid`;
+  previous pin: d098711, the merge of branch wip-wleaf into realfp main on 2026-12-14, approved by Roger; its tree is identical to
+  wip-wleaf c437938; earlier pins: 3507a00 on wip-wleaf, 710c5a45 on main), subdirectory
   `RealFPMathlib` (git require in `lakefile.lean`). No realfp tag or version is involved yet.
 * Mathlib v4.36.0 (`fc4f59e`), pinned transitively through realfp's `RealFPMathlib/lake-manifest.json`.
 
@@ -24,9 +25,11 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 * The realfp campaign modules (`RealFPGridN6TabGen`, `RealFPGridN6FineGen`, `RealFPGridN6NDGen`; about 3 GB) are generated from the
   campaign data and are gitignored. How to regenerate and build them (inputs, sha256 values, commands, build time and memory) is in
   realfp's [`docs/n6-rebuild.md`](https://github.com/schlafly1/realfp/blob/main/docs/n6-rebuild.md).
-* The 78 MB wleaf certificate `certs/local25w.hex` is not committed. `scripts/fetch_local25w.sh` fetches it; **its public location is to come
-  from math** (the certificate will be published split and compressed, with sha256 values). Until then `fetch_local25w.sh` is unchanged and the
-  certificate comes from math.
+* The 78 MB wleaf certificate `certs/local25w.hex` is not committed in `lean-n6/`. It is committed compressed as
+  `n6/local/data/local25w.hex.xz` (18,591,504 B, sha256 87ce58e6…be9d) in sphere-packing under `n6/local/data/`, with `SHA256SUMS`
+  (sphere-packing `main`, since 4c5cac1; not on wip-lean-n6 itself, so use a `main` checkout or copy `n6/local/data/`).
+  `scripts/fetch_local25w.sh` decompresses it by default (or takes `LOCAL25W_SRC`), puts it at `certs/local25w.hex` and checks
+  sha256 1bd88fa2…e88c.
 
 ## Layout
 
@@ -130,6 +133,13 @@ sha256 1bd88fa2…e88c; `hex_sha` re-checks it in Lean. Timings (box, 3 threads)
 2.4 s, module 1,757 s. realfp pin c437938 (wip-wleaf; now the merge d098711 on main, same tree): wleaf problems use deduplicated side conditions and
 shared-DAG tapes; Lean's `problemTextW PL` is byte-identical to math's local25w.problem (sha256 847257a4…61b5,
 fnv 46c49fbcddc8891d), built in 7.1 s. `wcQ` was corrected to math's wc = 3fa657184ae74486.
+
+Pure-Lean local certificate (2026-12-15): `N6/Local/PureValid.lean` gives `tapes_valid`
+(`builderValid DLV (genWits DLV) = true`, native_decide), `builderOK_L : BuilderOK DLV`, and `cert_L_pure`:
+if realfp's pure-Lean checker accepts the tree (`checkGridWPureF DLV 0 hexL … = true`), then `WHolds PL [] ys` on every
+box of `bsL`, via realfp's `proveWPure_valid`. Its hypothesis is left open: the full 78 MB tree has not been run through
+`checkGridWPureF` in this build, and `local_L25` still rests on `cert_L` (C checker). Axioms of the three theorems: propext,
+Classical.choice, Quot.sound, `tapes_valid._native.native_decide.ax_1_1`. No sorry.
 
 Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS
 watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile passes `-M8500` as a

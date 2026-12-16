@@ -6,7 +6,7 @@ Regenerates, byte for byte, every file that realfp's grid/n6/gen_ndfull.py reads
 repository and realfp at the pinned commit. Normally run through regenerate_campaign.sh. Output:
   WORK/bulk/    campaign data (pass0/, shards/, caproots/, nearroots/, MANIFESTS.txt)   -> gen_ndfull.py --bulk WORK/bulk
   WORK/tables/  tab_d2.table, tab_fine_v2.refine, tabjobs/, finejobs/                  -> gen_tabcert.py, gen_finecert.py
-  WORK/realfp/  realfp at c437938 (C kernels for the producers; also the Lean side)
+  WORK/realfp/  realfp at 10a6f77 (C kernels for the producers; also the Lean side)
   WORK/clib/    n6prod, n6prod_near, n6prod_fine;  WORK/work/  scratch (producer outputs, roots, dense tables)
 Stages, in order (all = every stage): problem, tables, bulk (pass 0, then the 187 shards), cap (5 cap-root reruns),
 near (5 near roots, 2.5 degree collar), fine (12 fine-table chains). --sample K reruns K random jobs per stage (one cap root) instead of
@@ -20,7 +20,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); N6 = os.path.dirname(HERE)
 G = os.path.join(N6, 'global'); GB = os.path.join(G, 'bulk'); SRC = os.path.join(G, 'producer-src'); GD = os.path.join(G, 'data')
 CK_FILE = os.path.join(N6, 'checksums', 'campaign_inputs.sha256')
-REALFP_URL = 'https://github.com/schlafly1/realfp'; REALFP_REV = 'c437938d247818013cb9f352789774e637c6beb5'
+REALFP_URL = 'https://github.com/schlafly1/realfp'; REALFP_REV = '10a6f77a27cbd12a6318419138ac1131904808cb'
 PROBLEM_SHA = '2e4c4f9990b8227c8857643d6f74a8f294b39cd97e15a7c2a81ea640382c9893'   # n6.problem = realfp grid/n6/n6.problem
 W25_SHA = 'cbe2f15a0d0b17b6685ad9a7df608129a0d49957b7e3ee21184aa9cadf9db723'       # 2.5 deg collar problem (near stage)
 FINEPROB_SHA = 'e0aeb4029c4b65ce612f4c46f9e45d4bdfc98338f551ed695f397eb4c2c320f7'  # = W25 + 'refine' line
