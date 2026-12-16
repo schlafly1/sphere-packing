@@ -25,8 +25,9 @@ and the four-squares bound is also conditional on a paper lemma.
 * Both results' sources are on `main`: `lean-realfp/` for four squares, and `lean-n6/` and `n6/` for six
   triangles (developed on the branches `wip-lean-n6` and `wip-n6-writeup`, merged through `wip-replication`).
 * The checker choice for the N=6 local certificate (Section 3.6) is partly done: the Lean theorems of the
-  pure-Lean path are committed, but the compiled runner for the full certificate is not, and the full pure run
-  is pending. Items marked **pending** are not settled.
+  pure-Lean path and the code that runs the pure-Lean checker on the full certificate (`lean-n6/N6Pure/`, merged
+  at 764a55e) are committed, but no full-tree run of the pure checker has been completed, so its result is
+  pending. Items marked **pending** are not settled.
 * This guide is on `main` (the `wip-replication2` changes were merged into `main` at 6fe8eec).
 
 ## 1. Prerequisites
@@ -251,9 +252,12 @@ accepted by the checker. The exact file Lean checks is the committed one. See `n
 
 ### 3.6 Choosing the certificate checker: fast C checker or slow pure-Lean checker
 
-Status on December 15, 2026: lean has added the Lean side of the pure path (`lean-n6/N6/Local/PureValid.lean`,
-from `wip-lean-n6` at 351c7d2). The compiled runner that evaluates the full certificate in the pure path is
-**not committed yet**, and the full pure run is **pending**. Items marked **pending** below are not settled.
+Status on December 16, 2026: lean has added the Lean side of the pure path (`lean-n6/N6/Local/PureValid.lean`,
+from `wip-lean-n6` at 351c7d2), and the code that evaluates the pure-Lean checker on the full certificate is
+committed on `main` in `lean-n6/N6Pure/` (merged at 764a55e, from `wip-lean-n6` at 84e672a). It runs the check
+inside the Lean build, by `native_decide`, in two choices (below). So far only a smoke test on a small subtree
+has been run; no full-tree run is completed, so the full-run result is **pending**. Items marked **pending**
+below are not settled.
 
 Both paths use the same realfp pin, `10a6f77` on realfp `main`, which `lean-n6/lakefile.lean` requires.
 Compared with the earlier pin `d098711`, `10a6f77` adds the pure-Lean W checker and the tape validator, plus
@@ -306,25 +310,62 @@ What is proved, precisely:
   depends on `[propext, Classical.choice, Quot.sound, N6.LocalW.tapes_valid._native.native_decide.ax_1_1]`.
   So they are **Lean modulo `native_decide`**, where the one `native_decide` is the tape validation.
 * `cert_L_pure` is **conditional**. Its hypothesis `h` says that realfp's pure-Lean checker `checkGridWPureF`
-  accepts the tree. In the committed sources this hypothesis is **left open**: no theorem proves
-  `checkGridWPureF DLV 0 hexL … = true` for the 78 MB certificate.
+  accepts the tree. In `PureValid.lean` itself this hypothesis is **left open**. The `N6Pure/` files (next) state that
+  check as a theorem proved by `native_decide`, but that `native_decide` has not been run on the full tree,
+  so the hypothesis is not established yet.
 * `N6.LocalW.cert_L`, `local_L25`, and the main theorems `n6_main`, `n6_nonempty_iff` and `n6_angle` still
-  use the C-checker result `cert_ok`. `PureValid.lean` is not imported by `N6.lean`. **The pure path does not
-  yet give a version of the N=6 theorem that avoids the C checker.**
+  use the C-checker result `cert_ok`. Neither `PureValid.lean` nor `N6Pure/` is imported by `N6.lean`.
+  **The pure path does not yet give a checked version of the N=6 theorem that avoids the C checker.**
 
-Trust story of the pure path, which differs from `native_decide`:
+Running the pure checker on the full certificate: `lean-n6/N6Pure/`
 
-* The evaluation of `checkGridWPureF` on the full certificate is meant to be done by a compiled runner
-  outside the Lean build. **That runner is not committed yet (pending).** Its command and output format are
-  not documented here because they do not exist in the repository.
-* A result printed by such a runner is not a Lean proof of the hypothesis. Lean's kernel does not check it,
-  and it is not recorded as a `native_decide` axiom. Whoever relies on it trusts the compiled runner, the
-  Lean compiler and runtime that built it, and the hardware, on the strength of an external report. To make
-  the hypothesis a Lean theorem, the check would have to be done inside Lean, for example by `native_decide`,
-  or the runner's result would have to be tied to a Lean statement in some other checked way.
-* If the hypothesis is accepted, the pure checker and the tape validator are Lean code, so the C checker
-  `grid_w.c` is not in the trust base of `cert_L_pure`. The interval kernels underneath are still compiled
-  code evaluated by `native_decide` or by the runner.
+`lean-n6/N6Pure/` (committed on `main`, merged at 764a55e; see `lean-n6/N6Pure/README.md`) checks the same
+certificate with realfp's pure-Lean checker `checkGridWPureF` under `native_decide`, inside the Lean build.
+It offers two choices, which differ only in which interval arithmetic that Lean checker runs on:
+
+| choice | library | interval operations | how to build | full-tree estimate (lean) |
+|---|---|---|---|---|
+| (3) | `N6PureC` | realfp's C kernels (normal build) | `lake build N6PureC` | 4.5 h on spark2; about 11 h on the 8-vCPU box |
+| (2) | `N6PureLean` | pure Lean, no C kernels | `IV64_BACKEND=pure lake build N6PureLean`, in its own checkout | not run; very roughly 10x choice (3), i.e. days |
+
+The full run, as `N6Pure/README.md` lists it:
+
+1. Fetch the tree: `scripts/fetch_local25w.sh` (puts `certs/local25w.hex` in place, sha256 1bd88fa2…e88c).
+2. Choice (3): `lake build N6PureC`. Choice (2): in a separate checkout, `IV64_BACKEND=pure lake build N6PureLean`.
+   Lean advises using a watchdog on memory and expecting hours (3) or days (2); the one long step is the
+   `native_decide` of `cert_ok_pureC` / `cert_ok_pureLean`.
+3. Audit: the file prints `#print axioms N6.local_L25_pureC` (or `_pureLean`).
+
+Run these in `lean-n6/`. Both give the same Lean statements, under different names:
+
+* `N6.LocalW.Pure.cert_ok_pureC` / `cert_ok_pureLean`: `checkGridWPureF DLV 0 hexL ((boxes bsL).map toIC) = true`,
+  by `native_decide`;
+* `N6.LocalW.Pure.cert_L_pureC` / `cert_L_pureLean`: `WHolds PL [] ys` on the box `bsL` (`cert_L_pure` with its
+  hypothesis discharged);
+* `N6.local_L25_pureC` / `N6.local_L25_pureLean`: the statement of `local_L25`, via `local_L25_of_cert`.
+
+None of these libraries is a default target and nothing in `N6` imports them, so `lake build` and the
+approved statements are unchanged. Each of `CheckC.lean` and `CheckLean.lean` checks the interval backend
+first and stops the build with a message if it is the wrong one, so `cert_ok_pureC` builds only with the C
+kernels and `cert_ok_pureLean` only with `IV64_BACKEND=pure`. Switching `IV64_BACKEND` makes Lake rebuild
+realfp and `N6/Local`, so choice (2) is meant for a separate checkout (or a copy of `lean-n6` with its
+`.lake/packages`).
+
+Smoke test: `lake build N6PureSmoke` (or `IV64_BACKEND=pure lake build N6PureSmoke`) runs the same path on
+one small subtree of the certificate (depth 9, 582 bits) and needs no certificate file. Lean measured
+`sub_check` at 9.5 s with the C kernels and 27.3 s with the pure backend (box, 2026-12-16).
+
+Trust story of the pure path:
+
+* Because the check is a `native_decide` inside Lean, a successful full build gives Lean theorems modulo
+  `native_decide`, not an external report. This has not happened yet: the full-tree runs are **pending**.
+* According to `N6Pure/README.md`, what is trusted is the Lean kernel; `proveWPure_valid` and
+  `local_L25_of_cert` (proved); and `Lean.ofReduceBool` for each `native_decide` (`tapes_valid`, the
+  validator; `hex_sha_pure`, which soundness does not need; and `cert_ok_pure*`), that is, the Lean compiler
+  and the compiled code. In choice (3), `N6PureC`, the compiled code includes realfp's C interval kernels
+  (c/, with libm / CORE-MATH). In choice (2), `N6PureLean`, it does not: the interval operations are
+  pure-Lean code, still compiled and run by `native_decide`. Neither choice uses the C grid checkers
+  (`checkGridWT`, c/grid_w.c).
 * The pure path covers only the **local W certificate**. The 772 campaign checks use the C checker
   `checkGridXT` (`grid_x.c`), which has no pure replacement. Even a completed pure check of the local
   certificate would leave those campaign checks trusting C.
@@ -334,16 +375,17 @@ Time, all figures from lean:
 | run | time |
 |---|---|
 | C checker, `cert_ok` | about 1,760 s on the box (measured by lean) |
-| pure checker, full 78 MB certificate, compiled runner | about 11 h on the box (estimate, range 6–15 h); about 6 h on spark2 (estimate). **A run on spark2 is in progress; its result is pending.** |
-| pure checker, interpreted with `IV64_BACKEND=pure` | estimated 3–5 days (not run) |
+| pure checker, full 78 MB certificate, choice (3) `lake build N6PureC` | about 11 h on the box (estimate, range 6–15 h); about 6 h on spark2 (estimate); lean's `N6Pure/README.md` gives 4.5 h on spark2 and about 11 h on the 8-vCPU box (estimates). **A run on spark2 is in progress; its result is pending.** |
+| pure checker, full 78 MB certificate, choice (2) `IV64_BACKEND=pure lake build N6PureLean` | estimated 3–5 days if interpreted (not run); `N6Pure/CheckLean.lean` says "less if compiled, not measured on the full tree"; `N6Pure/README.md` says very roughly 10x choice (3), i.e. days |
 
 | | fast C checker (default) | slow pure-Lean checker |
 |---|---|---|
 | checker | C `rfg_check_w` through `checkGridWT` | Lean `checkGridWPureF`, plus the proved tape validator |
-| status in Lean | `cert_ok` proved by `native_decide` | `cert_L_pure`, conditional on `checkGridWPureF … = true`, hypothesis open |
+| status in Lean | `cert_ok` proved by `native_decide` | `cert_L_pure`, conditional on `checkGridWPureF … = true`; `N6Pure/` states that check by `native_decide`, full-tree run **pending** |
 | used by `n6_main` | yes | no |
-| C certificate checker in the trust base | yes | no, once the hypothesis is accepted; the campaign checks still use C |
-| how the full check is run | `lake build N6.Local.Cert` | compiled runner, **not committed (pending)** |
+| C certificate checker in the trust base | yes | no; the campaign checks still use C |
+| C interval kernels in the trust base | yes | choice (3) `N6PureC`: yes; choice (2) `N6PureLean`: no |
+| how the full check is run | `lake build N6.Local.Cert` | `lean-n6/N6Pure/`, on `main`: `lake build N6PureC`, or `IV64_BACKEND=pure lake build N6PureLean` in a separate checkout; full-tree runs **pending** |
 | scope | local certificate and campaign | local W certificate only |
 
 ## 4. Remaining stale items and pending work
@@ -353,6 +395,6 @@ Time, all figures from lean:
 | Pins section named realfp `d098711`, while `lakefile.lean` requires `10a6f77` | `lean-n6/README.md` | fixed by lean in f9266ec, now on `main` |
 | certificate note named branches wip-n6-writeup and wip-replication | `lean-n6/README.md` | fixed by lean in f9266ec, now on `main`; the note points to `n6/local/data` on `main` |
 | location note named branches wip-n6-writeup and wip-replication, not `main` | realfp `docs/n6-rebuild.md` | fixed on realfp `main` at 540f7fb, which points to sphere-packing `main`; the lean-n6 pin is still `10a6f77`, which has the old wording |
-| compiled runner for the full pure-Lean check of the local certificate | not committed | pending (lean) |
+| compiled runner for the full pure-Lean check of the local certificate | `lean-n6/N6Pure/` | committed on `main` (merged at 764a55e); only a smoke test on a small subtree has run |
 | full pure-Lean run on spark2 | not reported | pending (lean) |
 | recorded `#print axioms` output for `FourSqRealfp.circumradius_lt_RT` | `lean-realfp/` | pending; needs a build (Section 2.3, step 5) |
