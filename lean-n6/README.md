@@ -141,6 +141,14 @@ box of `bsL`, via realfp's `proveWPure_valid`. Its hypothesis is left open: the 
 `checkGridWPureF` in this build, and `local_L25` still rests on `cert_L` (C checker). Axioms of the three theorems: propext,
 Classical.choice, Quot.sound, `tapes_valid._native.native_decide.ax_1_1`. No sorry.
 
+Pure-checker choices (2026-12-16, `N6Pure/`, see N6Pure/README.md): the same certificate, checked by `checkGridWPureF`
+under `native_decide`, closing `cert_L_pure` and the statement of `local_L25` as separate theorems. Choice (3),
+`lake build N6PureC`: the Lean checker with realfp's C interval kernels (`N6.local_L25_pureC`). Choice (2), in a separate
+checkout, `IV64_BACKEND=pure lake build N6PureLean`: the Lean checker with the pure-Lean interval backend, no C kernels
+(`N6.local_L25_pureLean`). Each file refuses to build under the wrong backend. Neither is a default target or imported
+by N6; the full-tree runs have not been done (hours for (3), days for (2)). `lake build N6PureSmoke` runs the same path on
+one 582-bit subtree and needs no certificate file.
+
 Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS
 watchdog on lean (`ulimit -v` makes Lean fail to create threads); the lakefile passes `-M8500` as a
 weak (untraced) Lean arg.
