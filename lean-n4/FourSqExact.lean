@@ -12,3 +12,5 @@ import FourSqExact.Tight
 import FourSqExact.CandPacking
 import FourSqExact.Euler
 import FourSqExact.Main
+import FourSqExact.Collar
+import FourSqExact.GlobalAtoms

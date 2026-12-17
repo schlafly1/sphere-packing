@@ -33,3 +33,17 @@ import FourSqExact
 #print axioms FourSqExact.no_packing_above
 #print axioms FourSqExact.circumradius_le_Rstar
 #print axioms FourSqExact.n4_main
+#print axioms FourSqExact.searchMat_mulVec
+#print axioms FourSqExact.orth_candG
+#print axioms FourSqExact.cosAng_conj
+#print axioms FourSqExact.sinAng_conj
+#print axioms FourSqExact.collar_handoff
+#print axioms FourSqExact.inCollar_handoff
+#print axioms FourSqExact.frameSquare_normal
+#print axioms FourSqExact.mem_interior_of_inside
+#print axioms FourSqExact.bpt_closed
+#print axioms FourSqExact.overlap_of_boundary
+#print axioms FourSqExact.cos2r_eq
+#print axioms FourSqExact.GAtom.sound
+#print axioms FourSqExact.GTree.cover
+#print axioms FourSqExact.cover_of_tree
