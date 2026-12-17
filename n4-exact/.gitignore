@@ -1,0 +1,17 @@
+# built or regenerated locally (see README.md)
+rf/realfp/
+rf/c/
+rf/obj/
+rf/librf.a
+rf/LICENSE.realfp
+n4glob
+n4global_check
+local/n4shell
+local/n4shell_check
+local/shell_015.cert
+certs/
+logs/
+center/center_iv_lam.pkl
+center/center_iv_data.json
+__pycache__/
+venv/
