@@ -96,6 +96,7 @@ Full run on spark (spark-2251, aarch64, 16 threads), Dec 16–17, 2026 (PST); de
   (9:41 PM to 12:46 AM PST), `n4global_check` 10 min 2 s.  Chunks 2832 and 3024 were the heavy tail: the other
   4,094 chunks finished within 30 minutes.
 * pair table: **8,100 cells, 0 failed** (19.8 s).
+* pair table regeneration (Dec 17, 2026, PST): `./n4glob table 1.0634400234777521 1 OUT` reproduced `tab_rf_d.tab` byte for byte (TABLE_REGEN_IDENTICAL, 1,534 s).
 * shell: **77,745 nodes, 0 open, 0 failed** (O 492, C 736, W 37,645); `shell_015.cert` sha256 `0eb03d7d…f287f`.
 * center: **ρ_cert = 10663/500000 = 0.021326** ≥ ρ_in = 0.0212.
 

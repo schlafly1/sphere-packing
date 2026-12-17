@@ -47,3 +47,12 @@ import FourSqExact
 #print axioms FourSqExact.GAtom.sound
 #print axioms FourSqExact.GTree.cover
 #print axioms FourSqExact.cover_of_tree
+#print axioms FourSqExact.weighted_leaf_sound
+#print axioms FourSqExact.LTree.sound
+#print axioms FourSqExact.shell_cover
+#print axioms FourSqExact.center_unique
+#print axioms FourSqExact.pos_of_quadratic
+#print axioms FourSqExact.local_of_certificates
+#print axioms FourSqExact.st_unique
+#print axioms FourSqExact.exactFacts_of_certificates
+#print axioms FourSqExact.four_squares_exact

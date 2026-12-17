@@ -14,3 +14,5 @@ import FourSqExact.Euler
 import FourSqExact.Main
 import FourSqExact.Collar
 import FourSqExact.GlobalAtoms
+import FourSqExact.Local
+import FourSqExact.Statement
