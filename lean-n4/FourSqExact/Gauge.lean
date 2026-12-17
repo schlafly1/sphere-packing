@@ -97,7 +97,7 @@ noncomputable def domainAt (R : ℝ) : Box where
   lo := ![2 * rOf R, 0, 0, 2 * rOf R, 0, 0, 2 * rOf R, 0, 0]
   hi := ![arccos (-1 / 3), π / 2, π / 2, π, π, π / 2, π, 2 * π, π / 2]
 
-/-- **Euler part of the gauge lemma (to be proved).**  Every packing at circumradius `R` is congruent,
+/-- **Euler part of the gauge lemma** (proved as `FourSqExact.eulerGauge` in `Main.lean`, via `Euler.lean`).  Every packing at circumradius `R` is congruent,
     square by square and vertex by vertex, to the gauge configuration `gaugeSquare x` for some `x` in the
     gauge domain that is admissible (a packing with `(0, 1)` a closest pair).  The relabeling is
     `gauge_relabel`; what remains is the Euler-angle decomposition of the rotation and the quarter-turn

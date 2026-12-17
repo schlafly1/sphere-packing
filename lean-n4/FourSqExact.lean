@@ -10,4 +10,5 @@ import FourSqExact.Congr
 import FourSqExact.Numeric
 import FourSqExact.Tight
 import FourSqExact.CandPacking
+import FourSqExact.Euler
 import FourSqExact.Main

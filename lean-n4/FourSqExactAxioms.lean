@@ -25,6 +25,10 @@ import FourSqExact
 #print axioms FourSqExact.candidate_packing
 #print axioms FourSqExact.candidate_exists
 #print axioms FourSqExact.n4_exists
+#print axioms FourSqExact.fit_square
+#print axioms FourSqExact.euler_gauge
+#print axioms FourSqExact.eulerGaugeF_Rd
+#print axioms FourSqExact.eulerGauge
 #print axioms FourSqExact.unique_at_Rstar
 #print axioms FourSqExact.no_packing_above
 #print axioms FourSqExact.circumradius_le_Rstar

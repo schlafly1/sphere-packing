@@ -6,10 +6,11 @@ Goal: a Lean proof that the optimal circumradius of four congruent regular spher
 `R* = arctan √(1 + √5)` and that the `D₂` configuration is the only optimal packing, replacing the earlier
 `R_opt(4) < R* + 0.01` (`../lean-realfp`).  The computer certificates are in `../n4-exact`.
 
-**Status (Dec 17, 2026, PST): `ExactFacts` is down to three fields (`gauge`, `cover`, `local_`).**  The main theorems are stated and proved
+**Status (Dec 17, 2026, PST): `ExactFacts` is down to the two certificate fields (`cover`, `local_`).**  The main theorems are stated and proved
 *from* a hypothesis structure `ExactFacts` whose fields are exactly the pieces not yet in Lean.  `R_d < R*`,
-the congruence plumbing, tightness of the candidate and existence (the candidate is a packing at `R*`) are
-now proved in Lean, so `n4_exists` is unconditional.  There is no
+the congruence plumbing, the Euler-angle gauge, tightness of the candidate and existence (the candidate is a
+packing at `R*`) are now proved in Lean, so `n4_exists` is unconditional and the rest is conditional only on
+the two computer certificates.  There is no
 `sorry` and no `axiom` anywhere in the package.  This package has **not** been checked with `lake build` yet:
 each module was elaborated with Lean 4.36.0 one file at a time against an existing Mathlib v4.36.0 (fc4f59e)
 build, with no errors (output in `audit/print_axioms_output.txt`).  A real `lake build` on a build machine is
@@ -28,7 +29,8 @@ the next step.
       ├── FourSqExact.Numeric ───────┤
       └── FourSqExact.Candidate ─────┤
             ├── FourSqExact.Tight ───┤   (Tight also imports Congr)
-            └── FourSqExact.CandPacking ┴── FourSqExact.Main ── FourSqExact (root) ── FourSqExactAxioms
+            └── FourSqExact.CandPacking ┤
+      FourSqExact.Euler (Congr, Gauge) ┴── FourSqExact.Main ── FourSqExact (root) ── FourSqExactAxioms
 
 * `lakefile.lean`: package `n4exact`; requires realfp `RealFPMathlib` at e1cf52c (the `lean-n6` pin; Mathlib
   v4.36.0 fc4f59e); `lake-manifest.json` is `lean-n6`'s with the package renamed.  Default target `FourSqExact`;
@@ -41,13 +43,14 @@ the next step.
 |---|---|---|
 | `Basic` | `Rstar = R0 = arctan √(1+√5)`, `Rd` (binary64 `R* − 10⁻¹⁰`), `cos² R* = √5 − 2`; inradius parameters `sOf, tOf` (`tan r = tan R/√2`) and `circumradius_sOf_tOf`; `Packing4At`; unit vertices `vert` (`vert_unit`, `dot_c_vert`); `CongruentToVerts`, `SameSquare`, `FrameCongruent`; `isPacking4_perm` | all proved |
 | `Shrink` | `packing_mono` (packing at `R` ⇒ packing at every `R' ∈ (0, R]`), `tan_le_of_le_circumradius`, `packing_at_of_le_circumradius`, `circumradius_le_pi_div_two` | all proved |
-| `Gauge` | `tammes4` (four unit vectors have a pair with cosine `≥ −1/3`), `exists_closest_pair`, `exists_perm_01`, `gauge_relabel` (relabel so that (0,1) is a closest pair with `−1/3 ≤ c₀·c₁ ≤ 2t² − 1`), `tammes_t_sq` (`t² ≥ 1/3`), `domainAt R` | proved; `EulerGauge R` (the Euler-angle part) is a stated `Prop`, not proved |
+| `Gauge` | `tammes4` (four unit vectors have a pair with cosine `≥ −1/3`), `exists_closest_pair`, `exists_perm_01`, `gauge_relabel` (relabel so that (0,1) is a closest pair with `−1/3 ≤ c₀·c₁ ≤ 2t² − 1`), `tammes_t_sq` (`t² ≥ 1/3`), `domainAt R` | proved; `EulerGauge R` (the Euler-angle part) is stated here and proved as `Main.eulerGauge` (via `Euler`) |
 | `Candidate` | exact `D₂` vertices `candVerts` in `ℚ(√2, √τ)`; `candVerts_unit`, `candVerts_adj` (sides `cos² R*`), `candVerts_diag` (diagonals `cos 2R*`): each candidate square is regular with circumradius `R*` | proved; `CandidateExists` is stated here and proved in `CandPacking` |
 | `Congr` | dot-preserving maps are linear and injective; adjoint `adj`; `isPacking4_of_frameCongruent` (frame congruence preserves packings), `vert_map` (an isometry permutes the vertices of a `SameSquare` image), `congruentToVerts_of_frameCongruent` | all proved |
 | `Numeric` | `Rd_lt_Rstar`: `R_d < R*` (arctan power series with alternating-series bounds, two `arctan_add` steps, rational comparisons; no interval library) | proved |
 | `Tight` | `candidate_tight`: frames vertex-congruent to the candidate at `R*` are not a packing at any `R ∈ (R*, π/2)` (a shared candidate vertex is an interior point of both enlarged squares, `vert_mem_interior`) | proved |
 | `CandPacking` | `sqOfVerts` (a `RegSquare` from four vertices with the right dot table), `vert_sqOfVerts`, `pos_Mg` (edge normals as vertex combinations); candidate squares `Qc`; for each of the six pairs one edge normal of one square is exactly minus an edge normal of the other (`Mc_sum_ij`, in `ℚ(√2, √τ)`), so the interiors are disjoint; `candidate_packing`, `candidate_exists` | proved |
-| `Main` | `ExactFacts` (fields `gauge`, `cover`, `local_`), `congruenceFacts`, `EulerGaugeF`; `unique_at_Rstar`, `no_packing_above`, `circumradius_le_Rstar`, `n4_exists` (unconditional), `n4_main` | the assembly is proved; all but `n4_exists` take `H : ExactFacts InCollar` as a hypothesis |
+| `Euler` | vector algebra (`expand3` via the Gram determinant), Euler frames `F0, F1, F2`, `gauge_frame` (the gauge squares in Euler form), `fit_square` (quarter-turn reduction of `ψ` into `[0, π/2]` using the eight symmetries allowed by `SameSquare`), `polar` (polar angles, `φ ∈ [0, π]` when `y ≥ 0`), `frame_L` (the isometry `c₀ ↦ e_z`, `c₁ ↦ (sin θ₁, 0, cos θ₁)`, mirrored so `y(c₂) ≥ 0`), `euler_gauge` | proved |
+| `Main` | `ExactFacts` (fields `cover`, `local_`), `congruenceFacts`, `EulerGaugeF`, `eulerGaugeF_Rd`, `eulerGauge`; `unique_at_Rstar`, `no_packing_above`, `circumradius_le_Rstar`, `n4_exists` (unconditional), `n4_main` | the assembly is proved; all but `n4_exists` take `H : ExactFacts InCollar` as a hypothesis |
 
 ## Axiom budget
 
@@ -63,13 +66,12 @@ the next step.
 
 | field | content | evidence now | plan in Lean |
 |---|---|---|---|
-| `gauge` | `EulerGaugeF R_d`: every packing is frame-congruent to some admissible `gaugeSquare x`, `x ∈ domainAt R_d` | paper; relabeling and the `θ₁` range proved in `Gauge` | Euler angles from `N6/Global/Pose.lean` and `N6/Global/Euler.lean`; quarter-turn reduction of `ψₖ`; mirror for `φ₂ ∈ [0, π]` |
 | `cover` | every admissible gauge point at `R_d` is in the collar | 4,096 chunk certificates, 551,233,372 nodes, `n4global_check` VERIFIED; pair table 8,100 cells VERIFIED | soundness of the five atoms (minpair, cap, tab, vert, collar), then replay of the pair table and the chunk trees via realfp (`native_decide` and pure forms); fix `InCollar` concretely (planned `Collar.lean`) |
 | `local_` | a packing at `R*` in the collar is congruent to the candidate | shell: 77,745 nodes, `n4shell_check` VERIFIED; center: `ρ_cert = 10663/500000` (exact `K` + intervals + exact `LDLᵀ`) | weighted-leaf soundness and shell replay (the `N6/Local` pattern); center bound by multipliers and a Taylor/Krawczyk-style bound (the `N6/Psatz`, `N6/Center` pattern) |
 
 Former fields, now proved (standard axioms only): `Rd_lt` (`Rd_lt_Rstar`, `Numeric`), `congr`
 (`isPacking4_of_frameCongruent`, `congruentToVerts_of_frameCongruent`, `Congr`), `tight` (`candidate_tight`, `Tight`), `exists_`
-(`candidate_exists`, `CandPacking`).  The separation certificates in `CandPacking` turned out simpler than the
+(`candidate_exists`, `CandPacking`), `gauge` (`euler_gauge`, `eulerGaugeF_Rd`, `Euler`).  The separation certificates in `CandPacking` turned out simpler than the
 `n4_upper_exact.py` ones: in the exact candidate every pair of squares has a common edge great circle (all six pairs, not
 just the two full-edge pairs), so a single pair of opposite edge normals separates each pair.
 
