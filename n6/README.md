@@ -69,10 +69,9 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    lake exe cache get                 # Mathlib v4.36.0 (fc4f59e) oleans
    ```
    `lakefile.lean` and `lake-manifest.json` pin realfp (https://github.com/schlafly1/realfp) at
-   **10a6f77a27cbd12a6318419138ac1131904808cb** (10a6f77, realfp `main`; it contains d098711, the merge of branch
-   `wip-wleaf`, whose tree is identical to c437938. Compared with d098711, 10a6f77 adds the pure-Lean W checker,
-   documentation and experimental files, and leaves `c/`, `RealFPMathlib/c/` and `grid/` unchanged), subdirectory
-   `RealFPMathlib`. Lake checks it out under `.lake/packages/realfp_mathlib`.
+   **e1cf52ce76a5e366e4994d2165572a87f531bccb** (e1cf52c, realfp `main`; adds the pure-Lean W, V/format-4c, and
+   X/format-5 checkers, `--pure` certificate generators, and opt-in `*Pure` roots alongside the default C checkers),
+   subdirectory `RealFPMathlib`. Lake checks it out under `.lake/packages/realfp_mathlib`.
 
 3. **Campaign data.**
    ```sh
