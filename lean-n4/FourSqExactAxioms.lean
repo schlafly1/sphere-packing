@@ -1,0 +1,22 @@
+/-
+Copyright (c) 2026 Roger Schlafly. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+import FourSqExact
+
+/-! Axiom audit (not a default target): `lake build FourSqExactAxioms`.  Expected for every theorem below:
+`[propext, Classical.choice, Quot.sound]` (no `sorryAx`, no `native_decide` axioms yet). -/
+
+#print axioms FourSqExact.circumradius_sOf_tOf
+#print axioms FourSqExact.vert_unit
+#print axioms FourSqExact.packing_mono
+#print axioms FourSqExact.packing_at_of_le_circumradius
+#print axioms FourSqExact.tammes4
+#print axioms FourSqExact.gauge_relabel
+#print axioms FourSqExact.tammes_t_sq
+#print axioms FourSqExact.candVerts_unit
+#print axioms FourSqExact.candVerts_adj
+#print axioms FourSqExact.candVerts_diag
+#print axioms FourSqExact.unique_at_Rstar
+#print axioms FourSqExact.circumradius_le_Rstar
+#print axioms FourSqExact.n4_main

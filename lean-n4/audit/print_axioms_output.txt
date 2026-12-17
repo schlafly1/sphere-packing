@@ -1,0 +1,17 @@
+# Output of the axiom audit FourSqExactAxioms.lean, Dec 17, 2026 (PST).
+# Produced by single-file checks (lean -o, one module at a time, in dependency order) with Lean 4.36.0 against an
+# existing Mathlib v4.36.0 (fc4f59e) build; NOT by lake build of this package (heavy builds stay off that box).
+# Every FourSqExact module and the ../lean modules it imports elaborated with no errors and no sorry.
+'FourSqExact.circumradius_sOf_tOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.vert_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.packing_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.packing_at_of_le_circumradius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.tammes4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.gauge_relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.tammes_t_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.candVerts_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.candVerts_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.candVerts_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.unique_at_Rstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.circumradius_le_Rstar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.n4_main' depends on axioms: [propext, Classical.choice, Quot.sound]
