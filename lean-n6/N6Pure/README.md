@@ -49,7 +49,7 @@ subtree of certs/local25w.hex (depth 9, 582 bits) and its sub-box `bsSub`, and p
 Measured on the box (2026-12-16, 8-vCPU Xeon with AVX-512; times include about 7–9 s of `WData.build`):
 `sub_check` 9.5 s with the C kernels, 27.3 s with the pure backend.
 
-## The full run (not started)
+## The full run of the local certificate (in progress on spark2)
 
 1. Fetch the tree: `scripts/fetch_local25w.sh` (puts certs/local25w.hex in place, sha256 1bd88fa2…e88c).
 2. Choice (3): `lake build N6PureC`. Choice (2): in a separate checkout, `IV64_BACKEND=pure lake build N6PureLean`.
@@ -70,8 +70,8 @@ soundness does not need.
 ## The main theorems through the pure checkers (global and local)
 
 The global campaign behind `a5` (N6/Global/Campaign.lean: realfp `n6_campaign_box0`, the C checkers) can also go
-through realfp's pure-Lean format-5 checker: realfp `RealFPGridN6NDFullPure.n6_campaign_box0_pure` (branch
-`wip-purecheck-vx`), over the gitignored modules that `grid/n6/gen_tabcert.py --pure`, `gen_finecert.py --pure` and
+through realfp's pure-Lean format-5 checker: realfp `RealFPGridN6NDFullPure.n6_campaign_box0_pure` (realfp
+`main`, pinned at `e1cf52c`), over the gitignored modules that `grid/n6/gen_tabcert.py --pure`, `gen_finecert.py --pure` and
 `gen_ndfull.py --pure` generate in realfp. Same statement shape, with the table `tab_d2_pure` (same witness atoms and
 header as `tab_d2`, by `rfl`).
 
@@ -81,6 +81,20 @@ header as `tab_d2`, by `rfl`).
 | `N6PureMainC` | `N6Pure/MainC.lean` | `N6.n6_main_pureC`, `N6.n6_nonempty_iff_pureC`, `N6.n6_angle_pureC` (choice 3) | C kernels (stops if `backendId = 2`) |
 | `N6PureMainLean` | `N6Pure/MainLean.lean` | `N6.n6_main_pureLean`, `N6.n6_nonempty_iff_pureLean`, `N6.n6_angle_pureLean` (choice 2) | pure Lean (stops unless `backendId = 2`) |
 
+Running the main theorems (in `lean-n6/`, after generating the `--pure` modules below and fetching
+`certs/local25w.hex`):
+
+* choice (4), the default: `lake build` (target `N6`; C interval kernels and C grid checkers);
+* choice (3): `lake build N6PureMainC`;
+* choice (2): in a separate checkout, `IV64_BACKEND=pure lake build N6PureMainLean`.
+
+`MainC.lean` stops if `backendId = 2` and `MainLean.lean` stops unless `backendId = 2`. A passing choice (2)
+build prints `#print axioms` for `N6.n6_main_pureLean`, `N6.n6_nonempty_iff_pureLean` and `N6.n6_angle_pureLean`
+with only `propext`, `Classical.choice`, `Quot.sound` and `native_decide` axioms, no `sorryAx`; the compiled code
+behind those `native_decide` checks then contains no C interval kernels and no C grid checkers. Under
+`IV64_BACKEND=pure` on Linux, any module whose `native_decide` calls a C grid checker fails
+(`librealfpgrid.so: undefined symbol iv64_dir_cos_down`), which is why the pure modules import none.
+
 `A5Stmt` is the statement of `N6.Global.a5_ct` and `LocalStmt` that of `N6.local_L25`. Because
 N6/Final/Nest.lean imports N6.Global.Campaign (hence the C full-global modules), `N6Pure/Final/{Nest,D3,Euler,Main}.lean`
 are copies of N6/Final/ in namespace `N6.FinalP`, importing N6.Global.C6 instead; in the copy of Main, `star_congr`
@@ -88,16 +102,58 @@ and `star_empty` take `h_a5` and `h_local` in place of `a5_ct` and `LocalW.cert_
 these libraries is a default target or imported by N6.
 
 `N6PureMainC` / `N6PureMainLean` need the realfp `--pure` generated modules and certs/local25w.hex, and run every
-pure global and local check under `native_decide`. **Full pure global builds have not been run.** Sizing (realfp,
-2026-12-16, 8-vCPU box): one bulk root (B028 root 0) takes 127 s with the pure checker `XP.ND.ndRange` (C interval
-kernels, choice 3) against 2.6 s with the C checker, about 49×; choice (2) is slower again. What was checked:
-`lake build N6PureMainOfCerts N6PureSmoke` (`LEAN_NUM_THREADS=2`), and `MainC` / `MainLean` type-checked against
-temporary `sorry` stubs for the generated modules and for `local_L25_pureC` / `_pureLean` (removed afterwards; in the
-C build `MainLean`'s only error was its backend guard).
+pure global and local check under `native_decide`. **Full pure global builds have not been run.**
+
+What was checked: `lake build N6PureMainOfCerts N6PureSmoke` (`LEAN_NUM_THREADS=2`), and `MainC` / `MainLean`
+type-checked against temporary `sorry` stubs for the generated modules and for `local_L25_pureC` / `_pureLean`
+(removed afterwards; in the C build `MainLean`'s only error was its backend guard).
+
+### Generating the `--pure` modules
+
+In the realfp checkout that lean-n6 uses, `.lake/packages/realfp_mathlib` (from `lean-n6/`), with the campaign data
+`DATA_DIR` of the default build (Section 3.3 of the top-level `REPLICATION.md`):
+
+```sh
+cd .lake/packages/realfp_mathlib
+python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib --pure
+python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib --pure
+python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk --pure
+```
+
+This writes `RealFPMathlib/RealFPGridN6{Tab,Fine,ND}GenPure/` over the same certificate inputs as the default
+`RealFPGridN6{Tab,Fine,ND}Gen/` (which stay as they are). For choice (2), add `--backend-guard` to each command: the
+generated modules then fail to build unless `IV64_BACKEND=pure`. Do not add it for choice (3), which uses the C
+interval kernels. Details: realfp `docs/PURE_LEAN.md`.
+
+### Measured sizing (2026-12-16, 8-vCPU AVX-512 box)
+
+`native_decide` interpretation times of single generated pure modules, each built on its own:
+
+| check | choice (3), C kernels | choice (2), `IV64_BACKEND=pure` | (2) / (3) |
+|---|---|---|---|
+| pair table, 4 rows (4,800 cells) | 16.7 s | 342 s | about 20.5x |
+| refinement, 200 records | 7.34 s | 131 s | about 17.8x |
+| bulk ND shard B028, root 0 (78.5 KB) | 133 s | 374 s | about 2.8x |
+| bulk ND shard B028, roots 1-2 (178 KB) | 288 s | not run | |
+
+An earlier note compared B028 root 0 with the C checker (127 s against 2.6 s, about 49x). Root 0 is small, and the
+choice (3) time is dominated by a fixed cost per module, so that ratio does not describe the campaign. From the two
+choice (3) bulk measurements the cost is about 1.64 ms per byte plus 0.9 s per module, roughly 1,000-1,700 times the
+C checker per byte. Extrapolated to the full N=6 global campaign:
+
+| choice | full N=6 global campaign (extrapolation) |
+|---|---|
+| (4) default `lake build`, C checkers and C kernels | about 1.7 CPU-hours |
+| (3) `N6PureMainC` | about 1,315 CPU-hours (about 21 h on 64 cores / 128 GB) |
+| (2) `N6PureMainLean` | about 3,860 CPU-hours (about 60 h on 64 cores / 128 GB) |
+
+The local certificate checks add their own time (table at the top: hours for choice (3), days for choice (2),
+estimates). The full local runs of choices (3) and (2) on spark2 are in progress.
 
 `#print axioms` for the `_of_certs` theorems: `propext`, `Classical.choice`, `Quot.sound` and the `native_decide`
 axioms of the geometric checks they share with N6/Statement.lean (Center, Exist, Final.contact_ok, Flex, Tab.ObA); no
 `sorryAx`.
 
-The realfp pin in lakefile.lean / lake-manifest.json is `wip-purecheck-vx` (which renames realfp's core package
+The realfp pin in lakefile.lean / lake-manifest.json is `e1cf52c` on realfp `main` (formerly the tip of
+`wip-purecheck-vx`; it renames realfp's core package
 `interval64` to `realfp_core`; the manifest entry is renamed to match).

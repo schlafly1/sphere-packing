@@ -24,10 +24,11 @@ and the four-squares bound is also conditional on a paper lemma.
 
 * Both results' sources are on `main`: `lean-realfp/` for four squares, and `lean-n6/` and `n6/` for six
   triangles (developed on the branches `wip-lean-n6` and `wip-n6-writeup`, merged through `wip-replication`).
-* The checker choice for the N=6 local certificate (Section 3.6) is partly done: the Lean theorems of the
-  pure-Lean path and the code that runs the pure-Lean checker on the full certificate (`lean-n6/N6Pure/`, merged
-  at 764a55e) are committed, but no full-tree run of the pure checker has been completed, so its result is
-  pending. Items marked **pending** are not settled.
+* The checker choice for N=6 (Section 3.6) is partly done: `lean-n6/N6Pure/` on `main` has the pure-Lean
+  checker targets for the local certificate (`N6PureC`, `N6PureLean`, merged at 764a55e) and for the full main
+  theorems (`N6PureMainC`, `N6PureMainLean`, merged at 7d8d02d). The full-tree runs of the pure checker on the
+  local certificate (choices (3) and (2)) are in progress on spark2, and no full pure global build has been run,
+  so these results are pending. Items marked **pending** are not settled.
 * This guide is on `main` (the `wip-replication2` changes were merged into `main` at 6fe8eec).
 
 ## 1. Prerequisites
@@ -40,7 +41,7 @@ and the four-squares bound is also conditional on a paper lemma.
 | Python 3 | yes (standard library only) | Python 3 with numpy and mpmath (regenerating the campaign) |
 | elan / Lean | `leanprover/lean4:v4.36.0` (`lean-realfp/lean-toolchain`) | `leanprover/lean4:v4.36.0` (`lean-n6/lean-toolchain`) |
 | Mathlib | v4.36.0 (`fc4f59e`), through realfp | v4.36.0 (`fc4f59e`), through realfp |
-| realfp | commit `7920c89`, fetched by `lean-realfp/setup.sh` | commit `10a6f77` (realfp `main`), fetched by Lake |
+| realfp | commit `7920c89`, fetched by `lean-realfp/setup.sh` | commit `e1cf52c` (realfp `main`), fetched by Lake |
 | memory | the campaign build peaked at 5.7 GB | 16 GB |
 | disk | a few GB | about 25 GB, plus Mathlib |
 
@@ -199,7 +200,7 @@ The detailed version is [`n6/README.md`](n6/README.md), section "Replicating the
    cd lean-n6
    lake exe cache get          # Mathlib v4.36.0 oleans
    ```
-   Lake checks out realfp `10a6f77` under `.lake/packages/realfp_mathlib`.
+   Lake checks out realfp `e1cf52c` under `.lake/packages/realfp_mathlib`.
 
 2. **Campaign data.**
    ```sh
@@ -264,15 +265,30 @@ accepted by the checker. The exact file Lean checks is the committed one. See `n
 ### 3.6 Choosing the certificate checker: fast C checker or slow pure-Lean checker
 
 Status on December 16, 2026: lean has added the Lean side of the pure path (`lean-n6/N6/Local/PureValid.lean`,
-from `wip-lean-n6` at 351c7d2), and the code that evaluates the pure-Lean checker on the full certificate is
-committed on `main` in `lean-n6/N6Pure/` (merged at 764a55e, from `wip-lean-n6` at 84e672a). It runs the check
-inside the Lean build, by `native_decide`, in two choices (below). So far only a smoke test on a small subtree
-has been run; no full-tree run is completed, so the full-run result is **pending**. Items marked **pending**
-below are not settled.
+from `wip-lean-n6` at 351c7d2), and the code that evaluates the pure-Lean checker on the full local certificate is
+committed on `main` in `lean-n6/N6Pure/` (merged at 764a55e, from `wip-lean-n6` at 84e672a). Since 7d8d02d,
+`lean-n6/N6Pure/` also has targets for the full main theorems with both the global campaign and the local
+certificate checked by realfp's pure-Lean checkers (`N6PureMainC`, `N6PureMainLean`). The checks run inside the
+Lean build, by `native_decide`, in two choices (below). The full-tree runs of the pure checker on the local
+certificate are in progress on spark2, and no full pure global build has been run, so the full-run results are
+**pending**. Items marked **pending** below are not settled.
 
-Both paths use the same realfp pin, `10a6f77` on realfp `main`, which `lean-n6/lakefile.lean` requires.
-Compared with the earlier pin `d098711`, `10a6f77` adds the pure-Lean W checker and the tape validator, plus
-documentation and experimental files. `c/`, `RealFPMathlib/c/` and `grid/` are unchanged.
+The three choices for replicating six triangles:
+
+| choice | certificate checkers | interval arithmetic | local certificate | full main theorems |
+|---|---|---|---|---|
+| (4) default | realfp's C grid checkers | C kernels | `lake build N6.Local.Cert` | `lake build` (target `N6`) |
+| (3) | realfp's pure-Lean checkers | C kernels | `lake build N6PureC` | `lake build N6PureMainC` |
+| (2) | realfp's pure-Lean checkers | pure Lean, no C kernels | `IV64_BACKEND=pure lake build N6PureLean` | `IV64_BACKEND=pure lake build N6PureMainLean` |
+
+Run these in `lean-n6/`; the choice (2) builds belong in a separate checkout. The details follow.
+
+All choices use the same realfp pin, `e1cf52c` on realfp `main`, which `lean-n6/lakefile.lean` requires.
+Compared with the earlier pin `d098711`, `e1cf52c` adds the pure-Lean checkers for all three certificate formats
+(W: `checkGridWPureF`; format 4/4c: `checkGridVPureF`; format 5: `checkGridXPureF`), the tape validator, the
+`--pure` / `--backend-guard` options of the generators `grid/n6/gen_tabcert.py`, `gen_finecert.py` and
+`gen_ndfull.py`, and the opt-in assemblies `RealFPGridN6TabCertPure`, `RealFPGridN6FineCertPure` and
+`RealFPGridN6NDFullPure`, plus documentation and experimental files. The C checkers themselves are unchanged.
 
 Both paths use the same certificate:
 ```sh
@@ -306,7 +322,7 @@ scripts/lbuild.sh N6.Local.Cert      # or: lake build N6.Local.Cert
 * This is the path on which the published theorems rest: **Lean modulo `native_decide`**, trusting the
   compiled C checker `grid_w.c` (and `grid_x.c` for the campaign).
 
-#### Slow pure-Lean checker (local certificate only)
+#### Slow pure-Lean checker: local certificate
 
 `N6/Local/PureValid.lean` contains three theorems:
 
@@ -377,9 +393,9 @@ Trust story of the pure path:
   (c/, with libm / CORE-MATH). In choice (2), `N6PureLean`, it does not: the interval operations are
   pure-Lean code, still compiled and run by `native_decide`. Neither choice uses the C grid checkers
   (`checkGridWT`, c/grid_w.c).
-* The pure path covers only the **local W certificate**. The 772 campaign checks use the C checker
-  `checkGridXT` (`grid_x.c`), which has no pure replacement. Even a completed pure check of the local
-  certificate would leave those campaign checks trusting C.
+* `N6PureC` / `N6PureLean` cover only the **local W certificate**; in them the global campaign is not
+  involved. The main-theorem targets below (`N6PureMainC` / `N6PureMainLean`) also check the global campaign
+  with realfp's pure-Lean format-5 checker.
 
 Time, all figures from lean:
 
@@ -394,10 +410,69 @@ Time, all figures from lean:
 | checker | C `rfg_check_w` through `checkGridWT` | Lean `checkGridWPureF`, plus the proved tape validator |
 | status in Lean | `cert_ok` proved by `native_decide` | `cert_L_pure`, conditional on `checkGridWPureF … = true`; `N6Pure/` states that check by `native_decide`, full-tree run **pending** |
 | used by `n6_main` | yes | no |
-| C certificate checker in the trust base | yes | no; the campaign checks still use C |
+| C certificate checker in the trust base | yes | no for the local certificate; the main-theorem targets `N6PureMain*` also avoid it for the campaign |
 | C interval kernels in the trust base | yes | choice (3) `N6PureC`: yes; choice (2) `N6PureLean`: no |
 | how the full check is run | `lake build N6.Local.Cert` | `lean-n6/N6Pure/`, on `main`: `lake build N6PureC`, or `IV64_BACKEND=pure lake build N6PureLean` in a separate checkout; full-tree runs **pending** |
-| scope | local certificate and campaign | local W certificate only |
+| scope | local certificate and campaign | `N6PureC` / `N6PureLean`: local W certificate; `N6PureMainC` / `N6PureMainLean`: local certificate and campaign |
+
+#### The full main theorems through the pure checkers: `N6PureMainC` / `N6PureMainLean`
+
+`lean-n6/N6Pure/` (on `main` since 7d8d02d; see `lean-n6/N6Pure/README.md`) also proves the three main
+theorems with **both** the global campaign and the local certificate checked by realfp's pure-Lean checkers:
+the campaign by the format-5 checker (`checkGridXPureF`, through realfp's `n6_campaign_box0_pure` over the
+modules generated with `--pure`), the local certificate by `checkGridWPureF` as above.
+
+| choice | library | theorems | how to build |
+|---|---|---|---|
+| (4) | `N6` (default) | `N6.n6_main`, `N6.n6_nonempty_iff`, `N6.n6_angle` | `lake build` |
+| (3) | `N6PureMainC` | `N6.n6_main_pureC`, `N6.n6_nonempty_iff_pureC`, `N6.n6_angle_pureC` | `lake build N6PureMainC` |
+| (2) | `N6PureMainLean` | `N6.n6_main_pureLean`, `N6.n6_nonempty_iff_pureLean`, `N6.n6_angle_pureLean` | `IV64_BACKEND=pure lake build N6PureMainLean`, in a separate checkout |
+
+`N6PureMainOfCerts` proves the same statements from the two certificate statements as hypotheses
+(`N6.n6_main_of_certs` and friends) and needs no certificate. None of these libraries is a default target and
+nothing in `N6` imports them, so the default `lake build` and the published statements are unchanged.
+
+Steps:
+
+1. Campaign data, as in Section 3.3, step 2 (`n6/scripts/regenerate_campaign.sh DATA_DIR -j 8`).
+2. Generate the pure modules in the realfp checkout, from `lean-n6/`:
+   ```sh
+   cd .lake/packages/realfp_mathlib
+   python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib --pure
+   python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib --pure
+   python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk --pure
+   cd ../../..
+   ```
+   They go to `RealFPMathlib/RealFPGridN6{Tab,Fine,ND}GenPure/` and check the same certificate inputs as the
+   default generated modules. For choice (2), add `--backend-guard` to each command, so the generated modules
+   fail to build unless `IV64_BACKEND=pure`; do not add it for choice (3).
+3. Local certificate: `sh scripts/fetch_local25w.sh`.
+4. Build: choice (3) `lake build N6PureMainC`; choice (2) in a separate checkout,
+   `IV64_BACKEND=pure lake build N6PureMainLean`. `MainC.lean` stops the build if the interval backend is the
+   pure one (`backendId = 2`), and `MainLean.lean` stops it unless it is.
+5. Audit: the files print `#print axioms` for the three theorems. Expected for a passing choice (2) build:
+   only `propext`, `Classical.choice`, `Quot.sound` and `native_decide` axioms, no `sorryAx`. The compiled code
+   behind those `native_decide` checks then contains neither realfp's C interval kernels nor the C grid
+   checkers. Choice (3) has the same axiom list, but its compiled code includes the C interval kernels.
+
+On Linux, under `IV64_BACKEND=pure` a module whose `native_decide` calls a C grid checker fails at call time
+(`librealfpgrid.so: undefined symbol iv64_dir_cos_down`); the pure modules import no such module.
+
+Cost, measured on single generated pure modules (8-vCPU AVX-512 box, 2026-12-16):
+
+| check | choice (3) | choice (2) |
+|---|---|---|
+| pair table, 4 rows (4,800 cells) | 16.7 s | 342 s (about 20.5x choice (3)) |
+| refinement, 200 records | 7.34 s | 131 s (about 17.8x) |
+| bulk ND shard B028, root 0 (78.5 KB) | 133 s | 374 s (about 2.8x) |
+| bulk ND shard B028, roots 1-2 (178 KB) | 288 s | not run |
+
+From the two choice (3) bulk measurements, the bulk cost is about 1.64 ms per byte plus 0.9 s per module,
+roughly 1,000-1,700 times the C checker per byte. (This replaces an earlier estimate of about 49x, taken from
+the small root 0 alone.) Extrapolated to the full N=6 global campaign: about 1,315 CPU-hours for choice (3)
+(about 21 h on 64 cores / 128 GB) and about 3,860 CPU-hours for choice (2) (about 60 h on 64 cores / 128 GB),
+against about 1.7 CPU-hours for choice (4). These are extrapolations; no full pure global build has been run.
+The local certificate adds its own time (table above).
 
 ## 4. Remaining stale items and pending work
 
@@ -406,6 +481,7 @@ Time, all figures from lean:
 | Pins section named realfp `d098711`, while `lakefile.lean` requires `10a6f77` | `lean-n6/README.md` | fixed by lean in f9266ec, now on `main` |
 | certificate note named branches wip-n6-writeup and wip-replication | `lean-n6/README.md` | fixed by lean in f9266ec, now on `main`; the note points to `n6/local/data` on `main` |
 | location note named branches wip-n6-writeup and wip-replication, not `main` | realfp `docs/n6-rebuild.md` | fixed on realfp `main` at 540f7fb, which points to sphere-packing `main`; the lean-n6 pin is still `10a6f77`, which has the old wording |
-| compiled runner for the full pure-Lean check of the local certificate | `lean-n6/N6Pure/` | committed on `main` (merged at 764a55e); only a smoke test on a small subtree has run |
-| full pure-Lean run on spark2 | not reported | pending (lean) |
+| compiled runner for the full pure-Lean check of the local certificate | `lean-n6/N6Pure/` | committed on `main` (merged at 764a55e); full-tree runs of choices (3) and (2) in progress on spark2 |
+| pure-Lean check of the full main theorems (campaign and local certificate) | `lean-n6/N6Pure/` (`N6PureMainC`, `N6PureMainLean`) | committed on `main` (merged at 7d8d02d); full pure global builds not run (Section 3.6) |
+| full pure-Lean run on spark2 | not reported | in progress (lean); result pending |
 | recorded `#print axioms` output for `FourSqRealfp.circumradius_lt_RT` | `lean-realfp/audit/print_axioms_output.txt` | done: fresh-clone test on aegis, December 16, 2026; matches the expected list, no `sorryAx` (Section 2.3, step 5) |
