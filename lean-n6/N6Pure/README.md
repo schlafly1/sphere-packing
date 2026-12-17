@@ -66,3 +66,38 @@ N6.Local.FromCert (the same ones as `local_L25`, except `cert_ok`). In choice (3
 realfp's C interval kernels; in choice (2) it does not. Neither choice uses the C grid checkers
 (`checkGridWT`, c/grid_w.c). `N6Pure/Cert.lean` also checks the file's sha256 (`hex_sha_pure`), which
 soundness does not need.
+
+## The main theorems through the pure checkers (global and local)
+
+The global campaign behind `a5` (N6/Global/Campaign.lean: realfp `n6_campaign_box0`, the C checkers) can also go
+through realfp's pure-Lean format-5 checker: realfp `RealFPGridN6NDFullPure.n6_campaign_box0_pure` (branch
+`wip-purecheck-vx`), over the gitignored modules that `grid/n6/gen_tabcert.py --pure`, `gen_finecert.py --pure` and
+`gen_ndfull.py --pure` generate in realfp. Same statement shape, with the table `tab_d2_pure` (same witness atoms and
+header as `tab_d2`, by `rfl`).
+
+| library | file | what | backend |
+|---|---|---|---|
+| `N6PureMainOfCerts` | `N6Pure/MainOfCerts.lean` | `N6.n6_main_of_certs`, `N6.n6_nonempty_iff_of_certs`, `N6.n6_angle_of_certs` from `h_a5 : A5Stmt` and `h_local : LocalStmt`; `N6.FinalP.a5_of_campaign` | any (no certificate) |
+| `N6PureMainC` | `N6Pure/MainC.lean` | `N6.n6_main_pureC`, `N6.n6_nonempty_iff_pureC`, `N6.n6_angle_pureC` (choice 3) | C kernels (stops if `backendId = 2`) |
+| `N6PureMainLean` | `N6Pure/MainLean.lean` | `N6.n6_main_pureLean`, `N6.n6_nonempty_iff_pureLean`, `N6.n6_angle_pureLean` (choice 2) | pure Lean (stops unless `backendId = 2`) |
+
+`A5Stmt` is the statement of `N6.Global.a5_ct` and `LocalStmt` that of `N6.local_L25`. Because
+N6/Final/Nest.lean imports N6.Global.Campaign (hence the C full-global modules), `N6Pure/Final/{Nest,D3,Euler,Main}.lean`
+are copies of N6/Final/ in namespace `N6.FinalP`, importing N6.Global.C6 instead; in the copy of Main, `star_congr`
+and `star_empty` take `h_a5` and `h_local` in place of `a5_ct` and `LocalW.cert_L`. N6/ is unchanged, and none of
+these libraries is a default target or imported by N6.
+
+`N6PureMainC` / `N6PureMainLean` need the realfp `--pure` generated modules and certs/local25w.hex, and run every
+pure global and local check under `native_decide`. **Full pure global builds have not been run.** Sizing (realfp,
+2026-12-16, 8-vCPU box): one bulk root (B028 root 0) takes 127 s with the pure checker `XP.ND.ndRange` (C interval
+kernels, choice 3) against 2.6 s with the C checker, about 49×; choice (2) is slower again. What was checked:
+`lake build N6PureMainOfCerts N6PureSmoke` (`LEAN_NUM_THREADS=2`), and `MainC` / `MainLean` type-checked against
+temporary `sorry` stubs for the generated modules and for `local_L25_pureC` / `_pureLean` (removed afterwards; in the
+C build `MainLean`'s only error was its backend guard).
+
+`#print axioms` for the `_of_certs` theorems: `propext`, `Classical.choice`, `Quot.sound` and the `native_decide`
+axioms of the geometric checks they share with N6/Statement.lean (Center, Exist, Final.contact_ok, Flex, Tab.ObA); no
+`sorryAx`.
+
+The realfp pin in lakefile.lean / lake-manifest.json is `wip-purecheck-vx` (which renames realfp's core package
+`interval64` to `realfp_core`; the manifest entry is renamed to match).

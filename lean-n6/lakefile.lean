@@ -15,7 +15,7 @@ package «n6lean» where
   allowNonModules := true
 
 require realfp_mathlib from git
-  "https://github.com/schlafly1/realfp" @ "10a6f77a27cbd12a6318419138ac1131904808cb" / "RealFPMathlib"
+  "https://github.com/schlafly1/realfp" @ "e1cf52ce76a5e366e4994d2165572a87f531bccb" / "RealFPMathlib"
 
 @[default_target]
 lean_lib N6 where
@@ -44,3 +44,18 @@ lean_lib N6PureC where
     (`IV64_BACKEND=pure`, in its own checkout). -/
 lean_lib N6PureLean where
   roots := #[`N6Pure.CheckLean]
+
+/-! The main theorems through the pure checkers (N6Pure/README.md). Not default targets. -/
+
+/-- The N6/Statement.lean main theorems from the two certificate statements as hypotheses (no certificate). -/
+lean_lib N6PureMainOfCerts where
+  globs := #[.one `N6Pure.MainOfCerts, .submodules `N6Pure.Final]
+
+/-- Choice (3): main theorems with the global campaign and the local certificate by the pure checkers, C interval
+kernels (needs the realfp `--pure` generated modules and certs/local25w.hex; normal build). -/
+lean_lib N6PureMainC where
+  roots := #[`N6Pure.MainC]
+
+/-- Choice (2): as N6PureMainC with the pure-Lean interval backend (`IV64_BACKEND=pure`, own checkout). -/
+lean_lib N6PureMainLean where
+  roots := #[`N6Pure.MainLean]
