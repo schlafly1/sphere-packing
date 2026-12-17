@@ -87,7 +87,7 @@ git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
 | realfp campaign tool and scripts (`grid/build.sh`, `grid/pilot/foursq/run_widest.sh`, `grid/campaign_chain_check.py`, `grid/campaign_lean.py`) | yes, in realfp at `7920c89` |
 | the campaign data `w2` itself | **no**: not stored in either repository. Regenerate it (step 2). |
 | checksums of the original `w2` chunk files | **no** (only the problem file sha256 `8b89b33b…b446`, checked by `run_widest.sh`) |
-| recorded `#print axioms` output | **no**: pending, see step 5 |
+| recorded `#print axioms` output | yes, `lean-realfp/audit/print_axioms_output.txt` (December 16, 2026; see step 5) |
 | step-by-step instructions | only the three-line "Building" block in `lean-realfp/README.md`, which assumes you already have the campaign directory |
 
 ### 2.3 Steps
@@ -95,9 +95,12 @@ git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
 1. **realfp.** From the repository root:
    ```sh
    cd lean-realfp
-   ./setup.sh                     # clones realfp into .lake/realfp and checks out 7920c89
+   bash setup.sh                  # clones realfp into .lake/realfp and checks out 7920c89
    lake exe cache get             # Mathlib v4.36.0 oleans
    ```
+   If `lake exe cache get` reports `Transfer failed` for some files, it retries them itself; if it still
+   fails, run it again. In the December 16, 2026 test, 5 of 9117 downloads failed and the automatic retry
+   succeeded.
    `setup.sh` takes `REALFP_PACKAGES=DIR` to reuse an existing Lake `packages` directory at the same revisions.
 
 2. **Campaign data.** Build realfp's grid tool and rerun the widest-rule campaign `w2`:
@@ -105,8 +108,14 @@ git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
    cd .lake/realfp
    bash grid/build.sh                                   # builds grid/build/realfp-grid (about 15 s, CPU only without nvcc)
    bash grid/pilot/foursq/run_widest.sh /ABSOLUTE/PATH/w2 30
+   grid/build/realfp-grid campaign manifest /ABSOLUTE/PATH/w2   # writes MANIFEST.sha256 and manifest.tsv
    cd ../..
    ```
+   After the campaign finishes, run `grid/build/realfp-grid campaign manifest DIR`. `run_widest.sh` does not
+   write `MANIFEST.sha256`, and `gen_pilot.sh` (step 3) fails without it: `campaign_lean.py` stops with
+   `FileNotFoundError: ... w2/MANIFEST.sha256`, even though `campaign_chain_check.py` has already reported
+   `"ok": true`. The manifest step takes under a second.
+
    Use `bash`, not `sh`: `grid/build.sh` has a bash shebang. The second argument is the number of
    parallel jobs. The original run took 1 h 49 min on 32 threads with 30 jobs. On 8 cores, expect longer.
    A quick test of the scripts: `bash grid/pilot/foursq/run_widest.sh DIR 4 --shard 0/1024` runs 4 of the
@@ -117,7 +126,7 @@ git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
 
 3. **Generate the Lean campaign theorem.**
    ```sh
-   ./gen_pilot.sh /ABSOLUTE/PATH/w2      # runs campaign_chain_check.py (must report "ok": true),
+   bash gen_pilot.sh /ABSOLUTE/PATH/w2   # runs campaign_chain_check.py (must report "ok": true),
                                          # then writes FourSqRealfp/Pilot4c/ (about 59 MB, gitignored)
    ```
 
@@ -135,10 +144,12 @@ git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
    * No `sorryAx`.
    * The final theorems still take `hgauge : FourSquares.GaugeLemma` as a hypothesis; axioms do not show hypotheses.
 
-   **PENDING:** no captured `#print axioms` output for `FourSqRealfp.circumradius_lt_RT` has been found in
-   the repository or in earlier build logs on the development machines, so none is committed here. The list
-   above is the expected output as described in `README.md` and `lean-realfp/README.md`. A recorded output
-   will be added when one is available. Until then, check the printed axioms against the list above.
+   The recorded output is [`lean-realfp/audit/print_axioms_output.txt`](lean-realfp/audit/print_axioms_output.txt),
+   from a fresh-clone test on aegis (WSL Ubuntu 24.04, December 16, 2026) of `main` at b5ef926 with realfp
+   7920c89 and Lean 4.36.0. It matches the list above: the three standard axioms for `two_rT_ge`,
+   `arccos_le` and `RT_le_R0_add`; those plus the 11 `Pilot4c.G000`-`G010` `native_decide` axioms for
+   `atomCover`, `circumradius_lt_RT`, `circumradius_lt_R0_add` and `circumradius_lt_R0_add'`; no `sorryAx`.
+
 
 ### 2.4 Trust base for four squares
 
@@ -397,4 +408,4 @@ Time, all figures from lean:
 | location note named branches wip-n6-writeup and wip-replication, not `main` | realfp `docs/n6-rebuild.md` | fixed on realfp `main` at 540f7fb, which points to sphere-packing `main`; the lean-n6 pin is still `10a6f77`, which has the old wording |
 | compiled runner for the full pure-Lean check of the local certificate | `lean-n6/N6Pure/` | committed on `main` (merged at 764a55e); only a smoke test on a small subtree has run |
 | full pure-Lean run on spark2 | not reported | pending (lean) |
-| recorded `#print axioms` output for `FourSqRealfp.circumradius_lt_RT` | `lean-realfp/` | pending; needs a build (Section 2.3, step 5) |
+| recorded `#print axioms` output for `FourSqRealfp.circumradius_lt_RT` | `lean-realfp/audit/print_axioms_output.txt` | done: fresh-clone test on aegis, December 16, 2026; matches the expected list, no `sorryAx` (Section 2.3, step 5) |

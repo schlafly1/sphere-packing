@@ -1,0 +1,77 @@
+# Four squares: output of "lake build FourSqRealfp.Axioms" (lean-realfp/FourSqRealfp/Axioms.lean)
+#
+# Fresh-clone replication test, December 16, 2026 (build finished 16:25 PST).
+# Machine: aegis, Windows 11 with WSL Ubuntu 24.04.1, Intel Core i9-14900F (24 cores, 32 threads),
+#   31 GB RAM visible to WSL, gcc 13.3.0, CPU only.
+# sphere-packing: b5ef9262d9d0b8159e9887289fb19c4a02052137 (main), public HTTPS clone
+# realfp: 7920c8941f3086686f3ac461a7dd21f0330e7308 (checked out by lean-realfp/setup.sh)
+# Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (v4.36.0)
+# Lean: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+#   (lean-realfp/lean-toolchain: leanprover/lean4:v4.36.0)
+# Campaign: realfp grid/pilot/foursq/run_widest.sh w2 30, 8782.76 s wall (2 h 26 min),
+#   pass 0: 4096 chunks: 4096 valid, 0 missing, 0 invalid; 46803021 nodes, 23158881 leaves;
+#   then "realfp-grid campaign manifest w2"; campaign_chain_check.py reported "ok": true.
+# Steps: bash setup.sh; lake exe cache get; bash grid/build.sh; run_widest.sh; campaign manifest;
+#   bash gen_pilot.sh w2; lake build FourSqRealfp.Axioms (160.60 s wall, peak 5.67 GB).
+#
+# The lines below are copied verbatim from the build log.
+info: FourSqRealfp/Axioms.lean:3:0: 'two_rT_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourSqRealfp/Axioms.lean:4:0: 'arccos_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourSqRealfp/Axioms.lean:5:0: 'RT_le_R0_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: FourSqRealfp/Axioms.lean:6:0: 'atomCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqRealfp.Pilot4c.G000.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G001.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G002.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G003.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G004.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G005.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G006.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G007.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G008.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G009.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G010.ok._native.native_decide.ax_1_1]
+info: FourSqRealfp/Axioms.lean:7:0: 'FourSqRealfp.circumradius_lt_RT' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqRealfp.Pilot4c.G000.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G001.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G002.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G003.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G004.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G005.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G006.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G007.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G008.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G009.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G010.ok._native.native_decide.ax_1_1]
+info: FourSqRealfp/Axioms.lean:8:0: 'FourSqRealfp.circumradius_lt_R0_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqRealfp.Pilot4c.G000.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G001.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G002.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G003.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G004.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G005.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G006.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G007.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G008.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G009.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G010.ok._native.native_decide.ax_1_1]
+info: FourSqRealfp/Axioms.lean:9:0: 'FourSqRealfp.circumradius_lt_R0_add'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqRealfp.Pilot4c.G000.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G001.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G002.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G003.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G004.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G005.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G006.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G007.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G008.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G009.ok._native.native_decide.ax_1_1,
+ FourSqRealfp.Pilot4c.G010.ok._native.native_decide.ax_1_1]
+Build completed successfully (6985 jobs).

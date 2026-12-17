@@ -33,12 +33,14 @@ The approved Palomar entry (`lean/comparator_all.json`) is pinned to commit c7ad
 ## Building
 
 ```
-./setup.sh                                  # realfp 7920c89 into .lake/realfp
-./gen_pilot.sh /path/to/campaign/w2         # writes FourSqRealfp/Pilot4c and chain.json
+bash setup.sh                               # realfp 7920c89 into .lake/realfp
+bash gen_pilot.sh /path/to/campaign/w2      # writes FourSqRealfp/Pilot4c and chain.json
 lake build FourSqRealfp.Axioms
 ```
 
 `setup.sh` takes `REALFP_PACKAGES=DIR` to reuse an already built Lake `packages` directory of
 realfp's `RealFPMathlib` at the same revisions.  The campaign is the `w2` run of realfp's
 `grid/pilot/foursq/run_widest.sh`; `gen_pilot.sh` first runs realfp's
-`grid/campaign_chain_check.py` (it must report `"ok": true`).
+`grid/campaign_chain_check.py` (it must report `"ok": true`).  The campaign directory must also contain
+`MANIFEST.sha256` and `manifest.tsv`, written by `realfp-grid campaign manifest DIR` after
+`run_widest.sh` finishes; without them `gen_pilot.sh` fails.
