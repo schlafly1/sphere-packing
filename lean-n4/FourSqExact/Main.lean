@@ -4,6 +4,10 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourSqExact.Gauge
 import FourSqExact.Candidate
+import FourSqExact.Congr
+import FourSqExact.Numeric
+import FourSqExact.Tight
+import FourSqExact.CandPacking
 
 /-! # Four squares, exact optimality: the main theorems, assembled from named facts
 
@@ -20,13 +24,18 @@ pieces are fields of `ExactFacts`.
 
 | field      | content                                                        | status now                                   |
 |------------|----------------------------------------------------------------|----------------------------------------------|
-| `Rd_lt`    | `R_d < R*`                                                      | interval fact (`cand_frames.py`); to do: realfp `interval` |
-| `congr`    | frame congruence preserves packings and vertex congruence       | elementary; to do in Lean                    |
 | `gauge`    | `EulerGauge R_d` (`Gauge.lean`; the relabeling part is proved)   | paper; to do in Lean                         |
 | `cover`    | every admissible gauge point at `R_d` is in the collar          | C/realfp certificate, 551,233,372 nodes, verified by `n4global_check`; to do: Lean replay (`native_decide` or pure checker) |
 | `local`    | a packing at `R*` in the collar is congruent to the candidate   | center bound (exact `K` + mpmath intervals + exact `LDLᵀ`, `ρ_cert = 0.021326`) and shell certificate (77,745 nodes, `n4shell_check`); to do in Lean |
-| `tight`    | the candidate frames are not a packing at any `R > R*`          | exact algebra in `K`; to do in Lean           |
-| `exists`   | `CandidateExists` (`Candidate.lean`)                             | exact algebra (`n4_upper_exact.py`); to do in Lean |
+
+Former fields, now proved in Lean (standard axioms only):
+
+| former field | theorem                                                                  | module            |
+|--------------|--------------------------------------------------------------------------|-------------------|
+| `Rd_lt`      | `Rd_lt_Rstar` (arctan series with rigorous alternating-series bounds)     | `Numeric.lean`     |
+| `congr`      | `isPacking4_of_frameCongruent`, `congruentToVerts_of_frameCongruent`       | `Congr.lean`       |
+| `tight`      | `candidate_tight`                                                         | `Tight.lean`       |
+| `exists`     | `candidate_exists` (exact algebra in `ℚ(√2, √τ)`)                           | `CandPacking.lean` |
 
 `InCollar` is the collar atom of the global search (body-coordinate distance `≤ 0.15` from an image of the
 exact candidate under the gauge, `n4-exact/n4glob_common.h`).  The assembly is generic in it; it will be
@@ -36,7 +45,7 @@ namespace FourSqExact
 
 open Real SphereTriangles SquaresN3 FourSquares
 
-/-- Elementary congruence facts (to be proved in Lean; no computation involved). -/
+/-- Elementary congruence facts (proved: `congruenceFacts`). -/
 structure CongruenceFacts : Prop where
   /-- Frame congruence preserves packings (at any `(s, t)`). -/
   packing : ∀ (s t : ℝ) (Q Q' : Fin 4 → RegSquare), FrameCongruent Q Q' → IsPacking4 s t Q →
@@ -44,6 +53,11 @@ structure CongruenceFacts : Prop where
   /-- Vertex congruence pulls back along frame congruence. -/
   verts : ∀ (s t : ℝ) (Q Q' : Fin 4 → RegSquare) (V : Fin 4 → Fin 4 → Vec3), FrameCongruent Q Q' →
     CongruentToVerts s t Q' V → CongruentToVerts s t Q V
+
+/-- The congruence facts, proved in `Congr.lean`. -/
+theorem congruenceFacts : CongruenceFacts :=
+  ⟨fun _ _ _ _ hc hQ => isPacking4_of_frameCongruent hc hQ,
+   fun _ _ _ _ _ hc hV => congruentToVerts_of_frameCongruent hc hV⟩
 
 /-- Euler part of the gauge lemma with frame congruence (cf. `EulerGauge`, which records vertex
     congruence): the form used by the assembly. -/
@@ -54,18 +68,12 @@ def EulerGaugeF (R : ℝ) : Prop :=
 /-- The facts behind the exact four-squares theorem that are not yet proved in Lean (see the table
     in the module docstring). -/
 structure ExactFacts (InCollar : (Fin 9 → ℝ) → Prop) : Prop where
-  Rd_lt : Rd < Rstar
-  congr : CongruenceFacts
   gauge : EulerGaugeF Rd
   /-- The global certificate: every admissible gauge point at `R_d` lies in the collar. -/
   cover : ∀ x, (domainAt Rd).Mem x → Admissible (sOf Rd) (tOf Rd) x → InCollar x
   /-- The local certificate (center ball and weighted-leaf shell). -/
   local_ : ∀ x, InCollar x → Packing4At Rstar (gaugeSquare x) →
     CongruentToVerts (sOf Rstar) (tOf Rstar) (gaugeSquare x) candVerts
-  /-- The candidate is tight: frames congruent to it at `R*` are not a packing at any larger radius. -/
-  tight : ∀ R, Rstar < R → R < π / 2 → ∀ Q : Fin 4 → RegSquare, Packing4At R Q →
-    ¬ CongruentToVerts (sOf Rstar) (tOf Rstar) Q candVerts
-  exists_ : CandidateExists
 
 variable {InCollar : (Fin 9 → ℝ) → Prop}
 
@@ -73,18 +81,18 @@ variable {InCollar : (Fin 9 → ℝ) → Prop}
 theorem unique_at_Rstar (H : ExactFacts InCollar) {Q : Fin 4 → RegSquare} (hQ : Packing4At Rstar Q) :
     CongruentToVerts (sOf Rstar) (tOf Rstar) Q candVerts := by
   -- shrink to the test radius, where the gauge and the global certificate apply
-  have hQd : Packing4At Rd Q := packing_mono Rd_pos H.Rd_lt.le Rstar_lt_pi_div_two hQ
+  have hQd : Packing4At Rd Q := packing_mono Rd_pos Rd_lt_Rstar.le Rstar_lt_pi_div_two hQ
   obtain ⟨x, hx, hadm, hcong⟩ := H.gauge Q hQd
   have hcol : InCollar x := H.cover x hx hadm
   -- the gauge configuration is a packing at R* too (same frames)
-  have hx' : Packing4At Rstar (gaugeSquare x) := H.congr.packing _ _ Q _ hcong hQ
-  exact H.congr.verts _ _ Q _ candVerts hcong (H.local_ x hcol hx')
+  have hx' : Packing4At Rstar (gaugeSquare x) := isPacking4_of_frameCongruent hcong hQ
+  exact congruentToVerts_of_frameCongruent hcong (H.local_ x hcol hx')
 
 /-- **No packing above `R*`.** -/
 theorem no_packing_above (H : ExactFacts InCollar) {R : ℝ} (hR : Rstar < R) (hR1 : R < π / 2)
     (Q : Fin 4 → RegSquare) : ¬ Packing4At R Q := by
   intro hQ
-  exact H.tight R hR hR1 Q hQ (unique_at_Rstar H (packing_mono Rstar_pos hR.le hR1 hQ))
+  exact candidate_tight hR hR1 Q hQ (unique_at_Rstar H (packing_mono Rstar_pos hR.le hR1 hQ))
 
 /-- **Upper bound, `(s, t)` form.**  Every packing of four congruent regular spherical squares has
     circumradius `≤ R* = arctan √(1 + √5)`. -/
@@ -102,10 +110,10 @@ theorem circumradius_le_Rstar (H : ExactFacts InCollar) {s t : ℝ} (hs : 0 < s)
     (packing_at_of_le_circumradius (Rstar_pos.trans h1) h3 hs ht hst h2 hQ)
 
 /-- **Existence.**  The exact `D₂` candidate is a packing at `R*`. -/
-theorem n4_exists (H : ExactFacts InCollar) :
+theorem n4_exists :
     ∃ Q : Fin 4 → RegSquare, Packing4At Rstar Q ∧
       ∀ i k, vert (sOf Rstar) (tOf Rstar) (Q i) k = candVerts i k :=
-  H.exists_
+  candidate_exists
 
 /-- **Four squares, exact (modulo `ExactFacts`).**  The candidate is a packing at `R*`, there is no
     packing at any `R ∈ (R*, π/2)`, and every packing at `R*` is congruent to the candidate
@@ -116,6 +124,6 @@ theorem n4_main (H : ExactFacts InCollar) :
     (∀ R, Rstar < R → R < π / 2 → ∀ Q : Fin 4 → RegSquare, ¬ Packing4At R Q) ∧
     (∀ Q : Fin 4 → RegSquare, Packing4At Rstar Q →
       CongruentToVerts (sOf Rstar) (tOf Rstar) Q candVerts) :=
-  ⟨n4_exists H, fun _ hR hR1 Q => no_packing_above H hR hR1 Q, fun _ hQ => unique_at_Rstar H hQ⟩
+  ⟨n4_exists, fun _ hR hR1 Q => no_packing_above H hR hR1 Q, fun _ hQ => unique_at_Rstar H hQ⟩
 
 end FourSqExact

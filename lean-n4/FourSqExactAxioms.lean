@@ -17,6 +17,15 @@ import FourSqExact
 #print axioms FourSqExact.candVerts_unit
 #print axioms FourSqExact.candVerts_adj
 #print axioms FourSqExact.candVerts_diag
+#print axioms FourSqExact.Rd_lt_Rstar
+#print axioms FourSqExact.isPacking4_of_frameCongruent
+#print axioms FourSqExact.congruentToVerts_of_frameCongruent
+#print axioms FourSqExact.congruenceFacts
+#print axioms FourSqExact.candidate_tight
+#print axioms FourSqExact.candidate_packing
+#print axioms FourSqExact.candidate_exists
+#print axioms FourSqExact.n4_exists
 #print axioms FourSqExact.unique_at_Rstar
+#print axioms FourSqExact.no_packing_above
 #print axioms FourSqExact.circumradius_le_Rstar
 #print axioms FourSqExact.n4_main

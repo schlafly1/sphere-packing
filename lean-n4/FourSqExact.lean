@@ -6,4 +6,8 @@ import FourSqExact.Basic
 import FourSqExact.Shrink
 import FourSqExact.Gauge
 import FourSqExact.Candidate
+import FourSqExact.Congr
+import FourSqExact.Numeric
+import FourSqExact.Tight
+import FourSqExact.CandPacking
 import FourSqExact.Main

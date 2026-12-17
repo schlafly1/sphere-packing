@@ -150,12 +150,12 @@ def CongruentToVerts (s t : ℝ) (Q : Fin 4 → RegSquare) (V : Fin 4 → Fin 4 
     (σ : Equiv.Perm (Fin 4)) (τ : Fin 4 → Equiv.Perm (Fin 4)),
     ∀ i k, V (σ i) (τ i k) = L (vert s t (Q i) k)
 
-/-- `B` is the image of `A` under `L`, up to the symmetries of a square's frame: same centre, and each of
-    `B.e₁, B.e₂` is one of `±L A.e₁, ±L A.e₂`. -/
+/-- `B` is the image of `A` under `L`, up to the eight symmetries of a square's frame: same centre, and
+    `(B.e₁, B.e₂) = (ε₁ L A.e₁, ε₂ L A.e₂)` or `(ε₁ L A.e₂, ε₂ L A.e₁)` with signs `ε₁, ε₂ = ±1`. -/
 def SameSquare (L : Vec3 → Vec3) (A B : RegSquare) : Prop :=
-  B.c = L A.c ∧
-    (B.e₁ = L A.e₁ ∨ B.e₁ = -L A.e₁ ∨ B.e₁ = L A.e₂ ∨ B.e₁ = -L A.e₂) ∧
-    (B.e₂ = L A.e₁ ∨ B.e₂ = -L A.e₁ ∨ B.e₂ = L A.e₂ ∨ B.e₂ = -L A.e₂)
+  B.c = L A.c ∧ ∃ ε₁ ε₂ : ℝ, (ε₁ = 1 ∨ ε₁ = -1) ∧ (ε₂ = 1 ∨ ε₂ = -1) ∧
+    (((B.e₁ = fun j => ε₁ * L A.e₁ j) ∧ (B.e₂ = fun j => ε₂ * L A.e₂ j)) ∨
+     ((B.e₁ = fun j => ε₁ * L A.e₂ j) ∧ (B.e₂ = fun j => ε₂ * L A.e₁ j)))
 
 /-- `Q'` is congruent to `Q` as a configuration of frames: an isometry of ℝ³ fixing 0 (proper or not) and
     a relabeling of the squares carry each square of `Q` to the corresponding square of `Q'` (this does
