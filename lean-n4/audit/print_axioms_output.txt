@@ -86,6 +86,14 @@
 'FourSqExact.ShellCheck.checkCExact_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.ShellCheck.checkW_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.ShellCheck.checkShellStr_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.TableCheck.piHalfIv_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.TableCheck.scIv_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.TableCheck.cosRdIv_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.TableCheck.sinRdIv_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.TableCheck.tworLoS_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.TableCheck.gBranch_taylor2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.TableCheck.checkLeaf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.TableCheck.checkTableCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.shell_cert_ok' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,
@@ -106,3 +114,16 @@
  Classical.choice,
  Quot.sound,
  FourSqExact.shell_cert_ok._native.native_decide.ax_1_1]
+'FourSqExact.table_cert_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqExact.table_cert_ok._native.native_decide.ax_1_1]
+'FourSqExact.n4_table_sound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqExact.table_cert_ok._native.native_decide.ax_1_1]
+'FourSqExact.exactFacts_of_global_tree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqExact.shell_cert_ok._native.native_decide.ax_1_1,
+ FourSqExact.table_cert_ok._native.native_decide.ax_1_1]

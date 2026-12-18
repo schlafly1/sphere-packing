@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourSqExact
 
-/-! Axiom audit (not a default target): `lake build FourSqExactAxioms`.  Section 1 (every theorem up to `ShellCheck.checkShellStr_valid`): expected `[propext, Classical.choice, Quot.sound]` (standard axioms only, no `sorryAx`, no `native_decide`).
-Section 2 (`ShellCert` / `exactFacts_of_global_certificates`): expected `[propext, Classical.choice, Quot.sound, FourSqExact.shell_cert_ok._native.native_decide.ax_1_1]` (77,745-node local shell certificate replay isolated in `ShellCert.lean`). -/
+/-! Axiom audit (not a default target): `lake build FourSqExactAxioms`.  Section 1 (every theorem up to `TableCheck.checkTableCert_sound`): expected `[propext, Classical.choice, Quot.sound]` (standard axioms only, no `sorryAx`, no `native_decide`).
+Section 2 (`ShellCert`, `TableCert`, `exactFacts_of_global_certificates`, `exactFacts_of_global_tree`): isolated `native_decide` certificate replay (`shell_cert_ok` for the 77,745-node local shell tree, `table_cert_ok` for the 8,100-cell / 288,022-node 90×90 pair table). -/
 
 #print axioms FourSqExact.circumradius_sOf_tOf
 #print axioms FourSqExact.vert_unit
@@ -98,9 +98,22 @@ Section 2 (`ShellCert` / `exactFacts_of_global_certificates`): expected `[propex
 #print axioms FourSqExact.ShellCheck.checkW_sound
 #print axioms FourSqExact.ShellCheck.checkShellStr_valid
 
--- Section 2: isolated native_decide certificate replay (ShellCert.lean)
+-- Step 4a soundness theorems (standard axioms only: [propext, Classical.choice, Quot.sound])
+#print axioms FourSqExact.TableCheck.piHalfIv_mem
+#print axioms FourSqExact.TableCheck.scIv_mem
+#print axioms FourSqExact.TableCheck.cosRdIv_mem
+#print axioms FourSqExact.TableCheck.sinRdIv_mem
+#print axioms FourSqExact.TableCheck.tworLoS_le
+#print axioms FourSqExact.TableCheck.gBranch_taylor2
+#print axioms FourSqExact.TableCheck.checkLeaf_sound
+#print axioms FourSqExact.TableCheck.checkTableCert_sound
+
+-- Section 2: isolated native_decide certificate replay (ShellCert.lean & TableCert.lean)
 #print axioms FourSqExact.shell_cert_ok
 #print axioms FourSqExact.n4_shell_valid
 #print axioms FourSqExact.n4_local_shell_cover
 #print axioms FourSqExact.n4_local_unconditional
 #print axioms FourSqExact.exactFacts_of_global_certificates
+#print axioms FourSqExact.table_cert_ok
+#print axioms FourSqExact.n4_table_sound
+#print axioms FourSqExact.exactFacts_of_global_tree

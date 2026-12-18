@@ -6,7 +6,7 @@ Goal: a Lean proof that the optimal circumradius of four congruent regular spher
 `R* = arctan √(1 + √5)` and that the `D₂` configuration is the only optimal packing, replacing the earlier
 `R_opt(4) < R* + 0.01` (`../lean-realfp`).  The computer certificates are in `../n4-exact`.
 
-**Status (Dec 17, 2026, PST): `local_` is now completely proved in Lean (`n4_local_unconditional`, discharging both the center ball `[0, rhoIn]` via `center_ball_unique` and the 77,745-node local shell `[rhoIn, 3/20]` via `ShellCalculus` + `ShellCheck` + `ShellCert`), so `exactFacts_of_global_certificates` reduces `ExactFacts InCollar` to the global cover (`hT`, `hgt`) alone; the clean final statement is `four_squares_exact`.**  The main theorems are stated and proved
+**Status (Dec 17, 2026, PST): `local_` (`n4_local_unconditional`) AND the 90×90 pair table (`n4_table_sound : TableSound n4TabData`, via `TableCheck` + `TableCert` replaying all 8,100 cells / 288,022 nodes of `n4-exact/table/table_90x90.cert`) are now completely proved in Lean.  `exactFacts_of_global_tree` reduces `ExactFacts InCollar` (and hence `four_squares_exact`) to the single remaining hypothesis `hgt : gt.Valid n4TabData B` (the global cover tree over `domainAt Rd`).**  The main theorems are stated and proved
 *from* a hypothesis structure `ExactFacts` whose fields are exactly the pieces not yet in Lean.  `R_d < R*`,
 the congruence plumbing, the Euler-angle gauge, tightness of the candidate and existence (the candidate is a
 packing at `R*`) are now proved in Lean, so `n4_exists` is unconditional and the rest is conditional only on
@@ -33,7 +33,7 @@ the next step.
       FourSqExact.Euler (Congr, Gauge) ┴── FourSqExact.Main ── Collar ── GlobalAtoms ── Local
                                                                      ├── Rodrigues ── LocalModel ── RodriguesTaylor ── Center ── ShellCalculus ── ShellCheck ── ShellCert ──┐
                                                                      │                                  CenterData ─────────────┘                                              │
-                                                                     └─────────────── TableGeom ───────────────────────────────────────────────────────────────────────────────┴── Statement ── FourSqExact (root) ── FourSqExactAxioms
+                                                                     └─────────────── TableGeom ── TableCheck ── TableCert ────────────────────────────────────────────────────┴── Statement ── FourSqExact (root) ── FourSqExactAxioms
 
 * `lakefile.lean`: package `n4exact`; requires realfp `RealFPMathlib` at e1cf52c (the `lean-n6` pin; Mathlib
   v4.36.0 fc4f59e); `lake-manifest.json` is `lean-n6`'s with the package renamed.  Default target `FourSqExact`;

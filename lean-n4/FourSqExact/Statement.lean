@@ -6,6 +6,7 @@ import FourSqExact.LocalModel
 import FourSqExact.TableGeom
 import FourSqExact.Center
 import FourSqExact.ShellCert
+import FourSqExact.TableCert
 
 /-! # Four squares, exact optimality: the final statements
 
@@ -75,6 +76,15 @@ theorem exactFacts_of_global_certificates {T : TabData} (hT : TableSound T) (gt 
     (hB : ∀ x, (domainAt Rd).Mem x → B.Mem x) (hgt : gt.Valid T B) :
     ExactFacts InCollar :=
   ⟨cover_of_tree hT gt B hB hgt, n4_local_unconditional⟩
+
+/-- **The two certificate fields from a global cover tree alone** (discharges the center ball via
+    `center_ball_unique`, the local shell `[rhoIn, 3 / 20]` via `n4_local_unconditional`, and the
+    90×90 pair table via `n4_table_sound : TableSound n4TabData`, leaving ONLY the global cover
+    tree `hgt : gt.Valid n4TabData B` over `domainAt Rd`). -/
+theorem exactFacts_of_global_tree (gt : GTree) (B : Box)
+    (hB : ∀ x, (domainAt Rd).Mem x → B.Mem x) (hgt : gt.Valid n4TabData B) :
+    ExactFacts InCollar :=
+  exactFacts_of_global_certificates n4_table_sound gt B hB hgt
 
 /-- **The two certificate fields from the certificates.** -/
 theorem exactFacts_of_certificates {T : TabData} (hT : TableSound T) (gt : GTree) (B : Box)
