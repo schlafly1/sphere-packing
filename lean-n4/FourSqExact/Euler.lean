@@ -178,9 +178,9 @@ lemma fit_square (φ θ : ℝ) {u w : Vec3} (hu : dot u u = 1) (hw : dot w w = 1
   have n3 := dU w
   rw [huw, dot_comm' (F0 φ θ) w, dot_comm' (F1 φ) w] at n3
   have eu' : ∀ j, u j = dot u (F0 φ θ) * F0 φ θ j + dot u (F1 φ) * F1 φ j := by
-    intro j; have := congrFun eu j; (try dsimp only at this); linarith
+    intro j; have := congrFun eu j; linarith
   have ew' : ∀ j, w j = dot w (F0 φ θ) * F0 φ θ j + dot w (F1 φ) * F1 φ j := by
-    intro j; have := congrFun ew j; (try dsimp only at this); linarith
+    intro j; have := congrFun ew j; linarith
   generalize dot u (F0 φ θ) = a at n1 n3 eu'
   generalize dot u (F1 φ) = b at n1 n3 eu'
   generalize dot w (F0 φ θ) = a' at n2 n3 ew'
@@ -385,7 +385,7 @@ theorem euler_gauge {R : ℝ} (h0 : 0 < R) (h1 : R < π / 2) (Q : Fin 4 → RegS
   have hθ3b := arccos_le_pi (L (Q (σ 3)).c 2)
   refine ⟨x, ?_, ⟨isPacking4_of_frameCongruent hFC hQ, fun i j hij => ?_⟩, hFC⟩
   · intro i
-    fin_cases i <;> simp [domainAt, x] <;> (try constructor) <;> assumption
+    fin_cases i <;> simp [domainAt, x] <;> constructor <;> assumption
   · rw [(hS i).1, (hS j).1, hL]
     have hx0 : x 0 = arccos p := rfl
     rw [hx0, cos_arccos hm1 hm2]
