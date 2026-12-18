@@ -75,3 +75,34 @@
 'FourSqExact.cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.rem4_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.center_ball_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.rodA_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.rodB_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.rodC_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.vnorm_rodMat_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.vnorm_rodMat_d2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.contact_wedge_of_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.contact_taylor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.ShellCheck.checkO_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.ShellCheck.checkCExact_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.ShellCheck.checkW_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.ShellCheck.checkShellStr_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.shell_cert_ok' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqExact.shell_cert_ok._native.native_decide.ax_1_1]
+'FourSqExact.n4_shell_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqExact.shell_cert_ok._native.native_decide.ax_1_1]
+'FourSqExact.n4_local_shell_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqExact.shell_cert_ok._native.native_decide.ax_1_1]
+'FourSqExact.n4_local_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqExact.shell_cert_ok._native.native_decide.ax_1_1]
+'FourSqExact.exactFacts_of_global_certificates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ FourSqExact.shell_cert_ok._native.native_decide.ax_1_1]

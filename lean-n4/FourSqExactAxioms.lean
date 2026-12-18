@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourSqExact
 
-/-! Axiom audit (not a default target): `lake build FourSqExactAxioms`.  Expected for every theorem below:
-`[propext, Classical.choice, Quot.sound]` (no `sorryAx`, no `native_decide` axioms yet). -/
+/-! Axiom audit (not a default target): `lake build FourSqExactAxioms`.  Section 1 (every theorem up to `ShellCheck.checkShellStr_valid`): expected `[propext, Classical.choice, Quot.sound]` (standard axioms only, no `sorryAx`, no `native_decide`).
+Section 2 (`ShellCert` / `exactFacts_of_global_certificates`): expected `[propext, Classical.choice, Quot.sound, FourSqExact.shell_cert_ok._native.native_decide.ax_1_1]` (77,745-node local shell certificate replay isolated in `ShellCert.lean`). -/
 
 #print axioms FourSqExact.circumradius_sOf_tOf
 #print axioms FourSqExact.vert_unit
@@ -84,3 +84,23 @@ import FourSqExact
 #print axioms FourSqExact.cubic_bound
 #print axioms FourSqExact.rem4_bound
 #print axioms FourSqExact.center_ball_unique
+
+-- Step 3 soundness theorems (standard axioms only: [propext, Classical.choice, Quot.sound])
+#print axioms FourSqExact.rodA_bounds
+#print axioms FourSqExact.rodB_bounds
+#print axioms FourSqExact.rodC_bounds
+#print axioms FourSqExact.vnorm_rodMat_sub_le
+#print axioms FourSqExact.vnorm_rodMat_d2_le
+#print axioms FourSqExact.contact_wedge_of_center
+#print axioms FourSqExact.contact_taylor_bound
+#print axioms FourSqExact.ShellCheck.checkO_sound
+#print axioms FourSqExact.ShellCheck.checkCExact_sound
+#print axioms FourSqExact.ShellCheck.checkW_sound
+#print axioms FourSqExact.ShellCheck.checkShellStr_valid
+
+-- Section 2: isolated native_decide certificate replay (ShellCert.lean)
+#print axioms FourSqExact.shell_cert_ok
+#print axioms FourSqExact.n4_shell_valid
+#print axioms FourSqExact.n4_local_shell_cover
+#print axioms FourSqExact.n4_local_unconditional
+#print axioms FourSqExact.exactFacts_of_global_certificates

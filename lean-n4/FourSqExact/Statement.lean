@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import FourSqExact.LocalModel
 import FourSqExact.TableGeom
 import FourSqExact.Center
+import FourSqExact.ShellCert
 
 /-! # Four squares, exact optimality: the final statements
 
@@ -64,6 +65,16 @@ theorem exactFacts_of_concrete_certificates {T : TabData} (hT : TableSound T) (g
     (hlt : lt.Valid n4LocalModel rhoIn ρout (shellBox ρout)) :
     ExactFacts InCollar :=
   ⟨cover_of_tree hT gt B hB hgt, local_of_shell_and_center hout lt hlt center_ball_unique⟩
+
+/-- **The two certificate fields from global certificates only** (discharges both the center ball
+    via `center_ball_unique` and the local shell `[rhoIn, 3 / 20]` via `n4_local_unconditional`,
+    leaving only the pair table `hT` and global cover tree `hgt`).  Only `n4_local_unconditional`
+    uses `native_decide` (isolated in `ShellCert.lean`); `exactFacts_of_concrete_certificates` above
+    remains 100% standard axioms only. -/
+theorem exactFacts_of_global_certificates {T : TabData} (hT : TableSound T) (gt : GTree) (B : Box)
+    (hB : ∀ x, (domainAt Rd).Mem x → B.Mem x) (hgt : gt.Valid T B) :
+    ExactFacts InCollar :=
+  ⟨cover_of_tree hT gt B hB hgt, n4_local_unconditional⟩
 
 /-- **The two certificate fields from the certificates.** -/
 theorem exactFacts_of_certificates {T : TabData} (hT : TableSound T) (gt : GTree) (B : Box)

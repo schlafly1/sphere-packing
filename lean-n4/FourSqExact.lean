@@ -21,4 +21,7 @@ import FourSqExact.TableGeom
 import FourSqExact.RodriguesTaylor
 import FourSqExact.CenterData
 import FourSqExact.Center
+import FourSqExact.ShellCalculus
+import FourSqExact.ShellCheck
+import FourSqExact.ShellCert
 import FourSqExact.Statement
