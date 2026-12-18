@@ -293,6 +293,8 @@ def emit_batch_module(
         "import FourSqExact.GlobalCheck",
         "import FourSqExact.TableCert",
         "",
+        "set_option maxRecDepth 8192",
+        "",
         f"namespace {mod_name}",
         "open FourSqExact FourSqExact.GlobalCheck",
         "",
@@ -331,9 +333,9 @@ def main() -> None:
     ap.add_argument("--start-chunk", type=int, default=0, help="First chunk id (default 0)")
     ap.add_argument("--num-chunks", type=int, default=None, help="Number of chunks (default 2^D0)")
     ap.add_argument("--max-chunk-bytes", type=int, default=12_000_000, help="Split any chunk larger than this")
-    ap.add_argument("--max-split-depth", type=int, default=14, help="Max adaptive split depth inside a huge chunk")
+    ap.add_argument("--max-split-depth", type=int, default=52, help="Max adaptive split depth inside a huge chunk")
     ap.add_argument("--batch-target-bytes", type=int, default=12_000_000, help="Target byte size per normal batch")
-    ap.add_argument("--max-chunks-per-batch", type=int, default=128, help="Max chunks per normal batch")
+    ap.add_argument("--max-chunks-per-batch", type=int, default=32, help="Max chunks per normal batch")
     ap.add_argument("--emit-top", action="store_true", default=True, help="Emit GlobalCert.lean & Unconditional.lean")
     ap.add_argument("--no-emit-top", dest="emit_top", action="store_false")
     args = ap.parse_args()
@@ -411,7 +413,7 @@ def main() -> None:
         gc_lines += [
             "",
             "namespace FourSqExact",
-            "open FourSqExact.GlobalCheck",
+            "open FourSquares FourSqExact.GlobalCheck",
             "",
             f"theorem n4_all_chunks_valid : ∀ k < 2 ^ {args.d0},",
             f"    ∃ gt : GTree, gt.Valid n4TabData (boxOf64 (chunkBox64 {args.d0} k)) := by",
@@ -451,11 +453,17 @@ def main() -> None:
             "/-! # Unconditional N = 4 exact optimality & uniqueness theorem -/",
             "",
             "namespace FourSqExact",
+            "open Real SphereTriangles SquaresN3 FourSquares",
             "",
             "theorem n4_exact_facts : ExactFacts InCollar :=",
             "  ⟨n4_global_cover, n4_local_unconditional⟩",
             "",
-            "theorem n4_exact_unconditional :=",
+            "theorem n4_exact_unconditional :",
+            "    (∃ Q : Fin 4 → RegSquare, Packing4At Rstar Q ∧",
+            "      ∀ i k, vert (sOf Rstar) (tOf Rstar) (Q i) k = candVerts i k) ∧",
+            "    (∀ R, Rstar < R → R < π / 2 → ∀ Q : Fin 4 → RegSquare, ¬ Packing4At R Q) ∧",
+            "    (∀ Q : Fin 4 → RegSquare, Packing4At Rstar Q →",
+            "      CongruentToVerts (sOf Rstar) (tOf Rstar) Q candVerts) :=",
             "  n4_main n4_exact_facts",
             "",
             "end FourSqExact",
