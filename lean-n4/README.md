@@ -30,7 +30,9 @@ the next step.
       └── FourSqExact.Candidate ─────┤
             ├── FourSqExact.Tight ───┤   (Tight also imports Congr)
             └── FourSqExact.CandPacking ┤
-      FourSqExact.Euler (Congr, Gauge) ┴── FourSqExact.Main ── Collar ── GlobalAtoms ── Local ── Statement ── FourSqExact (root) ── FourSqExactAxioms
+      FourSqExact.Euler (Congr, Gauge) ┴── FourSqExact.Main ── Collar ── GlobalAtoms ── Local
+                                                                     ├── Rodrigues ── LocalModel ──┐
+                                                                     └─────────────── TableGeom ───┴── Statement ── FourSqExact (root) ── FourSqExactAxioms
 
 * `lakefile.lean`: package `n4exact`; requires realfp `RealFPMathlib` at e1cf52c (the `lean-n6` pin; Mathlib
   v4.36.0 fc4f59e); `lake-manifest.json` is `lean-n6`'s with the package renamed.  Default target `FourSqExact`;
@@ -52,8 +54,11 @@ the next step.
 | `Euler` | vector algebra (`expand3` via the Gram determinant), Euler frames `F0, F1, F2`, `gauge_frame` (the gauge squares in Euler form), `fit_square` (quarter-turn reduction of `ψ` into `[0, π/2]` using the eight symmetries allowed by `SameSquare`), `polar` (polar angles, `φ ∈ [0, π]` when `y ≥ 0`), `frame_L` (the isometry `c₀ ↦ e_z`, `c₁ ↦ (sin θ₁, 0, cos θ₁)`, mirrored so `y(c₂) ≥ 0`), `euler_gauge` | proved |
 | `Collar` | the concrete `InCollar` (C collar atom `k K`, one-to-one with `n4global_check.c`): C frames `searchMat` (= `searchFrame`, `searchMat_mulVec`), exact candidate frames `candG` (`center/cand_frames.py`, `orth_candG`), gauge-label map `gaugePerm = (0,2,3,1)`, the C reference rotation `QI` with its exact binary64 angles, `relRot`, `cosAng`, `sinAng`, `angleOf`, `rhoC` = binary64 0.15; conjugation invariance of the angles (`cosAng_conj`, `sinAng_conj`); `collar_handoff` (collar point ⇒ orthogonal `B` and body-frame rotations `Rp q` with `Σ angle² ≤ ρ²`) | proved |
 | `GlobalAtoms` | the five C leaf atoms as real predicates (`GAtom.Holds`): minpair, cap (`cos2r_eq` matches C `setR`), vert (`bpt`, `insideAt`; `bpt_closed`, `mem_interior_of_inside`, `overlap_of_boundary`), tab (`TabHolds`, given `TableSound`), collar; `GAtom.sound`; certificate trees `GTree`, `GTree.cover` (split induction), `cover_of_tree` (valid tree over a box ⊇ `domainAt R_d` + sound table ⇒ `cover` for the concrete `InCollar`) | proved; `TableSound` and the per-leaf interval checks are the replay inputs |
-| `Local` | local model `LocalModel` (`Pack`, wedge functions with `wedge_sound`), shell atoms `LAtom` (out, center, weighted), `weighted_leaf_sound`, `LTree.sound` (split induction), `shellBox`, `shell_cover`; center ball: `center_unique` (multipliers `λ ≥ 0` with `Σ λ f > 0` off 0), `pos_of_quadratic` (quadratic dominates cubic: `μ|ω|² − C|ω|³` with `Cρ < μ`); `LocalReduction` and `local_of_certificates` (⇒ the field `local_`) | proved; `wedge_sound`, `LocalReduction.toLocal` and the per-leaf interval checks are the replay inputs |
-| `Statement` | `st_unique` (`circumradius s t = R*` with `s > 0`, `t ≥ 0`, `s² + t² = 1` forces `(s, t) = (sOf R*, tOf R*)`), `exactFacts_of_certificates` (`ExactFacts InCollar` from a sound pair table, a valid global tree, a local reduction, a valid shell tree and the center property), `four_squares_exact` (existence, the bound `≤ R*` for all `(s, t)`, and uniqueness of `(s, t)` and congruence at `R*`) | proved; conditional on `ExactFacts InCollar` (or the certificate data) |
+| `Local` | local model `LocalModel` (`Pack`, wedge functions with `wedge_sound`), shell atoms `LAtom` (out, center, weighted), `weighted_leaf_sound`, `LTree.sound` (split induction), `shellBox`, `shell_cover`; center ball: `center_unique` (multipliers `λ ≥ 0` with `Σ λ f > 0` off 0), `pos_of_quadratic` (quadratic dominates cubic: `μ|ω|² − C|ω|³` with `Cρ < μ`); `LocalReduction` and `local_of_certificates` (⇒ the field `local_`) | proved (abstract framework; instantiated concretely in `LocalModel`) |
+| `Rodrigues` | `SO3`, skew-symmetric `hat` map, `axial` vector, Rodrigues exponential `rodMat` (`rodMat_so3`, `det_rodMat`), SO(3) Rodrigues formula (`so3_rod_formula`), and unique Rodrigues logarithm on `θ ∈ [0, π)` (`rodrigues_log`, `rodrigues_log_norm`, `so3_Rp`) | all proved |
+| `LocalModel` | concrete `n4LocalModel : LocalModel` (24 contact specs matching `n4shell_check.c` / `center_iv.py`, `contactH`, `contactWedge`, `n4_wedge_sound`), concrete `n4LocalReduction : LocalReduction n4LocalModel` (Rodrigues log of `Rp q`, gauge-to-candidate relabeling, congruence at `ω = 0`), and `local_of_shell_and_center` | all proved |
+| `TableGeom` | pair-table witness soundness (`bptS`, `TableWitness`, `tableWitness_overlap`, `tableSound_of_witness`, recursive cell boxes `TabBoxTree`, `tableSound_of_cell_trees`) and SO(3) ZYZ decomposition mod `π/2` (`zyz_decomp`, `tabHolds_of_zyz`) matching `n4global_check.c` | all proved |
+| `Statement` | `st_unique` (`circumradius s t = R*` with `s > 0`, `t ≥ 0`, `s² + t² = 1` forces `(s, t) = (sOf R*, tOf R*)`), `exactFacts_of_concrete_certificates` (uses `n4LocalModel` and `n4LocalReduction`), `exactFacts_of_certificates`, `four_squares_exact` (existence, the bound `≤ R*` for all `(s, t)`, and uniqueness of `(s, t)` and congruence at `R*`) | proved; conditional on `ExactFacts InCollar` (or the certificate data) |
 | `Main` | `ExactFacts` (fields `cover`, `local_`), `congruenceFacts`, `EulerGaugeF`, `eulerGaugeF_Rd`, `eulerGauge`; `unique_at_Rstar`, `no_packing_above`, `circumradius_le_Rstar`, `n4_exists` (unconditional), `n4_main` | the assembly is proved; all but `n4_exists` take `H : ExactFacts InCollar` as a hypothesis |
 
 ## Axiom budget
@@ -68,22 +73,18 @@ the next step.
 
 ## What remains for the certificate replay
 
-Everything below is input data or a hypothesis of `exactFacts_of_certificates`, not yet proved in Lean:
+Everything below is numerical / interval-replay input to `exactFacts_of_concrete_certificates`, not yet proved in Lean (all pure-Lean geometry/algebra glue — `n4_wedge_sound`, `n4LocalReduction`, `tableSound_of_cell_trees`, `zyz_decomp`, `tabHolds_of_zyz` — is now proved):
 
-1. `TableSound T`: the realfp pair table (8,100 cells) proves an overlap on each cell it marks; plus the ZYZ
-   decomposition from the C acos/atan2 values, the mod π/2 lookup and the cell semantics.
-2. The per-leaf interval checks of the 4,096 global chunk trees (`GTree.Valid`), and the box `B ⊇ domainAt R_d`.
-3. `LocalModel.wedge_sound`: the wedge functions are nonnegative on packings.
-4. `LocalReduction.toLocal`: the Rodrigues log map (`|ω_q| = angle(Rp q)`, from `collar_handoff`), the
-   gauge-to-candidate relabeling, and congruence at `ω = 0`.
-5. The shell leaves (77,745 nodes, `LTree.Valid`) and the center data (`λ`, `μ`, `C` with `Cρ_in < μ`).
+1. Center certificate (Step 2): concrete `λ`, `μ`, `C` (with `Cρ_in < μ`) for `n4LocalModel` via realfp / exact `LDLᵀ`.
+2. Local shell replay (Step 3): interval-check replay of the 77,745-node shell tree (`LTree.Valid n4LocalModel`).
+3. Pair-table and global chunk replay (Step 4): realfp interval replay of the 8,100 pair-table cells (`TabBoxTree.Valid` ⇒ `TableSound T`), the 4,096 global chunk trees (`GTree.Valid`), and the root box `B ⊇ domainAt R_d`.
 
 ## The open fields of `ExactFacts` (roadmap)
 
 | field | content | evidence now | plan in Lean |
 |---|---|---|---|
-| `cover` | every admissible gauge point at `R_d` is in the collar | 4,096 chunk certificates, 551,233,372 nodes, `n4global_check` VERIFIED; pair table 8,100 cells VERIFIED | soundness of the five atoms (minpair, cap, tab, vert, collar), then replay of the pair table and the chunk trees via realfp (`native_decide` and pure forms); `InCollar`, atom soundness and tree induction done (`Collar`, `GlobalAtoms`, `cover_of_tree`); remaining: `TableSound` and the leaf interval checks |
-| `local_` | a packing at `R*` in the collar is congruent to the candidate | shell: 77,745 nodes, `n4shell_check` VERIFIED; center: `ρ_cert = 10663/500000` (exact `K` + intervals + exact `LDLᵀ`) | weighted-leaf soundness and shell replay (the `N6/Local` pattern); center bound by multipliers and a Taylor/Krawczyk-style bound (the `N6/Psatz`, `N6/Center` pattern); leaf and tree soundness, center lemmas and the reduction done (`Local`, `local_of_certificates`); remaining: `wedge_sound`, `LocalReduction.toLocal`, leaf checks, center data |
+| `cover` | every admissible gauge point at `R_d` is in the collar | 4,096 chunk certificates, 551,233,372 nodes, `n4global_check` VERIFIED; pair table 8,100 cells VERIFIED | soundness of the five atoms (minpair, cap, tab, vert, collar), then replay of the pair table and the chunk trees via realfp (`native_decide` and pure forms); `InCollar`, atom soundness and tree induction done (`Collar`, `GlobalAtoms`, `cover_of_tree`); `tableSound_of_cell_trees` and `tabHolds_of_zyz` done (`TableGeom`); remaining: realfp replay of the 8,100 pair-table cells and the 4,096 global chunk trees |
+| `local_` | a packing at `R*` in the collar is congruent to the candidate | shell: 77,745 nodes, `n4shell_check` VERIFIED; center: `ρ_cert = 10663/500000` (exact `K` + intervals + exact `LDLᵀ`) | weighted-leaf soundness and shell replay (the `N6/Local` pattern); center bound by multipliers and a Taylor/Krawczyk-style bound (the `N6/Psatz`, `N6/Center` pattern); leaf and tree soundness, center lemmas and the reduction done (`Local`, `local_of_certificates`); `n4LocalModel`, `n4_wedge_sound`, `n4LocalReduction` done (`Rodrigues`, `LocalModel`); remaining: center data (`λ, μ, C`) and shell leaf checks |
 
 Former fields, now proved (standard axioms only): `Rd_lt` (`Rd_lt_Rstar`, `Numeric`), `congr`
 (`isPacking4_of_frameCongruent`, `congruentToVerts_of_frameCongruent`, `Congr`), `tight` (`candidate_tight`, `Tight`), `exists_`

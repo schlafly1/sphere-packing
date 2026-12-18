@@ -15,4 +15,7 @@ import FourSqExact.Main
 import FourSqExact.Collar
 import FourSqExact.GlobalAtoms
 import FourSqExact.Local
+import FourSqExact.Rodrigues
+import FourSqExact.LocalModel
+import FourSqExact.TableGeom
 import FourSqExact.Statement

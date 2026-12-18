@@ -56,3 +56,15 @@ import FourSqExact
 #print axioms FourSqExact.st_unique
 #print axioms FourSqExact.exactFacts_of_certificates
 #print axioms FourSqExact.four_squares_exact
+#print axioms FourSqExact.rodMat_so3
+#print axioms FourSqExact.rodrigues_log
+#print axioms FourSqExact.rodrigues_log_norm
+#print axioms FourSqExact.n4_wedge_sound
+#print axioms FourSqExact.n4LocalReduction
+#print axioms FourSqExact.local_of_shell_and_center
+#print axioms FourSqExact.tableWitness_overlap
+#print axioms FourSqExact.tableSound_of_witness
+#print axioms FourSqExact.tableSound_of_cell_trees
+#print axioms FourSqExact.zyz_decomp
+#print axioms FourSqExact.tabHolds_of_zyz
+#print axioms FourSqExact.exactFacts_of_concrete_certificates
