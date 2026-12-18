@@ -94,6 +94,23 @@
 'FourSqExact.TableCheck.gBranch_taylor2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.TableCheck.checkLeaf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.TableCheck.checkTableCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.rootBox64_covers_domainAt_Rd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.valid_of_chunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.valid_of_subchunks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.valid_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.scPt_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.cosIvG_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.sinIvG_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.atan2Iv_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.cellRangeIv_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.checkMinpair_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.checkCap_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.checkVert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.checkTab_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.checkCollar_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.checkChunk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.checkChunkRange_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.GlobalCheck.checkBoxChunk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.shell_cert_ok' depends on axioms: [propext,
  Classical.choice,
  Quot.sound,

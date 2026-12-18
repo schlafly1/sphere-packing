@@ -83,8 +83,9 @@ the next step.
 Everything below is numerical / interval-replay input to `exactFacts_of_concrete_certificates`, not yet proved in Lean (all pure-Lean geometry/algebra glue — `n4_wedge_sound`, `n4LocalReduction`, `tableSound_of_cell_trees`, `zyz_decomp`, `tabHolds_of_zyz` — is now proved):
 
 1. ~~Center certificate (Step 2)~~: **DONE** (`Center.lean`, `center_ball_unique` at `rhoIn = 53 / 2500 = 0.0212`, 100% pure Lean, standard axioms only, zero `native_decide`).
-2. Local shell replay (Step 3): interval-check replay of the 77,745-node shell tree (`LTree.Valid n4LocalModel rhoIn ρout (shellBox ρout)`).
-3. Pair-table and global chunk replay (Step 4): realfp interval replay of the 8,100 pair-table cells (`TabBoxTree.Valid` ⇒ `TableSound T`), the 4,096 global chunk trees (`GTree.Valid`), and the root box `B ⊇ domainAt R_d`.
+2. ~~Local shell replay (Step 3)~~: **DONE** (`ShellCalculus`, `ShellCheck`, `ShellCert` — all 77,745 shell nodes verified via `native_decide`; `n4_local_unconditional`).
+3. ~~Pair-table replay (Step 4a)~~: **DONE** (`TableCheck`, `TableCert` — all 8,100 cells / 288,022 nodes verified via `native_decide`; `n4_table_sound`).
+4. **Global chunk verifier & generator (Step 4b)**: **DONE** (`GlobalCheck.lean`, standard axioms only — exact `Box64` binary64 tracking, `rootBox64_covers_domainAt_Rd`, exact monotonicity-based `scIvG`, `atan2Iv`, `cellRangeIv`, all 5 leaf checkers `checkMinpair`/`checkCap`/`checkVert`/`checkTab`/`checkCollar`, streaming `checkChunk`/`checkChunkRange`/`checkBoxChunk`, and `valid_of_chunks`/`valid_of_subchunks`/`valid_of_split`; plus `scripts/gen_global_cert_modules.py` with streaming adaptive preorder splitting for skewed GB-scale chunks such as `c03024.cert` and `c02832.cert`). Remaining: run `scripts/gen_global_cert_modules.py` against the 4,096 `.cert` files on build hosts and compile the generated `FourSqExact.GlobalCert.*` + `FourSqExact.Unconditional` modules in parallel.
 
 ## The open fields of `ExactFacts` (roadmap)
 

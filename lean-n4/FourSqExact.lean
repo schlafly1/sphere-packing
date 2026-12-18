@@ -26,4 +26,5 @@ import FourSqExact.ShellCheck
 import FourSqExact.ShellCert
 import FourSqExact.TableCheck
 import FourSqExact.TableCert
+import FourSqExact.GlobalCheck
 import FourSqExact.Statement

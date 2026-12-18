@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourSqExact
 
-/-! Axiom audit (not a default target): `lake build FourSqExactAxioms`.  Section 1 (every theorem up to `TableCheck.checkTableCert_sound`): expected `[propext, Classical.choice, Quot.sound]` (standard axioms only, no `sorryAx`, no `native_decide`).
+/-! Axiom audit (not a default target): `lake build FourSqExactAxioms`.  Section 1 (every theorem up to `GlobalCheck.checkBoxChunk_sound`): expected `[propext, Classical.choice, Quot.sound]` (standard axioms only, no `sorryAx`, no `native_decide`).
 Section 2 (`ShellCert`, `TableCert`, `exactFacts_of_global_certificates`, `exactFacts_of_global_tree`): isolated `native_decide` certificate replay (`shell_cert_ok` for the 77,745-node local shell tree, `table_cert_ok` for the 8,100-cell / 288,022-node 90×90 pair table). -/
 
 #print axioms FourSqExact.circumradius_sOf_tOf
@@ -107,6 +107,25 @@ Section 2 (`ShellCert`, `TableCert`, `exactFacts_of_global_certificates`, `exact
 #print axioms FourSqExact.TableCheck.gBranch_taylor2
 #print axioms FourSqExact.TableCheck.checkLeaf_sound
 #print axioms FourSqExact.TableCheck.checkTableCert_sound
+
+-- Step 4b soundness theorems (standard axioms only: [propext, Classical.choice, Quot.sound])
+#print axioms FourSqExact.GlobalCheck.rootBox64_covers_domainAt_Rd
+#print axioms FourSqExact.GlobalCheck.valid_of_chunks
+#print axioms FourSqExact.GlobalCheck.valid_of_subchunks
+#print axioms FourSqExact.GlobalCheck.valid_of_split
+#print axioms FourSqExact.GlobalCheck.scPt_mem
+#print axioms FourSqExact.GlobalCheck.cosIvG_mem
+#print axioms FourSqExact.GlobalCheck.sinIvG_mem
+#print axioms FourSqExact.GlobalCheck.atan2Iv_sound
+#print axioms FourSqExact.GlobalCheck.cellRangeIv_sound
+#print axioms FourSqExact.GlobalCheck.checkMinpair_sound
+#print axioms FourSqExact.GlobalCheck.checkCap_sound
+#print axioms FourSqExact.GlobalCheck.checkVert_sound
+#print axioms FourSqExact.GlobalCheck.checkTab_sound
+#print axioms FourSqExact.GlobalCheck.checkCollar_sound
+#print axioms FourSqExact.GlobalCheck.checkChunk_sound
+#print axioms FourSqExact.GlobalCheck.checkChunkRange_sound
+#print axioms FourSqExact.GlobalCheck.checkBoxChunk_sound
 
 -- Section 2: isolated native_decide certificate replay (ShellCert.lean & TableCert.lean)
 #print axioms FourSqExact.shell_cert_ok
