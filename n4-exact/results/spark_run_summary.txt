@@ -1,0 +1,14 @@
+Four squares, exact optimality: full global run and verification
+Host: spark (spark-2251), aarch64, 20 cores; THREADS=16 at nice 19; launched by @net from n4_global_bundle.tar.gz
+(the same sources and data as this directory; rf/ kernels = realfp 10a6f77 c/, see checksums/rf_kernels.sha256).
+
+Producer:  start 9:40:55 PM PST Dec 16, 2026; 11,130.5 s (about 3 h 5 min)
+  run D0 12 chunks 0..4095 nodes 551233372 open 0 secs 11130.5
+Checks:    12:46:25 AM to 12:56:48 AM PST Dec 17, 2026
+  n4global_check chunks 0..4095 (D0 12): nodes 551233372 leaves 275618734 open 0 failed-leaves 0 failed-chunks 0 secs 602.2 => VERIFIED
+  n4global_check table: R 1.0634400234777521 N 90 cells 8100 failed 0 secs 19.8 => VERIFIED
+  n4shell_check: rho_in 0.0212 (<= rho_cert: yes) rho_out 0.14999999999999999  nodes 77745  O 492  C 736  W 37645  failed 0  => VERIFIED (shell covered, 0 open)
+Start to final check: about 3 h 16 min.
+Certificates: certs/c00000.cert .. c04095.cert, 2.2 GB, not in git (kept on spark in /home/roger/n4_global_run/n4_global_bundle/).
+Heavy tail: 4,094 of the 4,096 chunks finished within the first 30 minutes; chunks 2832 and 3024 took most of the
+remaining wall time and most of the certificate volume.
