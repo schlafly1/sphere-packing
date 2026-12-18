@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import FourSqExact.LocalModel
 import FourSqExact.TableGeom
+import FourSqExact.Center
 
 /-! # Four squares, exact optimality: the final statements
 
@@ -54,15 +55,15 @@ theorem st_unique {s t : ℝ} (hs : 0 < s) (ht : 0 ≤ t) (hst : s ^ 2 + t ^ 2 =
   refine ⟨?_, teq⟩
   have := congrArg Real.sqrt ss; rwa [sqrt_sq hs.le, sqrt_sq hs'.le] at this
 
-/-- **The two certificate fields from concrete certificates** (no abstract `LocalModel` or `LocalReduction`
-    hypotheses; uses `n4LocalModel` and `n4LocalReduction`). -/
+/-- **The two certificate fields from concrete certificates** (no abstract `LocalModel`, `LocalReduction`,
+    or `hcenter` hypotheses; uses `n4LocalModel`, `n4LocalReduction`, and `center_ball_unique` at
+    `rhoIn = 53 / 2500 = 0.0212`, leaving only the pair table, global cover tree, and local shell tree). -/
 theorem exactFacts_of_concrete_certificates {T : TabData} (hT : TableSound T) (gt : GTree) (B : Box)
     (hB : ∀ x, (domainAt Rd).Mem x → B.Mem x) (hgt : gt.Valid T B)
-    {ρin ρout : ℝ} (hout : rhoC ≤ ρout) (lt : LTree)
-    (hlt : lt.Valid n4LocalModel ρin ρout (shellBox ρout))
-    (hcenter : ∀ ω, n4LocalModel.Pack ω → nsq ω ≤ ρin ^ 2 → ω = 0) :
+    {ρout : ℝ} (hout : rhoC ≤ ρout) (lt : LTree)
+    (hlt : lt.Valid n4LocalModel rhoIn ρout (shellBox ρout)) :
     ExactFacts InCollar :=
-  ⟨cover_of_tree hT gt B hB hgt, local_of_shell_and_center hout lt hlt hcenter⟩
+  ⟨cover_of_tree hT gt B hB hgt, local_of_shell_and_center hout lt hlt center_ball_unique⟩
 
 /-- **The two certificate fields from the certificates.** -/
 theorem exactFacts_of_certificates {T : TabData} (hT : TableSound T) (gt : GTree) (B : Box)

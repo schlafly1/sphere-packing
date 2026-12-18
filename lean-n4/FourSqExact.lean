@@ -18,4 +18,7 @@ import FourSqExact.Local
 import FourSqExact.Rodrigues
 import FourSqExact.LocalModel
 import FourSqExact.TableGeom
+import FourSqExact.RodriguesTaylor
+import FourSqExact.CenterData
+import FourSqExact.Center
 import FourSqExact.Statement

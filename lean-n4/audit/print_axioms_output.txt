@@ -1,7 +1,3 @@
-# Output of the axiom audit FourSqExactAxioms.lean, Dec 17, 2026 (PST).
-# Produced by single-file checks (lean -o, one module at a time, in dependency order) with Lean 4.36.0 against an
-# existing Mathlib v4.36.0 (fc4f59e) build; NOT by lake build of this package (heavy builds stay off that box).
-# Every FourSqExact module and the ../lean modules it imports elaborated with no errors and no sorry.
 'FourSqExact.circumradius_sOf_tOf' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.vert_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.packing_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -63,3 +59,19 @@
 'FourSqExact.zyz_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.tabHolds_of_zyz' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FourSqExact.exactFacts_of_concrete_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.abs_rot_dot_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.abs_contact_sub_tay2_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.abs_contact_sub_tay3_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.quadForm_ge_of_ldlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.cubic_abs_le_of_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.CenterData.M_F_eq_tbl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.CenterData.C_F_eq_tbl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.CenterData.M_ldlt_ok' depends on axioms: [propext]
+'FourSqExact.CenterData.C_ldlt_ok' depends on axioms: [propext]
+'FourSqExact.CenterData.wedge_margin_ok' depends on axioms: [propext]
+'FourSqExact.CenterData.mult_pos_ok' depends on axioms: [propext]
+'FourSqExact.CenterData.B4_sum_ok' depends on axioms: [propext]
+'FourSqExact.hessian_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.cubic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.rem4_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourSqExact.center_ball_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
