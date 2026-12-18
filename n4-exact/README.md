@@ -9,27 +9,34 @@ regular spherical squares is exactly
 
 attained only by the D₂ configuration of `programs/squares/n4_exact.py` (up to isometry and relabeling).
 It sharpens the earlier theorem `R_opt(4) < R* + 0.01` (`lean/FourSquares`, `lean-realfp/`), which used a
-generic 59-atom cover and about 54 CPU-hours.  The Lean formalization is started in `../lean-n4/`.
+generic 59-atom cover and about 54 CPU-hours.  The Lean formalization is in `../lean-n4/`; its certificates for the shell and the pair table are
+replayed there (`ShellCert`, `TableCert`), and the global chunks are replayed by generated modules.
 
 ## Status and trust (keep these separate)
 
-| piece | what it shows | how it is checked now | Lean |
+| piece | what it shows | how it is checked here | Lean (`../lean-n4`) |
 |---|---|---|---|
-| center ball | a packing at R* within body distance ρ_cert = 10663/500000 = 0.021326 of the candidate is the candidate | `center/center_rig.py`: exact arithmetic in K = ℚ(√2, √τ), mpmath intervals at 100–120 bits, exact rational LDLᵀ (no float slack) | to do |
-| shell | no packing at R* with body distance in [0.0212, 0.15] | weighted-leaf certificate (77,745 nodes) from `local/n4shell`, re-verified by the independent `local/n4shell_check` in realfp directed-rounding intervals | to do |
-| global | every gauge point at R_d = R* − 10⁻¹⁰ is either excluded or in the collar (body distance ≤ 0.15) | 4,096 chunk certificates (551,233,372 nodes) from `n4glob`, re-verified by the independent `n4global_check` in realfp intervals; pair table (8,100 cells) re-verified by `n4global_check table` | to do (replay) |
-| gauge, shrink, assembly | reduction of every packing to the three pieces above | paper; in Lean: shrink, Tammes and the relabeling part of the gauge are proved, the rest is stated (`lean-n4/README.md`) | partial |
-| candidate | the D₂ configuration is a packing at R* | exact ℚ(√2, √τ) check, `programs/squares/n4_upper_exact.py` | regularity of each square proved; disjointness to do |
+| center ball | a packing at R* within body distance ρ_cert = 10663/500000 = 0.021326 of the candidate is the candidate | `center/center_rig.py`: exact arithmetic in K = ℚ(√2, √τ), mpmath intervals at 100–120 bits, exact rational LDLᵀ (no float slack) | proved in pure Lean at the smaller radius ρ_in = 53/2500 = 0.0212 (`center_ball_unique`), standard axioms only |
+| shell | no packing at R* with body distance in [0.0212, 0.15] | weighted-leaf certificate (77,745 nodes) from `local/n4shell`, re-verified by the independent `local/n4shell_check` in realfp directed-rounding intervals | proved: `ShellCalculus`, `ShellCheck` (standard axioms only) and `ShellCert` (`native_decide` on `shell_015.cert`); `n4_local_unconditional` |
+| pair table | the 90 × 90 realfp pair table at R_d is sound | 8,100 cells re-verified by `n4global_check table`; certificate `table/table_90x90.cert` (288,022 nodes, 148,059 leaves) | proved: `TableCheck` (standard axioms only) and `TableCert` (`native_decide`); `n4_table_sound` |
+| global | every gauge point at R_d = R* − 10⁻¹⁰ is either excluded or in the collar (body distance ≤ 0.15) | 4,096 chunk certificates (551,233,372 nodes, 2.32 GB) from `n4glob`, re-verified by the independent `n4global_check` in realfp intervals | proved modulo `native_decide`: `GlobalCheck` (standard axioms only) and the generated `FourSqExact.GlobalCert.*` modules, compiled in the spark replay |
+| gauge, shrink, assembly | reduction of every packing to the pieces above | — | proved, standard axioms only (Euler-angle gauge, shrink, `R_d < R*`, congruence, tightness); see `lean-n4/README.md` |
+| candidate | the D₂ configuration is a packing at R* | exact ℚ(√2, √τ) check, `programs/squares/n4_upper_exact.py` | proved, standard axioms only (`candidate_exists`, `n4_exists`) |
 
-So today the exact theorem holds modulo the C/Python interval checks listed above and the paper gauge
-argument.  Nothing here is proved in Lean yet beyond what `lean-n4/README.md` lists.
+The exact theorem is `FourSqExact.n4_exact_unconditional` in `lean-n4` (existence, global optimality, and
+uniqueness up to congruence, which includes local optimality).  It is proved modulo `native_decide`: in the
+Lean 4.36.0 replay on spark (Dec 17–18, 2026, PST; 3 h 53 min 19 s, peak RSS 3.06 GiB), `#print axioms` reports
+exactly 718 axioms, the 3 standard axioms plus 715 `native_decide` certificate checks, and nothing else.
+The 113 audited theorems of the reductions and checker soundness use only the standard axioms.  The C/Python
+interval checks in this directory are independent of Lean but are not Lean proofs.  Details are in
+`../lean-n4/README.md`.
 
 ## How the pieces fit
 
-* **Gauge.**  Normalize a packing so that (0, 1) is a closest pair of centres, square 0 at the north pole and
+* **Gauge.**  Normalize a packing so that (0, 1) is a closest pair of centers, square 0 at the north pole and
   square 1 in the xz half-plane; the nine gauge coordinates are `(θ₁, ψ₀, ψ₁, θ₂, φ₂, ψ₂, θ₃, φ₃, ψ₃)`
   (`center/gauge.py`, `FourSquares.Gauge`).  The candidate has one gauge image (`cand_images.txt`).
-* **Shrink.**  A packing at R ≥ R* gives, with the same centres and frames, packings at R* and at R_d.
+* **Shrink.**  A packing at R ≥ R* gives, with the same centers and frames, packings at R* and at R_d.
 * **Global (R_d = 0x1.103d9afa182bcp+0 = 1.0634400234777521).**  The gauge domain is cut into 4,096 chunks (depth-12
   split).  Each box is closed by one of five atoms: minpair (contradicts the closest pair), cap (inscribed caps
   overlap), tab (realfp pair table proves an overlap), vert (a boundary point of one square strictly inside

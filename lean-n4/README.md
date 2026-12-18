@@ -6,15 +6,14 @@ Goal: a Lean proof that the optimal circumradius of four congruent regular spher
 `R* = arctan √(1 + √5)` and that the `D₂` configuration is the only optimal packing, replacing the earlier
 `R_opt(4) < R* + 0.01` (`../lean-realfp`).  The computer certificates are in `../n4-exact`.
 
-**Status (Dec 17, 2026, PST): `local_` (`n4_local_unconditional`) AND the 90×90 pair table (`n4_table_sound : TableSound n4TabData`, via `TableCheck` + `TableCert` replaying all 8,100 cells / 288,022 nodes of `n4-exact/table/table_90x90.cert`) are now completely proved in Lean.  `exactFacts_of_global_tree` reduces `ExactFacts InCollar` (and hence `four_squares_exact`) to the single remaining hypothesis `hgt : gt.Valid n4TabData B` (the global cover tree over `domainAt Rd`).**  The main theorems are stated and proved
-*from* a hypothesis structure `ExactFacts` whose fields are exactly the pieces not yet in Lean.  `R_d < R*`,
-the congruence plumbing, the Euler-angle gauge, tightness of the candidate and existence (the candidate is a
-packing at `R*`) are now proved in Lean, so `n4_exists` is unconditional and the rest is conditional only on
-the two computer certificates.  There is no
-`sorry` and no `axiom` anywhere in the package.  This package has **not** been checked with `lake build` yet:
-each module was elaborated with Lean 4.36.0 one file at a time against an existing Mathlib v4.36.0 (fc4f59e)
-build, with no errors (output in `audit/print_axioms_output.txt`).  A real `lake build` on a build machine is
-the next step.
+**Status (Dec 18, 2026, PST): complete, modulo `native_decide`.**  The generated modules `FourSqExact.GlobalCert`
+and `FourSqExact.Unconditional` prove `n4_exact_facts : ExactFacts InCollar` and
+`n4_exact_unconditional := n4_main n4_exact_facts`, with no remaining hypothesis.  The theorem gives existence (the
+exact `D₂` candidate is a packing at `R*`), global optimality (no packing at any `R ∈ (R*, π/2)`), and uniqueness
+(every packing at `R*` is congruent to the candidate, which includes local optimality and local uniqueness).
+The full parallel replay ran in Lean 4.36.0 (`-DautoImplicit=false`) on `spark`; see "Step 4b replay on spark" below.
+There is no `sorry` and no custom `axiom` anywhere in the package.  The generated certificate modules are not
+committed; regenerate them with `scripts/gen_global_cert_modules.py`.
 
 ## Layout and dependencies
 
@@ -65,33 +64,66 @@ the next step.
 | `ShellCalculus` | degree-13 `sin`/`cos` Taylor bounds, 5-term alternating-series bounds `rodA_bounds`/`rodB_bounds`/`rodC_bounds`, left Jacobian `leftJac`, exact first/second derivatives of `rodMat · x`, Lipschitz constant `1` (`vnorm_rodMat_sub_le`), second-order constant `1` (`vnorm_rodMat_d2_le`), and `n4LocalModel` bounds `contact_wedge_of_center` and `contact_taylor_bound` | all proved (standard axioms only) |
 | `ShellCheck` | pure-`ℤ` scaled interval arithmetic (`S = 2^44`), exact `gridStep = 3/10240` integer boxes, `O`/`C`/`W` leaf verifiers (`checkO_sound`, `checkCExact_sound`, `checkW_sound`), streaming `ByteArray` certificate walker, and `checkShellStr_valid : checkShellStr s = true → ∃ lt : LTree, lt.Valid n4LocalModel rhoIn (3 / 20) (shellBox (3 / 20))` | all proved (standard axioms only) |
 | `ShellCert` | embeds `../n4-exact/local/shell_015.cert` (77,745 nodes) via `include_str`; isolates the single `native_decide` evaluation `shell_cert_ok`; derives `n4_shell_valid`, `n4_local_shell_cover`, and `n4_local_unconditional` | proved (isolated `native_decide` in `shell_cert_ok`) |
-| `Statement` | `st_unique`, `exactFacts_of_concrete_certificates` (standard axioms only; conditional on shell tree, pair table, and global cover), `exactFacts_of_global_certificates` (plugs in `n4_local_unconditional`; conditional only on pair table `hT` and global cover `hgt`), `exactFacts_of_certificates`, `four_squares_exact` | proved; only global cover (`hT`, `hgt`) remains |
-| `Main` | `ExactFacts` (fields `cover`, `local_`), `congruenceFacts`, `EulerGaugeF`, `eulerGaugeF_Rd`, `eulerGauge`; `unique_at_Rstar`, `no_packing_above`, `circumradius_le_Rstar`, `n4_exists` (unconditional), `n4_main` | the assembly is proved; all but `n4_exists` take `H : ExactFacts InCollar` as a hypothesis |
+| `TableCheck` | pure-integer checker for the 90×90 pair table and its soundness | proved (standard axioms only) |
+| `TableCert` | embeds `../n4-exact/table/table_90x90.cert` (288,022 nodes) via `include_str`; isolated `native_decide` `table_cert_ok`; `n4_table_sound : TableSound n4TabData` | proved (isolated `native_decide`) |
+| `GlobalCheck` | pure-integer global cover verifier: exact `Box64` binary64 tracking, `rootBox64_covers_domainAt_Rd`, exact monotonicity-based `scIvG`, `atan2Iv`, `cellRangeIv`, the five leaf checkers, streaming `checkChunk`/`checkChunkRange`/`checkBoxChunk`, and `valid_of_chunks`/`valid_of_subchunks`/`valid_of_split` | proved (standard axioms only) |
+| `GlobalCert.*`, `GlobalCert`, `Unconditional` (generated) | replay of the 4,096 global chunks by `native_decide`, assembled into `n4_global_cover`; `n4_exact_facts`, `n4_exact_unconditional` | proved modulo `native_decide` (spark replay); generated, not committed |
+| `Statement` | `st_unique`, `exactFacts_of_concrete_certificates` (standard axioms only; conditional on shell tree, pair table, and global cover), `exactFacts_of_global_certificates`, `exactFacts_of_global_tree`, `exactFacts_of_certificates`, `four_squares_exact` | proved |
+| `Main` | `ExactFacts` (fields `cover`, `local_`), `congruenceFacts`, `EulerGaugeF`, `eulerGaugeF_Rd`, `eulerGauge`; `unique_at_Rstar`, `no_packing_above`, `circumradius_le_Rstar`, `n4_exists` (unconditional), `n4_main` | the assembly is proved; both fields of `ExactFacts InCollar` are supplied by `n4_exact_facts` (generated `Unconditional`) |
 
 ## Axiom budget
 
-* **Now:** every theorem listed in `FourSqExactAxioms.lean` depends only on `[propext, Classical.choice,
-  Quot.sound]`.  The upper bound and uniqueness are conditional on `ExactFacts` (an explicit hypothesis, not an
-  axiom); existence (`n4_exists`) is unconditional.
-* **Planned:** the certificate replays (global chunks and pair table, shell leaves, center bound) go through
-  realfp.  As in `lean-n6`, there will be two forms: a fast one whose check runs by `native_decide` (adds
-  `Lean.ofReduceBool`/`Lean.trustCompiler` and realfp's C-kernel trust), and a pure-checker form with only the three
-  standard axioms (much slower).  The README and the audit will keep the two lists separate.
+Keep the two lists separate.
 
-## What remains for the certificate replay
+* **Standard axioms only** (`[propext, Classical.choice, Quot.sound]`): the 113 audited theorems of `FourSqExact`
+  (`Basic`, `Shrink`, `Gauge`, `Candidate`, `Numeric`, `Congr`, `Tight`, `CandPacking` / `n4_exists`, `Euler`,
+  `Collar`, `GlobalAtoms`, `Local`, `Rodrigues`, `LocalModel`, `TableGeom`, `RodriguesTaylor`, `CenterData`,
+  `Center` / `center_ball_unique`, `ShellCalculus`, `ShellCheck`, `TableCheck`, `GlobalCheck`, `Statement`),
+  including the reductions `unique_at_Rstar`, `no_packing_above`, `circumradius_le_Rstar` and `n4_main` from
+  `ExactFacts`.  Zero `sorry`, zero custom `axiom`, zero `native_decide`.  Output: `audit/print_axioms_output.txt`.
+* **Modulo `native_decide`** (`Lean.ofReduceBool` / `Lean.trustCompiler`): `FourSqExact.n4_exact_unconditional` and
+  `FourSqExact.n4_exact_facts`.  In the spark replay, `#print axioms` on each reports exactly 718 axioms: the 3
+  standard axioms plus 715 isolated `native_decide` certificate checks (`shell_cert_ok`, `table_cert_ok`, the 41
+  batch/sub-batch modules, and the 672 split sub-chunks), and no other axiom (no `sorryAx`).
 
-Everything below is numerical / interval-replay input to `exactFacts_of_concrete_certificates`, not yet proved in Lean (all pure-Lean geometry/algebra glue — `n4_wedge_sound`, `n4LocalReduction`, `tableSound_of_cell_trees`, `zyz_decomp`, `tabHolds_of_zyz` — is now proved):
+## Step 4b replay on spark
+
+Host `spark` (`spark-2251`, aarch64, 20 cores, 121 GiB RAM), Lean 4.36.0 with `-DautoImplicit=false`, branch
+`wip-n4-exact` at `dfb7540` plus the generator fixes now committed as `d86c9dc`.  Certificates:
+`/home/roger/n4_global_run/n4_global_bundle/certs/` on spark (4,096 files, 2.2 GB).
+
+* Modules: 722 `.olean`s under `FourSqExact/GlobalCert/` (672 split sub-chunks: `C02832` 311, `C02896` 12,
+  `C02960` 13, `C03024` 336; 38 batches `B0000`–`B0037` plus 4 sub-batches `B0029_0`–`B0029_3`; 4 `*_Boxes`;
+  4 chunk combiners `C02832`, `C02896`, `C02960`, `C03024`), and 28 top-level `FourSqExact/*.olean`s, including
+  `GlobalCert` and `Unconditional`.
+* Result: `FourSqExact.GlobalCert` and `FourSqExact.Unconditional` compiled with 0 errors and 0 warnings in every
+  final log.
+* Wall time: 3 h 53 min 19 s (13,999 s), from 11:47:35 PM PST on Dec 17, 2026 to 3:40:55 AM PST on Dec 18, 2026.
+  Peak RSS: 3.06 GiB.
+* Fixes found during the replay (now in the generator, `d86c9dc`): 128-cert batches exceeded the default
+  recursion depth, so batches now set `set_option maxRecDepth 8192` and `--max-chunks-per-batch` defaults to 32
+  (`B0029`, which also holds large certs, was split by hand into 4 sub-batches of 32 in that replay);
+  `--max-split-depth` defaults to 52; `GlobalCert.lean` opens `FourSquares`; `Unconditional.lean` gives
+  `n4_exact_unconditional` an explicit type and opens `Real SphereTriangles SquaresN3 FourSquares`.
+
+Regenerate the modules on a build machine:
+
+    python3 lean-n4/scripts/gen_global_cert_modules.py --certs-dir /path/to/certs --lean-root lean-n4
+
+## Certificate replay steps
+
+Numerical / interval-replay inputs (all pure-Lean geometry/algebra glue — `n4_wedge_sound`, `n4LocalReduction`, `tableSound_of_cell_trees`, `zyz_decomp`, `tabHolds_of_zyz` — is proved):
 
 1. ~~Center certificate (Step 2)~~: **DONE** (`Center.lean`, `center_ball_unique` at `rhoIn = 53 / 2500 = 0.0212`, 100% pure Lean, standard axioms only, zero `native_decide`).
 2. ~~Local shell replay (Step 3)~~: **DONE** (`ShellCalculus`, `ShellCheck`, `ShellCert` — all 77,745 shell nodes verified via `native_decide`; `n4_local_unconditional`).
 3. ~~Pair-table replay (Step 4a)~~: **DONE** (`TableCheck`, `TableCert` — all 8,100 cells / 288,022 nodes verified via `native_decide`; `n4_table_sound`).
-4. **Global chunk verifier & generator (Step 4b)**: **DONE** (`GlobalCheck.lean`, standard axioms only — exact `Box64` binary64 tracking, `rootBox64_covers_domainAt_Rd`, exact monotonicity-based `scIvG`, `atan2Iv`, `cellRangeIv`, all 5 leaf checkers `checkMinpair`/`checkCap`/`checkVert`/`checkTab`/`checkCollar`, streaming `checkChunk`/`checkChunkRange`/`checkBoxChunk`, and `valid_of_chunks`/`valid_of_subchunks`/`valid_of_split`; plus `scripts/gen_global_cert_modules.py` with streaming adaptive preorder splitting for skewed GB-scale chunks such as `c03024.cert` and `c02832.cert`). Remaining: run `scripts/gen_global_cert_modules.py` against the 4,096 `.cert` files on build hosts and compile the generated `FourSqExact.GlobalCert.*` + `FourSqExact.Unconditional` modules in parallel.
+4. ~~Global chunk verifier & generator (Step 4b)~~: **DONE** (`GlobalCheck.lean`, standard axioms only; `scripts/gen_global_cert_modules.py` with streaming adaptive preorder splitting for skewed GB-scale chunks such as `c03024.cert` and `c02832.cert`).  The generated `FourSqExact.GlobalCert.*` and `FourSqExact.Unconditional` modules were compiled in the spark replay (above), which proves `n4_exact_facts` and `n4_exact_unconditional` modulo `native_decide`.
 
-## The open fields of `ExactFacts` (roadmap)
+## The fields of `ExactFacts` (roadmap, completed)
 
 | field | content | evidence now | plan in Lean |
 |---|---|---|---|
-| `cover` | every admissible gauge point at `R_d` is in the collar | 4,096 chunk certificates, 551,233,372 nodes, `n4global_check` VERIFIED; pair table 8,100 cells VERIFIED | soundness of the five atoms (minpair, cap, tab, vert, collar), then replay of the pair table and the chunk trees via realfp (`native_decide` and pure forms); `InCollar`, atom soundness and tree induction done (`Collar`, `GlobalAtoms`, `cover_of_tree`); `tableSound_of_cell_trees` and `tabHolds_of_zyz` done (`TableGeom`); remaining: realfp replay of the 8,100 pair-table cells and the 4,096 global chunk trees |
+| `cover` | every admissible gauge point at `R_d` is in the collar | 4,096 chunk certificates, 551,233,372 nodes, `n4global_check` VERIFIED; pair table 8,100 cells VERIFIED | soundness of the five atoms (minpair, cap, tab, vert, collar), then replay of the pair table and the chunk trees via realfp (`native_decide` and pure forms); `InCollar`, atom soundness and tree induction done (`Collar`, `GlobalAtoms`, `cover_of_tree`); `tableSound_of_cell_trees` and `tabHolds_of_zyz` done (`TableGeom`); `TableCheck`/`TableCert` prove `n4_table_sound`; `GlobalCheck` and the generated `GlobalCert.*` prove the global cover (spark replay, modulo `native_decide`). DONE |
 | `local_` | a packing at `R*` in the collar is congruent to the candidate | shell: 77,745 nodes, `n4shell_check` VERIFIED; center: `ρ_cert = 10663/500000` (exact `K` + intervals + exact `LDLᵀ`) | weighted-leaf soundness and shell replay (the `N6/Local` pattern); center bound by multipliers and a Taylor/Krawczyk-style bound (the `N6/Psatz`, `N6/Center` pattern); leaf and tree soundness, center lemmas and the reduction done (`Local`, `local_of_certificates`); `n4LocalModel`, `n4_wedge_sound`, `n4LocalReduction` done (`Rodrigues`, `LocalModel`); `center_ball_unique` done at `rhoIn = 53 / 2500 = 0.0212` (`RodriguesTaylor`, `CenterData`, `Center`, standard axioms only); `ShellCalculus`, `ShellCheck` (standard axioms only) + `ShellCert` (`native_decide` on all 77,745 nodes) prove `n4_local_unconditional`; DONE |
 
 Former fields, now proved (standard axioms only): `Rd_lt` (`Rd_lt_Rstar`, `Numeric`), `congr`
@@ -100,15 +132,17 @@ Former fields, now proved (standard axioms only): `Rd_lt` (`Rd_lt_Rstar`, `Numer
 `n4_upper_exact.py` ones: in the exact candidate every pair of squares has a common edge great circle (all six pairs, not
 just the two full-edge pairs), so a single pair of opposite edge normals separates each pair.
 
-Also planned: the `(s, t)` form of uniqueness (`circumradius s t = R*` forces `(s, t) = (sOf R*, tOf R*)`) and a
-`Statement.lean` with the final statements, as in `lean-n6`.
+Done since: the `(s, t)` form of uniqueness (`st_unique`: `circumradius s t = R*` forces `(s, t) = (sOf R*, tOf R*)`)
+and `Statement.lean` with the final statements, as in `lean-n6`.
 
 ## Build
 
-Not done on the box where this was written (heavy builds stay off it).  On a build machine (for example aegis,
-or by @lean):
+Heavy builds stay off the box where this was written.  On a build machine:
 
     cd lean-n4
     bash setup.sh build        # lake exe cache get; lake build; lake build FourSqExactAxioms
 
 Expected: no errors, no `sorry` warnings, and the audit output of `audit/print_axioms_output.txt`.
+The generated global-certificate modules are not committed.  Generate them from the 4,096 `.cert` files as in
+"Step 4b replay on spark" above, then build `FourSqExact.GlobalCert` and `FourSqExact.Unconditional` (in parallel
+for the leaf modules) and run `#print axioms FourSqExact.n4_exact_unconditional`.

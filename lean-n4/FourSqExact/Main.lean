@@ -19,14 +19,14 @@ Main theorems (all three proved here from `ExactFacts`):
   has circumradius `> R*`, i.e. `R_opt(4) = R*`;
 * `unique_at_Rstar`: every packing at `R*` is congruent to the candidate.
 
-The proof is the assembly below.  `ExactFacts` lists every ingredient not yet proved in Lean, each with
-its current status.  Nothing is hidden: there is no `sorry` and no `axiom` in this package; the open
-pieces are fields of `ExactFacts`.
+The proof is the assembly below.  `ExactFacts` lists the two certificate ingredients.  Both are now
+proved in Lean (see the generated `FourSqExact.Unconditional`, `n4_exact_facts`), modulo `native_decide`.
+There is no `sorry` and no `axiom` in this package.
 
 | field      | content                                                        | status now                                   |
 |------------|----------------------------------------------------------------|----------------------------------------------|
-| `cover`    | every admissible gauge point at `R_d` is in the collar          | C/realfp certificate, 551,233,372 nodes, verified by `n4global_check`; to do: Lean replay (`native_decide` or pure checker) |
-| `local`    | a packing at `R*` in the collar is congruent to the candidate   | center bound (exact `K` + mpmath intervals + exact `LDLᵀ`, `ρ_cert = 0.021326`) and shell certificate (77,745 nodes, `n4shell_check`); to do in Lean |
+| `cover`    | every admissible gauge point at `R_d` is in the collar          | C/realfp certificate, 551,233,372 nodes, verified by `n4global_check`; done in Lean: `GlobalCheck` + generated `GlobalCert.*` (`native_decide`) |
+| `local`    | a packing at `R*` in the collar is congruent to the candidate   | center bound (exact `K` + mpmath intervals + exact `LDLᵀ`, `ρ_cert = 0.021326`) and shell certificate (77,745 nodes, `n4shell_check`); done in Lean: `center_ball_unique` + `ShellCert` (`native_decide`) |
 
 Former fields, now proved in Lean (standard axioms only):
 

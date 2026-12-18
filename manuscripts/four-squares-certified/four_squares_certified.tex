@@ -33,31 +33,108 @@
 \newcommand{\Ropt}{R_{\mathrm{opt}}}
 \newcommand{\RT}{R_T}
 
-\title[A certified bound for four spherical squares]{Four Congruent Regular Spherical Squares:\\ A Certified Upper Bound}
+\title[Exact optimality of four spherical squares]{Four Congruent Regular Spherical Squares:\\ Exact Optimality, Formalized in Lean}
 \author{Roger Schlafly}
-\date{December 6, 2026}
+\date{December 6, 2026; revised December 18, 2026}
 
 \begin{document}
 
 \begin{abstract}
 Let $\Ropt(4)$ be the largest circumradius of four congruent regular spherical squares on the unit sphere with pairwise disjoint interiors.
 An explicit packing with the symmetry of the Klein four-group has circumradius $R_0=\arctan\sqrt{1+\sqrt5}\approx 60.9306^\circ$.
-We prove
+We prove that this packing is optimal, both globally and locally, and that it is the only optimal packing up to congruence:
 \[
-R_0\;\le\;\Ropt(4)\;<\;\RT\;\le\;R_0+\tfrac{1}{100},
+\Ropt(4)=R_0,
 \]
-where $\RT=4834344090189339/2^{52}\approx 61.5036^\circ$ is the greatest double-precision number below $R_0+1/100$.
-The upper bound is a computer proof.
-An interval branch-and-bound search in outward-rounded arithmetic recorded $5040$ certificate files with $78{,}661{,}450$ search nodes, about $7.5$~GB in all, and a separate replay program accepted every file.
-A short Lean~4 library proves that the certificate facts, stated as explicit hypotheses, imply the bound.
-The certificate facts themselves are checked by Python programs outside Lean, not by Lean and not by \code{native\_decide}.
-We state precisely which steps are proved in Lean, which are checked by computer, and which are paper lemmas.
-Exact maximality, $\Ropt(4)=R_0$, remains open.
+no packing has circumradius $R$ with $R_0<R<\pi/2$, and every packing at circumradius $R_0$ is congruent to the $D_2$ packing.
+
+The proof is formalized in Lean~4 (version 4.36.0), in the library \code{lean-n4}.
+Its main theorem is \code{FourSqExact.n4\_exact\_unconditional}.
+The geometry, the gauge reduction, the assembly, and the soundness of all certificate checkers are proved with the standard axioms \code{propext}, \code{Classical.choice} and \code{Quot.sound} only: $113$ audited theorems, with no \code{sorry}, no custom \code{axiom}, and no \code{native\_decide}.
+The final theorems \code{n4\_exact\_unconditional} and \code{n4\_exact\_facts} also depend on $715$ isolated \code{native\_decide} evaluations that check the certificates.
+A parallel replay on the machine \code{spark} compiled every module with no errors and no warnings, and \code{\#print axioms} reported exactly $718$ axioms for each final theorem: the three standard axioms and the $715$ \code{native\_decide} checks.
+The certificates themselves were produced by C and Python interval programs (\code{n4-exact}) and checked independently by C programs outside Lean.
+
+The first version of this paper (December 6, 2026) proved only the certified upper bound $R_0\le\Ropt(4)<\RT\le R_0+1/100$, with $\RT=4834344090189339/2^{52}$.
+That argument, its certificates, and its Lean reduction are kept below as Sections~\ref{sec:intro}--\ref{sec:data}.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{The exact theorem}\label{sec:exact}
+
+\begin{theorem}\label{thm:exact}
+$\Ropt(4)=R_0=\arctan\sqrt{1+\sqrt5}$.
+More precisely:
+\begin{enumerate}
+\item (existence) the $D_2$ configuration of Figure~\ref{fig:d2} is a packing of four congruent regular spherical squares of circumradius $R_0$;
+\item (global optimality) no packing of four congruent regular spherical squares has circumradius $R$ with $R_0<R<\pi/2$;
+\item (uniqueness) every packing at circumradius $R_0$ is congruent to the $D_2$ configuration: there is an orthogonal map of $\mathbb{R}^3$, a relabeling of the four squares, and a relabeling of the four vertices of each square that carry it to the $D_2$ configuration.
+\end{enumerate}
+\end{theorem}
+
+Uniqueness at $R_0$ includes local optimality and local uniqueness: every packing sufficiently close to the $D_2$ configuration has circumradius at most $R_0$, and every packing at $R_0$ near it is congruent to it.
+In Lean, Theorem~\ref{thm:exact} is \code{FourSqExact.n4\_exact\_unconditional}, which is \code{n4\_main} applied to \code{n4\_exact\_facts}.
+The $(s,t)$ form \code{four\_squares\_exact} adds that a packing at circumradius $R_0$ has inradius parameters $(s,t)=(s(R_0),t(R_0))$.
+
+\paragraph{Proof overview.}
+The proof has four computer certificates, joined by reductions that are proved in Lean.
+\begin{enumerate}
+\item \emph{Gauge and shrink.}
+Every packing is moved by an isometry, a relabeling and quarter-turns of the frames into the nine-dimensional gauge domain of Section~\ref{sec:gauge}, with $(0,1)$ a closest pair of centers.
+A packing at circumradius $R\ge R_0$ is also a packing at $R_0$ and at the test radius $R_d=R_0-10^{-10}$ (the binary64 number nearest $R_0-10^{-10}$).
+The Euler-angle gauge, shrinking, $R_d<R_0$, and the candidate packing are all proved in Lean.
+\item \emph{Global cover at $R_d$.}
+The gauge domain is split into $4096$ chunks.
+Each box is closed by one of five tests: minpair, cap, a pair-table overlap, a boundary-point overlap, or the collar test, which says that the whole box lies within body distance $0.15$ of the $D_2$ configuration.
+The global cover tree has $551{,}233{,}372$ nodes and $2.32$~GB of certificates in $4096$ files.
+The pair-table test uses a $90\times 90$ table with $288{,}022$ nodes.
+\item \emph{Local shell.}
+In body coordinates around the $D_2$ configuration at $R_0$, a weighted-leaf tree excludes every packing with body distance $\rho$ in $[0.0212,\,0.15]$ ($77{,}745$ nodes).
+\item \emph{Center ball.}
+Every packing at $R_0$ with $\rho\le 0.0212$ is the $D_2$ configuration.
+This is proved in pure Lean from exact data in $\mathbb{Z}[\sqrt2,\sqrt\tau]$ and $19$ rational $LDL^{\mathsf T}$ certificates checked by the kernel; the C/Python computation gave the slightly larger radius $\rho_{\mathrm{cert}}=10663/500000=0.021326$.
+\end{enumerate}
+For uniqueness, a packing at $R_0$ is shrunk to $R_d$ and gauged; the global cover puts it in the collar, and the shell and center ball show that it is congruent to the candidate.
+For global optimality, a packing at $R>R_0$ shrinks to a packing at $R_0$, which is congruent to the candidate, and the candidate is tight: enlarging it makes a shared vertex an interior point of two squares.
+
+\paragraph{Formal verification.}
+The library \code{lean-n4} (\code{FourSqExact}) uses Lean 4.36.0 and Mathlib v4.36.0.
+We keep three levels of evidence separate.
+
+\emph{Standard axioms only.}
+The modules \code{Basic}, \code{Shrink}, \code{Gauge}, \code{Candidate}, \code{Numeric}, \code{Congr}, \code{Tight}, \code{CandPacking} (\code{n4\_exists}), \code{Euler}, \code{Collar}, \code{GlobalAtoms}, \code{Local}, \code{Rodrigues}, \code{LocalModel}, \code{TableGeom}, \code{RodriguesTaylor}, \code{CenterData}, \code{Center} (\code{center\_ball\_unique}), \code{ShellCalculus}, \code{ShellCheck}, \code{TableCheck}, \code{GlobalCheck} and \code{Statement} prove the reductions and the soundness of every checker.
+The $113$ audited theorems of these modules depend only on \code{propext}, \code{Classical.choice} and \code{Quot.sound}, with no \code{sorry}, no custom \code{axiom}, and no \code{native\_decide}.
+
+\emph{Modulo \code{native\_decide}.}
+The certificate data are embedded with \code{include\_str} and checked by the proved checkers through \code{native\_decide}, which adds trust in the Lean compiler (\code{Lean.ofReduceBool} and \code{Lean.trustCompiler}).
+These are \code{ShellCert} (the shell), \code{TableCert} (the pair table), and the generated modules \code{FourSqExact.GlobalCert.*} and \code{FourSqExact.Unconditional} (the global cover).
+The replay ran on \code{spark} (\code{spark-2251}, aarch64, $20$ cores, $121$~GiB RAM) with Lean 4.36.0 and \code{-DautoImplicit=false}, from commit \code{dfb7540} of the branch \code{wip-n4-exact}.
+It compiled $722$ modules under \code{FourSqExact/GlobalCert/}: $672$ split sub-chunks ($311$ for chunk $2832$, $12$ for chunk $2896$, $13$ for chunk $2960$, and $336$ for chunk $3024$), $38$ batches \code{B0000}--\code{B0037} together with $4$ sub-batches of \code{B0029}, $4$ box modules, and $4$ chunk combiners; and $28$ top-level modules of \code{FourSqExact}, including \code{GlobalCert} and \code{Unconditional}.
+Every module compiled with $0$ errors and $0$ warnings.
+The wall time was $3$~h $53$~min $19$~s ($13{,}999$~s, from 11:47:35 PM PST on December~17, 2026 to 3:40:55 AM PST on December~18), and the peak resident memory was $3.06$~GiB.
+For both \code{FourSqExact.n4\_exact\_unconditional} and \code{FourSqExact.n4\_exact\_facts}, \code{\#print axioms} reports exactly $718$ axioms: the three standard axioms and $715$ \code{native\_decide} axioms (one each for \code{shell\_cert\_ok}, \code{table\_cert\_ok}, the $41$ batch and sub-batch modules, and the $672$ split sub-chunks), and no other axiom, in particular no \code{sorryAx}.
+
+\emph{C/Python interval certificates.}
+The directory \code{n4-exact} holds the producers and independent C checkers for the center ball ($\rho_{\mathrm{cert}}=10663/500000$), the weighted-leaf shell ($0.0212$ to $0.15$, $77{,}745$ nodes, \code{shell\_015.cert}), the $90\times 90$ pair table (\code{table\_90x90.cert}, $288{,}022$ nodes, $148{,}059$ leaves), and the $4096$-chunk global cover at $R_d=R_0-10^{-10}$ ($551{,}233{,}372$ nodes, $2.32$~GB).
+These checks use realfp directed-rounding interval arithmetic and are independent of Lean, but they are not themselves Lean proofs.
+
+\paragraph{Reproduction of the Lean replay.}
+The generated modules are not stored in the repository.
+To regenerate them from the $4096$ certificate files, run
+\begin{verbatim}
+python3 lean-n4/scripts/gen_global_cert_modules.py \
+    --certs-dir /path/to/certs --lean-root lean-n4
+\end{verbatim}
+The generator streams the certificates, splits every chunk larger than $12$~MB (by default chunks $2832$, $2896$ and $3024$) into sub-chunks of at most $12$~MB, and groups the other chunks into batches.
+Since commit \code{d86c9dc} the defaults are \code{--max-chunks-per-batch 32} and \code{--max-split-depth 52}, every batch sets \code{maxRecDepth 8192}, and the generated \code{GlobalCert.lean} and \code{Unconditional.lean} compile without edits.
+The replay on \code{spark} needed three fixes that are now in the generator: a larger \code{maxRecDepth} for the batches, \code{open FourSquares} in \code{GlobalCert.lean}, and an explicit type on \code{n4\_exact\_unconditional}.
+In that replay \code{B0029} was also split by hand into four sub-batches of $32$ chunks.
+
+\section{Introduction}\label{sec:intro}
+
+The rest of this paper describes the earlier certified upper bound $\Ropt(4)<\RT\le R_0+1/100$ and its certificates.
+
 
 A regular spherical square of circumradius $R\in(0,\pi/2)$ is the spherical polygon whose four vertices lie at angular distance $R$ from a center $c\in S^2$ and are spaced $90^\circ$ apart around it.
 Its sides are arcs of great circles.
@@ -109,10 +186,11 @@ The certified search and its certificates; the replay of all $5040$ certificates
 Paper &
 The gauge reduction (rotation, reflection, relabeling, closest pair); the inscribed-cap bound; Tammes' theorem for $N=4$; the motion lemma used by the kill tests; soundness of IEEE~754 rounding and of \code{mpmath.iv} for $\sin$, $\cos$, $\tan$ and $\arctan$. \\
 Not claimed &
-$\Ropt(4)=R_0$; any \code{native\_decide} proof; any Lean statement of the kill tests. \\
+Any \code{native\_decide} proof; any Lean statement of the kill tests. \\
 \bottomrule
 \end{tabularx}
-\caption{What is proved where.}\label{tab:status}
+\caption{What is proved where for the certified upper bound $\Ropt(4)<\RT$.
+The exact result $\Ropt(4)=R_0$ is Theorem~\ref{thm:exact}.}\label{tab:status}
 \end{table}
 
 An earlier search~\cite{squares} reached the same kind of bound with the test radius $\mathrm{fl}(R_0)+0.01$, which is two units in the last place above our $\RT$ and about $9\times10^{-17}$ above $R_0+1/100$.
@@ -469,8 +547,9 @@ A first step would be to check a sample of certificates, such as the $20$ one-no
 None of this is done, and nothing in this paper is a \code{native\_decide} proof.
 
 \paragraph{Exact maximality.}
-Proving $\Ropt(4)=R_0$ would need two more pieces: exclusion of all packings with $R_0<R<\RT$ away from the $D_2$ packing, and a local rigidity theorem near it.
-The earlier development~\cite{squares} has an interval certificate for a local collar about $R_0$, which is not part of the present proof.
+The first version of this paper left exact maximality, $\Ropt(4)=R_0$, open: it needed exclusion of all packings with $R_0<R<\RT$ away from the $D_2$ packing, and a local rigidity theorem near it.
+Both are now proved, in Lean, modulo \code{native\_decide} (Section~\ref{sec:exact}).
+What remains open for the exact theorem is a proof whose certificate checks run in the Lean kernel, without \code{native\_decide}.
 
 \section{Data and reproduction}\label{sec:data}
 
