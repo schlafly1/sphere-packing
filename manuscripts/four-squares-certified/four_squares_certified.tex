@@ -35,7 +35,7 @@
 
 \title[Exact optimality of four spherical squares]{Four Congruent Regular Spherical Squares:\\ Exact Optimality, Formalized in Lean}
 \author{Roger Schlafly}
-\date{December 6, 2026; revised December 18, 2026}
+\date{December 6, 2026; revised December 19, 2026}
 
 \begin{document}
 
@@ -54,6 +54,7 @@ The geometry, the gauge reduction, the assembly, and the soundness of all certif
 The final theorems \code{n4\_exact\_unconditional} and \code{n4\_exact\_facts} also depend on $715$ isolated \code{native\_decide} evaluations that check the certificates.
 A parallel replay on the machine \code{spark} compiled every module with no errors and no warnings, and \code{\#print axioms} reported exactly $718$ axioms for each final theorem: the three standard axioms and the $715$ \code{native\_decide} checks.
 The certificates themselves were produced by C and Python interval programs (\code{n4-exact}) and checked independently by C programs outside Lean.
+In the terminology of realfp's trust models, this Lean replay is in the \code{lean} trust model: the certificates are checked by pure-Lean code compiled by Lean, and no C code runs.
 
 The first version of this paper (December 6, 2026) proved only the certified upper bound $R_0\le\Ropt(4)<\RT\le R_0+1/100$, with $\RT=4834344090189339/2^{52}$.
 That argument, its certificates, and its Lean reduction are kept below as Sections~\ref{sec:intro}--\ref{sec:data}.
@@ -118,6 +119,25 @@ For both \code{FourSqExact.n4\_exact\_unconditional} and \code{FourSqExact.n4\_e
 \emph{C/Python interval certificates.}
 The directory \code{n4-exact} holds the producers and independent C checkers for the center ball ($\rho_{\mathrm{cert}}=10663/500000$), the weighted-leaf shell ($0.0212$ to $0.15$, $77{,}745$ nodes, \code{shell\_015.cert}), the $90\times 90$ pair table (\code{table\_90x90.cert}, $288{,}022$ nodes, $148{,}059$ leaves), and the $4096$-chunk global cover at $R_d=R_0-10^{-10}$ ($551{,}233{,}372$ nodes, $2.32$~GB).
 These checks use realfp directed-rounding interval arithmetic and are independent of Lean, but they are not themselves Lean proofs.
+
+\paragraph{Trust models.}
+The interval library realfp distinguishes four CPU trust models for checking certificates, called \code{kernel}, \code{lean}, \code{iv} and \code{c} (\code{docs/TRUST\_MODELS.md} in \code{schlafly1/realfp}).
+They are listed here from the highest trust to the lowest.
+\begin{description}
+\item[\code{kernel}] The certificate is checked by Lean's kernel itself, with \code{decide +kernel}. Nothing is trusted beyond Lean's kernel and the three standard axioms. At present this is too slow for trees with hundreds of millions of nodes.
+\item[\code{lean}] A pure-Lean certificate checker, with pure-Lean arithmetic, runs under \code{native\_decide}. No C or GPU code runs. The proof trusts Lean's kernel and the Lean compiler.
+\item[\code{iv}] A pure-Lean tree or grid checker runs under \code{native\_decide}, but it calls the C \code{Interval64} scalar kernels for interval arithmetic. The proof trusts Lean's kernel, the Lean compiler and the C interval kernels, but no C tree checker.
+\item[\code{c}] A C tree or grid checker and the C \code{Interval64} scalar kernels run under \code{native\_decide}. This is the fastest verification, and it trusts the C grid checker as well.
+\end{description}
+The theorem statement is the same at every tier: the tier decides only which code checks the certificates.
+A reader can therefore choose between a faster verification and a verification with higher trust.
+
+The exact theorem proved here, \code{FourSqExact.n4\_exact\_unconditional}, is already verified in the \code{lean} trust model, which has higher trust than both \code{iv} and \code{c}.
+The library \code{lean-n4} contains no \code{@[extern]} declaration and no C or FFI call, and it imports no realfp module.
+The checkers in \code{ShellCheck.lean}, \code{TableCheck.lean} and \code{GlobalCheck.lean} are written entirely in Lean~4 and use integer arithmetic only; their certificate evaluations are compiled by Lean and run by \code{native\_decide}.
+The replay on \code{spark} described above is this \code{lean}-tier verification: $3$~h $53$~min $19$~s of wall time on a $20$-core aarch64 machine, peak resident memory $3.06$~GiB, and $718$ axioms for each final theorem (\code{propext}, \code{Classical.choice} and \code{Quot.sound}, plus $715$ \code{native\_decide} axioms, with no \code{sorryAx}).
+Only the \code{kernel} tier has higher trust than \code{lean}.
+In addition, the standalone C checkers \code{n4global\_check.c} and \code{n4shell\_check.c} of \code{n4-exact} give a fast independent check of the same certificates outside Lean.
 
 \paragraph{Reproduction of the Lean replay.}
 The generated modules are not stored in the repository.
@@ -522,6 +542,8 @@ It is checked by the interval enclosures in \code{n4\_const.py}.
 \section{Trust base}\label{sec:trust}
 
 For the exact theorem $\Ropt(4)=R_0$ of Section~\ref{sec:exact} (\code{lean-n4}), the trust base consists only of the Lean~4 kernel, Mathlib, and the Lean compiler used by \code{native\_decide} for the $715$ isolated certificate evaluations; all geometry, the gauge reduction, center-ball uniqueness, and the soundness of every certificate checker are proved under the standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound} alone.
+No C code takes part in the Lean verification.
+In the terminology of realfp's trust models (Section~\ref{sec:exact}), this is the \code{lean} trust model, and only the \code{kernel} trust model, in which the kernel itself checks the certificates, has higher trust.
 
 By contrast, the earlier December 6 upper bound $\Ropt(4)<\RT$ (\code{lean/FourSquares}) depended on the following, beyond the Lean kernel and Mathlib.
 \begin{enumerate}
@@ -542,7 +564,7 @@ All three are now complete for the exact proof in Section~\ref{sec:exact}:
 \code{n4-exact} provides standalone C checkers (\code{n4global\_check.c}, \code{n4shell\_check.c}) independent of Python and \code{mpmath}, and \code{lean-n4} formalizes the gauge reduction, center-ball uniqueness, and checker soundness under standard axioms only, replaying all shell, pair-table, and global certificates in Lean~4.36.0 via \code{native\_decide} to prove $\Ropt(4)=R_0$ and uniqueness up to congruence.
 
 \paragraph{Kernel-only certificate replay.}
-What remains open is to eliminate \code{native\_decide} from the final theorem \code{FourSqExact.n4\_exact\_unconditional} so that the $715$ certificate evaluations are checked directly by the Lean kernel rather than the Lean compiler.
+In the trust-model terminology of Section~\ref{sec:exact}, the \code{lean} trust model is already achieved, and only the \code{kernel} trust model remains open: eliminating \code{native\_decide} from the final theorem \code{FourSqExact.n4\_exact\_unconditional}, so that the $715$ certificate evaluations are checked directly by the Lean kernel rather than by compiled Lean code.
 
 \section{Data and reproduction}\label{sec:data}
 

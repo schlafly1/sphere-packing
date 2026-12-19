@@ -23,7 +23,7 @@
 
 \title{Six congruent equilateral triangles on the sphere:\\ a formally verified optimality proof}
 \author{Roger Schlafly}
-\date{December 14, 2026 (draft)}
+\date{December 14, 2026 (draft); revised December 19, 2026}
 
 \begin{document}
 \sloppy
@@ -40,7 +40,12 @@ certificate on a collar and a multiplier (Positivstellensatz-style) argument at 
 argument, including the statement, is formalized in Lean~4 with Mathlib. The two large interval certificates
 and a number of smaller numerical checks are discharged with Lean's \lean{native\_decide}, so the result is
 kernel-checked modulo the correctness of the Lean compiler and of the compiled interval-arithmetic checkers.
-We describe the mathematics, the certificates, the formalization and its trust base, and how to reproduce
+We describe the trust models in which the certificates can be checked. On the main branch the certificates
+are checked in the \lean{c} trust model, by C grid checkers and C interval kernels. The same theorems have
+also been verified end to end in the higher-trust \lean{iv} trust model, in which pure-Lean checkers walk the
+certificates and only the scalar interval kernels are C code; that verification took 16\,h 20\,min on two
+machines. A reader may choose the faster verification or the slower one with higher trust.
+We also describe the mathematics, the certificates, the formalization and its trust base, and how to reproduce
 the computation.
 \end{abstract}
 
@@ -90,7 +95,10 @@ We keep three levels separate throughout.
 \item \emph{Checked by \lean{native\_decide}}: 823 Boolean computations, each asserting that a checker
   returns \lean{true} on concrete data. Among them are the global campaign (772 of them) and the replay of the
   local collar certificate (one). Lean records each as an axiom. To accept them one must trust the Lean
-  compiler, the C compiler, and the C interval kernels and tape walkers that evaluate the checkers.
+  compiler and the compiled code that evaluates the checkers. Which compiled code that is depends on the
+  trust model (Section~\ref{sec:trustmodels}): on \texttt{main} the checkers are C grid checkers with C
+  interval kernels (the \lean{c} trust model), and in the \lean{iv} trust model the checkers are written in
+  Lean and call only the C interval kernels.
 \item \emph{Numerical only}: digits of $\ts$ beyond those proved in Lean, and statements about
   how the certificates were found. Nothing in the formal proof depends on these.
 \end{itemize}
@@ -464,6 +472,102 @@ origin & count & content\\
 There is no \lean{sorryAx} and no other axiom. The N6 sources contain no \lean{sorry}, \lean{admit} or
 \lean{axiom} declarations. The local theorem \lean{local\_L25} alone uses 25 \lean{native\_decide} axioms.
 
+\subsection{Trust models}\label{sec:trustmodels}
+Two pieces of compiled code can take part in checking a certificate: the \emph{grid checker}, which walks the
+certificate tree, and the \emph{interval arithmetic} that the checker calls. Each can be C code or Lean code.
+The interval library realfp names the resulting CPU trust models \lean{kernel}, \lean{lean}, \lean{iv} and
+\lean{c} (\texttt{docs/TRUST\_MODELS.md} in \texttt{schlafly1/realfp}). Listed from highest trust to lowest:
+\begin{itemize}
+\item \lean{kernel}: Lean's kernel itself checks the certificate, with \lean{decide +kernel}. Nothing is
+  trusted beyond Lean's kernel and the three standard axioms. At present this is too slow for trees with
+  hundreds of millions of nodes.
+\item \lean{lean}: a pure-Lean checker with pure-Lean interval arithmetic runs under \lean{native\_decide}.
+  No C code runs. The proof trusts Lean's kernel and the Lean compiler.
+\item \lean{iv}: a pure-Lean checker runs under \lean{native\_decide}, but it calls realfp's C
+  \lean{Interval64} scalar kernels for interval arithmetic. The proof trusts Lean's kernel, the Lean
+  compiler and the C interval kernels, but no C grid checker.
+\item \lean{c}: a C grid checker and the C \lean{Interval64} scalar kernels run under
+  \lean{native\_decide}. This is the fastest verification, and it trusts the C grid checker as well.
+\end{itemize}
+The soundness theorems, which say that a checker returning \lean{true} implies the geometric claim, are
+proved in Lean with the standard axioms at every tier. The theorem statement is the same at every tier; the
+tier decides only which code checks the certificates. A reader can therefore choose a faster verification or
+a slower verification with higher trust, and both work.
+
+The proof on \texttt{main}, with the theorems \lean{N6.n6\_main}, \lean{N6.n6\_nonempty\_iff} and
+\lean{N6.n6\_angle}, is in the \lean{c} trust model. The branch \texttt{wip-lean-n6-pure-global} (commit
+\texttt{7d8d02d}, Lean 4.36.0, realfp \texttt{e1cf52c}) adds the same statements checked by realfp's
+pure-Lean grid checkers:
+\begin{itemize}
+\item In the \lean{iv} trust model, the theorems are \lean{N6.n6\_main\_pureC},
+  \lean{N6.n6\_nonempty\_iff\_pureC} and \lean{N6.n6\_angle\_pureC} (\texttt{N6Pure/MainC.lean}), and the
+  local certificate is checked by \lean{N6.local\_L25\_pureC}. These have been verified end to end
+  (Table~\ref{tab:iv}).
+\item The \lean{lean} trust model has the theorems\\
+  \lean{N6.n6\_main\_pureLean},
+  \lean{N6.n6\_nonempty\_iff\_pureLean} and \lean{N6.n6\_angle\_pureLean} (\texttt{N6Pure/MainLean.lean}),
+  built with \texttt{IV64\_BACKEND=pure} so that no C code runs. These are implemented, but the full verification has not yet been completed; it is
+  estimated at about 3{,}860 CPU hours.
+\end{itemize}
+The \lean{kernel} tier remains open because of the size of the trees.
+
+\begin{table}[ht]\centering\small
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llll@{}}
+\toprule
+trust model & theorems & C code that runs & status\\
+\midrule
+\lean{kernel} & --- & none & open (trees too large)\\
+\lean{lean} & \lean{n6\_main\_pureLean} etc. & none & implemented, not yet completed\\
+\lean{iv} & \lean{n6\_main\_pureC} etc. & interval kernels only & verified end to end\\
+\lean{c} & \lean{n6\_main} etc. & grid checkers and interval kernels & verified end to end\\
+\bottomrule
+\end{tabular}
+\caption{The four CPU trust models for the $N=6$ theorem.}\label{tab:trust}
+\end{table}
+
+\medskip\noindent\textbf{The \lean{iv} verification.}\\ 
+The \lean{iv} run used the portable C interval backend, \lean{Interval64.Directed.backendId ()} equal to 1
+(round-to-nearest plus an exact error term), on aarch64 machines. It was split across two DGX Spark machines,
+\texttt{spark} and \texttt{gx10}, with 40 cores in all. The pure-Lean modules for the global campaign were
+generated once, on \texttt{spark}. The shared base, including the pure table and refinement modules
+(\lean{RealFPGridN6TabCertPure} and \lean{RealFPGridN6FineCertPure}, 10\,min 9\,s), was built there and copied
+to \texttt{gx10}. The 193 shard groups of the global campaign were then divided by source size, 96 groups to
+\texttt{spark} and 95 to \texttt{gx10}, and each machine built its groups independently. The compiled outputs
+of \texttt{gx10} (the \texttt{.olean} files, Lake's trace files and the generated C files) were copied back to
+\texttt{spark}. A check with \texttt{lake build --no-build} confirmed that Lake accepted them without
+rebuilding any shard. The final builds on \texttt{spark}, \lean{RealFPGridN6NDFullPure} and then
+\lean{N6PureC} with \lean{N6PureMainC}, took 15.8\,s and 14.7\,s. The local certificate was checked by
+\lean{N6PureC} on \texttt{spark} while the shards were running. Such a split requires the same processor
+architecture, interval backend and Lean toolchain on every machine, and the same directory order for the
+shared libraries that Lake links.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{lrrr}
+\toprule
+step & wall time & CPU hours & peak RSS\\
+\midrule
+\texttt{spark}: 96 shard groups & 14\,h 01\,min & 211.2 & 3.64\,GiB\\
+\texttt{gx10}: 95 shard groups & 15\,h 50\,min & 195.9 & 3.79\,GiB\\
+\texttt{spark}: \lean{N6PureC} (local certificate) & 12\,h 53\,min & 12.9 & 3.98\,GiB\\
+combine on \texttt{spark} & 30.4\,s & & \\
+\midrule
+total & 16\,h 20\,min & 420.0 & 3.98\,GiB\\
+\bottomrule
+\end{tabular}
+\caption{The \lean{iv} verification of the $N=6$ theorem on \texttt{spark} and \texttt{gx10}. The total wall
+time runs from the start of the shard builds to the end of the final build.}\label{tab:iv}
+\end{table}
+
+For comparison, in the \lean{c} trust model the build of \lean{RealFPGridN6NDFull} took 69\,min on
+2 threads, about 2.3 CPU hours, with 3.9\,GB peak RSS (Section~\ref{sec:repro}). The higher-trust \lean{iv}
+verification is much slower, but it finished in under a day on two machines.
+
+In the \lean{iv} run, \lean{\#print axioms} reports 29 axioms for \lean{N6.local\_L25\_pureC}: the three
+standard axioms and 26 \lean{native\_decide} axioms. For each of \lean{N6.n6\_main\_pureC},
+\lean{N6.n6\_nonempty\_iff\_pureC} and \lean{N6.n6\_angle\_pureC} it reports 829 axioms: \lean{propext},
+\lean{Classical.choice}, \lean{Quot.sound} and 826 \lean{native\_decide} axioms. There is no \lean{sorryAx}
+and no GPU axiom, and no C grid checker is involved.
+
 \subsection{Trust base}
 \begin{center}\small
 \begin{tabular}{p{0.24\textwidth}p{0.68\textwidth}}
@@ -472,10 +576,12 @@ level & what is trusted\\
 \midrule
 kernel-checked & Lean's kernel and the three standard axioms. This covers the definitions, the statement, all of the
 geometry and analysis, the checker soundness theorems, and the glue.\\
-\lean{native\_decide} & In addition: the Lean compiler and runtime, the C compiler, and the compiled code that
+\lean{native\_decide}, \lean{c} tier & In addition: the Lean compiler and runtime, the C compiler, and the compiled code that
 evaluates the 823 Boolean checks. This includes realfp's C interval kernels (directed rounding, with
 correctly rounded transcendental functions from CORE-MATH), the C tape walkers \texttt{grid\_x.c} and
 \texttt{grid\_w.c} reached through \lean{implemented\_by}, the C math library, and IEEE~754 hardware.\\
+\lean{native\_decide}, \lean{iv} tier & In addition: the Lean compiler and runtime, the compiled Lean checkers, the C compiler, and
+realfp's C interval kernels. The C tape walkers are not used.\\
 outside checks & None is needed for the theorem. The C producers, the Python generators, the arb computations
 and the Python verifier only produced or cross-checked the certificates.\\
 \bottomrule
@@ -529,8 +635,12 @@ and search choices differ, but it must pass the same checker.
 \begin{enumerate}
 \item The formal proof pins $\ts$ only to about ten significant digits. The value $96.000227945755203111^\circ$ quoted
   elsewhere comes from an arbitrary-precision computation outside Lean.
-\item The trust base includes compiled code (\lean{native\_decide}). A kernel-only check of the campaign is
-  not feasible at this size.
+\item The trust base includes compiled code (\lean{native\_decide}). Between the \lean{c} trust model of
+  \texttt{main} and a kernel-only check there are two further trust models, \lean{iv} and \lean{lean}
+  (Section~\ref{sec:trustmodels}). The theorem has been verified end to end in the \lean{c} and \lean{iv}
+  models, so a reader can choose the faster \lean{c} verification or the slower \lean{iv} verification, which
+  does not trust a C grid checker. The \lean{lean} verification is implemented but not yet completed. A
+  kernel-only check of the campaign is not feasible at this size.
 \item The realfp commit first used, \texttt{c437938} on the branch \texttt{wip-wleaf}, was merged into
   realfp's main branch as \texttt{d098711}, which has the same tree. The Lean project now pins \texttt{10a6f77}
   on realfp's main branch, which adds the pure-Lean checker for the local certificate and leaves the C kernels
