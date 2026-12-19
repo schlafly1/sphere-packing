@@ -241,8 +241,7 @@ Hence $R_0\le\Ropt(4)$.
 Square~$0$ has vertices $(a,b,-a)$, $(-d,-e,-c)$, $(-c,-e,-d)$ and $(-a,b,a)$, where $a=\tau/\sqrt2$, $b=\sqrt\tau$, $c=\sqrt2(2-\tau)/2$, $d=\sqrt2(2-3\tau)/2$ and $e=(2-3\tau)/\sqrt\tau$.
 Squares $1$, $2$ and $3$ are its images under $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$ and $\mathrm{diag}(-1,-1,1)$.
 The program \code{programs/squares/n4\_upper\_exact.py} checks the proposition exactly in the field $\mathbb{Q}(\sqrt2,\sqrt\tau)$ of degree~$8$, deciding the signs of nonzero elements with a $200$-bit enclosure.
-This is a computer check outside Lean.
-The Lean library of Section~\ref{sec:lean} does not formalize the lower bound.
+In the December 6 version, this was a computer check outside Lean and was not formalized in the \code{FourSquares} library of Section~\ref{sec:lean}; in the exact proof (Section~\ref{sec:exact}), the lower bound is proved in Lean with standard axioms only as \code{FourSqExact.n4\_exists} (\code{lean-n4/FourSqExact/CandPacking.lean}).
 
 \section{The gauge and the search domain}\label{sec:gauge}
 
@@ -522,7 +521,9 @@ It is checked by the interval enclosures in \code{n4\_const.py}.
 
 \section{Trust base}\label{sec:trust}
 
-The bound $\Ropt(4)<\RT$ depends on the following, beyond the Lean kernel and Mathlib.
+For the exact theorem $\Ropt(4)=R_0$ of Section~\ref{sec:exact} (\code{lean-n4}), the trust base consists only of the Lean~4 kernel, Mathlib, and the Lean compiler used by \code{native\_decide} for the $715$ isolated certificate evaluations; all geometry, the gauge reduction, center-ball uniqueness, and the soundness of every certificate checker are proved under the standard axioms \code{propext}, \code{Classical.choice}, and \code{Quot.sound} alone.
+
+By contrast, the earlier December 6 upper bound $\Ropt(4)<\RT$ (\code{lean/FourSquares}) depended on the following, beyond the Lean kernel and Mathlib.
 \begin{enumerate}
 \item The paper lemmas: the gauge reduction (Lemma~\ref{lem:gauge}), with Tammes' theorem for four points and the inscribed-cap bound, and the motion lemma (Lemma~\ref{lem:motion}).
 \item The soundness of the interval arithmetic: IEEE~754 binary64 on the workstation, widened by one unit in the last place, and \code{mpmath.iv} for the elementary functions and the constants.
@@ -535,25 +536,17 @@ It does not protect against an error in the shared test code.
 
 \section{Future work}\label{sec:future}
 
-\paragraph{An independent checker.}
-A checker in C or Rust using MPFR with directed rounding, reading only the \code{N4CERT01} files and the manifest, would remove the dependence on \code{mpmath} and on the shared Python test code.
-It would re-implement the motion budgets, the cap and minpair cosine tests, the overlap test, and the pairref walk, and it would recompute every constant.
+\paragraph{Completed since the December 6 draft.}
+The first version of this paper listed three open items: an independent C/Rust checker removing the dependence on \code{mpmath} and shared Python code, a verified Lean certificate checker, and exact maximality $\Ropt(4)=R_0$.
+All three are now complete for the exact proof in Section~\ref{sec:exact}:
+\code{n4-exact} provides standalone C checkers (\code{n4global\_check.c}, \code{n4shell\_check.c}) independent of Python and \code{mpmath}, and \code{lean-n4} formalizes the gauge reduction, center-ball uniqueness, and checker soundness under standard axioms only, replaying all shell, pair-table, and global certificates in Lean~4.36.0 via \code{native\_decide} to prove $\Ropt(4)=R_0$ and uniqueness up to congruence.
 
-\paragraph{A Lean checker.}
-A true Lean proof of the certificate facts would port the four kill tests to Lean over a verified interval arithmetic, prove them sound against the gauge squares of \code{Gauge.lean}, and prove the motion lemma.
-The certificate could then be checked either by the kernel or with \code{native\_decide}, which would add trust in the Lean compiler.
-The scale is the obstacle: $78.7$ million main-tree nodes and $459.6$ million records, $7.5$~GB of certificates, each leaf needing several interval evaluations of $\sin$ and $\cos$.
-A first step would be to check a sample of certificates, such as the $20$ one-node chunks and a few hundred pass-$2$ chunks, in Lean.
-None of this is done, and nothing in this paper is a \code{native\_decide} proof.
-
-\paragraph{Exact maximality.}
-The first version of this paper left exact maximality, $\Ropt(4)=R_0$, open: it needed exclusion of all packings with $R_0<R<\RT$ away from the $D_2$ packing, and a local rigidity theorem near it.
-Both are now proved, in Lean, modulo \code{native\_decide} (Section~\ref{sec:exact}).
-What remains open for the exact theorem is a proof whose certificate checks run in the Lean kernel, without \code{native\_decide}.
+\paragraph{Kernel-only certificate replay.}
+What remains open is to eliminate \code{native\_decide} from the final theorem \code{FourSqExact.n4\_exact\_unconditional} so that the $715$ certificate evaluations are checked directly by the Lean kernel rather than the Lean compiler.
 
 \section{Data and reproduction}\label{sec:data}
 
-The repository \href{https://github.com/schlafly1/sphere-packing}{\code{schlafly1/sphere-packing}} contains the programs (\code{programs/squares\_cert}), the Lean library (\code{lean/FourSquares}), and the run summary (\code{results/squares\_cert}).
+The repository \href{https://github.com/schlafly1/sphere-packing}{\code{schlafly1/sphere-packing}} contains the exact-optimality Lean library (\code{lean-n4}) and C/Python certificate generators and checkers (\code{n4-exact}) described in Section~\ref{sec:exact}, as well as the earlier December 6 upper-bound programs (\code{programs/squares\_cert}), Lean library (\code{lean/FourSquares}), and run summary (\code{results/squares\_cert}).
 The certificates themselves, $7.5$~GB, are not in the repository.
 The file \code{results/squares\_cert/manifest.sha256.txt} lists the SHA-256 digest, size, node count and survivor count of each of the $5040$ certificate files; its own SHA-256 digest is
 \begin{center}
