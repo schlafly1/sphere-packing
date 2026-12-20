@@ -15,7 +15,7 @@ package «n6lean» where
   allowNonModules := true
 
 require realfp_mathlib from git
-  "https://github.com/schlafly1/realfp" @ "e1cf52ce76a5e366e4994d2165572a87f531bccb" / "RealFPMathlib"
+  "https://github.com/schlafly1/realfp" @ "9be30dbb459c4ee022d155d996ce9adf4ce022b2" / "RealFPMathlib"
 
 @[default_target]
 lean_lib N6 where
@@ -59,3 +59,26 @@ lean_lib N6PureMainC where
 /-- Choice (2): as N6PureMainC with the pure-Lean interval backend (`IV64_BACKEND=pure`, own checkout). -/
 lean_lib N6PureMainLean where
   roots := #[`N6Pure.MainLean]
+
+/-! Batched flat-tape choices (`iv-tape` and `iv-gpu`, N6Pure/README.md). None is a default target,
+and nothing in N6 imports them. -/
+
+/-- Smoke test of `iv-tape` on one small subtree (no certificate file needed) + axiom audit. -/
+lean_lib N6PureSmokeBatch where
+  roots := #[`N6Pure.SmokeBatch]
+
+/-- Local certificate under `iv-tape` (multithreaded CPU flat-tape evaluator; needs certs/local25w.hex). -/
+lean_lib N6PureTape where
+  roots := #[`N6Pure.CheckTape]
+
+/-- Local certificate under `iv-gpu` (GPU/CPU flat-tape evaluator; needs certs/local25w.hex). -/
+lean_lib N6PureGpu where
+  roots := #[`N6Pure.CheckGpu]
+
+/-- Main theorems under `iv-tape` (needs `gen_ndfull.py --iv-tape` modules and certs/local25w.hex). -/
+lean_lib N6PureMainTape where
+  roots := #[`N6Pure.MainTape]
+
+/-- Main theorems under `iv-gpu` (needs `gen_ndfull.py --iv-gpu` modules and certs/local25w.hex; run on a CUDA GPU box). -/
+lean_lib N6PureMainGpu where
+  roots := #[`N6Pure.MainGpu]

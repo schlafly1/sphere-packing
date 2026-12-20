@@ -157,3 +157,66 @@ axioms of the geometric checks they share with N6/Statement.lean (Center, Exist,
 The realfp pin in lakefile.lean / lake-manifest.json is `e1cf52c` on realfp `main` (formerly the tip of
 `wip-purecheck-vx`; it renames realfp's core package
 `interval64` to `realfp_core`; the manifest entry is renamed to match).
+
+## Batched flat-tape choices (`iv-tape` and `iv-gpu`)
+
+The `iv-tape` and `iv-gpu` targets run Lean's proved format-5W/5X tree walker (`walkWFBatch`,
+`RealFPGridX/WPureBatch.lean`, `XPureBatch.lean`, `RealFPGridND/CheckBatch.lean`) while batching
+natural and centred leaves (up to `batchCap = 65536` across trees/roots) into the flat-tape C/GPU
+evaluator (`c/iv_tape_batch.c` + `c/grid_gpu.c`). No separate CUDA compile step is needed:
+`grid_gpu.c` dynamically loads `libcuda.so` and `libnvrtc.so` via `dlopen` at runtime and
+JIT-compiles the embedded kernel (`c/grid_gpu_kernel.h`, including `sin`/`cos`/`atan`/`acos`)
+with NVRTC.
+
+| library | file | theorems | trust |
+|---|---|---|---|
+| `N6PureSmokeBatch` | `N6Pure/SmokeBatch.lean` | `sub_holds_tape`, `sub_holds_gpu_of` (no cert/GPU needed) | standard + `native_decide` (+ `gpu_tape_batch_trusted` for `_gpu_of`) |
+| `N6PureTape` | `N6Pure/CheckTape.lean` | `N6.local_L25_tape` | standard + `native_decide` (0 GPU axioms) |
+| `N6PureGpu` | `N6Pure/CheckGpu.lean` | `N6.local_L25_gpu` | standard + `native_decide` + `RealFP.Grid.VPure.gpu_tape_batch_trusted` |
+| `N6PureMainTape` | `N6Pure/MainTape.lean` | `N6.n6_main_tape`, `N6.n6_nonempty_iff_tape`, `N6.n6_angle_tape` | standard + `native_decide` (0 GPU axioms) |
+| `N6PureMainGpu` | `N6Pure/MainGpu.lean` | `N6.n6_main_gpu`, `N6.n6_nonempty_iff_gpu`, `N6.n6_angle_gpu` | standard + `native_decide` + `RealFP.Grid.VPure.gpu_tape_batch_trusted` |
+
+### Running 6-triangles under `iv-gpu` (or `iv-tape`) on a GPU box (`aegis`, `spark`, or `gx10`)
+
+1. Checkout `wip-lean-n6-iv-gpu` in `sphere-packing` and fetch dependencies + Mathlib cache:
+   ```bash
+   cd sphere-packing/lean-n6
+   lake exe cache get
+   ```
+2. Fetch `certs/local25w.hex` (if not already present):
+   ```bash
+   ./scripts/fetch_local25w.sh
+   ```
+3. Get the campaign data `DATA_DIR` (Section 3.3 of the top-level `REPLICATION.md`, e.g.
+   `sh ../n6/scripts/regenerate_campaign.sh DATA_DIR -j 8`), then generate the `--pure` pair-table/refinement
+   modules and the `--iv-gpu` (or `--iv-tape`) campaign modules inside the `realfp` package checkout:
+   ```sh
+   cd .lake/packages/realfp_mathlib
+   python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib --pure
+   python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib --pure
+   python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk --iv-gpu
+   # iv-tape instead: python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk --iv-tape
+   cd ../../..
+   ```
+   This writes the gitignored `RealFPMathlib/RealFPGridN6{Tab,Fine}GenPure/` and `RealFPMathlib/RealFPGridN6NDGenGpu/`
+   (or `RealFPGridN6NDGenTape/`). Do not pass `--backend-guard`.
+4. Build and verify (needs a CUDA driver + NVRTC for `iv-gpu`; no separate `nvcc` step, `grid_gpu.c` loads them
+   with `dlopen` and JIT-compiles the kernel):
+   ```sh
+   # optional: REALFP_IV_BATCH_PROF=1 prints GPU/CPU batch counts and timings
+   lake build N6PureMainGpu
+   # or: lake build N6PureMainTape
+   ```
+   `N6PureMainGpu` prints `#print axioms` for `N6.n6_main_gpu`, `N6.n6_nonempty_iff_gpu` and `N6.n6_angle_gpu`;
+   expect only `propext`, `Classical.choice`, `Quot.sound`, `RealFP.Grid.VPure.gpu_tape_batch_trusted` and
+   `native_decide` axioms, no `sorryAx`. For `N6PureMainTape` expect the same without the GPU axiom.
+
+Notes:
+* `iv-gpu` fails the check (returns `false`) on a machine without a CUDA GPU: `rfg_iv_tape_batch_gpu` prints
+  `no CUDA GPU available` and returns 0. Run `N6PureMainGpu` / `N6PureGpu` only on a CUDA box.
+* The local problem `PL` has `d = 18 > RFG_GPU_MAXD = 16`, so under `iv-gpu` its batched leaves are evaluated by the
+  CPU flat-tape fallback inside `rfg_iv_tape_batch_gpu` (a CUDA GPU must still be present). The global campaign is
+  where the GPU kernel runs.
+* Checked on the CPU-only box (`LEAN_NUM_THREADS=2`): `lake build N6PureSmokeBatch N6PureMainOfCerts` succeeds;
+  `CheckTape`/`CheckGpu`/`MainTape`/`MainGpu` were type-checked with the local `native_decide` replaced by `sorry`
+  and temporary `sorry` stubs for the generated modules (both removed afterwards). No full run yet.
