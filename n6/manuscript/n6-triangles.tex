@@ -507,17 +507,19 @@ pure-Lean grid checkers:
   \lean{N6.n6\_main\_pureLean},
   \lean{N6.n6\_nonempty\_iff\_pureLean} and \lean{N6.n6\_angle\_pureLean} (\texttt{N6Pure/MainLean.lean}),
   built with \texttt{IV64\_BACKEND=pure} so that no C code runs. These are implemented, but the full verification has not yet been completed; it is
-  estimated at about 3{,}860 CPU hours.
+  estimated at about 3{,}860 CPU hours. The local certificate alone has been verified in this trust model:
+  \lean{N6.local\_L25\_pureLean} was checked on \texttt{spark2} (\texttt{spark-2ff5}) in 70\,h 33\,min 30\,s,
+  as described below.
 \end{itemize}
 The \lean{kernel} tier remains open because of the size of the trees.
 
 \begin{table}[ht]\centering\small
-\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llll@{}}
+\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lllp{0.31\textwidth}@{}}
 \toprule
 trust model & theorems & C code that runs & status\\
 \midrule
 \lean{kernel} & --- & none & open (trees too large)\\
-\lean{lean} & \lean{n6\_main\_pureLean} etc. & none & implemented, not yet completed\\
+\lean{lean} & \lean{n6\_main\_pureLean} etc. & none & local certificate verified; global campaign not yet run\\
 \lean{iv} & \lean{n6\_main\_pureC} etc. & interval kernels only & verified end to end\\
 \lean{c} & \lean{n6\_main} etc. & grid checkers and interval kernels & verified end to end\\
 \bottomrule
@@ -567,6 +569,26 @@ standard axioms and 26 \lean{native\_decide} axioms. For each of \lean{N6.n6\_ma
 \lean{N6.n6\_nonempty\_iff\_pureC} and \lean{N6.n6\_angle\_pureC} it reports 829 axioms: \lean{propext},
 \lean{Classical.choice}, \lean{Quot.sound} and 826 \lean{native\_decide} axioms. There is no \lean{sorryAx}
 and no GPU axiom, and no C grid checker is involved.
+
+\medskip\noindent\textbf{The local certificate in the \lean{lean} trust model.}\\
+The local certificate \lean{certs/local25w.hex} (78{,}304{,}248 bytes) has also been checked on its own on
+\texttt{spark2} (\texttt{spark-2ff5}), on the branch \texttt{wip-lean-n6} (commit \texttt{84e672a}, Lean
+4.36.0, realfp \texttt{10a6f77}). In the \lean{lean} trust model, \lean{N6PureLean} builds
+\lean{N6.local\_L25\_pureLean} with \texttt{IV64\_BACKEND=pure}, so that the pure-Lean grid checker runs with
+pure-Lean interval arithmetic and no C code runs at all. This check took 70\,h 33\,min 30\,s of wall time
+(253{,}899.49\,s of user time; the \lean{native\_decide} interpretation of \lean{cert\_ok\_pureLean} took
+$2.54\times 10^{5}$\,s), with peak RSS 3.84\,GiB (4{,}027{,}772\,kB). For comparison, the same local
+certificate was checked on \texttt{spark2} in the \lean{iv} trust model: \lean{N6PureC} builds
+\lean{N6.local\_L25\_pureC} with the C interval kernels (backend \lean{rn+err}) in 12\,h 25\,min 36\,s
+(44{,}624.56\,s of user time), with peak RSS 3.85\,GiB (4{,}034{,}120\,kB). In both runs
+\lean{\#print axioms} reports only \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound} and
+\lean{native\_decide} axioms, with no \lean{sorryAx}.
+
+These two \texttt{spark2} runs checked the local certificate (\lean{local\_L25}) only. They do not include
+the global campaign, so the full theorem in the \lean{lean} trust model, \lean{N6.n6\_main\_pureLean}, has
+not yet been verified; it is estimated at about 3{,}860 CPU hours. (The \texttt{spark} row of
+Table~\ref{tab:iv}, 12\,h 53\,min, is the local \lean{iv} check on \texttt{spark} during the multi-machine
+run and is a different run from the \texttt{spark2} check above.)
 
 \subsection{Trust base}
 \begin{center}\small
@@ -639,7 +661,9 @@ and search choices differ, but it must pass the same checker.
   \texttt{main} and a kernel-only check there are two further trust models, \lean{iv} and \lean{lean}
   (Section~\ref{sec:trustmodels}). The theorem has been verified end to end in the \lean{c} and \lean{iv}
   models, so a reader can choose the faster \lean{c} verification or the slower \lean{iv} verification, which
-  does not trust a C grid checker. The \lean{lean} verification is implemented but not yet completed. A
+  does not trust a C grid checker. In the \lean{lean} trust model the local certificate has been verified
+  (\lean{N6.local\_L25\_pureLean}, 70\,h 34\,min on \texttt{spark2}), but the global campaign has not yet
+  been run (about 3{,}860 CPU hours estimated). The \lean{kernel} trust model remains open. A
   kernel-only check of the campaign is not feasible at this size.
 \item The realfp commit first used, \texttt{c437938} on the branch \texttt{wip-wleaf}, was merged into
   realfp's main branch as \texttt{d098711}, which has the same tree. The Lean project now pins \texttt{10a6f77}
