@@ -40,16 +40,26 @@
 \title{Maximal Polygonal Packings on the Sphere}
 \author{Joel Hass\thanks{ORCID: \href{https://orcid.org/0000-0002-9019-4464}{0000-0002-9019-4464}, Department of Mathematics, UC Davis} \    and
 Roger Schlafly\thanks{ORCID: \href{https://orcid.org/0009-0006-9524-245X}{0009-0006-9524-245X}, Real Software}  }
-\date{November 30, 2026}
+\date{December 19, 2026\\[2pt] {\small Version 2. Version 1: November 30, 2026, arXiv:2612.01131v1}}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 We find the first maximal packings of regular spherical polygons that do not arise from tilings, giving sharp bounds on the largest achievable area. We find all maximal packings on the 2-sphere of three regular $d$-gons, four hexagons, five squares, and eleven pentagons, along with infinite families of additional examples. In contrast, we show that 19 of the 20 icosahedron triangles are not maximal: arbitrarily small coordinated motions enlarge them, and we certify a strict local maximum with larger triangles.
-Using a verified numerical computation, we find the maximal packing of five triangles.
-We also find the first examples of local maxima, saddle points, and anti-optimum configurations of triangles. Finally we produce the maximal packings of two and three triangles on the projective plane. Uniqueness, where it holds, is proved up to congruence. Most of these results are verified in Lean. The Lean sources, the programs, and the companion manuscripts are available on GitHub. 
+Using verified computations run inside Lean, we find the maximal packings of five and of six triangles and the maximal packing of four squares.
+We also find the first examples of local maxima, saddle points, and anti-optimum configurations of triangles. Finally we produce the maximal packings of two and three triangles on the projective plane and, using the recent classification of optimal line packings in $\mathbb{R}^3$ by Cohn, G\'omez-Serrano, Kryvonos, Liehr, and Taylor, the maximal packings of seven regular $12k$-gons on the projective plane. Uniqueness, where it holds, is proved up to congruence. Most of these results are verified in Lean. The Lean sources, the programs, and the companion manuscripts are available on GitHub. 
 \end{abstract}
+
+\begin{center}
+\fbox{\parbox{0.92\textwidth}{\small\textbf{Version 2.} This version revises version~1 (arXiv:2612.01131v1, frozen in
+the repository at the git tag \code{arxiv-v1}). New in this version: the maximal packing of six triangles, proved in
+Lean modulo \code{native\_decide}, in the \code{c} and in the higher-trust \code{iv} trust models
+(Section~\ref{sec:n6}); the exact maximal packing of four squares, proved in Lean modulo \code{native\_decide} in the
+\code{lean} trust model, with no remaining hypothesis (Section~\ref{sec:sq4}); and maximal packings of seven regular
+$12k$-gons, four regular $3k$-gons, and five regular $5k$-gons in $\RP$, from the solution of the line-packing problem
+in $\mathbb{R}^3$ \cite{CGKLT} (Section~\ref{sec:rp2ngon}).}}
+\end{center}
 
 \vspace*{2\baselineskip}
 
@@ -119,12 +129,15 @@ Our contribution to this problem includes the following:
   \item {\bf Four $d$-gons for $d=3k$:} For example four triangles, four hexagons and four nonagons. This follows from the solution to the four points Tammes problem. The maximal packing is unique (Figure~\ref{fig:contrib}b).
  \item {\bf Five $d$-gons for $d$ even:} This follows from the five points Tammes problem. The bound is attained exactly when $d$ is even: by five squares (the cube minus a face), five hexagons, five octagons, five decagons, and so on. The maximal packings correspond to the partitions of $d$ into three parts, each at least $d/4$, so uniqueness depends on $d$: the maximum is unique for $d=4,6,10$, but there are two classes for $d=8$ and three for $d=12$ (Figures~\ref{fig:contrib}c and~\ref{fig:five-classes}).
  \item {\bf Five triangles:} There is a unique maximal configuration of five triangles, up to isometry and permutation. This configuration, shown in Figure~\ref{fig:n5}, has a closed form expression. The fact that it is maximal was proved by an extensive computation, run and checked inside Lean (with \code{native\_decide}, see Section~\ref{sec:n5}; Figure~\ref{example2}).
+ \item {\bf Six triangles:} There is a unique maximal configuration of six triangles, up to congruence: a twisted triangular antiprism with symmetry group $D_3$ and interior angle $\theta^*_6\approx96.0002279\dg$ (Figure~\ref{fig:n6}). It has no simple closed form. Maximality and uniqueness are proved in Lean, again with \code{native\_decide}, in the \code{c} and \code{iv} trust models (Section~\ref{sec:n6}).
+ \item {\bf Four squares:} There is a unique maximal configuration of four squares, up to congruence: the exact $D_{2d}$ packing with circumradius $R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$ (Figure~\ref{fig:sqn4}). Maximality, local and global, and uniqueness are proved in Lean with \code{native\_decide}, in the \code{lean} trust model (Section~\ref{sec:sq4}).
 \item {\bf Six $d$-gons for $d=4k$}: In addition to the Platonic cube, examples of this case include six octagons and six 12-gons. It follows from the  solution of the six points Tammes problem. The maximal packing is unique (Figure~\ref{fig:contrib}d).
 \item {\bf Seven $d$-gons for $d=18k$}: Examples are seven 18-gons and seven 36-gons. It follows from the  solution of the seven points Tammes problem, whose equilateral contact triangles have angles of exactly $80\dg$. The maximal packing is unique (Figures~\ref{fig:contrib}e and~\ref{fig:seven}).
  \item  {\bf Eleven pentagons:} The maximal configuration consists of 11 of the 12 pentagons forming a spherical dodecahedron. This follows from the solution to the  Tammes problem for 11 points. The maximal packing is unique (Figure~\ref{fig:pentagons}).
  \item {\bf Twelve $d$-gons for $d=5k$}: In addition to the Platonic dodecahedron, examples of this case include 12 decagons and 12 15-gons. This follows from the solution to the 12 points Tammes problem. The maximal packing is unique (Figure~\ref{fig:contrib}f).
  \item {\bf Nineteen triangles:} The 19 triangles of the icosahedron minus a face do not form a maximal packing: arbitrarily small coordinated motions of many triangles make them larger. We give an explicit packing of 19 larger triangles, and we prove that a packing near it is a strict local maximum, which we conjecture to be the global maximum (Figure~\ref{fig:n19}).
  \item  {\bf Two and three triangles on the projective plane:} Packings of the real projective plane can be viewed as packings of the sphere, with an antipodal symmetry. There are 2 types of maximal packings of 2 triangles and 3 types of maximal packings of 3 triangles on the projective plane. Within each type the triangles can still move, so these maxima are not unique. These are covered by 4 and 6 triangles on the sphere with antipodal symmetry (Figures~\ref{fig:contrib}g, \ref{fig:rp2n2}, and~\ref{fig:rp2types}).
+ \item {\bf Seven $d$-gons on the projective plane for $d=12k$:} Examples are seven 12-gons and seven 24-gons in $\RP$. This follows from the solution of the problem of packing seven lines through the origin in $\mathbb{R}^3$ \cite{CHS96,CohnWoo12,CGKLT}, whose optimal lines are the four diagonals and the three face normals of a cube. The maximal packing is unique. The same argument gives four $3k$-gons and five $5k$-gons in $\RP$, but the optimal configurations of eight to twelve lines \cite{CGKLT} give nothing (Section~\ref{sec:rp2ngon}).
 \end{enumerate}
 
 \begin{figure}[htbp]
@@ -185,8 +198,12 @@ the saddles and anti-optima of three triangles, five and six triangles, and four
 Several kinds of claims appear, and we keep them apart throughout. A \emph{Lean theorem} has been checked
 in the Lean~4 proof assistant with no unproved steps, while a \emph{conditional} Lean theorem is checked in Lean
 from a named hypothesis. A \emph{non-Lean proof} is a traditional proof that is not formalized. A \emph{search result}
-rests on a computer branch-and-bound search that Lean has not replayed. Anything else is a conjecture. One Lean theorem, for $N=5$, also trusts computations that Lean compiled
-and ran (\code{native\_decide}). We indicate where it appears. Section~\ref{sec:rp2} treats packings of a hemisphere (Section~\ref{sec:hemi}) and of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}). The full arguments are in the technical manuscripts
+rests on a computer branch-and-bound search that Lean has not replayed. Anything else is a conjecture. We also keep
+apart three levels of formal evidence: a Lean theorem that depends only on Lean's standard axioms; a Lean theorem that
+also depends on computations that Lean compiled and ran (\code{native\_decide}), where we name the trust model
+(\code{lean}, \code{iv}, or \code{c}) of the compiled checkers; and results proved on paper or checked numerically
+outside Lean. Three results use \code{native\_decide}: the theorems for five and for six triangles, and the exact
+theorem for four squares. We indicate where this happens. Section~\ref{sec:rp2} treats packings of a hemisphere (Section~\ref{sec:hemi}) and of the real projective plane $\RP$, that is, antipodally symmetric packings of $S^2$, for $N=1,2,3,4,9,10$ (Table~\ref{tab:rp2}), and regular $d$-gons in $\RP$ (Section~\ref{sec:rp2ngon}). The full arguments are in the technical manuscripts
 \cite{ManN234,ManN5,ManSquares,ManNGonLean} and in the repository described in Section~\ref{sec:tools}.
 Appendix~\ref{app:n19} collects the verification details for nineteen triangles.
 
@@ -360,9 +377,9 @@ for eleven pentagons (Sections~\ref{sec:tilings} and~\ref{sec:gaps}).
 \centering
 \includegraphics[width=0.78\textwidth]{fig_bounds.pdf}
 \caption{Upper bounds on $\theta^*(N)$ for triangles from area \eqref{eq:area} and from inscribed circles
-\eqref{eq:tammes}, together with the angles of Table~\ref{tab:summary}. The marks for $N=6$ and $N=7$ are not
-theorems: for $N=6$ the mark is a candidate, a certified local maximum whose global maximality is open, and for $N=7$
-it is a lower bound that we conjecture to be the maximum.}
+\eqref{eq:tammes}, together with the angles of Table~\ref{tab:summary}. The mark for $N=6$ is the maximum
+(Theorem~\ref{thm:n6}). The mark for $N=7$ is not a theorem: it is a lower bound that we conjecture to be the
+maximum.}
 \label{fig:bounds}
 \end{figure}
 
@@ -1045,7 +1062,7 @@ Four congruent regular $d$-gons, $d\ge3$, with pairwise disjoint interiors satis
 $\tan R\le\sqrt2/\cos(\pi/d)$, and at equality their centers form a regular tetrahedron. If $3\mid d$, the bound
 is attained by four $d$-gons inscribed in the faces of the regular tetrahedron, and any two maximal packings are
 congruent. All of this is a Lean theorem. If $3\nmid d$, the bound is not attained (non-Lean proof below). For squares,
-for example, the bound is $\arctan2\approx63.43\dg$, while the best packing known has $R_0\approx60.93\dg$
+for example, the bound is $\arctan2\approx63.43\dg$, while the maximal packing has $R_0=\arctan\sqrt{1+\sqrt5}\approx60.93\dg$
 (Section~\ref{sec:sq4}).
 \end{theorem}
 
@@ -1648,7 +1665,7 @@ contact graphs (an edge joins two triangles that touch).}
 
 \section{Six triangles}\label{sec:n6}
 
-For $N=6$ the area bound is $100\dg$. The best packing we know does not have a simple closed form.
+For $N=6$ the area bound is $100\dg$. The maximal packing does not have a simple closed form.
 
 \begin{definition}[The $N=6$ packing]\label{def:n6}
 Three \emph{upper} triangles $U_0,U_1,U_2$ have their centers at latitude $+31.1078\dg$ and longitudes $0\dg$,
@@ -1676,33 +1693,103 @@ about $0.90001$.
 \centering
 \includegraphics[width=\textwidth]{fig_n6.pdf}
 \caption{The $D_3$ packing of six triangles at $\theta\approx96.0002\dg$: upper triangles blue, lower triangles orange.
-Right: its contact graph, the octahedron graph. The figure is the configuration of the local certificate, not a proof
-of global maximality.}
+Right: its contact graph, the octahedron graph. It is the unique maximal packing of six triangles (Theorem~\ref{thm:n6}).}
 \label{fig:n6}
 \end{figure}
 
-\paragraph{What is proved, and what is not.}
-\begin{itemize}
-\item \emph{Local maximality} (\code{n6\_local.py}). The configuration is a strict local maximum: every packing at
-$\theta^*_6$ whose triangle centers are within $2\dg$ of this configuration is this configuration. The ideas are the
-same as for $N=5$. KKT multipliers on the active contacts show that no motion relaxes all contacts at first order.
-Here the $18$ contact constraints have rank $14$ in a $15$-dimensional space, so there is again a one-dimensional
-flex. A Positivstellensatz-type quadratic identity, with linear multipliers $\Lambda(x)$, shows that the weighted
-constraint sum is strictly negative on a box around the maximum, including a second-order term that controls the flex.
-A collar contraction step then shows that any packing with centers within $2\dg$ must also have its spins within
-$3.25\dg$, which places it inside the certified box. These local computations use floating-point arithmetic with
-explicit safety margins and rigorous Taylor remainders, not interval arithmetic, and they are not checked in Lean.
-\item \emph{Global search} (\code{n6\_far.py}). The same branch-and-bound strategy as for $N=5$ was run on the space of six triangles, but did not arrive at a solution. Global maximality for $N=6$ remains open.
-\end{itemize}
+\paragraph{The theorem.}
+In version~1 of this paper the $D_3$ packing was only a certified local maximum, and global maximality was open.
+It is now a theorem, proved in Lean modulo \code{native\_decide} \cite{ManN6}.
 
-\begin{conjecture}\label{conj:n6}
-$\theta^*(6)=\theta^*_6\approx96.0002279\dg$, and up to rotation the $D_3$ packing and its mirror image are the only
-maximal packings. (Since congruence allows reflections, they form a single congruence class.)
-\end{conjecture}
+\begin{theorem}[$N=6$ triangles, Lean modulo \code{native\_decide}, \code{c} and \code{iv} trust models]\label{thm:n6}
+$\theta^*(6)=\theta^*_6\approx96.0002279457552\dg$. More precisely:
+\begin{enumerate}[label=(\alph*)]
+\item the $D_3$ packing of Definition~\ref{def:n6} is a packing of six congruent equilateral triangles with interior
+angle $\theta^*_6$;
+\item for $60\dg<\theta<180\dg$, a packing of six congruent equilateral triangles with interior angle $\theta$ exists if
+and only if $\theta\le\theta^*_6$;
+\item every packing of six congruent equilateral triangles with interior angle $\theta^*_6$ is congruent to the $D_3$
+packing, by an isometry of the sphere (proper or improper), a relabeling of the triangles, and a relabeling of the
+vertices of each triangle.
+\end{enumerate}
+\end{theorem}
+
+The Lean statements are \code{N6.n6\_main} (existence, the bound, and uniqueness), \code{N6.n6\_nonempty\_iff} (a
+packing with edge cosine $q$ exists if and only if $q^*\le q<1$, where $q^*=\gamma/(1-\gamma)$ is the edge cosine at
+$\theta^*_6$), and \code{N6.n6\_angle} (the angle form (b)), in the file \code{lean-n6/N6/Statement.lean}. In Lean,
+$\theta^*_6$ is defined as the unique solution, in an explicit small box, of the contact equations of the $D_3$
+packing together with a fold condition; existence and uniqueness of that solution is a Krawczyk test. Lean proves
+$96.0002279456\dg<\theta^*_6<96.0002279459\dg$. The further digits, and the degree-$12$ polynomial of
+Definition~\ref{def:n6}, come from an independent arbitrary-precision computation and are not used in the formal
+proof. The Lean sources contain no \code{sorry} and no custom axioms. The theorems have been verified end to end in
+Lean~4.36.0 in two trust models, the fast \code{c} model and the higher-trust \code{iv} model, both modulo
+\code{native\_decide} (see the paragraph on trust models below).
+
+The proof has the shape described in Section~\ref{sec:method}.
+\begin{itemize}
+\item \emph{Global step.} At an angle $\theta_t$ just below $\theta^*_6$ (a specific binary64 number within
+$10^{-10}$ of it), every packing is, after a normalization, within $2.5\dg$ of a copy of the $D_3$ packing in the
+positions of all six triangle centers. This is an interval branch-and-bound over a $15$-dimensional box, with
+outward-rounded arithmetic. Its certificates (about $2.9$~GB, regenerated byte for byte by a script in the
+repository) are replayed in Lean by $772$ of the \code{native\_decide} checks.
+\item \emph{Local step.} Near the $D_3$ packing there is no other packing at $\theta^*_6$. A second interval
+certificate covers a collar around the $D_3$ packing (one \code{native\_decide} check). On a small box at the center
+the configuration has a first-order flex, as for $N=5$: the $18$ contact constraints have rank $14$ in a
+$15$-dimensional space. There a multiplier (Positivstellensatz-type) identity with a third-order Taylor estimate and
+a positive-definiteness check, checked in Lean, shows that no other packing exists.
+\item \emph{Combination.} A shrinking argument carries the global step from $\theta_t$ to every
+$\theta\ge\theta^*_6$, and the local step then gives (b) and (c).
+\end{itemize}
+The geometry, the reductions, the soundness of the checkers, the center argument, the shrinking argument, and the
+assembly are ordinary kernel-checked Lean proofs. The floating-point local analysis of version~1
+(\code{n6\_local.py}) and the unfinished global search \code{n6\_far.py} are superseded and are not used. The Lean
+project (Lean~4.36, Mathlib, and realfp at a pinned commit) is in the repository folder \code{lean-n6/}; the
+certificates, the scripts that rebuild them, and the replication instructions are in \code{n6/} and in \cite{ManN6}.
+
+
+\paragraph{Trust models.}
+The interval library realfp distinguishes four CPU trust models for checking certificates, called \code{kernel},
+\code{lean}, \code{iv}, and \code{c} (\code{docs/TRUST\_MODELS.md} in
+\url{https://github.com/schlafly1/realfp}), listed here from the highest trust to the lowest. In \code{kernel}, Lean's
+kernel itself checks the certificate (\code{decide +kernel}), and nothing is trusted beyond the kernel and the three
+standard axioms. In \code{lean}, a pure-Lean checker with pure-Lean arithmetic runs under \code{native\_decide}, and no
+C code runs. In \code{iv}, a pure-Lean checker runs under \code{native\_decide} but calls realfp's C \code{Interval64}
+scalar kernels for interval arithmetic, so no C grid checker is trusted. In \code{c}, a C grid checker and the C
+interval kernels run under \code{native\_decide}. The theorem statement is the same at every tier; the tier decides
+only which code checks the certificates, so a reader can choose a faster verification or a slower one with higher
+trust \cite{ManN6}.
+
+On the \code{main} branch, the theorems \code{N6.n6\_main}, \code{N6.n6\_nonempty\_iff}, and \code{N6.n6\_angle} are
+checked in the \code{c} trust model, by realfp's C grid checkers and C interval kernels. For each of them,
+\code{\#print axioms} lists $826$ axioms: \code{propext}, \code{Classical.choice}, \code{Quot.sound}, and $823$
+axioms recording \code{native\_decide} evaluations. The build of the global campaign
+(\code{RealFPGridN6NDFull}) took $69$~min on $2$ threads, about $2.3$ CPU hours. So in the \code{c} model
+Theorem~\ref{thm:n6} has the same status as the theorem for five triangles: besides the Lean kernel, it trusts the
+Lean compiler, the C compiler, the compiled C grid checkers and interval kernels of realfp (reached through
+\code{implemented\_by}), the C math library, and the hardware.
+
+The same statements have also been verified end to end in the higher-trust \code{iv} trust model. The \code{iv} theorems are
+\code{N6.n6\_main\_pureC}, \code{N6.n6\_nonempty\_iff\_pureC}, and \code{N6.n6\_angle\_pureC}, in the file
+\code{lean-n6/N6Pure/MainC.lean} (branch \code{wip-lean-n6-pure-global}, commit \code{7d8d02d}, Lean~4.36.0, realfp
+\code{e1cf52c}; now merged into \code{main}). There pure-Lean checkers walk the certificates and call only realfp's C
+\code{Interval64} kernels, with the portable backend \code{Interval64.Directed.backendId () = 1} (round-to-nearest
+plus an exact error term). The run was split across two $20$-core aarch64 machines, \code{spark} and \code{gx10}:
+the $193$ shard groups of the global campaign were divided into $96$ and $95$ groups, and the compiled outputs of
+\code{gx10} were copied back to \code{spark}, where a check with \code{lake build --no-build} confirmed that no shard
+was rebuilt. The whole \code{iv} verification took $16$~h $20$~min of wall time and about $420.0$ CPU hours, with
+peak resident memory $3.98$~GiB. For each of the three \code{iv} theorems, \code{\#print axioms} reports $829$
+axioms: the three standard axioms and $826$ \code{native\_decide} axioms; the local theorem
+\code{N6.local\_L25\_pureC} reports $29$ axioms (the three standard axioms and $26$ \code{native\_decide} axioms).
+There is no \code{sorryAx} and no GPU axiom, and no C grid checker is involved.
+
+The \code{lean} trust model, with the theorems \code{N6.n6\_main\_pureLean} and its companions built so that no C
+code runs, is implemented but not yet completed; it is estimated at about $3{,}860$ CPU hours. The \code{kernel}
+tier remains open because the certificate trees are too large. In all models, the certificates are inputs to the
+checkers, not trusted components: a wrong certificate makes a check return \code{false} and the build fail.
 
 \section{Four squares}\label{sec:sq4}
 
-For four squares the candidate radius is
+For four squares the optimal radius is
 \[
 R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg,\qquad \cos^2R_0=\sqrt5-2 .
 \]
@@ -1728,7 +1815,7 @@ preserves a packing and that the set of packings is closed, this is evidence for
 R_0\le R^*_4(4)<\mathrm{fl}(R_0)+0.01,
 \]
 where $\mathrm{fl}(R_0)$ is the IEEE-754 double value of $\arctan\sqrt{1+\sqrt5}$.
-We do not state this upper bound as a theorem.
+We do not state this Python result as a theorem. Theorem~\ref{thm:sq4exact} below proves exact optimality in Lean.
 \end{computationalresult}
 
 The search, in \code{n4\_bb\_iv.py}, accepts a kill only after an \code{mpmath.iv}
@@ -1747,20 +1834,79 @@ separate local interval collar around the candidate, of weighted radius
 $\rho_w\approx0.01617$, is recorded in the repository, but
 Result~\ref{thm:sq4} does not use it.
 
-\begin{conjecture}\label{conj:sq4}
-$R^*_4(4)=R_0=\arctan\sqrt{1+\sqrt5}$.
-\end{conjecture}
+\paragraph{The exact theorem.}
+In version~1 of this paper, and in the first Lean attempt, only the bound $R^*_4(4)<R_0+1/100$ was known: the Lean
+bound of that attempt (\code{lean-realfp}) assumed a paper \emph{gauge lemma} and proved only that
+$R_0\le R^*_4(4)<R_0+1/100$, and exact maximality was a conjecture. The exact statement is now a theorem, proved
+unconditionally in Lean~4.36.0, in the library \code{lean-n4} \cite{ManSq4Cert}.
 
-Exact maximality is therefore open. A search aimed at the exact radius is
-running, together with a checker for its certificates. It is not finished, and
-we draw no conclusion from it here.
+\begin{theorem}[$N=4$ squares, Lean modulo \code{native\_decide}, \code{lean} trust model]\label{thm:sq4exact}
+$R^*_4(4)=R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$. More precisely:
+\begin{enumerate}[label=(\alph*)]
+\item the $D_{2d}$ packing described above is a packing of four congruent regular spherical squares of circumradius
+$R_0$;
+\item no packing of four congruent regular spherical squares has circumradius $R$ with $R_0<R<\pi/2$;
+\item every packing at circumradius $R_0$ is congruent to that packing: there is an orthogonal map of $\mathbb{R}^3$,
+a relabeling of the four squares, and a relabeling of the four vertices of each square that carry it to the $D_{2d}$
+packing.
+\end{enumerate}
+\end{theorem}
+
+Uniqueness at $R_0$ includes local optimality and local uniqueness: every packing sufficiently close to the $D_{2d}$
+packing has circumradius at most $R_0$, and every packing at $R_0$ near it is congruent to it. In Lean,
+Theorem~\ref{thm:sq4exact} is \code{FourSqExact.n4\_exact\_unconditional}, which is \code{n4\_main} applied to
+\code{FourSqExact.n4\_exact\_facts}. The $(s,t)$ form \code{four\_squares\_exact} adds that a packing at circumradius
+$R_0$ has inradius parameters $(s,t)=(s(R_0),t(R_0))$. The Lean proof also proves the gauge reduction, so no paper
+lemma is assumed, and the existence statement (a) is proved in Lean as part of the same theorem.
+
+The proof has four computer certificates, joined by reductions that are proved in Lean \cite{ManSq4Cert}.
+\begin{itemize}
+\item \emph{Gauge and shrink.} Every packing is moved by an isometry, a relabeling, and quarter-turns of the frames
+into a nine-dimensional gauge domain, with a closest pair of centers labeled $(0,1)$. A packing at circumradius
+$R\ge R_0$ is also a packing at $R_0$ and at the test radius $R_d=R_0-10^{-10}$.
+\item \emph{Global cover at $R_d$.} The gauge domain is split into $4096$ chunks. Each box is closed by one of five
+tests: minpair, cap, a pair-table overlap, a boundary-point overlap, or the collar test, which says that the whole
+box lies within body distance $0.15$ of the $D_{2d}$ packing. The global cover tree has $551{,}233{,}372$ nodes and
+$2.32$~GB of certificates.
+\item \emph{Local shell.} In body coordinates around the $D_{2d}$ packing at $R_0$, a weighted-leaf tree excludes
+every packing with body distance $\rho$ in $[0.0212,\,0.15]$ ($77{,}745$ nodes).
+\item \emph{Center ball.} Every packing at $R_0$ with $\rho\le0.0212$ is the $D_{2d}$ packing. This is proved in pure
+Lean from exact data in $\mathbb{Z}[\sqrt2,\sqrt\tau]$ and $19$ rational $LDL^{\mathsf T}$ certificates checked by the
+kernel.
+\end{itemize}
+For uniqueness, a packing at $R_0$ is shrunk to $R_d$ and gauged; the global cover puts it in the collar, and the
+shell and center ball show that it is congruent to the $D_{2d}$ packing. For global optimality, a packing at
+$R>R_0$ shrinks to a packing at $R_0$, which is congruent to the $D_{2d}$ packing, and that packing is tight:
+enlarging it makes a shared vertex an interior point of two squares.
+
+\paragraph{Formal verification and trust.}
+We keep three levels of evidence separate.
+\begin{itemize}
+\item \emph{Lean, standard axioms only.} The geometry, the gauge reduction, the assembly, and the soundness of all
+certificate checkers are proved with \code{propext}, \code{Classical.choice}, and \code{Quot.sound} only: $113$
+audited theorems, with no \code{sorry}, no custom \code{axiom}, and no \code{native\_decide}.
+\item \emph{Lean modulo \code{native\_decide}, \code{lean} trust model.} The certificate data are embedded with
+\code{include\_str} and checked by the proved checkers through \code{native\_decide}. This replay is in the
+\code{lean} trust model of realfp (\code{docs/TRUST\_MODELS.md} in \url{https://github.com/schlafly1/realfp}): the
+checkers are written entirely in Lean~4 and use integer arithmetic only, and the library \code{lean-n4} contains no
+\code{@[extern]} declaration, no C or FFI call, and no import of a realfp module. So the proof trusts Lean's kernel
+and the Lean compiler, but no C code; only the \code{kernel} tier, in which Lean's kernel itself checks the
+certificates, has higher trust. A parallel replay on \code{spark} (a $20$-core aarch64 machine) compiled every module
+with no errors and no warnings, in $3$~h $53$~min $19$~s of wall time, with peak resident memory $3.06$~GiB. For both
+\code{FourSqExact.n4\_exact\_unconditional} and \code{FourSqExact.n4\_exact\_facts}, \code{\#print axioms} reports
+exactly $718$ axioms: the three standard axioms and $715$ \code{native\_decide} axioms, and no other axiom, in
+particular no \code{sorryAx}.
+\item \emph{Outside Lean.} The certificates were produced by C and Python interval programs (\code{n4-exact}), and
+the standalone C checkers \code{n4global\_check.c} and \code{n4shell\_check.c} give a fast independent check of the
+same certificates outside Lean. These checks are not Lean proofs, and the Lean theorem does not depend on them.
+\end{itemize}
+The Lean library is \code{lean-n4/}, and the certificate producers are in \code{n4-exact/}; see \cite{ManSq4Cert}.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.36\textwidth]{fig_sq_n4.pdf}
 \caption{Four squares at $R_0=\arctan\sqrt{1+\sqrt5}$, the exact $D_{2d}$ packing.
-The interval search supports maximality only to within $0.01$ radian; exact
-maximality is conjectured.}
+It is the unique maximal packing of four squares (Theorem~\ref{thm:sq4exact}).}
 \label{fig:sqn4}
 \end{figure}
 
@@ -2129,6 +2275,171 @@ $\theta^*_{\RP}(9)=72\dg$, attained by the icosahedron minus one antipodal pair 
 The only upper bound we have is the area bound \eqref{eq:rp2area}, $\theta^*_{\RP}(9)\le11\pi/27\approx73.33\dg$. For $N=3$
 the maximum stays at the $N=4$ value but becomes flexible, and we do not know whether the same happens for $N=9$.
 
+\subsection{Regular polygons in the projective plane}\label{sec:rp2ngon}
+
+Definition~\ref{def:rp2} extends to regular $d$-gons. An \emph{$\RP$ packing} of $N$ regular $d$-gons is a list
+$P_1,\dots,P_N$ of congruent regular spherical $d$-gons such that the $2N$ polygons $\pm P_1,\dots,\pm P_N$ have
+pairwise disjoint interiors. (Since $R<\pi/2$, each $P_i$ lies in an open hemisphere, so $P_i$ and $-P_i$ are
+disjoint.) Let $R^*_{d,\RP}(N)$ be the supremum of the circumradii of such packings.
+
+\paragraph{The line bound.}
+The inscribed caps of $\pm P_1,\dots,\pm P_N$ have radius $r$ and disjoint interiors, so the lines
+$\mathbb{R}c_1,\dots,\mathbb{R}c_N$ through the centers make pairwise angles at least $2r$. This is the problem of
+packing lines through the origin, or points of $\RP$. Let $\mu_N$ be the smallest possible \emph{coherence}
+$\max_{i<j}|c_i\cdot c_j|$ of $N$ lines in $\mathbb{R}^3$, so that $\delta_N=\arccos\mu_N$ is the largest possible
+minimal angle. Then $2r\le\delta_N$, and as in \eqref{eq:tammesd}
+\begin{equation}\label{eq:linebound}
+\tan R^*_{d,\RP}(N)\le\frac{\tan(\delta_N/2)}{\cos(\pi/d)}=\frac{1}{\cos(\pi/d)}\sqrt{\frac{1-\mu_N}{1+\mu_N}} .
+\end{equation}
+Cohn, G\'omez-Serrano, Kryvonos, Liehr, and Taylor \cite{CGKLT} have determined $\mu_N$ and classified the optimal
+configurations for all $N\le12$, with the proofs formalized in Lean
+(\url{https://github.com/henrycohn/line-packings}). The cases $N\le9$ were known before: Fejes T\'oth
+\cite{FejesToth65} for $N\le6$, Conway, Hardin, and Sloane \cite{CHS96} (optimality) and Cohn and Woo
+\cite{CohnWoo12} (uniqueness) for $N=7$, Mixon and Parshall for $N=8$, and van den Berg for $N=9$ (see
+\cite{CGKLT}); the cases $N=10,11,12$ are new. The optimum is unique up to isometry except for $N=9$, which has two
+optimal configurations, and $N=10$, which has a two-parameter family because one line is a rattler. For $N=7$,
+$\mu_7=1/\sqrt3$ and the optimal lines are the four diagonals and the three face normals of a cube
+\cite[Table~1.1 and Section~1.1]{CGKLT}; in Lean this is \code{LinePackings.main3\_seven}.
+
+Lemma~\ref{lem:tangency} is local, so it applies to any two of the $2N$ lifted polygons whose centers are $2r$
+apart. The proof of the converse in Lemma~\ref{lem:bearings} uses only that every pair of centers at distance $2r$
+has edge midpoints pointing toward each other and that every other pair is more than $2R$ apart, so it applies to
+the $2N$ lifted polygons as well.
+
+\begin{theorem}[Seven regular $12k$-gons in $\RP$]\label{thm:rp2seven}
+Let $r^*=\tfrac12\arccos(1/\sqrt3)\approx27.3678051586\dg$, so that $\tan r^*=(\sqrt3-1)/\sqrt2$. If $12\mid d$, then
+\[
+\tan R^*_{d,\RP}(7)=\frac{\tan r^*}{\cos(\pi/d)}=\frac{\sqrt3-1}{\sqrt2\,\cos(\pi/d)} ,
+\]
+and the maximal $\RP$ packing of seven regular $d$-gons is unique up to congruence. Its centers, with their
+antipodes, are the six face centers $\pm e_1,\pm e_2,\pm e_3$ and the eight vertices $(\pm1,\pm1,\pm1)/\sqrt3$ of a
+cube, and the full isometry group of the lifted packing is the octahedral group $O_h$, of order $48$. Each $d$-gon has
+area $2\pi-2d\arcsin\bigl(\cos r^*\sin\frac{\pi}{d}\bigr)$. For $d=12$ this gives $\tan R^*_{12,\RP}(7)=4-2\sqrt3$,
+$R^*_{12,\RP}(7)\approx28.1867854320\dg$, and density $\approx0.7988093820$ (relative to the area $2\pi$ of $\RP$),
+and for $d=24$ it gives $R^*_{24,\RP}(7)\approx27.5692761305\dg$. If $12\nmid d$, then $R^*_{d,\RP}(7)$ is strictly
+smaller than the bound \eqref{eq:linebound}.
+\end{theorem}
+
+The theorem is not formalized in Lean. It rests on the seven-line theorem, which is a Lean theorem in \cite{CGKLT}.
+
+\begin{proof}
+\emph{Bound.} With $\mu_7=1/\sqrt3$, \eqref{eq:linebound} gives $\tan R\le\tan r^*/\cos(\pi/d)$ for every $\RP$
+packing, and $\tan^2r^*=(1-\mu_7)/(1+\mu_7)=(\sqrt3-1)/(\sqrt3+1)=(\sqrt3-1)^2/2$. For $d=12$,
+$\cos15\dg=(\sqrt6+\sqrt2)/4$ gives $\tan R=(\sqrt3-1)^2=4-2\sqrt3$.
+
+\emph{Contacts.} Let $X$ be the $14$ points $\pm e_i$ and $(\pm1,\pm1,\pm1)/\sqrt3$. The inner product of two distinct,
+non-antipodal points of $X$ is $\pm1/\sqrt3$ for a face center and a vertex, $0$ for two face centers, and $\pm1/3$
+for two vertices. So the pairs at the minimal distance $2r^*=\arccos(1/\sqrt3)\approx54.7356\dg$ are exactly the $24$
+pairs formed by a face center and a vertex of that face (the edges of the rhombic dodecahedron), and every other pair
+is at least $\arccos(1/3)\approx70.5288\dg$ apart. Seen from a face center, say $e_3$, its four contact neighbors
+$(\pm1,\pm1,1)/\sqrt3$ lie in the tangent directions $(\pm1,\pm1,0)/\sqrt2$, which are $90\dg$ apart. Seen from a
+vertex, say $(1,1,1)/\sqrt3$, its three contact neighbors $e_1,e_2,e_3$ lie in three tangent directions $120\dg$
+apart, by the threefold symmetry about that diagonal.
+
+\emph{Attainment.} Let $12\mid d$, and give every point of $X$ the regular $d$-gon of circumradius $R$, with
+$\tan R=\tan r^*/\cos(\pi/d)$, that has an edge midpoint toward one of its contact neighbors. A regular $d$-gon with
+given center and circumradius is determined by one edge-midpoint direction, and its edge-midpoint directions are
+$360\dg/d$ apart. Since $90\dg$ and $120\dg$ are multiples of $360\dg/d$, every contact direction at every center then
+points to an edge midpoint. The polygon at $-c$ is minus the polygon at $c$, since both have an edge midpoint toward
+the negatives of the neighbors of $c$, so the $14$ polygons are seven antipodal pairs. For $d\ge12$,
+$\tan R\le4-2\sqrt3$, so $2R\le56.38\dg<70.52\dg$, and non-contacting pairs have disjoint circumcaps. By the converse in
+Lemma~\ref{lem:bearings} the $14$ polygons have pairwise disjoint interiors, so one polygon from each antipodal pair
+gives an $\RP$ packing at the bound.
+
+\emph{Uniqueness and $12\mid d$.} Conversely, let $P_1,\dots,P_7$ be an $\RP$ packing at the bound. Its inscribed caps
+have radius $r^*$, so the seven lines through the centers have coherence at most $1/\sqrt3$, hence exactly $1/\sqrt3$,
+and by the classification in \cite{CGKLT} they are congruent to the seven lines above. After an isometry, the $14$
+lifted centers are $X$. By Lemma~\ref{lem:tangency}, applied to each of the $24$ contact pairs, every contact direction
+at every center points to an edge midpoint. At a face center two contact directions are $90\dg$ apart, so $4\mid d$; at a
+vertex two are $120\dg$ apart, so $3\mid d$. Hence $12\mid d$, and each polygon is the one constructed above, so the
+packing is unique. An isometry of $X$ maps contact pairs to contact pairs, hence maps each polygon to the polygon at the
+image center; the isometries of $X$ form $O_h$, so $|G|=48$. If $12\nmid d$ the bound is not attained, and the
+compactness argument in the proof of Theorem~\ref{thm:ngon56} makes the inequality strict.
+
+\emph{Area.} By Section~\ref{sec:defs}, $\cos(\theta/2)=\sin(\pi/d)\cos r^*$ and $\Area=d\theta-(d-2)\pi$, which is the
+stated formula; the density is $7\Area/(2\pi)$.
+\end{proof}
+
+We checked the construction numerically for $d=12,24,36,48,120$
+(\code{programs/rp2\_line\_polygons/rp2\_polygons.py}, which also checks Proposition~\ref{prop:rp2fourfive}): for every pair of the $14$ lifted polygons, either
+an edge of one of them lies on a great circle that separates them, or their circumcaps are disjoint; every contact
+point is an edge midpoint of both polygons; random points sampled in each polygon lie in no other; and each of the
+$48$ signed permutation matrices maps the vertex set to itself. For $d=6,8,18,30$ the contact directions are not all
+edge-midpoint directions, as the proof requires.
+
+The same argument applies to the other line packings whose contact directions are compatible with a regular polygon.
+
+\begin{proposition}[Four $3k$-gons and five $5k$-gons in $\RP$]\label{prop:rp2fourfive}
+\begin{enumerate}[label=(\alph*)]
+\item If $3\mid d$, then $\tan R^*_{d,\RP}(4)=1/(\sqrt2\cos(\pi/d))$. The maximal packing is unique up to congruence; the
+lifted centers are the eight vertices $(\pm1,\pm1,\pm1)/\sqrt3$ of a cube, and $|G|=48$. For $d=3$ it is the regular
+octahedron (Theorem~\ref{thm:rp2n4}).
+\item If $5\mid d$, then $\tan R^*_{d,\RP}(5)=(\sqrt5-1)/(2\cos(\pi/d))$. The maximal packing is unique up to
+congruence; the lifted centers are the ten vertices of a regular icosahedron other than one antipodal pair, and the
+isometry group is $D_{5d}$, of order $20$. For $d=5$ the pentagons are ten faces of the regular dodecahedron, all but one
+antipodal pair, with $\tan R=3-\sqrt5$ and density $5/6$.
+\end{enumerate}
+If $3\nmid d$ in (a), or $5\nmid d$ in (b), the bound \eqref{eq:linebound} is not attained, and the inequality is strict.
+\end{proposition}
+
+\begin{proof}
+(a) Here $\mu_4=1/3$, so $\tan(\delta_4/2)=1/\sqrt2$, and the optimal lines are the four cube diagonals, unique up to
+isometry \cite{FejesToth65,CGKLT}. Each vertex of the cube has exactly three contact neighbors, the vertices with inner
+product $+1/3$, in tangent directions $120\dg$ apart; the other vertices are at $\arccos(-1/3)\approx109.47\dg$. The
+proof of Theorem~\ref{thm:rp2seven} applies with $3\mid d$ in place of $12\mid d$. For $d\ge6$, $\tan R\le\sqrt{2/3}$,
+so $2R<78.47\dg<109.47\dg$ and non-contacting pairs have disjoint circumcaps. The case $d=3$ is the octahedron, a
+tiling, which is Theorem~\ref{thm:rp2n4}.
+
+(b) Here $\mu_5=1/\sqrt5$, so $\tan(\delta_5/2)=\sqrt{(\sqrt5-1)/(\sqrt5+1)}=(\sqrt5-1)/2$, and the optimal lines are five
+of the six diagonals of the regular icosahedron, unique up to isometry \cite{FejesToth65,CGKLT}. Each of the ten
+remaining vertices has four of its five icosahedral neighbors left, in tangent directions with gaps
+$72\dg,72\dg,72\dg,144\dg$, so the bearing condition holds exactly when $5\mid d$. Non-contacting vertices are at least
+$\arccos(-1/\sqrt5)\approx116.57\dg$ apart, while $2R\le2\arctan(3-\sqrt5)<74.76\dg$. The isometries of the ten centers
+are those of the icosahedron that fix the removed antipodal pair, a group $D_{5d}$ of order $20$. For $d=5$,
+$\tan R=(\sqrt5-1)/(2\cos36\dg)=3-\sqrt5$, the circumradius of a face of the dodecahedron, so the pentagons are faces of
+the dodecahedron, and the density is $10\cdot(\pi/3)/(4\pi)=5/6$.
+\end{proof}
+
+\begin{remark}[Three $4k$-gons and six $5k$-gons]\label{rem:rp2fromS2}
+For $N=3$ and $N=6$ the optimal lines are three orthogonal lines and the six diagonals of the icosahedron, with
+$\mu_3=0$ and $\mu_6=1/\sqrt5$. Their $2N$ unit vectors are the optimal Tammes configurations for $6$ and $12$ points,
+so \eqref{eq:linebound} coincides with the bound of Section~\ref{sec:tammes7} on $S^2$, and the maximal packings of six
+$4k$-gons (the cube faces, Theorem~\ref{thm:ngon56}) and of twelve $5k$-gons (the dodecahedron faces,
+Theorem~\ref{thm:ngon1112}) are antipodally symmetric. So $\tan R^*_{d,\RP}(3)=1/\cos(\pi/d)$ for $4\mid d$ and
+$\tan R^*_{d,\RP}(6)=(\sqrt5-1)/(2\cos(\pi/d))$ for $5\mid d$, attained uniquely by one face from each antipodal pair.
+For $d=4$ and $d=5$ these are tilings.
+\end{remark}
+
+\begin{remark}[Eight to twelve lines]\label{rem:rp2noeight}
+For $8\le N\le12$ the bound \eqref{eq:linebound} is attained for no $d$. If it were attained, then, as in
+Theorem~\ref{thm:rp2seven}, the centers would form an optimal line configuration, and at every center the angle $\phi$
+between any two contact directions would be a multiple of $2\pi/d$. Then $x=2\cos\phi$ would be an algebraic integer
+all of whose conjugates are real and lie in $[-2,2]$, as in Remark~\ref{prop:tammes-obstruction}. If $p\cdot q_1=p\cdot
+q_2=\mu_N$ (after choosing the signs of the unit vectors $q_1,q_2$), then
+$\cos\phi=(q_1\cdot q_2-\mu_N^2)/(1-\mu_N^2)$. We computed these angles from the coordinates and Gram matrices of all the
+optimal configurations of \cite{CGKLT} (both configurations for $N=9$, and the nine lines other than the rattler for
+$N=10$), and found the minimal polynomials of $x$ exactly with SymPy, by resultants with the minimal polynomial of
+$\mu_N$; for $N=11$ we found them by an integer-relation search at $400$ digits (\code{obstruct.py} and \code{n11.py}
+in \code{programs/rp2\_line\_polygons}). Every configuration has a center with two contact directions that fail the test:
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$N$ & angle $\phi$ at one center & minimal polynomial of $x=2\cos\phi$, and the obstruction\\
+\midrule
+$8$ & $72.0411\dg$ & degree $9$, leading coefficient $3$ in primitive form: not an algebraic integer\\
+$9$ (both) & $66.3612\dg$ & $x^3+2x^2-x-1$: conjugate $\approx-2.247<-2$\\
+$10$ & $65.9879\dg$ & $2x^2-9x+6$: not an algebraic integer\\
+$11$ & $89.1353\dg$ & $x^6+3x^5-5x^4-20x^3+5x^2+33x-1$: non-real conjugates\\
+$12$ & $64.7368\dg$ & $8x^2-8x+1$: not an algebraic integer\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the configurations that solve the line-packing problem for eight to twelve lines \cite{CGKLT} do not carry
+regular polygons at the inscribed-cap bound, for any $d$, and they give no new maximal packings. For $8\le N\le12$ the
+value of $R^*_{d,\RP}(N)$ is open.
+\end{remark}
+
 \section{Summary of results}\label{sec:summary}
 
 Table~\ref{tab:summary} collects the results of this paper. For each packing it gives the extremal value, the packing itself, the order $|G|$ of its symmetry group, and how the result is known, in the sense of the kinds of claims distinguished at the end of Section~\ref{sec:intro}.
@@ -2165,7 +2476,7 @@ triangles, $N=3$ & $\theta^*=120\dg$ & Class I and Class II & 6; 2 & Lean, uncon
 triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & 24 & Lean, unconditional \\
 triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & 6 & existence Lean; bound and uniqueness Lean, modulo \code{native\_decide} (a search run inside Lean; Sec.~\ref{sec:n5}) \\
 \quad local maxima & \emph{numerical: $97.6284\dg$, $97.6247\dg$} & asymmetric A, B (Sec.~\ref{sec:n5}) & 1; 1 & numerical only, not certified \\
-triangles, $N=6$ & \emph{candidate $\approx96.0002279\dg$} & twisted $D_3$ antiprism & 6 & local certificate (floating point with explicit margins); global search must be rerun \\
+triangles, $N=6$ & $\theta^*=\theta^*_6\approx96.0002279\dg$, unique & twisted $D_3$ antiprism & 6 & Lean, modulo \code{native\_decide}, \code{c} and \code{iv} trust models (Thm.~\ref{thm:n6}; \cite{ManN6}) \\
 triangles, $N=7$ & \emph{conjectured $\theta^*=90\dg$} & octahedron minus one face & 6 & conjecture \\
 triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & 48, 16, or 8 & Lean, unconditional \\
 triangles, $N=19$ & $72.0289\dg<\theta^*\le72.632\dg$; \emph{conjectured $\theta^*=\theta_s\approx72.0289377397\dg$} & exact packing; $C_3$ strict local maximum & 3 & exact packing beating $72\dg$: Lean; strict local maximum in an explicit collar: Lean (Thm.~\ref{thm:n19max}); upper bound: area; global maximality: conjecture (Conj.~\ref{conj:n19}) \\
@@ -2173,7 +2484,7 @@ triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & 120 & area bound (t
 hemisphere, $N\le4$ & triangles: $90\dg$ for $N=2,3,4$; $180\dg$, not attained, for $N=1$ & octants; tiling for $N=4$, flexible for $N=2,3$ & varies; 8 ($N=4$) & non-Lean proof (Thm.~\ref{thm:hemi}) \\
 \midrule
 squares, $N=3$ & $R^*_4=\arccos(1/\sqrt7)\approx67.7923\dg$ & right prism, unique & 12 & Lean, unconditional (Thms.~\ref{thm:three-even} and~\ref{thm:sq3}) \\
-squares, $N=4$ & $R_0\le R^*_4(4)$, and an interval search gives $R^*_4(4)<\mathrm{fl}(R_0)+0.01$ rad, where $R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$; \emph{exact value open} & exact $D_{2d}$ packing & 8 & exact check of the packing (Prop.~\ref{prop:sq4lower}); upper bound a computational interval search, not Lean (Result~\ref{thm:sq4}, \code{ivsmax} rounding gap); exact maximality conjectured (Conj.~\ref{conj:sq4}) \\
+squares, $N=4$ & $R^*_4(4)=R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$, unique & exact $D_{2d}$ packing & 8 & Lean, modulo \code{native\_decide}, \code{lean} trust model (Thm.~\ref{thm:sq4exact}; \cite{ManSq4Cert}); earlier Python interval search for the $0.01$ bound (Result~\ref{thm:sq4}) \\
 squares, $N=5$ & $R^*_4=\arccos(1/\sqrt3)\approx54.7356\dg$, same as $N=6$ & cube minus one face, unique & 8 & bound and attainment Lean, unconditional (\code{n5\_squares\_sharp}); uniqueness a non-Lean proof (Thm.~\ref{thm:sq5}) \\
 squares, $N=6$ & $R^*_4=\arccos(1/\sqrt3)\approx54.7356\dg$ & cube, unique up to rotation & 48 & Lean, unconditional \\
 \midrule
@@ -2195,6 +2506,12 @@ $\RP$, $N=3$ & $\theta^*_{\RP}=90\dg$ & fans, hybrids, pinwheels; not unique & v
 $\RP$, $N=4$ & $\theta^*_{\RP}=90\dg$ & regular octahedron, unique & 48 & Lean (Thm.~\ref{thm:rp2n4}) \\
 $\RP$, $N=9$ & \emph{conjectured $72\dg$} & icosahedron minus an antipodal pair of faces & 12 & conjecture (Conj.~\ref{conj:rp2n9}); area bound $\approx73.33\dg$ \\
 $\RP$, $N=10$ & $\theta^*_{\RP}=72\dg$ & regular icosahedron, unique & 120 & bound and attainment Lean (Thm.~\ref{thm:rp2n10}); uniqueness non-Lean (Thm.~\ref{thm:rp2n10unique}) \\
+$\RP$, $N=3$ & $d$-gons, $4\mid d$: $\tan R^*_{d,\RP}=1/\cos(\pi/d)$ & cube faces (one of each antipodal pair), unique & 48 & from six $d$-gons on $S^2$ (Thm.~\ref{thm:ngon56}; Remark~\ref{rem:rp2fromS2}) \\
+$\RP$, $N=4$ & $d$-gons, $3\mid d$: $\tan R^*_{d,\RP}=1/(\sqrt2\cos(\pi/d))$ & centers at the cube vertices; octahedron for $d=3$; unique & 48 & non-Lean proof from the four-line theorem \cite{FejesToth65,CGKLT} (Prop.~\ref{prop:rp2fourfive}); $d=3$ Lean (Thm.~\ref{thm:rp2n4}) \\
+$\RP$, $N=5$ & $d$-gons, $5\mid d$: $\tan R^*_{d,\RP}=(\sqrt5-1)/(2\cos(\pi/d))$; pentagons: $\tan R^*_{5,\RP}=3-\sqrt5$ & centers at ten icosahedron vertices; for $d=5$ the dodecahedron minus an antipodal pair of faces; unique & 20 & non-Lean proof from the five-line theorem \cite{FejesToth65,CGKLT} (Prop.~\ref{prop:rp2fourfive}) \\
+$\RP$, $N=6$ & $d$-gons, $5\mid d$: $\tan R^*_{d,\RP}=(\sqrt5-1)/(2\cos(\pi/d))$ & dodecahedron faces (one of each antipodal pair), unique & 120 & from twelve $d$-gons on $S^2$ (Thm.~\ref{thm:ngon1112}; Remark~\ref{rem:rp2fromS2}) \\
+$\RP$, $N=7$ & $d$-gons, $12\mid d$: $\tan R^*_{d,\RP}=(\sqrt3-1)/(\sqrt2\cos(\pi/d))$; $R^*_{12,\RP}\approx28.1868\dg$, $R^*_{24,\RP}\approx27.5693\dg$; strictly smaller bound for $12\nmid d$ & centers at the cube vertices and face centers, unique & 48 & non-Lean proof from the seven-line theorem \cite{CHS96,CohnWoo12,CGKLT} (Thm.~\ref{thm:rp2seven}) \\
+$\RP$, $N=8$--$12$ & $d$-gons: line bound \eqref{eq:linebound} not attained for any $d$ & --- & --- & from \cite{CGKLT} and an exact algebraic check (Remark~\ref{rem:rp2noeight}) \\
 \end{longtable}
 \endgroup
 
@@ -2206,8 +2523,14 @@ $\mathbb{Q}(\sqrt3)$ and $\mathbb{Q}(\sqrt2,\sqrt\tau)$. Long searches were spli
 several workstations. The recent runs record the hashes of their code and inputs. The $N=5$ global search was written
 in Lean and run with \code{native\_decide}. The formal proofs use the Lean~4 proof assistant, version $4.35.0$-rc2, with the Mathlib library at the commit
 pinned in the repository (\code{lean/lake-manifest.json}). The packing theorems depend only on Lean's standard axioms \code{propext},
-\code{Classical.choice}, and \code{Quot.sound}, except that the $N=5$ bound and uniqueness also depend on the
-\code{native\_decide} computations of Section~\ref{sec:n5}. There is no \code{sorry} in the proof files.
+\code{Classical.choice}, and \code{Quot.sound}, except that the $N=5$ and $N=6$ bounds and uniqueness, and the exact theorem for four squares, also depend on
+\code{native\_decide} computations (Sections~\ref{sec:n5}, \ref{sec:n6}, and~\ref{sec:sq4}). The $N=6$ proof (directory
+\code{lean-n6}) is a separate Lean project on Lean~4.36 that uses the interval-arithmetic library realfp
+(\url{https://github.com/schlafly1/realfp}); its certificates are checked in the \code{c} and \code{iv} trust models.
+The exact four-squares proof (directory \code{lean-n4}) is a separate Lean~4.36 project whose certificates are checked
+in the \code{lean} trust model, by pure-Lean checkers with no C code. The trust models \code{kernel}, \code{lean},
+\code{iv}, and \code{c} are defined in \code{docs/TRUST\_MODELS.md} of realfp. There is no \code{sorry} in the proof
+files.
 
 The GitHub repository \url{https://github.com/schlafly1/sphere-packing} contains the Lean sources, with the Lean toolchain and the
 Mathlib version pinned, and the instructions for checking them (\code{VERIFY.md}): the \code{lake build}
@@ -2215,7 +2538,8 @@ commands, a script that prints the axioms of every main theorem, the Comparator 
 statement files with the proofs, and, for $N=5$, a script that restores the \code{native\_decide} sources and the
 commands to rebuild them, with their time and memory needs. It also contains the programs, certificates, and logs
 behind the numerical and computer-assisted results, a table of Lean declarations with their axioms, and the
-technical manuscripts \cite{ManN234,ManN5,ManSquares,ManNGonLean}. The Lean proofs of Theorem~\ref{thm:pent3} on three pentagons
+technical manuscripts \cite{ManN234,ManN5,ManSquares,ManNGonLean,ManN6,ManSq4Cert}. The numerical checks for the
+regular polygons in $\RP$ of Section~\ref{sec:rp2ngon} are in \code{programs/rp2\_line\_polygons/}. The Lean proofs of Theorem~\ref{thm:pent3} on three pentagons
 (\code{PentagonN3}), Theorems~\ref{thm:three-even} and~\ref{thm:three-odd} on three regular $d$-gons (\code{NGonN3}, described in \cite{ManNGonLean}), Theorems~\ref{thm:ngon4} and~\ref{thm:ngon56} on four, five, and six regular $d$-gons and the case $N=2$ (\code{lean/NGonN3/Many}), the results for $\RP$ in
 Section~\ref{sec:rp2} (directory \code{lean/RP2}), five squares (\code{lean/SphereTriangles/SquaresN5.lean},
 Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}; local non-maximality in \code{N19Local.lean}. The strict local maximum of Theorem~\ref{thm:n19max} in \code{lean/N19Opt}, ending in \code{Kz/Attained.lean}), and the
@@ -2301,6 +2625,19 @@ H.~Cohn, \emph{Table of spherical codes}, \url{https://spherical-codes.org}.
 \bibitem{CohnArchive}
 H.~Cohn, \emph{Table of spherical codes}, archived dataset, MIT DSpace (2024), \url{https://dspace.mit.edu/handle/1721.1/153543}.
 
+\bibitem{CGKLT}
+H.~Cohn, J.~G\'omez-Serrano, L.~Kryvonos, L.~Liehr, and M.~A. Taylor, \emph{Small real projective codes}, preprint,
+November 29, 2026, hexagon:2611.01288, \url{https://hexagonmath.org/pdf/2611.01288v1}. Lean code:
+\url{https://github.com/henrycohn/line-packings}.
+
+\bibitem{CohnWoo12}
+H.~Cohn and J.~Woo, \emph{Three-point bounds for energy minimization}, J. Amer. Math. Soc. \textbf{25} (2012),
+929--958, \url{https://doi.org/10.1090/S0894-0347-2012-00737-1}.
+
+\bibitem{CHS96}
+J.~H. Conway, R.~H. Hardin, and N.~J.~A. Sloane, \emph{Packing lines, planes, etc.: packings in Grassmannian
+spaces}, Experiment. Math. \textbf{5} (1996), 139--159.
+
 \bibitem{Danzer86}
 L.~Danzer, \emph{Finite point-sets on $S^2$ with minimum distance as large as possible}, Discrete Math. \textbf{60}
 (1986), 3--66, \url{https://doi.org/10.1016/0012-365X(86)90002-6}.
@@ -2308,6 +2645,10 @@ L.~Danzer, \emph{Finite point-sets on $S^2$ with minimum distance as large as po
 \bibitem{FejesToth43}
 L.~Fejes T\'oth, \emph{\"Uber eine Absch\"atzung des k\"urzesten Abstandes zweier Punkte eines auf einer
 Kugelfl\"ache liegenden Punktsystems}, Jber. Deutsch. Math.-Verein. \textbf{53} (1943), 66--68.
+
+\bibitem{FejesToth65}
+L.~Fejes T\'oth, \emph{Distribution of points in the elliptic plane}, Acta Math. Acad. Sci. Hungar. \textbf{16}
+(1965), 437--440, \url{https://doi.org/10.1007/BF01904849}.
 
 \bibitem{GrokTammes}
 Grokipedia, \emph{Tammes problem}, \url{https://grokipedia.com/page/tammes_problem}.
@@ -2335,6 +2676,13 @@ spherical triangles on $S^2$}, manuscript, October 2026 (\code{manuscripts/n234-
 \bibitem{ManN5}
 R.~Schlafly, \emph{A sharp bound for packing five congruent equilateral spherical triangles on the unit sphere},
 manuscript, November 2026 (\code{manuscripts/n5-triangles.tex}).
+
+\bibitem{ManN6}
+R.~Schlafly, \emph{Six congruent equilateral triangles on the sphere: a formally verified optimality proof},
+manuscript, December 2026 (\code{n6/manuscript/n6-triangles.tex}).
+\bibitem{ManSq4Cert}
+R.~Schlafly, \emph{Four congruent regular spherical squares: exact optimality, formalized in Lean}, manuscript,
+December 2026 (\code{manuscripts/four-squares-certified/four\_squares\_certified.tex}).
 
 \bibitem{ManSquares}
 R.~Schlafly, \emph{Congruent regular spherical squares for $N=3$ and $N=4$}, manuscript, November 2026
