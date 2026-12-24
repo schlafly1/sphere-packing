@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Generate FourSqRealfp/Pilot4c (realfp's campaign theorem, about 59 MB, not committed) from a
 # complete realfp four-squares campaign directory (format 4c, the w2 settings of
-# realfp grid/pilot/foursq/run_widest.sh), with realfp's own checker scripts at 7920c89.
+# foursq/run_widest.sh, formerly realfp grid/pilot/foursq/run_widest.sh), with realfp's own checker scripts at 7920c89.
 # Usage: gen_pilot.sh CAMPAIGN_DIR [REALFP_CHECKOUT]
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

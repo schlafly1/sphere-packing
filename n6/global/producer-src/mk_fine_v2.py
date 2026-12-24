@@ -1,5 +1,5 @@
 import numpy as np, hashlib, shutil, sys, os
-os.chdir((os.environ['N6PROTO'] + '/producer')); sys.path.insert(0, (os.environ['REALFP'] + '/grid/n6')); from n6ref import bits
+os.chdir((os.environ['N6PROTO'] + '/producer')); sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'realfp'))); from n6ref import bits   # n6ref.py: this repository's n6/realfp/ (formerly realfp grid/n6/)
 z = np.load('data/fine/cert/lower_v2.npz')
 shutil.copy('data/fine/tab_fine_v1.f64', 'data/fine/tab_fine_v2.f64')
 V = np.memmap('data/fine/tab_fine_v2.f64', '<f8', 'r+', shape=(4800, 4800)); V[z['I'], z['J']] = z['L']; V.flush()
@@ -22,3 +22,4 @@ L = open('data/near25/n6_w25.problem').read().split('\n'); t = [n for n, l in en
 L.insert(t + 1, 'refine %s 4800 4800 4' % sha); open('data/fine/n6_w25_fine.problem', 'w').write('\n'.join(L))
 for f in ['data/fine/tab_fine_v2.refine', 'data/fine/tab_fine_v2.f64', 'data/fine/n6_w25_fine.problem']: print(f, hashlib.sha256(open(f, 'rb').read()).hexdigest())
 print('refine body sha', sha, 'C lines checked', chk, 'changed cells', len(z['I']))
+   # n6ref.py: this repository's n6/realfp/ (formerly realfp grid/n6/)

@@ -39,8 +39,8 @@ lake build FourSqRealfp.Axioms
 ```
 
 `setup.sh` takes `REALFP_PACKAGES=DIR` to reuse an already built Lake `packages` directory of
-realfp's `RealFPMathlib` at the same revisions.  The campaign is the `w2` run of realfp's
-`grid/pilot/foursq/run_widest.sh`; `gen_pilot.sh` first runs realfp's
+realfp's `RealFPMathlib` at the same revisions.  The campaign is the `w2` run of
+`foursq/run_widest.sh` (formerly realfp's `grid/pilot/foursq/run_widest.sh`, unchanged since `7920c89`); `gen_pilot.sh` first runs realfp's
 `grid/campaign_chain_check.py` (it must report `"ok": true`).  The campaign directory must also contain
 `MANIFEST.sha256` and `manifest.tsv`, written by `realfp-grid campaign manifest DIR` after
 `run_widest.sh` finishes; without them `gen_pilot.sh` fails.

@@ -83,17 +83,18 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    bulk stage to shards A..B-1, so the work can be split across machines. If a data release exists,
    `sh ../n6/scripts/fetch_assets.sh DATA_DIR` gives the same two directories.
 
-4. **Generate realfp's campaign modules.** These are gitignored in realfp. Run from the realfp checkout:
+4. **Generate realfp's campaign modules.** These are gitignored in realfp. The generators, formerly realfp's `grid/n6/`,
+   are now in this repository, `n6/realfp/`. Run from the realfp checkout:
    ```sh
    cd .lake/packages/realfp_mathlib
-   python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib   # TabGen, 53 files
-   python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib   # FineGen, 69 files
-   python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk                                                         # NDGen, 1,413 modules, about 30 s, 1 GB RAM
+   python3 ../../../../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib   # TabGen, 53 files
+   python3 ../../../../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib   # FineGen, 69 files
+   python3 ../../../../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk                                                         # NDGen, 1,413 modules, about 30 s, 1 GB RAM
    cd ../../..
    ```
    Each generator stops on any SHA-256 mismatch: the table format sha `9c8719bd…`, the refinement body sha
    `42be4b53…`, and every manifest, root list and chunk. The job files are committed (`global/data/`). They can also be rebuilt
-   with `grid/n6/tab.py jobs` and `grid/n6/fine_jobs.py` (see realfp's `docs/N6-tabcert.md` and
+   with `n6/realfp/tab.py jobs` and `n6/realfp/fine_jobs.py` (formerly realfp `grid/n6/`; see realfp's `docs/N6-tabcert.md` and
    `docs/N6-fine.md`). This needs realfp's `realfp-grid` binary, and byte identity of rebuilt job files has not been tested.
 
 5. **Local certificate.**
@@ -133,7 +134,7 @@ Lean checks the certificates, so you do not need to regenerate them to check the
 
   | stage | what | cost |
   |---|---|---|
-  | problem | checks `global/n6.problem` against realfp's `grid/n6/n6.problem` (sha256 `2e4c4f99…`, emitted by Lean) and derives the 2.5° problem | seconds |
+  | problem | checks `global/n6.problem` (sha256 `2e4c4f99…`, emitted by Lean; identical to realfp's former `grid/n6/n6.problem`, which is also compared when the realfp clone has it) and derives the 2.5° problem | seconds |
   | tables | unpacks and checks `global/data/`, builds the dense float64 tables the producers read | seconds |
   | bulk | pass 0 (`n6prod --top 20 --depth 0` on box0, then `mkchunk.py`), then 187 shards of 250 roots, node cap 10^7 | pass 0: 235 s; shards: 635,114,394 nodes, about 13.7 CPU h |
   | cap | the 5 capped roots without a cap | 71,244,489 nodes, about 1.5 CPU h (root 13283: 850 s) |

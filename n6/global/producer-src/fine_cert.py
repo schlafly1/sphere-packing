@@ -5,7 +5,14 @@ Fine cell (I, J) of the N = 4800 grid: box a in [RD(I*hlo_f), RU((I+1)*hhi_f)], 
 usage: fine_cert.py CELLS.i32 VALUES.f64(dense 4800^2) OUT.npz [--threads K] [--chunk C]
 Writes OUT.npz: I, J, L (the value certified), ok (bool), cert_hex_len; failures listed. Restartable per chunk (OUT.parts/)."""
 import sys, os, argparse, subprocess, hashlib, numpy as np
-REPO = os.environ['REALFP']; sys.path.insert(0, REPO + '/grid/n6')
+REPO = os.environ['REALFP']
+def _n6_helpers():
+    # realfp's former grid/n6/ (tab.py, n6ref.py) now lives in this repository, n6/realfp/;
+    # fall back to REALFP/grid/n6 when REALFP is an older realfp checkout that still has it.
+    here = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'realfp'))
+    old = os.path.join(os.environ.get('REALFP', ''), 'grid', 'n6')
+    return here if os.path.isfile(os.path.join(here, 'n6ref.py')) else old
+sys.path.insert(0, _n6_helpers())
 from tab import cell_box, qs_template, header_vals, fnv64
 from n6ref import bits, unbits
 ap = argparse.ArgumentParser(); ap.add_argument('cells'); ap.add_argument('values'); ap.add_argument('out'); ap.add_argument('--threads', type=int, default=8); ap.add_argument('--chunk', type=int, default=4000)

@@ -101,7 +101,10 @@ def setup():
 PROB = G + '/n6.problem'; PROBF = G + '/n6_w25_fine.problem'; PROBW = WX + '/n6_w25.problem'
 def problem():
     assert fsha(PROB) == PROBLEM_SHA, 'n6.problem sha256'
-    assert fsha(WR + '/grid/n6/n6.problem') == PROBLEM_SHA, 'realfp grid/n6/n6.problem differs from n6/global/n6.problem'
+    # realfp's former grid/n6/n6.problem (identical to n6/global/n6.problem, so not copied again) is only compared if present:
+    # realfp no longer ships it, and the pinned 10a6f77 clone still has it.
+    if os.path.exists(WR + '/grid/n6/n6.problem'):
+        assert fsha(WR + '/grid/n6/n6.problem') == PROBLEM_SHA, 'realfp grid/n6/n6.problem differs from n6/global/n6.problem'
     assert fsha(PROBF) == FINEPROB_SHA, 'n6_w25_fine.problem sha256'
     lines = open(PROBF, 'rb').read().split(b'\n'); w25 = b'\n'.join(l for l in lines if not l.startswith(b'refine '))
     assert sha(w25) == W25_SHA, 'derived n6_w25.problem sha256'; open(PROBW, 'wb').write(w25)

@@ -85,7 +85,8 @@ git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
 | `lean-realfp/` sources, `setup.sh`, `gen_pilot.sh`, README | yes, on `main` |
 | `lean/FourSquares/` reduction | yes, on `main` |
 | realfp `7920c89` | yes, reachable from realfp `main` |
-| realfp campaign tool and scripts (`grid/build.sh`, `grid/pilot/foursq/run_widest.sh`, `grid/campaign_chain_check.py`, `grid/campaign_lean.py`) | yes, in realfp at `7920c89` |
+| realfp campaign tool and scripts (`grid/build.sh`, `grid/campaign_chain_check.py`, `grid/campaign_lean.py`) | yes, in realfp at `7920c89` |
+| `lean-realfp/foursq/run_widest.sh` (formerly realfp `grid/pilot/foursq/run_widest.sh`) | yes, in this repository |
 | the campaign data `w2` itself | **no**: not stored in either repository. Regenerate it (step 2). |
 | checksums of the original `w2` chunk files | **no** (only the problem file sha256 `8b89b33b…b446`, checked by `run_widest.sh`) |
 | recorded `#print axioms` output | yes, `lean-realfp/audit/print_axioms_output.txt` (December 16, 2026; see step 5) |
@@ -108,7 +109,7 @@ git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
    ```sh
    cd .lake/realfp
    bash grid/build.sh                                   # builds grid/build/realfp-grid (about 15 s, CPU only without nvcc)
-   bash grid/pilot/foursq/run_widest.sh /ABSOLUTE/PATH/w2 30
+   bash ../../foursq/run_widest.sh /ABSOLUTE/PATH/w2 30
    grid/build/realfp-grid campaign manifest /ABSOLUTE/PATH/w2   # writes MANIFEST.sha256 and manifest.tsv
    cd ../..
    ```
@@ -119,7 +120,7 @@ git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
 
    Use `bash`, not `sh`: `grid/build.sh` has a bash shebang. The second argument is the number of
    parallel jobs. The original run took 1 h 49 min on 32 threads with 30 jobs. On 8 cores, expect longer.
-   A quick test of the scripts: `bash grid/pilot/foursq/run_widest.sh DIR 4 --shard 0/1024` runs 4 of the
+   A quick test of the scripts: `bash ../../foursq/run_widest.sh DIR 4 --shard 0/1024` runs 4 of the
    4096 chunks (about 83 s here) and stops with the other 4092 missing. The Lean steps need a complete campaign.
 
    The campaign does not have to be bit-identical to the original: Lean checks whatever campaign is
@@ -210,12 +211,13 @@ The detailed version is [`n6/README.md`](n6/README.md), section "Replicating the
    stage across machines. The optional release `n6-data-v1` that `fetch_assets.sh` would download does
    not exist; regeneration makes it unnecessary.
 
-3. **Generate realfp's campaign modules**, from the realfp checkout:
+3. **Generate realfp's campaign modules**, from the realfp checkout (the generators, formerly realfp's
+   `grid/n6/`, are now in this repository, `n6/realfp/`):
    ```sh
    cd .lake/packages/realfp_mathlib
-   python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib
-   python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib
-   python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk
+   python3 ../../../../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib
+   python3 ../../../../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib
+   python3 ../../../../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk
    cd ../../..
    ```
    See realfp's [`docs/n6-rebuild.md`](https://github.com/schlafly1/realfp/blob/main/docs/n6-rebuild.md)
@@ -286,7 +288,7 @@ Run these in `lean-n6/`; the choice (2) builds belong in a separate checkout. Th
 All choices use the same realfp pin, `e1cf52c` on realfp `main`, which `lean-n6/lakefile.lean` requires.
 Compared with the earlier pin `d098711`, `e1cf52c` adds the pure-Lean checkers for all three certificate formats
 (W: `checkGridWPureF`; format 4/4c: `checkGridVPureF`; format 5: `checkGridXPureF`), the tape validator, the
-`--pure` / `--backend-guard` options of the generators `grid/n6/gen_tabcert.py`, `gen_finecert.py` and
+`--pure` / `--backend-guard` options of the generators `gen_tabcert.py`, `gen_finecert.py` and
 `gen_ndfull.py`, and the opt-in assemblies `RealFPGridN6TabCertPure`, `RealFPGridN6FineCertPure` and
 `RealFPGridN6NDFullPure`, plus documentation and experimental files. The C checkers themselves are unchanged.
 
@@ -438,9 +440,9 @@ Steps:
 2. Generate the pure modules in the realfp checkout, from `lean-n6/`:
    ```sh
    cd .lake/packages/realfp_mathlib
-   python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib --pure
-   python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib --pure
-   python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk --pure
+   python3 ../../../../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib --pure
+   python3 ../../../../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib --pure
+   python3 ../../../../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk --pure
    cd ../../..
    ```
    They go to `RealFPMathlib/RealFPGridN6{Tab,Fine,ND}GenPure/` and check the same certificate inputs as the
