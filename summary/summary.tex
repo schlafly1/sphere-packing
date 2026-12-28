@@ -70,7 +70,7 @@ triangles, \(N=3\) & \(\theta^*=120\dg\), two classes & Lean, unconditional \\
 triangles, \(N=4\) & \(\theta^*=120\dg\), regular tetrahedron, unique as a vertex set & Lean, unconditional. The Lean bound does not use Girard \\
 triangles, \(N=5\) & \(\theta^*=\arccos(-1/7)\approx 98.2132\dg\), unique & existence is Lean, unconditional. The bound and uniqueness are Lean, modulo \code{native\_decide} \\
 triangles, \(N=6\) & candidate \(\theta\approx 96.0002279\dg\) & local floating-point certificate. The global search at the candidate angle is unfinished \\
-triangles, \(N=7\) & conjectured \(\theta^*=90\dg\), octahedron minus one triangle & conjecture. Not Lean. No saved \(N=7\) search log \\
+triangles, \(N=7\) & conjectured \(\theta^*=90\dg\), octahedron minus one triangle & conjecture in this repository. Not Lean here. No saved \(N=7\) search log \\
 triangles, \(N=8\) & edge cosine \(0\), every equality packing is a twisted octahedron & Lean, unconditional \\
 triangles, \(N=19\) & \(72.02\dg<\theta^*\le72.63\dg\); icosahedron minus a face not optimal and not local & Lean, unconditional: \code{n19\_exists} and \code{N19Local.ico19\_not\_locally\_optimal}. Best numerical \(72.0289\dg\). Exact optimality open \\
 triangles, \(N=20\) & \(\theta^*=72\dg\), regular icosahedron, unique & area bound (a tiling); the bound is also Lean (\code{RP2.s2\_ico\_bound}). Uniqueness is a paper proof, not Lean \\
@@ -261,7 +261,8 @@ There is no saved \(N=7\) numerical search in this repository, in \code{results/
 The regular octahedron is eight congruent equilateral triangles of angle \(90\dg\), and \code{N8.n8\_sharp\_bound} places those eight with disjoint open interiors at edge cosine \(0\).
 Deleting one face leaves seven triangles at the same angle.
 The conjecture is that this packing is optimal, and that it is unique up to a rotation of the sphere which puts four of the triangles onto a tiling of one hemisphere, with the other three triangles rotations of one another in the opposite hemisphere.
-That uniqueness is not proved, and it is not a Lean theorem.
+That uniqueness is not proved in this repository, and it is not a Lean theorem here.
+An external proof of both parts of the seven-triangle conjecture was announced by Hekai Wu, \emph{Optimal packings of seven equilateral spherical triangles}, Hexagon:2612.06665v1 (December 23, 2026), \url{https://hexagonmath.org/2612.06665v1}, with Lean 4 sources at \url{https://github.com/WHK1453/seven-spherical-triangles/tree/1366b1cf2c3998a816a3e08e4e5e3629ad97d4d5}.
 The right-hand picture in Figure~\ref{fig:n8} is this configuration.
 
 \begin{figure}[H]
@@ -269,7 +270,7 @@ The right-hand picture in Figure~\ref{fig:n8} is this configuration.
 \includegraphics[width=\textwidth]{fig_n7_n8.pdf}
 \caption{Left: the regular octahedron, the corner-to-corner case of the \(N=8\) classification.
 Right: one face removed.
-The right-hand picture is the conjectured \(N=7\) packing, an octahedron with one face removed. Optimality is not proved.}
+The right-hand picture is the conjectured \(N=7\) packing, an octahedron with one face removed. Optimality is not proved in this repository.}
 \label{fig:n8}
 \end{figure}
 
