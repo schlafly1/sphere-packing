@@ -85,6 +85,6 @@ Lean (`lean/RP2`): sharp bounds for \(N=1,2,3,4,10\), the classifications for \(
 
 1. Finish a global search for six triangles at the candidate angle.
 2. Prove \(R_{\mathrm{opt}}(4)=R^*\) for squares, or prove that the gap \(R^*<R<R_T\) outside the local neighborhood is empty.
-3. Prove or refute the conjecture for seven triangles (the octahedron minus a face) and for nine triangles on \(\mathrm{RP}^2\).
+3. Prove or refute the conjecture for seven triangles (the octahedron minus a face) and for nine triangles on \(\mathrm{RP}^2\). An external proof of both parts of the seven-triangle conjecture was announced by Hekai Wu, [*Optimal packings of seven equilateral spherical triangles*](https://hexagonmath.org/2612.06665v1) (Hexagon:2612.06665v1, December 23, 2026); Lean 4 sources: [WHK1453/seven-spherical-triangles at commit `1366b1c`](https://github.com/WHK1453/seven-spherical-triangles/tree/1366b1cf2c3998a816a3e08e4e5e3629ad97d4d5).
 4. Formalize the paper uniqueness proofs (twenty triangles, ten triangles on \(\mathrm{RP}^2\), five squares) and the strictness results for four, five, and six \(n\)-gons.
 5. Choose a journal. The repository is under the Apache License 2.0 (`LICENSE`). Copyright (c) 2026 Roger Schlafly.
