@@ -373,7 +373,7 @@ for eleven pentagons (Sections~\ref{sec:tilings} and~\ref{sec:gaps}).
 \includegraphics[width=0.78\textwidth]{fig_bounds.pdf}
 \caption{Upper bounds on $\theta^*(N)$ for triangles from area \eqref{eq:area} and from inscribed circles
 \eqref{eq:tammes}, together with the angles of Table~\ref{tab:summary}. The mark for $N=6$ is the maximum
-(Theorem~\ref{thm:n6}). The mark for $N=7$ is not a theorem: it is a lower bound that we conjecture to be the
+(Theorem~\ref{thm:n6}). The mark for $N=7$ is not a theorem of this paper: it is a lower bound that we conjecture to be the
 maximum.}
 \label{fig:bounds}
 \end{figure}
@@ -1337,7 +1337,7 @@ these caps cannot be turned to attain the inscribed-cap bound (Remark~\ref{prop:
 \label{fig:eight-caps}
 \end{figure}
 
-\subsection{Seven triangles: a conjecture}
+\subsection{Seven triangles}
 
 Removing one face from the octahedral tiling gives seven triangles with $\theta=90\dg$ (Figure~\ref{fig:n78}),
 so $\theta^*(7)\ge90\dg$. The area bound gives only $\theta^*(7)\le94.29\dg$. In our earlier numerical experiments,
@@ -1352,9 +1352,13 @@ triangles tiling one hemisphere and three triangles in the opposite hemisphere, 
 The conjectured maximum is not unique in the strict sense. In the octahedron minus one face, the three triangles of
 the incomplete hemisphere share its pole as a vertex, and one of them can be turned about that pole into the empty
 space, exactly as for the hemisphere packings of three triangles below. So uniqueness can only hold up to such
-motions inside the incomplete hemisphere. Neither part of Conjecture~\ref{conj:n7} is proved, and neither is a Lean
-theorem. Theorem~\ref{thm:hemi} is a natural ingredient: if $\theta>90\dg$, then each closed hemisphere contains at
-most one whole triangle. The obstruction to a proof is that neither general bound is close to $90\dg$. The
+motions inside the incomplete hemisphere. Neither part of Conjecture~\ref{conj:n7} is proved in this paper, and neither is a Lean
+theorem here. An external proof of both parts of Conjecture~\ref{conj:n7} was announced by Hekai Wu,
+\emph{Optimal packings of seven equilateral spherical triangles}, Hexagon:2612.06665v1 (December 23, 2026)
+\cite{WuSeven}, with Lean~4 (v4.29.0) sources. The announcement is labeled by its author as primarily
+AI-generated and includes a Lean formalization; we have not checked it.
+For a proof in this paper, Theorem~\ref{thm:hemi} is a natural ingredient: if $\theta>90\dg$, then each closed hemisphere contains at
+most one whole triangle. The obstruction to such a proof is that neither general bound is close to $90\dg$. The
 inscribed-circle bound does not help: the Tammes maximum for $7$ points has minimum distance about $77.87\dg$
 \cite{SchutteWaerden}, so \eqref{eq:tammes} only gives $\theta^*(7)\le95.30\dg$, weaker than the area bound
 $94.29\dg$, and by Theorem~\ref{thm:seven} triangles do not attain it, since $18\nmid3$. A proof would have to control the contacts of packings
@@ -1366,7 +1370,7 @@ bound.
 \centering
 \includegraphics[width=\textwidth]{fig_n7_n8.pdf}
 \caption{Left: the regular octahedron ($N=8$, $\theta=90\dg$), the corner-to-corner case of Theorem~\ref{thm:n8}.
-Right: one face removed, the conjectured maximum for $N=7$. Maximality for $N=7$ is not proved.}
+Right: one face removed, the conjectured maximum for $N=7$. Maximality for $N=7$ is not proved in this paper.}
 \label{fig:n78}
 \end{figure}
 
@@ -2406,7 +2410,7 @@ triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & 24 & Lean, 
 triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & 6 & existence Lean; bound and uniqueness Lean, modulo \code{native\_decide} (a search run inside Lean; Sec.~\ref{sec:n5}) \\
 \quad local maxima & \emph{numerical: $97.6284\dg$, $97.6247\dg$} & asymmetric A, B (Sec.~\ref{sec:n5}) & 1; 1 & numerical only, not certified \\
 triangles, $N=6$ & $\theta^*=\theta^*_6\approx96.0002279\dg$, unique & twisted $D_3$ antiprism & 6 & Lean, modulo \code{native\_decide} (Thm.~\ref{thm:n6}; \cite{ManN6}) \\
-triangles, $N=7$ & \emph{conjectured $\theta^*=90\dg$} & octahedron minus one face & 6 & conjecture \\
+triangles, $N=7$ & \emph{conjectured $\theta^*=90\dg$} & octahedron minus one face & 6 & conjecture in this paper; external proof announced \cite{WuSeven}, not checked here \\
 triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & 48, 16, or 8 & Lean, unconditional \\
 triangles, $N=19$ & $72.0289\dg<\theta^*\le72.632\dg$; \emph{conjectured $\theta^*=\theta_s\approx72.0289377397\dg$} & exact packing; $C_3$ strict local maximum & 3 & exact packing beating $72\dg$: Lean; strict local maximum in an explicit collar: Lean (Thm.~\ref{thm:n19max}); upper bound: area; global maximality: conjecture (Conj.~\ref{conj:n19}) \\
 triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & 120 & area bound (tiling). The bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness a non-Lean proof (Thm.~\ref{thm:n20}), not Lean \\
@@ -2644,6 +2648,10 @@ Phys. Eng. Sci. \textbf{457} (2001), 1043--1058, \url{https://doi.org/10.1098/rs
 
 \bibitem{WikiTammes}
 Wikipedia, \emph{Tammes problem}, \url{https://en.wikipedia.org/wiki/Tammes_problem}.
+
+\bibitem{WuSeven}
+H.~Wu, \emph{Optimal packings of seven equilateral spherical triangles}, Hexagon:2612.06665v1
+(December 23, 2026), \url{https://hexagonmath.org/2612.06665v1}. Lean~4 (v4.29.0) sources:\\ \url{https://github.com/WHK1453/seven-spherical-triangles/tree/1366b1cf2c3998a816a3e08e4e5e3629ad97d4d5}.
 \end{thebibliography}
 
 {\tt email: jhass@ucdavis.edu} \\
