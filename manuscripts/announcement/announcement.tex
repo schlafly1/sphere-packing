@@ -56,9 +56,9 @@ We also find the first examples of local maxima, saddle points, and anti-optimum
 the repository at the git tag \code{arxiv-v1}). New in this version: the maximal packing of six triangles, proved in
 Lean modulo \code{native\_decide}, in the \code{c} and in the higher-trust \code{iv} trust models
 (Section~\ref{sec:n6}); the exact maximal packing of four squares, proved in Lean modulo \code{native\_decide} in the
-\code{lean} trust model, with no remaining hypothesis (Section~\ref{sec:sq4}); and maximal packings of seven regular
+\code{lean} trust model, with no remaining hypothesis (Section~\ref{sec:sq4}); maximal packings of seven regular
 $12k$-gons, four regular $3k$-gons, and five regular $5k$-gons in $\RP$, from the solution of the line-packing problem
-in $\mathbb{R}^3$ \cite{CGKLT} (Section~\ref{sec:rp2ngon}).}}
+in $\mathbb{R}^3$ \cite{CGKLT} (Section~\ref{sec:rp2ngon}); and the maximal packing of seven triangles, which was conjectured in version~1 and is proved by Wu \cite{WuSeven} (Section~\ref{sec:n7}).}}
 \end{center}
 
 \vspace*{2\baselineskip}
@@ -130,6 +130,7 @@ Our contribution to this problem includes the following:
  \item {\bf Five $d$-gons for $d$ even:} This follows from the five points Tammes problem. The bound is attained exactly when $d$ is even: by five squares (the cube minus a face), five hexagons, five octagons, five decagons, and so on. The maximal packings correspond to the partitions of $d$ into three parts, each at least $d/4$, so uniqueness depends on $d$: the maximum is unique for $d=4,6,10$, but there are two classes for $d=8$ and three for $d=12$ (Figures~\ref{fig:contrib}c and~\ref{fig:five-classes}).
  \item {\bf Five triangles:} There is a unique maximal configuration of five triangles, up to isometry and permutation. This configuration, shown in Figure~\ref{fig:n5}, has a closed form expression. The fact that it is maximal was proved by an extensive computation, run and checked inside Lean (with \code{native\_decide}, see Section~\ref{sec:n5}; Figure~\ref{example2}).
  \item {\bf Six triangles:} There is a unique maximal configuration of six triangles, up to congruence: a twisted triangular antiprism with symmetry group $D_3$ and interior angle $\theta^*_6\approx96.0002279\dg$ (Figure~\ref{fig:n6}). It has no simple closed form. Maximality and uniqueness are proved in Lean, again with \code{native\_decide}, in the \code{c} and \code{iv} trust models (Section~\ref{sec:n6}).
+ \item {\bf Seven triangles:} The octahedron minus one face is a maximal packing of seven triangles, and $\theta^*(7)=90\dg$. In every maximal packing, four triangles share a vertex and tile a hemisphere. This was conjectured in version~1 of this paper (Conjecture~5.12) and proved by Wu \cite{WuSeven}. The proof includes a Lean~4 formalization in its own repository, not checked as part of this paper (Section~\ref{sec:n7}).
  \item {\bf Four squares:} There is a unique maximal configuration of four squares, up to congruence: the exact $D_{2d}$ packing with circumradius $R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$ (Figure~\ref{fig:sqn4}). Maximality, local and global, and uniqueness are proved in Lean with \code{native\_decide}, in the \code{lean} trust model (Section~\ref{sec:sq4}).
 \item {\bf Six $d$-gons for $d=4k$}: In addition to the Platonic cube, examples of this case include six octagons and six 12-gons. It follows from the  solution of the six points Tammes problem. The maximal packing is unique (Figure~\ref{fig:contrib}d).
 \item {\bf Seven $d$-gons for $d=18k$}: Examples are seven 18-gons and seven 36-gons. It follows from the  solution of the seven points Tammes problem, whose equilateral contact triangles have angles of exactly $80\dg$. The maximal packing is unique (Figures~\ref{fig:contrib}e and~\ref{fig:seven}).
@@ -139,6 +140,8 @@ Our contribution to this problem includes the following:
  \item  {\bf Two and three triangles on the projective plane:} Packings of the real projective plane can be viewed as packings of the sphere, with an antipodal symmetry. There are 2 types of maximal packings of 2 triangles and 3 types of maximal packings of 3 triangles on the projective plane. Within each type the triangles can still move, so these maxima are not unique. These are covered by 4 and 6 triangles on the sphere with antipodal symmetry (Figures~\ref{fig:contrib}g, \ref{fig:rp2n2}, and~\ref{fig:rp2types}).
  \item {\bf Seven $d$-gons on the projective plane for $d=12k$:} Examples are seven 12-gons and seven 24-gons in $\RP$. This follows from the solution of the problem of packing seven lines through the origin in $\mathbb{R}^3$ \cite{CHS96,CohnWoo12,CGKLT}, whose optimal lines are the four diagonals and the three face normals of a cube. The maximal packing is unique. The same argument gives four $3k$-gons and five $5k$-gons in $\RP$, but the optimal configurations of eight to twelve lines \cite{CGKLT} give nothing (Section~\ref{sec:rp2ngon}).
 \end{enumerate}
+
+All five cases of a Platonic solid minus one face are now settled. The tetrahedron minus one face ($N=3$ triangles, Theorem~\ref{thm:n3}), the cube minus one face ($N=5$ squares, Theorem~\ref{thm:sq5}), the octahedron minus one face ($N=7$ triangles, proved by Wu \cite{WuSeven}), and the dodecahedron minus one face ($N=11$ pentagons, Theorem~\ref{thm:pent11}) are maximal. The icosahedron minus one face ($N=19$ triangles, Theorem~\ref{thm:n19}) is not maximal.
 
 \begin{figure}[htbp]
 \centering
@@ -378,8 +381,7 @@ for eleven pentagons (Sections~\ref{sec:tilings} and~\ref{sec:gaps}).
 \includegraphics[width=0.78\textwidth]{fig_bounds.pdf}
 \caption{Upper bounds on $\theta^*(N)$ for triangles from area \eqref{eq:area} and from inscribed circles
 \eqref{eq:tammes}, together with the angles of Table~\ref{tab:summary}. The mark for $N=6$ is the maximum
-(Theorem~\ref{thm:n6}). The mark for $N=7$ is not a theorem: it is a lower bound that we conjecture to be the
-maximum.}
+(Theorem~\ref{thm:n6}). The mark for $N=7$ is the maximum, $\theta^*(7)=90\dg$, proved by Wu \cite{WuSeven}.}
 \label{fig:bounds}
 \end{figure}
 
@@ -951,7 +953,7 @@ at $c_i$ has its edge midpoints pointing to the neighbors of $c_i$. So each pent
 \end{proof}
 
 \subsection{Nineteen triangles: the icosahedron minus a face is not maximal}\label{sec:n19}
-The icosahedron packing of 20 triangles is maximal, and its bound is also a Lean theorem (\code{s2\_ico\_bound} and \code{s2\_ico\_packing}, Theorem~\ref{thm:rp2n10}). Removing one face might be thought to give a maximal 19-triangle packing, as removing a face from the tetrahedron, cube, and dodecahedron are maximal. However, it is not.
+The icosahedron packing of 20 triangles is maximal, and its bound is also a Lean theorem (\code{s2\_ico\_bound} and \code{s2\_ico\_packing}, Theorem~\ref{thm:rp2n10}). Removing one face might be thought to give a maximal 19-triangle packing, as removing a face from the tetrahedron, cube, octahedron, and dodecahedron gives a maximal packing. However, it is not.
 
 The 19-triangle packing has  $\theta=72\dg$. Proving it is not maximal cannot be done with the area bound, as it gives $\theta^*(19)\le60\dg+240\dg/19\approx72.632\dg$. The inscribed-circle bound does not help either: at $\theta=72\dg$ the inscribed circles have diameter $2r\approx41.81\dg$, while $19$ points can be spread with minimum distance above $45\dg$. 
 
@@ -1342,36 +1344,36 @@ these caps cannot be turned to attain the inscribed-cap bound (Remark~\ref{prop:
 \label{fig:eight-caps}
 \end{figure}
 
-\subsection{Seven triangles: a conjecture}
+\subsection{Seven triangles}\label{sec:n7}
 
 Removing one face from the octahedral tiling gives seven triangles with $\theta=90\dg$ (Figure~\ref{fig:n78}),
 so $\theta^*(7)\ge90\dg$. The area bound gives only $\theta^*(7)\le94.29\dg$. In our earlier numerical experiments,
 every random start for $N=7$ converged to a packing with $\theta=90\dg$ of this kind. No log of those runs is saved
 in the repository.
 
-\begin{conjecture}\label{conj:n7}
+\begin{theorem}[$N=7$ triangles, Wu]\label{conj:n7}
 $\theta^*(7)=90\dg$. Moreover, every maximal packing of seven triangles is, after a rotation of the sphere, four
 triangles tiling one hemisphere and three triangles in the opposite hemisphere, as in the octahedron minus one face.
-\end{conjecture}
+In every maximal packing, four triangles share a vertex and tile a hemisphere.
+\end{theorem}
 
-The conjectured maximum is not unique in the strict sense. In the octahedron minus one face, the three triangles of
+The maximum is not unique in the strict sense. In the octahedron minus one face, the three triangles of
 the incomplete hemisphere share its pole as a vertex, and one of them can be turned about that pole into the empty
 space, exactly as for the hemisphere packings of three triangles below. So uniqueness can only hold up to such
-motions inside the incomplete hemisphere. Neither part of Conjecture~\ref{conj:n7} is proved, and neither is a Lean
-theorem. Theorem~\ref{thm:hemi} is a natural ingredient: if $\theta>90\dg$, then each closed hemisphere contains at
-most one whole triangle. The obstruction to a proof is that neither general bound is close to $90\dg$. The
+motions inside the incomplete hemisphere. This was conjectured in version~1 of this paper (arXiv:2612.01131v1, Conjecture~5.12) and proved by Wu \cite{WuSeven}. Wu's proof includes a Lean~4 formalization, in its own repository; it is not checked as part of this paper, and it is not a Lean theorem of this repository. Theorem~\ref{thm:hemi} is a natural ingredient: if $\theta>90\dg$, then each closed hemisphere contains at
+most one whole triangle. The general bounds are not close to $90\dg$. The
 inscribed-circle bound does not help: the Tammes maximum for $7$ points has minimum distance about $77.87\dg$
 \cite{SchutteWaerden}, so \eqref{eq:tammes} only gives $\theta^*(7)\le95.30\dg$, weaker than the area bound
-$94.29\dg$, and by Theorem~\ref{thm:seven} triangles do not attain it, since $18\nmid3$. A proof would have to control the contacts of packings
+$94.29\dg$, and by Theorem~\ref{thm:seven} triangles do not attain it, since $18\nmid3$. Controlling the contacts of packings
 with $\theta$ slightly above $90\dg$, for instance by a computer search of the kind used for $N=5$, in a configuration
-space of dimension $18$. Our numerical searches are evidence about where local optimization converges, not an upper
+space of dimension $18$, was the apparent obstacle before Wu's proof. Our numerical searches are evidence about where local optimization converges, not an upper
 bound.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\textwidth]{fig_n7_n8.pdf}
 \caption{Left: the regular octahedron ($N=8$, $\theta=90\dg$), the corner-to-corner case of Theorem~\ref{thm:n8}.
-Right: one face removed, the conjectured maximum for $N=7$. Maximality for $N=7$ is not proved.}
+Right: one face removed, the maximal packing for $N=7$, proved by Wu \cite{WuSeven}.}
 \label{fig:n78}
 \end{figure}
 
@@ -2477,7 +2479,7 @@ triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & 24 & Lean, 
 triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & 6 & existence Lean; bound and uniqueness Lean, modulo \code{native\_decide} (a search run inside Lean; Sec.~\ref{sec:n5}) \\
 \quad local maxima & \emph{numerical: $97.6284\dg$, $97.6247\dg$} & asymmetric A, B (Sec.~\ref{sec:n5}) & 1; 1 & numerical only, not certified \\
 triangles, $N=6$ & $\theta^*=\theta^*_6\approx96.0002279\dg$, unique & twisted $D_3$ antiprism & 6 & Lean, modulo \code{native\_decide}, \code{c} and \code{iv} trust models (Thm.~\ref{thm:n6}; \cite{ManN6}) \\
-triangles, $N=7$ & \emph{conjectured $\theta^*=90\dg$} & octahedron minus one face & 6 & conjecture \\
+triangles, $N=7$ & $\theta^*=90\dg$ & octahedron minus one face & 6 & proved by Wu \cite{WuSeven}; Lean~4 formalization in Wu's repository, not checked as part of this paper \\
 triangles, $N=8$ & $\theta^*=90\dg$ & twisted octahedra; not unique & 48, 16, or 8 & Lean, unconditional \\
 triangles, $N=19$ & $72.0289\dg<\theta^*\le72.632\dg$; \emph{conjectured $\theta^*=\theta_s\approx72.0289377397\dg$} & exact packing; $C_3$ strict local maximum & 3 & exact packing beating $72\dg$: Lean; strict local maximum in an explicit collar: Lean (Thm.~\ref{thm:n19max}); upper bound: area; global maximality: conjecture (Conj.~\ref{conj:n19}) \\
 triangles, $N=20$ & $\theta^*=72\dg$ & regular icosahedron & 120 & area bound (tiling). The bound is also Lean (\code{s2\_ico\_bound}, Thm.~\ref{thm:rp2n10}); uniqueness a non-Lean proof (Thm.~\ref{thm:n20}), not Lean \\
@@ -2722,6 +2724,10 @@ Phys. Eng. Sci. \textbf{457} (2001), 1043--1058, \url{https://doi.org/10.1098/rs
 
 \bibitem{WikiTammes}
 Wikipedia, \emph{Tammes problem}, \url{https://en.wikipedia.org/wiki/Tammes_problem}.
+
+\bibitem{WuSeven}
+H.~Wu, \emph{Optimal packings of seven equilateral spherical triangles}, Hexagon:2612.06665v1
+(December 23, 2026), \url{https://hexagonmath.org/2612.06665v1}. Lean~4 (v4.29.0) sources:\\ \url{https://github.com/WHK1453/seven-spherical-triangles/tree/1366b1cf2c3998a816a3e08e4e5e3629ad97d4d5}.
 \end{thebibliography}
 
 {\tt email: jhass@ucdavis.edu} \\
