@@ -2,3 +2,13 @@
 cert64.txt
 scratch/
 certs/
+
+# Generated N=6 campaign/certificate modules (n6/realfp/gen_*.py)
+RealFPGridN6TabGen
+RealFPGridN6FineGen
+RealFPGridN6NDGen
+RealFPGridN6TabGenPure
+RealFPGridN6FineGenPure
+RealFPGridN6NDGenPure
+RealFPGridN6NDGenTape
+RealFPGridN6NDGenGpu

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # Generate N6/Psatz/Data.lean: kc tables, K0, d, object parameters for the b5 certificate.
-import pickle, json, itertools, sys
+import pickle, json, itertools, sys, os
 import numpy as np
 from fractions import Fraction as Fr
 import mpmath as mp
 mp.mp.dps = 50
-L25 = '/workspace/n6proto/local25/'
+# Input directory with frames.pkl (produced by n6/local/local25/frames.py); override with N6_LOCAL25.
+L25 = os.environ.get('N6_LOCAL25', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'n6', 'local', 'local25')) + '/'
 F = pickle.load(open(L25 + 'frames.pkl', 'rb'))
 def mpf(s):
     t = s.split('+/-')[0].strip('[] ')
@@ -133,5 +134,5 @@ if '--write' in sys.argv:
     out.append('def objSStr : String := ' + S([num15(v) for row in pS for G, k in row for v in (G, k)]))
     out.append('def remTStr : String := ' + S([int(t * 10 ** 6) for t in tm]))
     out.append('\nend N6.Psatz\n')
-    open('/var/tmp/n6lean/N6/Psatz/Data.lean', 'w').write('\n\n'.join(out))
+    open(os.environ.get('N6_PSATZ_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'N6', 'Psatz', 'Data.lean')), 'w').write('\n\n'.join(out))
     print('wrote Data.lean')

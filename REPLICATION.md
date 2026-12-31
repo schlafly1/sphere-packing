@@ -39,9 +39,9 @@ and the four-squares bound is also conditional on a paper lemma.
 | C toolchain | gcc (or cc/clang), `make` | gcc with libquadmath |
 | git, curl | yes | yes |
 | Python 3 | yes (standard library only) | Python 3 with numpy and mpmath (regenerating the campaign) |
-| elan / Lean | `leanprover/lean4:v4.36.0` (`lean-realfp/lean-toolchain`) | `leanprover/lean4:v4.36.0` (`lean-n6/lean-toolchain`) |
-| Mathlib | v4.36.0 (`fc4f59e`), through realfp | v4.36.0 (`fc4f59e`), through realfp |
-| realfp | commit `7920c89`, fetched by `lean-realfp/setup.sh` | commit `e1cf52c` (realfp `main`), fetched by Lake |
+| elan / Lean | `leanprover/lean4:v4.36.0` (`lean-realfp/lean-toolchain`) | `leanprover/lean4:v4.37.1` (`lean-n6/lean-toolchain`) |
+| Mathlib | v4.36.0 (`fc4f59e`), through realfp | v4.37.1 (`58f6e1a`), through realfp |
+| realfp | commit `7920c89`, fetched by `lean-realfp/setup.sh` | commit `1b64833` (realfp PR #7, `chore/move-n6-out`), fetched by Lake |
 | memory | the campaign build peaked at 5.7 GB | 16 GB |
 | disk | a few GB | about 25 GB, plus Mathlib |
 
@@ -199,9 +199,9 @@ The detailed version is [`n6/README.md`](n6/README.md), section "Replicating the
 1. **Toolchain and dependencies.**
    ```sh
    cd lean-n6
-   lake exe cache get          # Mathlib v4.36.0 oleans
+   lake exe cache get          # Mathlib v4.37.1 oleans
    ```
-   Lake checks out realfp `e1cf52c` under `.lake/packages/realfp_mathlib`.
+   Lake checks out realfp `1b64833` (head of realfp PR #7, `chore/move-n6-out`) under `.lake/packages/realfp_mathlib`.
 
 2. **Campaign data.**
    ```sh
@@ -211,18 +211,15 @@ The detailed version is [`n6/README.md`](n6/README.md), section "Replicating the
    stage across machines. The optional release `n6-data-v1` that `fetch_assets.sh` would download does
    not exist; regeneration makes it unnecessary.
 
-3. **Generate realfp's campaign modules**, from the realfp checkout (the generators, formerly realfp's
-   `grid/n6/`, are now in this repository, `n6/realfp/`):
+3. **Generate the campaign modules** into `lean-n6/`, from `lean-n6/` (the generators, formerly realfp's
+   `grid/n6/`, are in this repository, `n6/realfp/`; the last argument `.` is the output directory):
    ```sh
-   cd .lake/packages/realfp_mathlib
-   python3 ../../../../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib
-   python3 ../../../../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib
-   python3 ../../../../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk
-   cd ../../..
+   python3 ../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  .
+   python3 ../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs .
+   python3 ../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk
    ```
-   See realfp's [`docs/n6-rebuild.md`](https://github.com/schlafly1/realfp/blob/main/docs/n6-rebuild.md)
-   for inputs, sha256 values, and memory. It points to `n6/` in this repository for the campaign data and the
-   local certificate.
+   Inputs, sha256 values and memory are listed in [`n6/README.md`](n6/README.md) and [`n6/realfp/README.md`](n6/realfp/README.md).
+   Each generator stops on any sha256 mismatch.
 
 4. **Local certificate.**
    ```sh
@@ -238,8 +235,8 @@ The detailed version is [`n6/README.md`](n6/README.md), section "Replicating the
    Approximate times from `n6/README.md`: the campaign library about 69 min at 2 threads (3.9 GB peak per
    process), table and refinement certificates about 10 min, `N6.Local.Cert` (the `cert_ok` replay of the
    78 MB certificate) about 29 min, other modules a few minutes.
-   `lean-n6/scripts/lbuild.sh` and `lbuildr.sh` are memory-watchdog wrappers that `cd` into box
-   directories (`/var/tmp/n6lean`, `/var/tmp/n6merge-fresh/RealFPMathlib`). Plain `lake build` is enough.
+   `lean-n6/scripts/lbuild.sh` and `lbuildr.sh` are optional memory-watchdog wrappers that run in `lean-n6/`.
+   Plain `lake build` is enough.
 
 6. **Axioms.**
    ```sh
@@ -285,7 +282,7 @@ The three choices for replicating six triangles:
 
 Run these in `lean-n6/`; the choice (2) builds belong in a separate checkout. The details follow.
 
-All choices use the same realfp pin, `e1cf52c` on realfp `main`, which `lean-n6/lakefile.lean` requires.
+All choices use the same realfp pin, `1b64833` (realfp PR #7), which `lean-n6/lakefile.lean` requires.
 Compared with the earlier pin `d098711`, `e1cf52c` adds the pure-Lean checkers for all three certificate formats
 (W: `checkGridWPureF`; format 4/4c: `checkGridVPureF`; format 5: `checkGridXPureF`), the tape validator, the
 `--pure` / `--backend-guard` options of the generators `gen_tabcert.py`, `gen_finecert.py` and
@@ -437,15 +434,13 @@ nothing in `N6` imports them, so the default `lake build` and the published stat
 Steps:
 
 1. Campaign data, as in Section 3.3, step 2 (`n6/scripts/regenerate_campaign.sh DATA_DIR -j 8`).
-2. Generate the pure modules in the realfp checkout, from `lean-n6/`:
+2. Generate the pure modules into `lean-n6/`, from `lean-n6/`:
    ```sh
-   cd .lake/packages/realfp_mathlib
-   python3 ../../../../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib --pure
-   python3 ../../../../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib --pure
-   python3 ../../../../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk --pure
-   cd ../../..
+   python3 ../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  . --pure
+   python3 ../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs . --pure
+   python3 ../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk --pure
    ```
-   They go to `RealFPMathlib/RealFPGridN6{Tab,Fine,ND}GenPure/` and check the same certificate inputs as the
+   They go to `lean-n6/RealFPGridN6{Tab,Fine,ND}GenPure/` and check the same certificate inputs as the
    default generated modules. For choice (2), add `--backend-guard` to each command, so the generated modules
    fail to build unless `IV64_BACKEND=pure`; do not add it for choice (3).
 3. Local certificate: `sh scripts/fetch_local25w.sh`.

@@ -4,10 +4,9 @@
 Writes gitignored Lean modules that turn part of the N=6 bulk stage (pass-1 chunks of the 46,572 roots) into
 native_decide theorems, on the pattern of gen_tabcert.py. Generic check and soundness:
 RealFPGridND/Check.lean (ndRange, ndClosedOK, ndOpensOK) and RealFPGridNDSound/ND.lean (nd_sound_closed,
-nd_sound_opens) (formerly RealFPGridN6ND / RealFPGridN6NDSound; the generated modules still import those shims
-unless --generic-imports). The pair of Common modules is the N=6 layout of grid/n6/n6_nd_config.py.
+nd_sound_opens) (formerly RealFPGridN6ND / RealFPGridN6NDSound; the generated modules import the generic modules). The pair of Common modules is the N=6 layout of grid/n6/n6_nd_config.py.
 
-  python3 grid/n6/gen_ndcert.py --shard s028 [--name S028] [--mb-per-module 8] [--bulk DIR] [--out RealFPMathlib]
+  python3 n6/realfp/gen_ndcert.py --shard s028 --bulk DATA_DIR/bulk [--name S028] [--mb-per-module 8] [--out LEAN_N6_DIR]
   python3 grid/n6/gen_ndcert.py --common-only
 
 Writes OUT/RealFPGridN6NDGen/:
@@ -29,8 +28,9 @@ import realfp_dir; realfp_dir.add_grid_to_path()   # realfp's grid/gen_nd.py (RE
 import gen_nd, n6_nd_config
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--bulk', default='/workspace/n6proto/producer/bulk')
-ap.add_argument('--out', default='RealFPMathlib')
+ap.add_argument('--bulk', default=os.environ.get('N6_BULK'), required=not os.environ.get('N6_BULK'),
+                help='campaign data directory DATA_DIR/bulk (default: $N6_BULK)')
+ap.add_argument('--out', default=n6_nd_config.LEAN_N6, help="output directory (default: this checkout's lean-n6/)")
 ap.add_argument('--shard'); ap.add_argument('--name')
 ap.add_argument('--keys', help='a:b, a sub-range of the shard roots (default: all)')
 ap.add_argument('--mb-per-module', type=float, default=8.0)
@@ -41,11 +41,11 @@ ap.add_argument('--fnv', default='7f22e4c5bf7fbd96')
 ap.add_argument('--common-only', action='store_true')
 ap.add_argument('--fine-sample', type=float, help='MB: timing sample of the fine-stage chunks (per-chunk leaf checks, no stage theorem)')
 ap.add_argument('--fine-manifest', default='nearroots/fine/manifest.txt')
-ap.add_argument('--generic-imports', action='store_true', help='import RealFPGridND.Check / RealFPGridNDSound.ND instead of the legacy shims')
+ap.add_argument('--generic-imports', action='store_true', help='accepted for compatibility; the generic imports are always used')
 a = ap.parse_args()
-CFG = n6_nd_config.make_config(a.generic_imports)
+CFG = n6_nd_config.make_config(True)
 IMP = CFG['imports']
-N6OPEN = ' RealFP.N6' if not a.generic_imports else ''
+N6OPEN = ''
 
 TAB_SHA = '9c8719bd5b785a80f3e619957505a1457ed91a549377a06f5d84f374f88dadaa'
 P = 'RealFPGridN6NDGen'

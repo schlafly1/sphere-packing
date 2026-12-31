@@ -27,8 +27,10 @@ open Real SphereTriangles Interval64 Interval64.KF RealFP RealFP.Grid RealFP.N6.
 set_option linter.concreteInstances false
 
 #eval show IO Unit from do
-  IO.println s!"interval backend: {Interval64.Directed.backendName}"
-  unless Interval64.Directed.backendId () != 2 do
+  let n ← Interval64.Directed.backendName
+  let b ← Interval64.Directed.backendId ()
+  IO.println s!"interval backend: {n}"
+  unless b != 2 do
     throw <| IO.userError "N6PureMainC needs the C interval kernels, but this build uses the pure-Lean backend (IV64_BACKEND=pure). Build N6PureMainLean here, or build N6PureMainC in a checkout without IV64_BACKEND=pure."
 
 /-- The pure-checker campaign claim on box0, with the collar written as `c25'`. -/

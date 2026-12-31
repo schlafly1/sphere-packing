@@ -1,7 +1,7 @@
 #!/bin/bash
-# As lbuild.sh, in directory $LDIR (default: this checkout's realfp package
+# As lbuild.sh, in directory $LDIR (default: this lean-n6/ directory; formerly this checkout's realfp package
 # .lake/packages/realfp_mathlib/RealFPMathlib; override with LDIR).
-cd "${LDIR:-$(dirname "$0")/../.lake/packages/realfp_mathlib/RealFPMathlib}"
+cd "${LDIR:-$(dirname "$0")/..}"
 export PATH=$HOME/.elan/bin:$PATH
 export LEAN_NUM_THREADS=3
 ( while true; do

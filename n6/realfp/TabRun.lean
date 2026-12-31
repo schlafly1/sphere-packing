@@ -1,5 +1,5 @@
 import RealFPGridN6.Problem6
-import RealFPGridN6Tests.Tapes
+import RealFPGridXTests.Tapes
 
 /-! Full table-cell check driver (DRAFT, wip-n6mvs; IO only, not part of any proof).
 Reads TAB (table file) and JOBS (a realfp-grid-tabjobs file) from the environment, checks the table

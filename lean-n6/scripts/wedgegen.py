@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # Generate N6/Wedge/Data.lean: rational enclosures (over 10^12, +-1e-9) of RD3, N0, V0 entries.
-import pickle, sys
+import pickle, sys, os
 import mpmath as mp
 mp.mp.dps = 50
-F = pickle.load(open('/workspace/n6proto/local25/frames.pkl', 'rb'))
+L25 = os.environ.get('N6_LOCAL25', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'n6', 'local', 'local25'))
+F = pickle.load(open(os.path.join(L25, 'frames.pkl'), 'rb'))
 def mpf(s):
     t = s.split('+/-')[0].strip('[] ')
     return mp.mpf(t) if t else mp.mpf(0)
@@ -27,5 +28,5 @@ def VbL : List (Int × Int) := [%s]
 
 end N6.Wedge
 ''' % (', '.join(R), ', '.join(N), ', '.join(V))
-open('/var/tmp/n6lean/N6/Wedge/Data.lean', 'w').write(out)
+open(os.environ.get('N6_WEDGE_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'N6', 'Wedge', 'Data.lean')), 'w').write(out)
 print(len(R), len(N), len(V))
