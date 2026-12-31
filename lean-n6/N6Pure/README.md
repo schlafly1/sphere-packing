@@ -152,7 +152,7 @@ estimates). The full local runs of choices (3) and (2) on spark2 are in progress
 axioms of the geometric checks they share with N6/Statement.lean (Center, Exist, Final.contact_ok, Flex, Tab.ObA); no
 `sorryAx`.
 
-The realfp pin in lakefile.lean / lake-manifest.json is `1b64833` (realfp PR #7, `chore/move-n6-out`; formerly `e1cf52c` on realfp `main`, the tip of
+The realfp pin in lakefile.lean / lake-manifest.json is `1b64833` (formerly `e1cf52c`, the tip of
 `wip-purecheck-vx`; it renames realfp's core package
 `interval64` to `realfp_core`; the manifest entry is renamed to match).
 
