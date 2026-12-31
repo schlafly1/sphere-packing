@@ -1,7 +1,7 @@
 import RealFPGridX.RefineIO
 import RealFPGridN6.RealPath
 import RealFPGridX.ShardIO
-import RealFPGridN6Tests.Tapes
+import RealFPGridXTests.Tapes
 
 /-! Full fine-cell check driver (DRAFT, wip-n6-fine; IO only, not part of any proof).
 Reads REFINE (the refine file), JOBS (a directory of `realfp-grid-finejobs 1` files `fine_<k0>.jobs`) and
@@ -15,8 +15,8 @@ open Interval64 Interval64.KF RealFP.Grid RealFP.Grid.ShardIO
 namespace RealFP.N6.FineRun
 
 def run : IO Unit := do
-  let rp := (← IO.getEnv "REFINE").getD "/workspace/n6proto/producer/data/fine/tab_fine_v2.refine"
-  let tp := (← IO.getEnv "TABLE").getD "/workspace/n6proto/producer/data/tab_d2.table"
+  let rp := (← IO.getEnv "REFINE").getD "tables/tab_fine_v2.refine"
+  let tp := (← IO.getEnv "TABLE").getD "tables/tab_d2.table"
   let some jd ← IO.getEnv "JOBS" | throw (IO.userError "JOBS not set")
   let t0 ← nowMs
   let T0 ← RealFP.N6.RealPath.loadTable tp

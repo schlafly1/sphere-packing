@@ -6,7 +6,7 @@ import RealFPGridN6Tests.PairAtoms
 /-! wip-wleaf: spot check of the extended checker on real N=6 chunks. For the first `n` pass-1 chunks of
 each shard in `shards` (bulk stage, root depths and boxes from `pass0/cuts.roots`), every job leaf is checked
 by the format-5 C checker `checkGridXT` and by the extended C checker `checkGridWT` on `WProb.ofX P`; the
-first `spec` job leaves also by both specifications (`checkGridX`, `checkGridW`); every job leaf with one hex digit changed is checked by both C checkers too. From RealFPMathlib/:
+first `spec` job leaves also by both specifications (`checkGridX`, `checkGridW`); every job leaf with one hex digit changed is checked by both C checkers too. From lean-n6/:
 
   RFG_WSPOT_ARGS="shards=s000,s028 n=5 spec=3" lake lean SP/n6/realfp/WSpotCheck.lean   (SP = the sphere-packing checkout) -/
 
@@ -19,11 +19,11 @@ open RealFP.Grid RealFP.Grid.ShardIO RealFP.N6.P6 Interval64 Interval64.KF
     | [k, v] => some (k, v)
     | _ => none
   let get (k d : String) := (a.lookup k).getD d
-  let bulk := get "bulk" "/workspace/n6proto/producer/bulk"
+  let bulk := get "bulk" "bulk"
   let shards := ((get "shards" "s000").splitOn ",").filter (· ≠ "")
   let n := (get "n" "5").toNat?.getD 5
   let nspec := (get "spec" "3").toNat?.getD 3
-  let T0 ← RealFP.N6.RealPath.loadTable (get "table" "/workspace/n6proto/producer/data/tab_d2.table")
+  let T0 ← RealFP.N6.RealPath.loadTable (get "table" "tables/tab_d2.table")
   let T : XTab := { T0 with qs := RealFP.N6.PairTab.qs }
   let P := n6Prob {}
   let Ts := [T]

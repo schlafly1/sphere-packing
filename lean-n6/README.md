@@ -1,19 +1,22 @@
-# lean-n6: N=6 congruent spherical triangles (Lean 4.36)
+# lean-n6: N=6 congruent spherical triangles (Lean 4.37.1)
 
 Copyright (c) 2026 Roger Schlafly. Apache-2.0 (see the repository LICENSE).
 
-Work in progress (phase 2) toward a Lean proof that the D3 antiprism q*(6) is the optimal packing of
-six congruent equilateral spherical triangles, at interior angle θ* ≈ 96.000227945755°.
+A Lean proof that the D3 antiprism q*(6) is the optimal packing of six congruent equilateral spherical
+triangles, at interior angle θ* ≈ 96.000227945755°. The main theorems are `N6.n6_main`, `N6.n6_nonempty_iff`
+and `N6.n6_angle` (`N6/Statement.lean`). Since the move of the N=6 campaign modules out of realfp, this
+directory also holds those modules (`RealFPGridN6*`, see "Moved N=6 modules" below).
 
 ## Pins
 
-* Lean `leanprover/lean4:v4.36.0` (`lean-toolchain`).
-* realfp: `github.com/schlafly1/realfp` at commit **10a6f77a27cbd12a6318419138ac1131904808cb**
-  (10a6f77, realfp main, which includes wip-purecheck: the proved tape validator, needed by `N6/Local/PureValid`;
-  previous pin: d098711, the merge of branch wip-wleaf into realfp main on 2026-12-14, approved by Roger; its tree is identical to
-  wip-wleaf c437938; earlier pins: 3507a00 on wip-wleaf, 710c5a45 on main), subdirectory
-  `RealFPMathlib` (git require in `lakefile.lean`). No realfp tag or version is involved yet.
-* Mathlib v4.36.0 (`fc4f59e`), pinned transitively through realfp's `RealFPMathlib/lake-manifest.json`.
+* Lean `leanprover/lean4:v4.37.1` (`lean-toolchain`).
+* realfp: `github.com/schlafly1/realfp` at commit **1b64833b963930885e87bb22260ec4bb9a867495**
+  (1b64833, the head of branch `chore/move-n6-out`, realfp draft PR #7, which removes the N=6 modules from realfp and
+  renames the generic format-5 tests to `RealFPGridXTests`). PR #7 is to be merged into realfp `main` with a merge
+  commit (not squashed or rebased), so 1b64833 stays reachable from `main`; afterwards this pin can be moved to that
+  merge commit if preferred. Previous pins: e1cf52c and 10a6f77 (realfp `main`). Subdirectory `RealFPMathlib`
+  (git require in `lakefile.lean`).
+* Mathlib v4.37.1 (`58f6e1a`), pinned transitively through realfp's `RealFPMathlib/lake-manifest.json`.
 
 Build: `lake exe cache get` (Mathlib), then `lake build` (default target `N6`) and
 `lake build N6Axioms` for the axiom audit. realfp's core and the needed `RealFPMathlib` modules
@@ -22,12 +25,13 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 
 ### Generated campaign modules and the certificate (not in git)
 
-* The realfp campaign modules (`RealFPGridN6TabGen`, `RealFPGridN6FineGen`, `RealFPGridN6NDGen`; about 3 GB) are generated from the
-  campaign data and are gitignored. How to regenerate and build them (inputs, sha256 values, commands, build time and memory) is in
-  realfp's [`docs/n6-rebuild.md`](https://github.com/schlafly1/realfp/blob/main/docs/n6-rebuild.md).
+* The campaign modules (`RealFPGridN6TabGen`, `RealFPGridN6FineGen`, `RealFPGridN6NDGen`; about 3 GB) are generated into this
+  directory from the campaign data and are gitignored. The generators are in [`../n6/realfp`](../n6/realfp); the steps
+  (campaign data, generation, certificate, build, axioms) are in [`../n6/README.md`](../n6/README.md), section
+  "Replicating the Lean proof", and in [`../REPLICATION.md`](../REPLICATION.md), section 3.
 * The 78 MB wleaf certificate `certs/local25w.hex` is not committed in `lean-n6/`. It is committed compressed as
   `n6/local/data/local25w.hex.xz` (18,591,504 B, sha256 87ce58e6…be9d) in sphere-packing under `n6/local/data/`, with `SHA256SUMS`
-  (sphere-packing `main`, since 4c5cac1; not on wip-lean-n6 itself, so use a `main` checkout or copy `n6/local/data/`).
+  (sphere-packing `main`, since 4c5cac1).
   `scripts/fetch_local25w.sh` decompresses it by default (or takes `LOCAL25W_SRC`), puts it at `certs/local25w.hex` and checks
   sha256 1bd88fa2…e88c.
 

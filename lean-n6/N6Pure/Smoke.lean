@@ -22,7 +22,7 @@ open Interval64 Interval64.Spec Interval64.KF RealFP RealFP.Grid RealFP.Grid.WPu
 set_option linter.concreteInstances false
 
 -- Which interval kernels this build's compiled code (and so `native_decide`) uses.
-#eval do
+#eval show IO Unit from do
   let n ← Interval64.Directed.backendName
   let b ← Interval64.Directed.backendId ()
   IO.println s!"interval backend: {n} (id {b})"

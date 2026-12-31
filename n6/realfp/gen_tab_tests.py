@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write RealFPGridN6Tests/TabVectors.lean: cell boxes and index ranges from the Python reference
+"""Write RealFPGridXTests/TabVectors.lean of a realfp checkout: cell boxes and index ranges from the Python reference
 (n6ref.cell_box, index range below), for the Lean checker to match bit for bit (DRAFT)."""
 import math, random, struct, sys, os
 from fractions import Fraction as F

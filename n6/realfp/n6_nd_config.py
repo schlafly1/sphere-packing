@@ -5,10 +5,10 @@ definitions (Common / CommonFine), the root lists and their sha256, the stages (
 near-root chains F<k>), and the Link / Final modules (the composition ndCampaign). The generated text is byte for byte
 what the former grid/n6/gen_ndfull.py / gen_ndcert.py wrote.
 
-make_config(generic_imports=False): by default the generated modules import the legacy shim modules
-(RealFPGridN6ND.Check, RealFPGridN6NDSound.ND) and open RealFP.N6, exactly as before wip-generic, so existing
-generated trees stay valid. generic_imports=True imports the generic modules (RealFPGridND.Check,
-RealFPGridNDSound.ND) directly and does not open RealFP.N6.
+The generated modules import the generic modules (RealFPGridND.Check, RealFPGridNDSound.ND) directly and do
+not open RealFP.N6. (The legacy compatibility shims RealFPGridN6ND.Check / RealFPGridN6NDSound.ND were removed
+from realfp when the N=6 code moved to sphere-packing; make_config keeps a generic_imports parameter for
+compatibility with older callers, and it is ignored.)
 
 make_config(pure=True) (choices (2) and (3), docs/PURE_LEAN.md): the same layout with the pure-Lean checker, into
 RealFPGridN6NDGenPure: Common / CommonFine build XPData (RealFPGridX/XPure.lean) from the tables of
@@ -18,6 +18,10 @@ RealFPGridNDSound.NDPure (XP.ND.nd_sound_*; ndCampaign, ndLinkOK are the D-free 
 imports a C grid checker. backend_guard=True (with pure): Common imports RealFPGridN6TabGenPure.Guard (written by
 gen_tabcert.py --pure --backend-guard), so every check module fails to build unless IV64_BACKEND=pure.
 Default (pure=False): unchanged."""
+
+import os
+# Default output directory: sphere-packing's lean-n6/ (the generated modules are built there).
+LEAN_N6 = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lean-n6'))
 
 PREFIX = 'RealFPGridN6NDGen'
 PREFIX_PURE = 'RealFPGridN6NDGenPure'
@@ -127,9 +131,8 @@ def make_config(generic_imports=False, pure=False, backend_guard=False, mode=Non
     P = {'c': PREFIX, 'pure': PREFIX_PURE, 'iv-tape': PREFIX_TAPE, 'iv-gpu': PREFIX_GPU}[mode]
     imp = {'check': 'RealFPGridND.CheckBatch', 'sound': 'RealFPGridNDSound.NDPure'} if is_batch else \
           {'check': 'RealFPGridND.CheckPure', 'sound': 'RealFPGridNDSound.NDPure'} if mode == 'pure' else \
-          {'check': 'RealFPGridND.Check', 'sound': 'RealFPGridNDSound.ND'} if generic_imports else \
-          {'check': 'RealFPGridN6ND.Check', 'sound': 'RealFPGridN6NDSound.ND'}
-    n6 = '' if (generic_imports or is_pure_family) else ' RealFP.N6'
+          {'check': 'RealFPGridND.Check', 'sound': 'RealFPGridNDSound.ND'}
+    n6 = ''  # generic modules: RealFP.N6 is not opened (the legacy shims that exported RealFP.N6 names are gone)
     q = 'XP.ND.' if is_pure_family else ''
     bq = 'XP.ND.Tape.' if mode == 'iv-tape' else ('XP.ND.Gpu.' if mode == 'iv-gpu' else '')
     TOOL = 'grid/n6/gen_ndfull.py'
@@ -206,7 +209,7 @@ def make_config(generic_imports=False, pure=False, backend_guard=False, mode=Non
          'group_name': lambda k: 'F%d' % k},
       ],
       'link': link, 'final': final,
-      'defaults': {'bulk': '/workspace/n6proto/producer/bulk', 'out': 'RealFPMathlib'},
+      'defaults': {'bulk': os.environ.get('N6_BULK'), 'out': LEAN_N6},
     }
 
 CONFIG = make_config()

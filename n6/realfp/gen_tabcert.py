@@ -7,7 +7,8 @@ Writes the formal table certificate modules for the N=6 pair table into OUT_DIR/
   Rows<i0>.lean    theorem ok<i0> : checkTabRows RealFP.N6.PairTab.T Th tabL i0 rows<i0> = true := by native_decide
   Hdr.lean         theorem Th_ok : Th.ok = true := by native_decide
   Assemble.lean    theorem cert : TabCert RealFP.N6.PairTab.qs Th tabL (rowsOK_of_check + rowsOK_trans; no native_decide)
-The committed glue RealFPMathlib/RealFPGridN6TabCert.lean states the final theorem.
+The committed glue lean-n6/RealFPGridN6TabCert.lean states the final theorem.
+OUT_DIR is the lean-n6/ directory of the sphere-packing checkout (formerly realfp's RealFPMathlib/).
 --pure (choices (2) and (3), docs/PURE_LEAN.md): writes OUT_DIR/RealFPGridN6TabGenPure/ instead, with the pure-Lean
 table check: Witness.lean (the atoms' tapes A and the tape-validator native_decide A_valid), Rows<i0>.lean with
 checkTabRowsP RealFP.N6.PairTab.qs A, Assemble.lean via rowsOK_of_checkP A_valid. No module imports a C grid checker.
@@ -51,7 +52,7 @@ if a.pure:
                     '-o', a.out, '--rows-per-module', str(a.rows_per_module)], check=True)
 else:
     subprocess.run([sys.executable, os.path.join(HERE, 'tab.py'), 'lean', a.table] + jobs +
-                   ['--module-prefix', P, '--qs-module', 'RealFPGridN6Tests.Tapes', '--qs-def', 'RealFP.N6.PairTab.T',
+                   ['--module-prefix', P, '--qs-module', 'RealFPGridXTests.Tapes', '--qs-def', 'RealFP.N6.PairTab.T',
                     '-o', a.out, '--rows-per-module', str(a.rows_per_module)], check=True)
 d = os.path.join(a.out, P)
 if a.pure:

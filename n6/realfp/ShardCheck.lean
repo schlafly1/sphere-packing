@@ -4,7 +4,7 @@ import RealFPGridX.RefineIO
 import RealFPGridN6Tests.PairAtoms
 
 /-! DRAFT (wip-n6-shards, wip-n6-fine): check a sharded N=6 stage with the generic driver
-`RealFP.Grid.ShardIO.run` (docs/grid-shards.md, docs/grid-refinement.md). From RealFPMathlib/:
+`RealFP.Grid.ShardIO.run` (docs/grid-shards.md, docs/grid-refinement.md). From lean-n6/:
 
   RFG_SHARDS_ARGS="key=value ..." lake lean SP/n6/realfp/ShardCheck.lean   (SP = the sphere-packing checkout)
 
@@ -45,8 +45,8 @@ def nats (s : String) : List Nat := ((s.splitOn ",").filter (· ≠ "")).filterM
 #eval show IO Unit from do
   let a ← argMap
   let get (k d : String) := (a.lookup k).getD d
-  let bulk := get "bulk" "/workspace/n6proto/producer/bulk"
-  let tablePath := get "table" "/workspace/n6proto/producer/data/tab_d2.table"
+  let bulk := get "bulk" "bulk"
+  let tablePath := get "table" "tables/tab_d2.table"
   let tableSha := "9c8719bd5b785a80f3e619957505a1457ed91a549377a06f5d84f374f88dadaa"
   match ← (readBound tablePath none).run with
   | .error e => throw (IO.userError e)
@@ -66,7 +66,7 @@ def nats (s : String) : List Nat := ((s.splitOn ",").filter (· ≠ "")).filterM
   let mut Ts := [T]
   let mut alt : List String := []
   if fine then
-    let rp := get "refine" "/workspace/n6proto/producer/data/fine/tab_fine_v2.refine"
+    let rp := get "refine" "tables/tab_fine_v2.refine"
     let rs := get "refine_sha" "0922e0aced5fdf56653326cecad86bd111122b1583b4584feb45a0ff4ff4ac7a"
     let t0 ← RealFP.N6.RealPath.nowMs
     match ← (readBound rp (some rs)).run with
@@ -91,7 +91,7 @@ def nats (s : String) : List Nat := ((s.splitOn ",").filter (· ≠ "")).filterM
     unless alt == ["2189f55720b156f8"] do throw (IO.userError "unrefined problem fnv ≠ 2189f55720b156f8")
   let D := XData.build P Ts
   let cfg : Config := {
-    bulk, out := get "out" "/var/tmp/n6shards/run", jobs := (get "jobs" "4").toNat?.getD 4,
+    bulk, out := get "out" "n6shards-run", jobs := (get "jobs" "4").toNat?.getD 4,
     manifests := if near || a.lookup "nomanifests" == some "1" then none else some ("MANIFESTS.txt", a.lookup "manifests_sha"),
     bases := pairs (get "base" ""), overrides := pairs (get "override" ""),
     overrideDirs := pairs (get "overridedir" ""),

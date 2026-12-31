@@ -2,10 +2,10 @@
 """gen_ndfull.py  (wip-n6-ndfull; refactored on wip-generic; N6-ndfull.md, sphere-packing; realfp history 5caf049, docs/generic-grid.md)
 
 Generates the gitignored modules of the full N=6 campaign theorem (all data as native_decide theorems) into
-RealFPMathlib/RealFPGridN6NDGen{,Pure,Tape,Gpu}/. A thin wrapper: the generator is grid/gen_nd.py, the N=6 layout is
+lean-n6/RealFPGridN6NDGen{,Pure,Tape,Gpu}/ (lean-n6/ of this sphere-packing checkout by default). A thin wrapper: the generator is grid/gen_nd.py, the N=6 layout is
 grid/n6/n6_nd_config.py.
 
-Usage: python3 grid/n6/gen_ndfull.py [--out RealFPMathlib] [--only Z0,B028,F8651] [--bulk DIR]
+Usage: python3 n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk [--out LEAN_N6_DIR] [--only Z0,B028,F8651]
        [--generic-imports] [--pure | --iv-tape | --iv-gpu | --mode c|pure|iv-tape|iv-gpu] [--backend-guard]
 
 Modes:
@@ -23,7 +23,7 @@ import gen_nd, n6_nd_config
 
 if __name__ == '__main__':
     argv = sys.argv[1:]
-    generic = '--generic-imports' in argv
+    # --generic-imports is accepted for compatibility; the generic imports are now always used.
     guard = '--backend-guard' in argv
     mode = None
     out_argv = []
@@ -44,4 +44,6 @@ if __name__ == '__main__':
             mode = x.split('=', 1)[1]; i += 1
         else:
             out_argv.append(x); i += 1
-    gen_nd.main(n6_nd_config.make_config(generic, mode == 'pure', guard, mode=mode), out_argv)
+    if not any(x == '--bulk' or x.startswith('--bulk=') for x in out_argv) and not os.environ.get('N6_BULK'):
+        sys.exit('gen_ndfull.py: give the campaign data directory with --bulk DATA_DIR/bulk (or set N6_BULK)')
+    gen_nd.main(n6_nd_config.make_config(True, mode == 'pure', guard, mode=mode), out_argv)

@@ -7,7 +7,8 @@ Writes the formal certificate modules of the N=6 table refinement into OUT_DIR/R
   Recs<k0>.lean    theorem ok<k0> : checkRefRecs RealFP.N6.PairTab.T Thf Rf k0 recs<k0> = true := by native_decide
   Hdr.lean         theorem Thf_ok : Thf.ok = true := by native_decide   (Thf = fineHdr hdr6 Rf)
   Assemble.lean    theorem cert : RefCert RealFP.N6.PairTab.qs hdr6 Rf (refRecsOK_of_check + refRecsOK_trans; no native_decide)
-The committed glue RealFPMathlib/RealFPGridN6FineCert.lean states the final theorems.
+The committed glue lean-n6/RealFPGridN6FineCert.lean states the final theorems.
+OUT_DIR is the lean-n6/ directory of the sphere-packing checkout (formerly realfp's RealFPMathlib/).
 --pure (choices (2) and (3), docs/PURE_LEAN.md): writes OUT_DIR/RealFPGridN6FineGenPure/ instead, with the pure-Lean
 check: Witness.lean (the atoms' tapes A and the tape-validator native_decide A_valid), Recs<k0>.lean with
 checkRefRecsP RealFP.N6.PairTab.qs A, Assemble.lean via refRecsOK_of_checkP A_valid. No module imports a C grid checker.
@@ -81,7 +82,7 @@ open(os.path.join(d, 'Hdr.lean'), 'w').write('\n'.join([
 RPM = a.recs_per_module; starts = list(range(0, n, RPM))
 for s in starts:
     e = min(n, s + RPM)
-    body = ['import %s.Data' % P, 'import RealFPGridN6.Problem6', 'import %s' % (P + '.Witness' if a.pure else 'RealFPGridN6Tests.Tapes'), '',
+    body = ['import %s.Data' % P, 'import RealFPGridN6.Problem6', 'import %s' % (P + '.Witness' if a.pure else 'RealFPGridXTests.Tapes'), '',
             'namespace %s' % P, 'open RealFP.Grid', '', 'def recs%d : List String := [' % s]
     body.append(',\n'.join('  "%s"' % ' '.join(jobs[k]) for k in range(s, e)) + ']')
     if a.pure:
