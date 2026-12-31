@@ -164,3 +164,12 @@ header hdr6 ⇒ ∃ i ≠ j, the gauge triangles T_i, T_j overlap). Pieces: witn
 axioms (ObANum enclosures, CapN.g128, CapN.zlo_eq).
 
 **n6_main, n6_nonempty_iff and n6_angle are proved** (`N6/Statement.lean`; statements unchanged, the file now also imports `N6.Final.Main`). No `sorry` remains. Axioms: the standard three plus native_decide axioms (see `N6Axioms.lean`), including realfp's n6_campaign_box0 grid checks (needs the generated RealFPGridN6NDGen/TabGen/FineGen modules) and the wleaf certificate replay `cert_ok` (needs certs/local25w.hex).
+
+## Moved N=6 modules from `realfp`
+
+The 20 N=6-specific Lean modules (`RealFPGridN6.{Problem6, Problem6Rows, RealPath}`,
+`RealFPGridN6Sound.Problem6Stages`, `RealFPGridN6{TabCert, FineCert, NDPilot, NDFull}*`, and
+`RealFPGridN6Tests.{Problem6, Problem6Samples, PairAtoms}`) now live directly in this directory
+as local `lean_lib` targets (moved from `schlafly1/realfp` at `bba1833`). They depend on
+`realfp`'s generic format-5 grid libraries (`RealFPGridX*`, `RealFPGridND*`) pinned in
+`lakefile.lean` (currently `1b64833`, Lean 4.37.1).
