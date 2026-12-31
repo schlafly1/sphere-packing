@@ -3,8 +3,8 @@
 
 usage: gen_realfp_atoms.py REALFP_FOURSQWIDEST_LEAN OUT_LEAN
 
-REALFP_FOURSQWIDEST_LEAN is `grid/pilot/foursq/FourSqWidest.lean` of schlafly1/realfp (commit
-7920c89).  Its statement (the text between `example :` and `:= by`) is copied verbatim into
+REALFP_FOURSQWIDEST_LEAN is `lean-realfp/foursq/FourSqWidest.lean` of this repository (formerly
+`grid/pilot/foursq/FourSqWidest.lean` of schlafly1/realfp, commit 7920c89).  Its statement (the text between `example :` and `:= by`) is copied verbatim into
 `FourSquares.AtomCover`, so that `AtomCover` is, character for character, the proposition that
 realfp's campaign theorem proves.  The generated file then proves, atom by atom, that an
 admissible configuration satisfies none of the 59 atoms (`FourSquares.Link`).

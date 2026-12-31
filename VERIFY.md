@@ -169,7 +169,7 @@ Names are in the namespace `SphereTriangles` unless shown otherwise.
 | N = 5 triangles: soundness of the checkers used by the N = 5 proof | `N5Far.farSearchClaimRoot_of_chk`, `N5F64.farSearchClaimRoot_of_chk`, `N5Native.genAndChk_acc`, `N5Native.genAndChk2_acc` | unconditional; not in the default build (sources stored as `.lean1`, see above) |
 | N = 5 triangles: local uniqueness near the optimum | `local_uniqueness_from_positivstellensatz` | unconditional (about a small cube) |
 | N = 6 triangles: D₃ local certificate | — | numerical |
-| N = 7 triangles: octahedron minus a face | — | conjecture |
+| N = 7 triangles: octahedron minus a face | — | conjecture in this repository. External announced proof: [Hexagon:2612.06665v1](https://hexagonmath.org/2612.06665v1) (Hekai Wu, December 23, 2026); Lean 4 sources at [commit `1366b1c`](https://github.com/WHK1453/seven-spherical-triangles/tree/1366b1cf2c3998a816a3e08e4e5e3629ad97d4d5) |
 | N = 8 triangles: θ ≤ 90°, octants; every optimum is a twisted octahedron; not unique | `N8.n8_sharp_bound`, `N8.n8_classification`, `N8.n8_not_unique`, `N8.n8_corner_to_corner_octahedron` | unconditional |
 | N = 19 triangles: a packing with θ > 72°, so the icosahedron minus a face is not optimal | `N19.n19_exists` | unconditional |
 | N = 19 triangles: the exact packing of the collar (edge cosine cFeas < 1/√5, vertex angle > 72°) beats the icosahedron minus a face | `N19Opt.n19opt_beats_ico` | unconditional (`decide +kernel`); non-default library `N19Opt` |

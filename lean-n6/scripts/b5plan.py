@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # Plan the b5 certificate in the (gamma I + k d d^T) form (float check of margins).
-import pickle, json, itertools, numpy as np
-L25 = '/workspace/n6proto/local25/'
+import pickle, json, itertools, os, numpy as np
+# Input directory with frames.pkl and psatz_g0.1.json; override with N6_LOCAL25.
+L25 = os.environ.get('N6_LOCAL25', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'n6', 'local', 'local25')) + '/'
 F = pickle.load(open(L25 + 'frames.pkl', 'rb'))
 def fl(s):
     t = s.split('+/-')[0].strip('[] ')

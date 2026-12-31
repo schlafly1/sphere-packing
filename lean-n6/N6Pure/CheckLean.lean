@@ -28,8 +28,10 @@ open Interval64 Interval64.Spec Interval64.KF RealFP RealFP.Grid RealFP.Grid.WPu
 set_option linter.concreteInstances false
 
 #eval show IO Unit from do
-  IO.println s!"interval backend: {Interval64.Directed.backendName}"
-  unless Interval64.Directed.backendId () == 2 do
+  let n ← Interval64.Directed.backendName
+  let b ← Interval64.Directed.backendId ()
+  IO.println s!"interval backend: {n}"
+  unless b == 2 do
     throw <| IO.userError "N6PureLean needs the pure-Lean interval backend, but this build uses the C kernels. Rebuild with IV64_BACKEND=pure (in a separate checkout: it rebuilds realfp and N6), or build N6PureC instead."
 
 set_option profiler true in

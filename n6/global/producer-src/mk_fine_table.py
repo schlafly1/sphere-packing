@@ -6,7 +6,13 @@ N x N f64 the producer loads (unrefined cells inherit L(i, j)) and checks the tw
 usage: mk_fine_table.py OUT_PREFIX [--lower CELLS.npz]  (--lower: set failed cells back to the coarse value)"""
 import os
 import sys, hashlib, numpy as np
-sys.path.insert(0, (os.environ['REALFP'] + '/grid/n6')); from n6ref import bits
+def _n6_helpers():
+    # realfp's former grid/n6/ (tab.py, n6ref.py) now lives in this repository, n6/realfp/;
+    # fall back to REALFP/grid/n6 when that is missing and REALFP is an older realfp checkout.
+    here = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'realfp'))
+    if os.path.isfile(os.path.join(here, 'n6ref.py')): return here
+    return os.path.join(os.environ.get('REALFP', ''), 'grid', 'n6')
+sys.path.insert(0, _n6_helpers()); from n6ref import bits
 P = (os.environ['N6PROTO'] + '/producer')
 coarse_raw = open(P + '/data/tab_d2.table', 'rb').read(); k = coarse_raw.rindex(b'# sha256 '); csha = coarse_raw[k + 9:].strip().decode()
 assert hashlib.sha256(coarse_raw[:k]).hexdigest() == csha

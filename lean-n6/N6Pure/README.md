@@ -71,7 +71,7 @@ soundness does not need.
 
 The global campaign behind `a5` (N6/Global/Campaign.lean: realfp `n6_campaign_box0`, the C checkers) can also go
 through realfp's pure-Lean format-5 checker: realfp `RealFPGridN6NDFullPure.n6_campaign_box0_pure` (realfp
-`main`, pinned at `e1cf52c`), over the gitignored modules that `grid/n6/gen_tabcert.py --pure`, `gen_finecert.py --pure` and
+`main`, pinned at `e1cf52c`), over the gitignored modules that `gen_tabcert.py --pure`, `gen_finecert.py --pure` and
 `gen_ndfull.py --pure` generate in realfp. Same statement shape, with the table `tab_d2_pure` (same witness atoms and
 header as `tab_d2`, by `rfl`).
 
@@ -110,17 +110,15 @@ type-checked against temporary `sorry` stubs for the generated modules and for `
 
 ### Generating the `--pure` modules
 
-In the realfp checkout that lean-n6 uses, `.lake/packages/realfp_mathlib` (from `lean-n6/`), with the campaign data
-`DATA_DIR` of the default build (Section 3.3 of the top-level `REPLICATION.md`):
+From `lean-n6/`, with the campaign data `DATA_DIR` of the default build (Section 3.3 of the top-level `REPLICATION.md`):
 
 ```sh
-cd .lake/packages/realfp_mathlib
-python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib --pure
-python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib --pure
-python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk --pure
+python3 ../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  . --pure
+python3 ../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs . --pure
+python3 ../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk --pure
 ```
 
-This writes `RealFPMathlib/RealFPGridN6{Tab,Fine,ND}GenPure/` over the same certificate inputs as the default
+This writes `lean-n6/RealFPGridN6{Tab,Fine,ND}GenPure/` over the same certificate inputs as the default
 `RealFPGridN6{Tab,Fine,ND}Gen/` (which stay as they are). For choice (2), add `--backend-guard` to each command: the
 generated modules then fail to build unless `IV64_BACKEND=pure`. Do not add it for choice (3), which uses the C
 interval kernels. Details: realfp `docs/PURE_LEAN.md`.

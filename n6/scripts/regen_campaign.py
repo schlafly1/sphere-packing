@@ -101,7 +101,10 @@ def setup():
 PROB = G + '/n6.problem'; PROBF = G + '/n6_w25_fine.problem'; PROBW = WX + '/n6_w25.problem'
 def problem():
     assert fsha(PROB) == PROBLEM_SHA, 'n6.problem sha256'
-    assert fsha(WR + '/grid/n6/n6.problem') == PROBLEM_SHA, 'realfp grid/n6/n6.problem differs from n6/global/n6.problem'
+    # realfp's former grid/n6/n6.problem (identical to n6/global/n6.problem, so not copied again) is only compared if present:
+    # realfp no longer ships it, and the pinned 10a6f77 clone still has it.
+    if os.path.exists(WR + '/grid/n6/n6.problem'):
+        assert fsha(WR + '/grid/n6/n6.problem') == PROBLEM_SHA, 'realfp grid/n6/n6.problem differs from n6/global/n6.problem'
     assert fsha(PROBF) == FINEPROB_SHA, 'n6_w25_fine.problem sha256'
     lines = open(PROBF, 'rb').read().split(b'\n'); w25 = b'\n'.join(l for l in lines if not l.startswith(b'refine '))
     assert sha(w25) == W25_SHA, 'derived n6_w25.problem sha256'; open(PROBW, 'wb').write(w25)
@@ -158,7 +161,7 @@ def bulk_chunk(k, rec, R, pfnv):
 def bulk():
     pass0(); R, DEP = roots(); N = len(DEP); pfnv = fnv64(open(PROB, 'rb').read()); nsh = (N + SHARD - 1) // SHARD
     if A.sample:
-        cand = [k for k in range(N) if k not in NEAR]; pick = sorted(RNG.sample(cand, A.sample)); log('bulk sample roots', pick)
+        cand = [k for k in range(N) if k not in NEAR and f'shards/s{k // SHARD:03d}/p1_{k:06d}.chunk' in CK]; pick = sorted(RNG.sample(cand, A.sample)); log('bulk sample roots', pick)
         def one(k):
             o = f'{WX}/sample/r{k}'; os.makedirs(os.path.dirname(o), exist_ok=True); t = time.time()
             run([WC + '/n6prod', PROB, TABF, ROOTS, k, k + 1, o, '--depths', DEPTHS, '--nodecap', CAP])
@@ -186,7 +189,11 @@ def bulk():
             closed = k in lines and lines[k][0]['ok'] == '1'
             rec = f'job {int(DEP[k])} {lines[k][1]}' if closed else f'open {int(DEP[k])}'
             status = 'closed' if closed else ('near' if k in NEAR else ('cap' if int(lines[k][0]['nodes']) > CAP else 'fail'))
-            body = bulk_chunk(k, rec, R, pfnv); fn = f'p1_{k:06d}.chunk'; check(f'shards/s{s:03d}/{fn}', body)
+            body = bulk_chunk(k, rec, R, pfnv); fn = f'p1_{k:06d}.chunk'; rel = f'shards/s{s:03d}/{fn}'
+            if status == 'cap' and rel not in CK:   # replaced by caproots/chunks/ in cap(); sha(body) is still verified via manifest.txt below
+                open(os.path.join(WB, rel), 'wb').write(body)
+            else:
+                check(rel, body)
             man.append(f"{k} {fn} {sha(body)} {status} {int(lines[k][0]['nodes']) if k in lines else 0} {int(lines[k][0]['bits']) if closed else 0}\n")
         mt = ''.join(man).encode(); check(f'shards/s{s:03d}/manifest.txt', mt); shutil.copy(f'{GB}/shards/s{s:03d}/manifest.json', d + '/manifest.json')
         ok = sha(mt) == ref['manifest_txt_sha256'] and CK[f'shards/s{s:03d}/manifest.json'] == fsha(d + '/manifest.json')

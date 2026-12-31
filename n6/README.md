@@ -59,18 +59,18 @@ Requirements: Linux x86-64 (with FMA), gcc, git, Python 3 with numpy and mpmath,
 Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 
 1. **Toolchain.** Install elan (https://github.com/leanprover/elan). `lean-n6/lean-toolchain` selects
-   `leanprover/lean4:v4.36.0`.
+   `leanprover/lean4:v4.37.1`.
 
 2. **Sources.**
    ```sh
    git clone https://github.com/schlafly1/sphere-packing && cd sphere-packing
    # main contains lean-n6/ and n6/
    cd lean-n6
-   lake exe cache get                 # Mathlib v4.36.0 (fc4f59e) oleans
+   lake exe cache get                 # Mathlib v4.37.1 (58f6e1a) oleans
    ```
    `lakefile.lean` and `lake-manifest.json` pin realfp (https://github.com/schlafly1/realfp) at
-   **e1cf52ce76a5e366e4994d2165572a87f531bccb** (e1cf52c, realfp `main`; adds the pure-Lean W, V/format-4c, and
-   X/format-5 checkers, `--pure` certificate generators, and opt-in `*Pure` roots alongside the default C checkers),
+   **1b64833b963930885e87bb22260ec4bb9a867495** (1b64833, head of realfp branch `chore/move-n6-out`, draft PR #7, which moves the
+   N=6 modules into this repository's `lean-n6/`; merge PR #7 with a merge commit so this commit stays on `main`),
    subdirectory `RealFPMathlib`. Lake checks it out under `.lake/packages/realfp_mathlib`.
 
 3. **Campaign data.**
@@ -83,17 +83,17 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    bulk stage to shards A..B-1, so the work can be split across machines. If a data release exists,
    `sh ../n6/scripts/fetch_assets.sh DATA_DIR` gives the same two directories.
 
-4. **Generate realfp's campaign modules.** These are gitignored in realfp. Run from the realfp checkout:
+4. **Generate the campaign modules.** These are gitignored in `lean-n6/`. The generators, formerly realfp's `grid/n6/`,
+   are in this repository, `n6/realfp/`, and write into `lean-n6/`. Run from `lean-n6/` (`.` is the output directory;
+   `gen_ndfull.py` finds realfp's generic `grid/gen_nd.py` in `.lake/packages/realfp_mathlib/`):
    ```sh
-   cd .lake/packages/realfp_mathlib
-   python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib   # TabGen, 53 files
-   python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib   # FineGen, 69 files
-   python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk                                                         # NDGen, 1,413 modules, about 30 s, 1 GB RAM
-   cd ../../..
+   python3 ../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  .   # TabGen, 53 files
+   python3 ../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs .   # FineGen, 69 files
+   python3 ../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk                                              # NDGen, 1,413 modules, about 30 s, 1 GB RAM
    ```
    Each generator stops on any SHA-256 mismatch: the table format sha `9c8719bd…`, the refinement body sha
    `42be4b53…`, and every manifest, root list and chunk. The job files are committed (`global/data/`). They can also be rebuilt
-   with `grid/n6/tab.py jobs` and `grid/n6/fine_jobs.py` (see realfp's `docs/N6-tabcert.md` and
+   with `n6/realfp/tab.py jobs` and `n6/realfp/fine_jobs.py` (formerly realfp `grid/n6/`; see realfp's `docs/N6-tabcert.md` and
    `docs/N6-fine.md`). This needs realfp's `realfp-grid` binary, and byte identity of rebuilt job files has not been tested.
 
 5. **Local certificate.**
@@ -133,7 +133,7 @@ Lean checks the certificates, so you do not need to regenerate them to check the
 
   | stage | what | cost |
   |---|---|---|
-  | problem | checks `global/n6.problem` against realfp's `grid/n6/n6.problem` (sha256 `2e4c4f99…`, emitted by Lean) and derives the 2.5° problem | seconds |
+  | problem | checks `global/n6.problem` (sha256 `2e4c4f99…`, emitted by Lean; identical to realfp's former `grid/n6/n6.problem`, which is also compared when the realfp clone has it) and derives the 2.5° problem | seconds |
   | tables | unpacks and checks `global/data/`, builds the dense float64 tables the producers read | seconds |
   | bulk | pass 0 (`n6prod --top 20 --depth 0` on box0, then `mkchunk.py`), then 187 shards of 250 roots, node cap 10^7 | pass 0: 235 s; shards: 635,114,394 nodes, about 13.7 CPU h |
   | cap | the 5 capped roots without a cap | 71,244,489 nodes, about 1.5 CPU h (root 13283: 850 s) |
