@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Inputs for the argMod2 cross-check (DRAFT 2, issue E4): writes 'ylo yhi xlo xhi' bit lines.
 Lean adds the expected results (grid/n6/GenArgMod2.lean, run with 'lake lean'), giving
-grid/n6/argmod2_vectors.txt; RealFPGridN6Tests/ArgMod2Vec.lean and grid/n6/test_argmod2.sh check it."""
+grid/n6/argmod2_vectors.txt; RealFPGridXTests/ArgMod2Vec.lean and grid/n6/test_argmod2.sh check it."""
 import math, random, sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from n6ref import bits

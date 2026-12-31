@@ -70,9 +70,9 @@ soundness does not need.
 ## The main theorems through the pure checkers (global and local)
 
 The global campaign behind `a5` (N6/Global/Campaign.lean: realfp `n6_campaign_box0`, the C checkers) can also go
-through realfp's pure-Lean format-5 checker: realfp `RealFPGridN6NDFullPure.n6_campaign_box0_pure` (realfp
-`main`, pinned at `e1cf52c`), over the gitignored modules that `gen_tabcert.py --pure`, `gen_finecert.py --pure` and
-`gen_ndfull.py --pure` generate in realfp. Same statement shape, with the table `tab_d2_pure` (same witness atoms and
+through realfp's pure-Lean format-5 checker: `RealFPGridN6NDFullPure.n6_campaign_box0_pure` (`lean-n6/`, moved
+from realfp; realfp pinned at `1b64833`), over the gitignored modules that `gen_tabcert.py --pure`, `gen_finecert.py --pure` and
+`gen_ndfull.py --pure` generate in `lean-n6/`. Same statement shape, with the table `tab_d2_pure` (same witness atoms and
 header as `tab_d2`, by `rfl`).
 
 | library | file | what | backend |
@@ -152,6 +152,6 @@ estimates). The full local runs of choices (3) and (2) on spark2 are in progress
 axioms of the geometric checks they share with N6/Statement.lean (Center, Exist, Final.contact_ok, Flex, Tab.ObA); no
 `sorryAx`.
 
-The realfp pin in lakefile.lean / lake-manifest.json is `e1cf52c` on realfp `main` (formerly the tip of
+The realfp pin in lakefile.lean / lake-manifest.json is `1b64833` (formerly `e1cf52c`, the tip of
 `wip-purecheck-vx`; it renames realfp's core package
 `interval64` to `realfp_core`; the manifest entry is renamed to match).

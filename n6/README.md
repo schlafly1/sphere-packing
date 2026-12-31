@@ -93,8 +93,7 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    ```
    Each generator stops on any SHA-256 mismatch: the table format sha `9c8719bd…`, the refinement body sha
    `42be4b53…`, and every manifest, root list and chunk. The job files are committed (`global/data/`). They can also be rebuilt
-   with `n6/realfp/tab.py jobs` and `n6/realfp/fine_jobs.py` (formerly realfp `grid/n6/`; see realfp's `docs/N6-tabcert.md` and
-   `docs/N6-fine.md`). This needs realfp's `realfp-grid` binary, and byte identity of rebuilt job files has not been tested.
+   with `n6/realfp/tab.py jobs` and `n6/realfp/fine_jobs.py` (formerly realfp `grid/n6/`; see the archived `realfp-notes/docs/N6-tabcert.md`). This needs realfp's `realfp-grid` binary, and byte identity of rebuilt job files has not been tested.
 
 5. **Local certificate.**
    ```sh
