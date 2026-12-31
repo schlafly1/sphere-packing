@@ -22,11 +22,13 @@ open Interval64 Interval64.Spec Interval64.KF RealFP RealFP.Grid RealFP.Grid.WPu
 set_option linter.concreteInstances false
 
 #eval show IO Unit from do
-  IO.println s!"interval backend: {Interval64.Directed.backendName}"
-  unless Interval64.Directed.backendId () != 2 do
+  let n ← Interval64.Directed.backendName
+  let b ← Interval64.Directed.backendId ()
+  IO.println s!"interval backend: {n}"
+  unless b != 2 do
     throw <| IO.userError "N6PureGpu needs the C interval kernels (not IV64_BACKEND=pure)."
 
-def ptLVGpu : PackedTapes := packWData DLV
+def ptLVGpu : PackedW DLV := packWData DLV
 
 set_option profiler true in
 /-- The `iv-gpu` checker accepts the local certificate (run on a CUDA GPU box). -/

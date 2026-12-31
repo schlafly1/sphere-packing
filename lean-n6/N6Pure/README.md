@@ -70,9 +70,9 @@ soundness does not need.
 ## The main theorems through the pure checkers (global and local)
 
 The global campaign behind `a5` (N6/Global/Campaign.lean: realfp `n6_campaign_box0`, the C checkers) can also go
-through realfp's pure-Lean format-5 checker: realfp `RealFPGridN6NDFullPure.n6_campaign_box0_pure` (realfp
-`main`, pinned at `e1cf52c`), over the gitignored modules that `gen_tabcert.py --pure`, `gen_finecert.py --pure` and
-`gen_ndfull.py --pure` generate in realfp. Same statement shape, with the table `tab_d2_pure` (same witness atoms and
+through realfp's pure-Lean format-5 checker: `RealFPGridN6NDFullPure.n6_campaign_box0_pure` (`lean-n6/`, moved
+from realfp; realfp pinned at `1b64833`), over the gitignored modules that `gen_tabcert.py --pure`, `gen_finecert.py --pure` and
+`gen_ndfull.py --pure` generate in `lean-n6/`. Same statement shape, with the table `tab_d2_pure` (same witness atoms and
 header as `tab_d2`, by `rfl`).
 
 | library | file | what | backend |
@@ -152,7 +152,7 @@ estimates). The full local runs of choices (3) and (2) on spark2 are in progress
 axioms of the geometric checks they share with N6/Statement.lean (Center, Exist, Final.contact_ok, Flex, Tab.ObA); no
 `sorryAx`.
 
-The realfp pin in lakefile.lean / lake-manifest.json is `e1cf52c` on realfp `main` (formerly the tip of
+The realfp pin in lakefile.lean / lake-manifest.json is `1b64833` (realfp PR #7, `chore/move-n6-out`; formerly `e1cf52c` on realfp `main`, the tip of
 `wip-purecheck-vx`; it renames realfp's core package
 `interval64` to `realfp_core`; the manifest entry is renamed to match).
 
@@ -187,16 +187,15 @@ with NVRTC.
    ```
 3. Get the campaign data `DATA_DIR` (Section 3.3 of the top-level `REPLICATION.md`, e.g.
    `sh ../n6/scripts/regenerate_campaign.sh DATA_DIR -j 8`), then generate the `--pure` pair-table/refinement
-   modules and the `--iv-gpu` (or `--iv-tape`) campaign modules inside the `realfp` package checkout:
+   modules and the `--iv-gpu` (or `--iv-tape`) campaign modules into `lean-n6/`, from `lean-n6/`
+   (the generators are in `../n6/realfp/`):
    ```sh
-   cd .lake/packages/realfp_mathlib
-   python3 grid/n6/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  RealFPMathlib --pure
-   python3 grid/n6/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs RealFPMathlib --pure
-   python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk --iv-gpu
-   # iv-tape instead: python3 grid/n6/gen_ndfull.py --bulk DATA_DIR/bulk --iv-tape
-   cd ../../..
+   python3 ../n6/realfp/gen_tabcert.py  DATA_DIR/tables/tab_d2.table       DATA_DIR/tables/tabjobs  . --pure
+   python3 ../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs . --pure
+   python3 ../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk --iv-gpu
+   # iv-tape instead: python3 ../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk --iv-tape
    ```
-   This writes the gitignored `RealFPMathlib/RealFPGridN6{Tab,Fine}GenPure/` and `RealFPMathlib/RealFPGridN6NDGenGpu/`
+   This writes the gitignored `lean-n6/RealFPGridN6{Tab,Fine}GenPure/` and `lean-n6/RealFPGridN6NDGenGpu/`
    (or `RealFPGridN6NDGenTape/`). Do not pass `--backend-guard`.
 4. Build and verify (needs a CUDA driver + NVRTC for `iv-gpu`; no separate `nvcc` step, `grid_gpu.c` loads them
    with `dlopen` and JIT-compiles the kernel):

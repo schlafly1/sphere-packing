@@ -18,7 +18,7 @@ open N6.LocalW.PureSmoke
 
 set_option linter.concreteInstances false
 
-def ptSub : PackedTapes := packWData DLV
+def ptSub : PackedW DLV := packWData DLV
 
 set_option profiler true in
 theorem sub_check_tape : checkGridWPureTape DLV ptSub 9 subHex ((boxes bsSub).map toIC) = true := by

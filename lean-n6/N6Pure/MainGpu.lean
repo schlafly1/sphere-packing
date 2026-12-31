@@ -22,8 +22,10 @@ open Real SphereTriangles Interval64 Interval64.KF RealFP RealFP.Grid RealFP.N6.
 set_option linter.concreteInstances false
 
 #eval show IO Unit from do
-  IO.println s!"interval backend: {Interval64.Directed.backendName}"
-  unless Interval64.Directed.backendId () != 2 do
+  let n ← Interval64.Directed.backendName
+  let b ← Interval64.Directed.backendId ()
+  IO.println s!"interval backend: {n}"
+  unless b != 2 do
     throw <| IO.userError "N6PureMainGpu needs the C interval kernels (not IV64_BACKEND=pure)."
 
 theorem campaign_H : ∀ xs, KMem (box0Bits6.map fun p => (⟨p.1, p.2⟩ : KI)) xs →
