@@ -7,10 +7,10 @@ route to the same statement in which the certificate is checked by realfp's pure
 tapes checked by the proved validator (`tapes_valid` in N6/Local/PureValid.lean). You choose which interval
 arithmetic that Lean checker runs on:
 
-| choice | library | interval operations | how to build | full-tree estimate |
+| choice | library | interval operations | how to build | full-tree result |
 |---|---|---|---|---|
-| (3) | `N6PureC` | realfp's C kernels (normal build) | `lake build N6PureC` | 4.5 h on spark2; about 11 h on the 8-vCPU box |
-| (2) | `N6PureLean` | pure Lean, no C kernels | `IV64_BACKEND=pure lake build N6PureLean`, in its own checkout | not run; very roughly 10x choice (3), i.e. days |
+| (3) | `N6PureC` | realfp's C kernels (normal build) | `lake build N6PureC` | done on spark2: 12 h 25 min 36 s (see below) |
+| (2) | `N6PureLean` | pure Lean, no C kernels | `IV64_BACKEND=pure lake build N6PureLean`, in its own checkout | done on spark2: 70 h 33 min 30 s (see below) |
 
 Both give the same Lean statements, under different names:
 
@@ -49,7 +49,29 @@ subtree of certs/local25w.hex (depth 9, 582 bits) and its sub-box `bsSub`, and p
 Measured on the box (2026-12-16, 8-vCPU Xeon with AVX-512; times include about 7–9 s of `WData.build`):
 `sub_check` 9.5 s with the C kernels, 27.3 s with the pure backend.
 
-## The full run of the local certificate (in progress on spark2)
+## The full run of the local certificate (completed on spark2)
+
+Both choices have been run on the full local certificate `certs/local25w.hex` (78,304,248 bytes) on spark2
+(`spark-2ff5`), on `schlafly1/sphere-packing` branch `wip-lean-n6` at `84e672a`, with realfp pinned at
+`10a6f77` and Lean 4.36.0. These runs checked the **local certificate (`local_L25`) only**; they are not the
+main theorems, which also need the global campaign.
+
+* Choice (3), `N6PureC` (`iv` trust model: pure-Lean grid checker with realfp's C interval kernels, backend
+  `rn+err`): `lake build N6PureC` ran December 16, 2026, 11:08:40 AM PST to December 16, 2026, 11:34:17 PM PST and exited 0.
+  Wall time **12 h 25 min 36 s** (44,624.56 s user), peak RSS **3.85 GiB** (4,034,120 kB). It proves
+  `N6.local_L25_pureC`. `#print axioms N6.local_L25_pureC`: only `propext`, `Classical.choice`, `Quot.sound` and
+  `native_decide` axioms (no `sorryAx`).
+* Choice (2), `N6PureLean` (`lean` trust model: pure-Lean grid checker with `IV64_BACKEND=pure`, no C kernels):
+  the build ran December 16, 2026, 11:34:37 PM PST to December 19, 2026, 10:08:08 PM PST and exited 0. Wall time
+  **70 h 33 min 30 s** (253,899.49 s user; `native_decide` interpretation of `cert_ok_pureLean` 2.54e5 s), peak
+  RSS **3.84 GiB** (4,027,772 kB). It proves `N6.local_L25_pureLean`. `#print axioms N6.local_L25_pureLean`:
+  only `propext`, `Classical.choice`, `Quot.sound` and `native_decide` axioms (no `sorryAx`).
+* Caveat: both build logs emitted a warning at realfp `RealFPGridX/WPure.lean:380`, where the prototype theorem
+  `checkGridWPure_eq` used `sorry` at realfp `10a6f77` (removed later in `c560746`). Neither
+  `local_L25_pureC` nor `local_L25_pureLean` depends on it (both use `proveWPure_valid`), and `#print axioms`
+  shows no `sorryAx`.
+
+The steps used:
 
 1. Fetch the tree: `scripts/fetch_local25w.sh` (puts certs/local25w.hex in place, sha256 1bd88fa2…e88c).
 2. Choice (3): `lake build N6PureC`. Choice (2): in a separate checkout, `IV64_BACKEND=pure lake build N6PureLean`.
@@ -101,7 +123,7 @@ are copies of N6/Final/ in namespace `N6.FinalP`, importing N6.Global.C6 instead
 and `star_empty` take `h_a5` and `h_local` in place of `a5_ct` and `LocalW.cert_L`. N6/ is unchanged, and none of
 these libraries is a default target or imported by N6.
 
-`N6PureMainC` / `N6PureMainLean` need the realfp `--pure` generated modules and certs/local25w.hex, and run every
+`N6PureMainC` / `N6PureMainLean` need the `--pure` generated modules and certs/local25w.hex, and run every
 pure global and local check under `native_decide`. **Full pure global builds have not been run.**
 
 What was checked: `lake build N6PureMainOfCerts N6PureSmoke` (`LEAN_NUM_THREADS=2`), and `MainC` / `MainLean`
@@ -145,13 +167,13 @@ C checker per byte. Extrapolated to the full N=6 global campaign:
 | (3) `N6PureMainC` | about 1,315 CPU-hours (about 21 h on 64 cores / 128 GB) |
 | (2) `N6PureMainLean` | about 3,860 CPU-hours (about 60 h on 64 cores / 128 GB) |
 
-The local certificate checks add their own time (table at the top: hours for choice (3), days for choice (2),
-estimates). The full local runs of choices (3) and (2) on spark2 are in progress.
+The local certificate checks add their own time: on spark2, 12 h 25 min 36 s for choice (3) and 70 h 33 min 30 s
+for choice (2), measured on the full local certificate (see above). These local runs do not include the global
+campaign; the full pure global builds (`N6PureMainC`, `N6PureMainLean`) have not been run.
 
 `#print axioms` for the `_of_certs` theorems: `propext`, `Classical.choice`, `Quot.sound` and the `native_decide`
 axioms of the geometric checks they share with N6/Statement.lean (Center, Exist, Final.contact_ok, Flex, Tab.ObA); no
 `sorryAx`.
 
-The realfp pin in lakefile.lean / lake-manifest.json is `1b64833` (formerly `e1cf52c`, the tip of
-`wip-purecheck-vx`; it renames realfp's core package
-`interval64` to `realfp_core`; the manifest entry is renamed to match).
+The realfp pin in lakefile.lean / lake-manifest.json is `1b64833` (reachable from realfp `main`; realfp PR #7
+was merged as `9aeae34`). realfp's core package is named `realfp_core` (formerly `interval64`).

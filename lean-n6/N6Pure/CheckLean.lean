@@ -7,7 +7,7 @@ The local certificate checked by the pure-Lean checker, choice (2): the pure che
 
 Not a default target, and not imported by N6 or N6/Statement.lean (`local_L25` there stays proved by the
 C checker). Build it with a build with the pure backend, in its own checkout: `IV64_BACKEND=pure lake build N6PureLean`.
-The `native_decide` below runs `checkGridWPureF` on the whole 78 MB tree (estimated 3 to 5 days if interpreted; less if compiled, not measured on the full tree).
+The `native_decide` below runs `checkGridWPureF` on the whole 78 MB tree (the full `N6PureLean` build took 70 h 33 min 30 s on spark2, December 16–19, 2026).
 
 What is trusted: the Lean kernel, `proveWPure_valid` (proved in realfp, standard axioms), and
 `Lean.ofReduceBool` for the three `native_decide` checks (`tapes_valid`, the validator; `hex_sha_pure`, not

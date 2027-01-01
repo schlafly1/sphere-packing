@@ -10,11 +10,11 @@ directory also holds those modules (`RealFPGridN6*`, see "Moved N=6 modules" bel
 ## Pins
 
 * Lean `leanprover/lean4:v4.37.1` (`lean-toolchain`).
-* realfp: `github.com/schlafly1/realfp` at commit **1b64833b963930885e87bb22260ec4bb9a867495**
-  (1b64833, the head of branch `chore/move-n6-out`, realfp draft PR #7, which removes the N=6 modules from realfp and
-  renames the generic format-5 tests to `RealFPGridXTests`). PR #7 is to be merged into realfp `main` with a merge
-  commit (not squashed or rebased), so 1b64833 stays reachable from `main`; afterwards this pin can be moved to that
-  merge commit if preferred. Previous pins: e1cf52c and 10a6f77 (realfp `main`). Subdirectory `RealFPMathlib`
+* realfp: `github.com/schlafly1/realfp` at commit **1b64833b963930885e87bb22260ec4bb9a867495**.
+  This commit removes the N=6 modules from realfp and renames the generic format-5 tests to
+  `RealFPGridXTests`. realfp PR #7 was merged into realfp `main` on December 31, 2026 as merge commit
+  `9aeae34`, whose second parent is 1b64833, so 1b64833 is reachable from realfp `main`. The corresponding
+  sphere-packing PR #10 was merged into this repository's `main` as `bd69217`. Subdirectory `RealFPMathlib`
   (git require in `lakefile.lean`).
 * Mathlib v4.37.1 (`58f6e1a`), pinned transitively through realfp's `RealFPMathlib/lake-manifest.json`.
 
@@ -90,7 +90,7 @@ are built from source on first use. The N6 modules themselves take about 3 min w
 | `N6/Local/WProb.lean` | the wleaf local problem `PL` (gen_local.py mirrored with wexpr's constructors) and its box `bsL` |
 | `N6/Local/Denote.lean`, `Body.lean` | the expressions of `PL` denote refVerts, frameD3 and the body frames |
 | `N6/Local/FromCert.lean` | **`local_L25_of_cert`**: local_L25 from the certificate's conclusion (∀ ys ∈ bsL, WHolds PL [] ys) |
-| `N6/Statement.lean` | `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25` (approved statement; not yet proved) |
+| `N6/Statement.lean` | `n6_main`, `n6_nonempty_iff`, `n6_angle`, `local_L25` (approved statements; proved) |
 | `N6Axioms.lean` | `#print axioms` audit |
 | `scripts/KFind.lean` | untrusted certificate search (`lake lean scripts/KFind.lean`, about 6 min) |
 
@@ -134,15 +134,15 @@ The parameter slots use `Center.starParam_bsT` (precision-128 Krawczyk, native_d
 checker rfg_check_w, = checkGridW by rfl; trusted: compiler, c/grid_w.c with grid_x.c, libm), then `proveW`. The
 78 MB tree is not committed: `scripts/fetch_local25w.sh` puts it at `certs/local25w.hex` (gitignored) and checks
 sha256 1bd88fa2…e88c; `hex_sha` re-checks it in Lean. Timings (box, 3 threads): cert_ok evaluation 1,740 s, kernel
-2.4 s, module 1,757 s. realfp pin c437938 (wip-wleaf; now the merge d098711 on main, same tree): wleaf problems use deduplicated side conditions and
+2.4 s, module 1,757 s. In that run, wleaf problems use deduplicated side conditions and
 shared-DAG tapes; Lean's `problemTextW PL` is byte-identical to math's local25w.problem (sha256 847257a4…61b5,
 fnv 46c49fbcddc8891d), built in 7.1 s. `wcQ` was corrected to math's wc = 3fa657184ae74486.
 
 Pure-Lean local certificate (2026-12-15): `N6/Local/PureValid.lean` gives `tapes_valid`
 (`builderValid DLV (genWits DLV) = true`, native_decide), `builderOK_L : BuilderOK DLV`, and `cert_L_pure`:
 if realfp's pure-Lean checker accepts the tree (`checkGridWPureF DLV 0 hexL … = true`), then `WHolds PL [] ys` on every
-box of `bsL`, via realfp's `proveWPure_valid`. Its hypothesis is left open: the full 78 MB tree has not been run through
-`checkGridWPureF` in this build, and `local_L25` still rests on `cert_L` (C checker). Axioms of the three theorems: propext,
+box of `bsL`, via realfp's `proveWPure_valid`. In `PureValid.lean` itself its hypothesis is left open; separate `N6Pure/` runs on
+spark2 checked the full 78 MB tree through `checkGridWPureF` (below). The default `local_L25` still rests on `cert_L` (C checker). Axioms of the three theorems: propext,
 Classical.choice, Quot.sound, `tapes_valid._native.native_decide.ax_1_1`. No sorry.
 
 Pure-checker choices (2026-12-16, `N6Pure/`, see N6Pure/README.md): the same certificates checked by realfp's
@@ -152,8 +152,8 @@ and choice (2) in a separate checkout `IV64_BACKEND=pure lake build N6PureLean` 
 intervals). For the full main theorems (`n6_main`, `n6_nonempty_iff`, `n6_angle`): `N6PureMainOfCerts`, choice (3)
 `lake build N6PureMainC`, and choice (2) `IV64_BACKEND=pure lake build N6PureMainLean` (after generating `*GenPure`
 with `--pure`). Each file refuses to build under the wrong backend, and none is a default target or imported by `N6`.
-The full local runs are in progress on spark2; full main-theorem runs have not been run (extrapolated ~1,315 CPU-hours
-for (3) and ~3,860 CPU-hours for (2)). `lake build N6PureSmoke` runs the local path on one 582-bit subtree with no
+Both full local runs completed successfully on spark2 in December 2026 (12 h 25 min 36 s for (3), 70 h 33 min 30 s
+for (2)); full main-theorem runs: not run (extrapolated about 1,315 CPU-hours for (3) and about 3,860 CPU-hours for (2)). `lake build N6PureSmoke` runs the local path on one 582-bit subtree with no
 certificate file.
 
 Build helper: `scripts/lbuild.sh <targets>` runs `lake build` with LEAN_NUM_THREADS=3 and a 9 GB RSS

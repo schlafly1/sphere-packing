@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """regen_campaign.py WORK [-j N] [--stage problem|tables|bulk|cap|near|fine|all] [--sample K] [--seed S] [--shards A:B]
 
-Regenerates, byte for byte, every file that realfp's grid/n6/gen_ndfull.py reads (the list with sha256 and size is
+Regenerates, byte for byte, every file that n6/realfp/gen_ndfull.py reads (the list with sha256 and size is
 ../checksums/campaign_inputs.sha256) plus the table inputs of gen_tabcert.py / gen_finecert.py, from a clone of this
 repository and realfp at the pinned commit. Normally run through regenerate_campaign.sh. Output:
   WORK/bulk/    campaign data (pass0/, shards/, caproots/, nearroots/, MANIFESTS.txt)   -> gen_ndfull.py --bulk WORK/bulk
   WORK/tables/  tab_d2.table, tab_fine_v2.refine, tabjobs/, finejobs/                  -> gen_tabcert.py, gen_finecert.py
-  WORK/realfp/  realfp at 10a6f77 (C kernels for the producers; also the Lean side)
+  WORK/realfp/  realfp at 10a6f77 (C kernels for the producers); the producers use realfp 10a6f77 deliberately
+                to reproduce the recorded campaign data, while lean-n6 pins 1b64833
   WORK/clib/    n6prod, n6prod_near, n6prod_fine;  WORK/work/  scratch (producer outputs, roots, dense tables)
 Stages, in order (all = every stage): problem, tables, bulk (pass 0, then the 187 shards), cap (5 cap-root reruns),
 near (5 near roots, 2.5 degree collar), fine (12 fine-table chains). --sample K reruns K random jobs per stage (one cap root) instead of
@@ -102,7 +103,7 @@ PROB = G + '/n6.problem'; PROBF = G + '/n6_w25_fine.problem'; PROBW = WX + '/n6_
 def problem():
     assert fsha(PROB) == PROBLEM_SHA, 'n6.problem sha256'
     # realfp's former grid/n6/n6.problem (identical to n6/global/n6.problem, so not copied again) is only compared if present:
-    # realfp no longer ships it, and the pinned 10a6f77 clone still has it.
+    # realfp no longer ships it, and the producers' 10a6f77 clone still has it.
     if os.path.exists(WR + '/grid/n6/n6.problem'):
         assert fsha(WR + '/grid/n6/n6.problem') == PROBLEM_SHA, 'realfp grid/n6/n6.problem differs from n6/global/n6.problem'
     assert fsha(PROBF) == FINEPROB_SHA, 'n6_w25_fine.problem sha256'

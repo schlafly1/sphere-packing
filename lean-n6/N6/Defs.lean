@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 /-
 The D3 antiprism family: rotations, the reference triangle, the defining system (E1, E2, D) and
 the Krawczyk box. Copied verbatim from the approved statement draft
-/var/tmp/n6plan/scratch/N6Statement.lean (namespace N6Plan → N6). The definitions that depend on
+(namespace N6Plan → N6). The definitions that depend on
 the root (starParam, thetaStar, frameD3, antiprismVerts, …) are in N6/Star.lean.
 -/
 

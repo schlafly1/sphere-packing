@@ -55,7 +55,7 @@ you rebuild exactly what we built.
 ## Replicating the Lean proof
 
 Requirements: Linux x86-64 (with FMA), gcc, git, Python 3 with numpy and mpmath, 16 GB of RAM, and about 25 GB of free disk:
-2.8 GB of generated campaign sources, 5.6 GB of oleans and 6.0 GB of generated C under realfp's build tree, plus
+2.8 GB of generated campaign sources, 5.6 GB of oleans and 6.0 GB of generated C under the build trees of `lean-n6/` and realfp, plus
 Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 
 1. **Toolchain.** Install elan (https://github.com/leanprover/elan). `lean-n6/lean-toolchain` selects
@@ -69,9 +69,10 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    lake exe cache get                 # Mathlib v4.37.1 (58f6e1a) oleans
    ```
    `lakefile.lean` and `lake-manifest.json` pin realfp (https://github.com/schlafly1/realfp) at
-   **1b64833b963930885e87bb22260ec4bb9a867495** (1b64833, head of realfp branch `chore/move-n6-out`, draft PR #7, which moves the
-   N=6 modules into this repository's `lean-n6/`; merge PR #7 with a merge commit so this commit stays on `main`),
-   subdirectory `RealFPMathlib`. Lake checks it out under `.lake/packages/realfp_mathlib`.
+   **1b64833b963930885e87bb22260ec4bb9a867495**, subdirectory `RealFPMathlib`. realfp PR #7, which removed the N=6
+   modules from realfp, was merged into realfp `main` on December 31, 2026 as `9aeae34`, so 1b64833 is reachable from
+   realfp `main`. This repository received those modules in `lean-n6/` through sphere-packing PR #10, merged as `bd69217`.
+   Lake checks realfp out under `.lake/packages/realfp_mathlib`.
 
 3. **Campaign data.**
    ```sh
@@ -91,6 +92,9 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
    python3 ../n6/realfp/gen_finecert.py DATA_DIR/tables/tab_fine_v2.refine DATA_DIR/tables/finejobs .   # FineGen, 69 files
    python3 ../n6/realfp/gen_ndfull.py --bulk DATA_DIR/bulk                                              # NDGen, 1,413 modules, about 30 s, 1 GB RAM
    ```
+   `gen_ndfull.py` needs the regenerated campaign from step 3 (or data from `fetch_assets.sh`); the campaign data are
+   not stored in git. Without them, it stops with a `FileNotFoundError` at `pass0/cuts.roots`.
+
    Each generator stops on any SHA-256 mismatch: the table format sha `9c8719bd…`, the refinement body sha
    `42be4b53…`, and every manifest, root list and chunk. The job files are committed (`global/data/`). They can also be rebuilt
    with `n6/realfp/tab.py jobs` and `n6/realfp/fine_jobs.py` (formerly realfp `grid/n6/`; see the archived `realfp-notes/docs/N6-tabcert.md`). This needs realfp's `realfp-grid` binary, and byte identity of rebuilt job files has not been tested.
@@ -123,6 +127,9 @@ Mathlib. Times below are for a 4-vCPU, 15 GB cloud machine with no GPU.
 ## Regenerating the certificates (optional)
 
 Lean checks the certificates, so you do not need to regenerate them to check the proof. To rebuild them from scratch:
+
+The producers deliberately use realfp 10a6f77 to reproduce the recorded campaign and certificate data, while
+`lean-n6/` pins 1b64833.
 
 * **Global campaign.** `sh n6/scripts/regenerate_campaign.sh WORK -j N` (driver `scripts/regen_campaign.py`) clones
   realfp at 10a6f77, builds `n6prod`, `n6prod_near` and `n6prod_fine` from `global/producer-src/`, and reruns the

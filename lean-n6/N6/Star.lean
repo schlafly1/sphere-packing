@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 /-
 θ* and the antiprism q*(6): definitions copied from the approved statement draft
-(/var/tmp/n6plan/scratch/N6Statement.lean), plus the proved enclosures of θ*.
+(namespace N6Plan → N6), plus the proved enclosures of θ*.
 -/
 import N6.Center.Kraw
 import Mathlib.Analysis.Real.Pi.Bounds

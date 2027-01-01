@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 /-
 Packings of n congruent equilateral spherical triangles, and congruence to an explicit vertex
 array. Generalizes SphereTriangles.FiveTrianglePacking. Copied from the approved statement draft
-/var/tmp/n6plan/scratch/N6Statement.lean (namespace N6Plan → N6, using the vendored
+(namespace N6Plan → N6, using the vendored
 SphereTriangles.Basic definitions, which are identical to the draft's copies).
 -/
 

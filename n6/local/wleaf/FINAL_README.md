@@ -1,6 +1,6 @@
 # N=6 local collar certificate (2.5°, D3 antiprism) — realfp extended format-5
 
-Everything here is in /workspace/n6proto/wleaf/. Nothing was pushed and no lake builds were run.
+Historical note on the original certificate run. The sources are now in n6/local/wleaf/; the certificate is stored compressed in n6/local/data/. When this note was written, no lake builds had been run.
 The checker is lean's `rfg_check_w` from realfp wip-wleaf 3507a00 (RealFPMathlib/c/grid_w.c), #included unmodified into wprod.c.
 
 ## Files
@@ -14,7 +14,7 @@ The checker is lean's `rfg_check_w` from realfp wip-wleaf 3507a00 (RealFPMathlib
 
 ## Reproduce
 ```sh
-cd /workspace/n6proto/wleaf
+cd n6/local/wleaf   # from the repository root; recommended: see n6/scripts/regenerate_local_cert.sh
 python3 run_gen.py                      # problem file local25w.problem (+ .json with sha/fnv)
 python3 export_tasks.py                 # local25 npz/pkl -> tasks/tNNNNN.bin
 sh mk.sh                                # realfp interval kernels + CORE-MATH -> clib/librfk.a, clib/wprod

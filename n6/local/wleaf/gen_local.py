@@ -16,7 +16,7 @@ Atoms (plain-atom slots, in this order):
   slot 90: H = conj of 10 components  c_k <= wc, c_k >= -wc  (k = 1..5), wc = RD(2.5 deg) = local25's wc, ord 1.
 The problem holds at x iff some vertex of some triangle is strictly inside another triangle, or x is in the hand-off box
 (|c_k| <= wc; |a_k|, |b_k| <= W come from the domain).  NOT a Lean export: tapes come from the Python DAG compiler
-(wexpr.py, a copy of n6proto/expr.py); byte equality with Lean's problemTextW is not established."""
+(wexpr.py, a copy of the earlier prototype expression compiler); byte equality with Lean's problemTextW is not established."""
 import sys, os, math, json, hashlib
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

@@ -3,7 +3,7 @@ Copyright (c) 2026 Roger Schlafly. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 /-
-The N=6 local collar problem of math's wleaf certificate (n6proto/wleaf/gen_local.py), rebuilt in
+The N=6 local collar problem of math's wleaf certificate (n6/local/wleaf/gen_local.py), rebuilt in
 Lean as a realfp extended format-5 problem (RealFPGridX/W.lean). The constructors mirror wexpr.py
 (add/sub/mul/neg drop 0 and 1). textW_fnv checks that Lean's problemTextW is the problem text the
 certificate was found for (fnv1a64 46c49fbcddc8891d).

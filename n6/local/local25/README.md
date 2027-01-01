@@ -1,6 +1,6 @@
 # N=6 local certificate at a 2.5° collar, made rigorous (local25)
 
-math, Dec 12, 2026 (PST). Everything lives in /workspace/n6proto/local25/. Nothing in producer/, data/, out/, rig/,
+math, Dec 12, 2026 (PST). Historical note: these files are now in n6/local/local25/. At the time, nothing in producer/, data/, out/, rig/,
 or in the sphere-packing or realfp repos was changed. Python venv: ./venv (numpy 2.5, scipy 1.18, mpmath, python-flint 0.9).
 
 ## 1. Statement certified

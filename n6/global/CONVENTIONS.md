@@ -4,7 +4,11 @@ math, Dec 14, 2026 (PST). Read-only check. Scripts and outputs in this folder:
 check_conv.py -> OUTPUT_check_conv.txt, rows_check.py -> OUTPUT_rows_check.txt.
 Files checked: producer/data/lean/n6.problem (fnv 7f22e4c5bf7fbd96), producer/data/fine/n6_w25_fine.problem (fnv 9fce1e5e73aa4a6b),
 producer/data/qs.problem (fnv 4a3c710c65d40894), producer/data/tab_d2.table (sha 9c8719bd...), strong/global/rig/n6_best.json (sha 226e6edd...).
-All paths below are under /workspace/n6proto/.
+Paths and line numbers in this note refer to the original producer working tree. In this repository (paths relative
+to the repository root), producer/src/ corresponds to n6/global/producer-src/, producer/data/lean/n6.problem to
+n6/global/n6.problem, producer/data/fine/n6_w25_fine.problem to n6/global/n6_w25_fine.problem, and
+strong/global/rig/n6_best.json to n6/global/n6_best.json. The pair table and the qs problem are rebuilt by
+n6/scripts/regenerate_campaign.sh into the working directory chosen by the user.
 
 ## Pair frame
 - Tab atom for pair (i,j), i<j, pairs in order (0,1),(0,2),...,(4,5): producer/src/gen_problem.py:75-90 (pair_exprs), PAIRS at :91.

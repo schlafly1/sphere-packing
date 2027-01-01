@@ -3,8 +3,8 @@
 #
 # Rebuild the N=6 local collar certificate (wleaf format) from a fresh clone of sphere-packing:
 #   1. unpack the arb local tree (n6/local/data -> n6/local/local25/cert_W2.5_wc2.5);
-#   2. clone realfp (https://github.com/schlafly1/realfp) into WORK_DIR/realfp at 10a6f77 (realfp main, the
-#      commit lean-n6 pins) and build realfp's C interval kernels + CORE-MATH and wprod (local/wleaf/mk.sh);
+#   2. clone realfp (https://github.com/schlafly1/realfp) into WORK_DIR/realfp at 10a6f77; the producers use realfp 10a6f77 deliberately to reproduce the recorded campaign data, while lean-n6 pins 1b64833.
+#      Build realfp's C interval kernels + CORE-MATH and wprod (local/wleaf/mk.sh);
 #      needs gcc, git and the Lean v4.36.0 toolchain (elan) for lean.h and libleanshared;
 #   3. generate the problem file local25w.problem and check its sha256 (847257a4...);
 #   4. export the arb tasks to WORK_DIR/tasks;
