@@ -61,7 +61,7 @@ The local collar shipped in `results/squares/n4_local_iv.json` has \(\rho_w=0.01
 
 ## Equilateral triangles, \(N=20\)
 
-The area bound gives \(\theta^*(20)=72^\circ\), attained by the regular icosahedron. The inequality is also a Lean theorem, `RP2.s2_ico_bound`. Uniqueness up to rotation is a paper proof in the announcement (theorem on twenty triangles), not Lean: equality forces a tiling; a vertex cannot lie inside another triangle's edge, because \(360^\circ-180^\circ-72^\circ=108^\circ\) is not a multiple of \(72^\circ\); so the tiling is edge-to-edge, and it is determined by any one triangle.
+The area bound gives \(\theta^*(20)=72^\circ\), attained by the regular icosahedron. The inequality is also a Lean theorem, `RP2.s2_ico_bound`. Uniqueness up to rotation is a paper proof in the announcement (theorem on twenty triangles), not Lean: equality forces a tiling; a vertex cannot lie inside another triangle's edge, because around a vertex the angles satisfy \(360^\circ=72^\circ a+180^\circ b\) with \(a\ge1\), and if \(b=1\), the remaining \(180^\circ\) would be a multiple of \(72^\circ\); so the tiling is edge-to-edge, and it is determined by any one triangle.
 
 ## Regular pentagons and regular \(n\)-gons
 

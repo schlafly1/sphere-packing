@@ -40,7 +40,7 @@
 \title{Maximal Polygonal Packings on the Sphere}
 \author{Joel Hass\thanks{ORCID: \href{https://orcid.org/0000-0002-9019-4464}{0000-0002-9019-4464}, Department of Mathematics, UC Davis} \    and
 Roger Schlafly\thanks{ORCID: \href{https://orcid.org/0009-0006-9524-245X}{0009-0006-9524-245X}, Real Software}  }
-\date{December 29, 2026\\[2pt] {\small Version 2. Version 1: November 30, 2026, arXiv:2612.01131v1}}
+\date{December 30, 2026\\[2pt] {\small Version 2. Version 1: November 30, 2026, arXiv:2612.01131v1}}
 
 \begin{document}
 \maketitle
@@ -91,7 +91,7 @@ The spherical polygon problem also has a long history, which by one account goes
 regular tetrahedra can fill space without gaps \cite{Aristotle, OSV2026, LagariasZong}. That claim is false. The related question ``How many regular tetrahedra
 can share a common vertex?'' is equivalent to a question about packing equilateral spherical triangles. A regular
 tetrahedron with one vertex at the center of the sphere cuts out a spherical triangle with side $60\dg$
-and interior angle $\arccos(1/3)\approx 70.53\dg$. The maximal number of triangles of this size in a packing is known only to be $20$, $21$, or $22$
+and interior angle $\arccos(1/3)\approx 70.53\dg$. The maximal number of triangles of this size in a packing is  only known to be one of  $20$, $21$, or $22$
 \cite{OSV2026}.
 
 In their 2001 paper {\em Packing of Equal Regular Pentagons on a Sphere}, Tarnai and Gáspár asked ``How must $n$ equal non-overlapping regular spherical pentagons be packed on a sphere?'' so as to maximize their size \cite{TarnaiGaspar}. They identified locally maximal arrangements for various values of $N$, and noted that the polygon problem is more difficult than its circular counterpart because the combinatorial structure of contacts between polygons is less readily characterized. While they conjectured various maximal configurations, they did not establish global maximality except for $N=12$, the dodecahedral tiling.  Figure~\ref{fig:pentagons} shows the two maximal packings of three pentagons and the maximal packing of eleven pentagons established in this paper.
@@ -111,11 +111,11 @@ dodecahedron minus one face (Theorem~\ref{thm:pent11}).}
 In a more recent paper, de Oliveira Filho, Spomer, and Vallentin explored the general problem \cite{OSV2026}. They observed that ``proving maximality is substantially more difficult'' for spherical polygons than for spherical circles, and that rigorous proofs of maximality were known only when the polygons tile the sphere. In some cases they established that a given number of congruent polygons cannot be packed when the polygons exceed a specified size, though without identifying globally maximal configurations. (In \cite{OSV2026}, ``maximal'' refers to the number of
 polygons of a given size; here it refers to the size of $N$ polygons.)
 
-Tilings by regular polygons are found in some degenerate cases where either $d$ or $N$ are smaller than three. For example a spherical lune is a 2-sided polygon consisting of two geodesic arcs from the north pole to the south pole of the 2-sphere. One can tile the 2-sphere with $N$ spherical lunes that each subtend an angle of $2\pi/N$ at each pole, showing that each is maximal. We can exclude these by assuming that $d \ge 3$. We can also consider the northern hemisphere to be a $d$-gon by placing $d$ vertices along the equator. Then for any value $d\ge 1$ we get a tiling of the 2-sphere that has the northern and southern hemispheres as its two tiles. For $N=2$ this is the only maximum: two regular $d$-gons with antipodal centers do not overlap for any circumradius less than $\pi/2$, so they can be arbitrarily close to hemispheres (Figure~\ref{fig:n2n4}, left), but the supremum is attained only by two hemispheres, and two open hemispheres are disjoint only if their poles are antipodal. For $d\ge3$ this is also a Lean theorem. We can exclude these cases by requiring $N \ge 3$.
+Tilings by regular polygons are found in some degenerate cases where either $d$ or $N$ are smaller than three. For example a spherical lune is a 2-sided polygon consisting of two geodesic arcs from the north pole to the south pole of the 2-sphere. One can tile the 2-sphere with $N$ spherical lunes that each subtend an angle of $2\pi/N$ at each pole, showing that each is maximal. We can exclude these by assuming that $d \ge 3$. We can also consider the northern hemisphere to be a $d$-gon by placing $d$ vertices along the equator. Then for any value $d\ge 1$ we get a tiling of the 2-sphere that has the northern and southern hemispheres as its two tiles. For $N=2$ this is the only maximum: two regular $d$-gons with antipodal centers do not overlap for any circumradius less than $\pi/2$, so they can be arbitrarily close to hemispheres (Figure~\ref{fig:n2n4}, left), but the supremum is attained only by two hemispheres, and two open hemispheres are disjoint only if their poles are antipodal. For $d\ge3$ this is also a Lean theorem. We can exclude these cases by requiring $N \ge 3$.  We also assume throughout that $d > 2$, excluding cases involving 0-gons, 1-gons and 2-gons.
 
 Our contribution to this problem includes the following:
 \begin{enumerate}
-    \item {\bf Three $d$-gons, $d$ odd:} A maximal packing of three congruent regular spherical $d$-gons, with $d$ odd consists of $d$-gons with area equal to $\pi$. There are exactly two such configurations, up to isometry of the sphere and permutations of the polygons and their vertices. So there are exactly two maximal configurations of three regular triangles, three regular pentagons, three regular heptagons, etc. In each the three maximal $d$-gons have area $\pi$ (Figures~\ref{example1} and~\ref{fig:pentagons}).
+ \item {\bf Three $d$-gons, $d$ odd:} A maximal packing of three congruent regular spherical $d$-gons, with $d$ odd, consists of $d$-gons with area equal to $\pi$. There are exactly two such configurations, up to isometry of the sphere and permutations of the polygons and their vertices. So there are exactly two maximal configurations of three regular triangles, three regular pentagons, three regular heptagons, etc. In each the three maximal $d$-gons have area $\pi$ (Figures~\ref{example1} and~\ref{fig:pentagons}).
  \item {\bf Three $d$-gons, $d$ even:} A maximal packing of three congruent regular spherical $d$-gons, with $d$ even, consists of three $d$-gons with area converging to $\pi$ for large $d$. The maximal configuration is unique (Figure~\ref{fig:contrib}a).
   \item {\bf Four squares:} There is a unique maximal configuration of four squares, up to congruence: the exact $D_{2d}$ packing with circumradius $R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg$ (Figure~\ref{fig:sqn4}). Maximality, local and global, and uniqueness are proved in Lean with \code{native\_decide}, in the \code{lean} trust model (Section~\ref{sec:sq4}).
   \item {\bf Four $d$-gons for $d=3k$:} For example four triangles, four hexagons and four nonagons. This follows from the solution to the four points Tammes problem. The maximal packing is unique (Figure~\ref{fig:contrib}b).
@@ -129,7 +129,7 @@ Our contribution to this problem includes the following:
  \item {\bf Twelve $d$-gons for $d=5k$}: In addition to the Platonic dodecahedron, examples of this case include 12 decagons and 12 15-gons. This follows from the solution to the 12 points Tammes problem. The maximal packing is unique (Figure~\ref{fig:contrib}f).
  \item {\bf Nineteen triangles:} The 19 triangles of the icosahedron minus a face do not form a maximal packing: arbitrarily small coordinated motions of many triangles make them larger. We give an explicit packing of 19 larger triangles, and we prove that a packing near it is a strict local maximum, which we conjecture to be the global maximum (Figure~\ref{fig:n19}).
  \item  {\bf Two and three triangles on the projective plane:} Packings of the real projective plane can be viewed as packings of the sphere, with an antipodal symmetry. There are 2 types of maximal packings of 2 triangles and 3 types of maximal packings of 3 triangles on the projective plane. Within each type the triangles can still move, so these maxima are not unique. These are covered by 4 and 6 triangles on the sphere with antipodal symmetry (Figures~\ref{fig:contrib}g, \ref{fig:rp2n2}, and~\ref{fig:rp2types}).
- \item {\bf Seven $d$-gons on the projective plane for $d=12k$:} Examples are seven 12-gons and seven 24-gons in $\RP$. This follows from the solution of the problem of packing seven lines through the origin in $\mathbb{R}^3$ \cite{CHS96,CohnWoo12,CGKLT}, whose optimal lines are the four diagonals and the three face normals of a cube. The maximal packing is unique. The same argument gives four $3k$-gons and five $5k$-gons in $\RP$, but the optimal configurations of eight to twelve lines \cite{CGKLT} give nothing (Section~\ref{sec:rp2ngon}).
+ \item {\bf Seven $d$-gons on the projective plane for $d=12k$:} Examples are seven 12-gons and seven 24-gons in $\RP$. This follows from the solution of the problem of packing seven lines through the origin in $\mathbb{R}^3$ \cite{CHS96,CohnWoo12,CGKLT}, whose optimal lines are the four diagonals and the three face normals of a cube. The maximal packing is unique. The same type of argument gives configurations including four $3k$-gons and five $5k$-gons in $\RP$, but the optimal configurations of eight to twelve lines \cite{CGKLT} give no maximal packings (Section~\ref{sec:rp2ngon}).
 \end{enumerate}
 
 All five cases of a Platonic solid minus one face are now settled, the octahedral one by Wu's announced proof. The tetrahedron minus one face ($N=3$ triangles, Theorem~\ref{thm:n3}), the cube minus one face ($N=5$ squares, Theorem~\ref{thm:sq5}), the octahedron minus one face ($N=7$ triangles, proof announced by Wu \cite{WuSeven}), and the dodecahedron minus one face ($N=11$ pentagons, Theorem~\ref{thm:pent11}) are maximal. The icosahedron minus one face ($N=19$ triangles, Theorem~\ref{thm:n19}) is not maximal.
@@ -1173,8 +1173,8 @@ labeled by $d$ and the partition of $d$ into the three equatorial gaps, in units
 \end{figure}
 
 \begin{theorem}[$N=11,12$]\label{thm:ngon1112}
-Let $5\mid d$. Twelve, or eleven, congruent regular $d$-gons with pairwise disjoint interiors satisfy
-$\tan R\le(\sqrt5-1)/(2\cos(\pi/d))$. The bound is attained by $d$-gons inscribed in the faces of the regular
+Twelve, or eleven, congruent regular $d$-gons with pairwise disjoint interiors satisfy
+$\tan R\le(\sqrt5-1)/(2\cos(\pi/d))$. If $5\mid d$, the bound is attained by $d$-gons inscribed in the faces of the regular
 dodecahedron (all twelve, or eleven of them), and these are the only maximal packings, up to congruence. For
 $5\nmid d$ the bound is not attained. For $d=5$ this is $R^*_5(11)=R^*_5(12)=\arctan(3-\sqrt5)$.
 \end{theorem}
@@ -1784,7 +1784,7 @@ The same statements have also been verified end to end in the higher-trust \code
 \code{e1cf52c}; now merged into \code{main}). There pure-Lean checkers walk the certificates and call only realfp's C
 \code{Interval64} kernels, with the portable backend \code{Interval64.Directed.backendId () = 1} (round-to-nearest
 plus an exact error term). The run was split across two $20$-core aarch64 machines, \code{spark} and \code{gx10}:
-the $193$ shard groups of the global campaign were divided into $96$ and $95$ groups, and the compiled outputs of
+the compiled outputs of
 \code{gx10} were copied back to \code{spark}, where a check with \code{lake build --no-build} confirmed that no shard
 was rebuilt. The whole \code{iv} verification took $16$~h $20$~min of wall time and about $420.0$ CPU hours, with
 peak resident memory $3.98$~GiB. For each of the three \code{iv} theorems, \code{\#print axioms} reports $829$
@@ -1803,7 +1803,7 @@ For four squares the optimal radius is
 \[
 R_0=\arctan\sqrt{1+\sqrt5}\approx60.9306\dg,\qquad \cos^2R_0=\sqrt5-2 .
 \]
-Let $\tau=(\sqrt5-1)/2$. In the candidate packing, square~$0$ has vertices $(a,b,-a)$, $(-f,-g,-e)$, $(-e,-g,-f)$, and
+Let $\tau=(\sqrt5-1)/2$. In the packing, square~$0$ has vertices $(a,b,-a)$, $(-f,-g,-e)$, $(-e,-g,-f)$, and
 $(-a,b,a)$ with $a=\tau/\sqrt2$ and $b=\sqrt\tau$ (the remaining coordinates are given in \cite{ManSquares}), and squares
 $1,2,3$ are its images under $\mathrm{diag}(1,-1,-1)$, $\mathrm{diag}(-1,1,-1)$, and $\mathrm{diag}(-1,-1,1)$. The vertices lie
 in $\mathbb{Q}(\sqrt2,\sqrt\tau)$, the symmetry group is $D_{2d}$ of order $8$ (its rotation subgroup is the Klein four-group $D_2$), and every pair of squares meets along their
@@ -2483,7 +2483,7 @@ italics are candidates or conjectures, not theorems.
 \endlastfoot
 triangles, $N=3$ & $\theta^*=120\dg$ & Class I and Class II & 6; 2 & Lean, unconditional (bound and classification) \\
 \quad saddles & $118.2606\dg$, $114.9315\dg$ & $C_1$ pass, $C_{3h}$ turbine & 1; 6 & Lean, at the level of packings and contacts (Thm.~\ref{thm:saddles}) \\
-\quad anti-optima & $114.6950\dg$, $104.4775\dg$ & $C_s$ pass, $C_{3v}$ belt & 2; 6 & closed forms Lean; $C_{3v}$ packing Lean; anti-optimality a non-Lean proof whose algebra Lean checks \\
+\quad anti-optima & $114.6950\dg$, $104.4775\dg$ & $C_s$ polar pair + upright, $C_{3v}$ belt & 2; 6 & closed forms Lean; $C_{3v}$ packing Lean; anti-optimality a non-Lean proof whose algebra Lean checks \\
 triangles, $N=4$ & $\theta^*=120\dg$ & regular tetrahedron, unique & 24 & Lean, unconditional \\
 triangles, $N=5$ & $\theta^*=\arccos(-1/7)\approx98.2132\dg$, unique & $C_{3h}$, contact graph $K_{2,3}$ & 6 & existence Lean; bound and uniqueness Lean, modulo \code{native\_decide} (a search run inside Lean; Sec.~\ref{sec:n5}) \\
 \quad local maxima & \emph{numerical: $97.6284\dg$, $97.6247\dg$} & asymmetric A, B (Sec.~\ref{sec:n5}) & 1; 1 & numerical only, not certified \\
@@ -2509,7 +2509,7 @@ $d$-gons, $N=4$ & any $d$: $\tan R^*_d\le\sqrt2/\cos(\pi/d)$, with equality iff 
 $d$-gons, $N=5$ & any $d$: $\tan R^*_d\le1/\cos(\pi/d)$, with equality iff $d$ is even & even $d$: partitions of $d$ into three parts $\ge d/4$; cube minus a face for $4\mid d$; not unique for $d=8$ and all even $d\ge12$ & depends on the partition (Sec.~\ref{sec:ngonmany}); 8 for the cube type & bound, and attainment for $4\mid d$, Lean (Thm.~\ref{thm:ngon56}); even $d$ and the classes non-Lean \\
 $d$-gons, $N=6$ & any $d$: $\tan R^*_d\le1/\cos(\pi/d)$, with equality iff $4\mid d$ & $4\mid d$: cube faces, unique & 48 & bound, and for $4\mid d$ attainment and uniqueness, Lean (Thm.~\ref{thm:ngon56}); strictness for $4\nmid d$ non-Lean \\
 $d$-gons, $N=11,12$ & $5\mid d$: $\tan R^*_d=(\sqrt5-1)/(2\cos(\pi/d))$ & dodecahedron faces (minus one), unique & 10; 120 & from the Tammes theorems for $11$ and $12$ points (not Lean); (Thm.~\ref{thm:ngon1112}) \\
-$d$-gons, $N=7$ & $18\mid d$: $\tan R^*_d=\sqrt{1-2\cos80\dg}/\cos(\pi/d)$; $R^*_{18}\approx39.3642\dg$, $R^*_{36}\approx39.0416\dg$; strictly smaller bound for $18\nmid d$ & seven-point Tammes configuration, unique & 6 & non-Lean proof from the Tammes theorem for $7$ points \cite{SchutteWaerden} (Thm.~\ref{thm:seven}) \\
+$d$-gons, $N=7$ & $18\mid d$: $\tan R^*_d=\sqrt{1-2\cos80\dg}/\cos(\pi/d)$; $R^*_{18}\approx39.3642\dg$, $R^*_{36}\approx39.0416\dg$; for $18\nmid d$, $R^*_d$ is strictly below this value & seven-point Tammes configuration, unique & 6 & non-Lean proof from the Tammes theorem for $7$ points \cite{SchutteWaerden} (Thm.~\ref{thm:seven}) \\
 \midrule
 $\RP$, $N=1$ & $\theta^*_{\RP}=180\dg$, not attained & --- & --- & Lean (Thm.~\ref{thm:rp2n1}) \\
 $\RP$, $N=2$ & $\theta^*_{\RP}=90\dg$ & shared and mixed pairs of octants; not unique & varies & Lean: bound and classification (Thms.~\ref{thm:rp2n2}, \ref{thm:rp2n2class}) \\
@@ -2521,7 +2521,7 @@ $\RP$, $N=3$ & $d$-gons, $4\mid d$: $\tan R^*_{d,\RP}=1/\cos(\pi/d)$ & cube face
 $\RP$, $N=4$ & $d$-gons, $3\mid d$: $\tan R^*_{d,\RP}=1/(\sqrt2\cos(\pi/d))$ & centers at the cube vertices; octahedron for $d=3$; unique & 48 & non-Lean proof from the four-line theorem \cite{FejesToth65,CGKLT} (Prop.~\ref{prop:rp2fourfive}); $d=3$ Lean (Thm.~\ref{thm:rp2n4}) \\
 $\RP$, $N=5$ & $d$-gons, $5\mid d$: $\tan R^*_{d,\RP}=(\sqrt5-1)/(2\cos(\pi/d))$; pentagons: $\tan R^*_{5,\RP}=3-\sqrt5$ & centers at ten icosahedron vertices; for $d=5$ the dodecahedron minus an antipodal pair of faces; unique & 20 & non-Lean proof from the five-line theorem \cite{FejesToth65,CGKLT} (Prop.~\ref{prop:rp2fourfive}) \\
 $\RP$, $N=6$ & $d$-gons, $5\mid d$: $\tan R^*_{d,\RP}=(\sqrt5-1)/(2\cos(\pi/d))$ & dodecahedron faces (one of each antipodal pair), unique & 120 & from twelve $d$-gons on $S^2$ (Thm.~\ref{thm:ngon1112}; Remark~\ref{rem:rp2fromS2}) \\
-$\RP$, $N=7$ & $d$-gons, $12\mid d$: $\tan R^*_{d,\RP}=(\sqrt3-1)/(\sqrt2\cos(\pi/d))$; $R^*_{12,\RP}\approx28.1868\dg$, $R^*_{24,\RP}\approx27.5693\dg$; strictly smaller bound for $12\nmid d$ & centers at the cube vertices and face centers, unique & 48 & non-Lean proof from the seven-line theorem \cite{CHS96,CohnWoo12,CGKLT} (Thm.~\ref{thm:rp2seven}) \\
+$\RP$, $N=7$ & $d$-gons, $12\mid d$: $\tan R^*_{d,\RP}=(\sqrt3-1)/(\sqrt2\cos(\pi/d))$; $R^*_{12,\RP}\approx28.1868\dg$, $R^*_{24,\RP}\approx27.5693\dg$; for $12\nmid d$, $R^*_{d,\RP}$ is strictly below this value & centers at the cube vertices and face centers, unique & 48 & non-Lean proof from the seven-line theorem \cite{CHS96,CohnWoo12,CGKLT} (Thm.~\ref{thm:rp2seven}) \\
 $\RP$, $N=8$--$12$ & $d$-gons: line bound \eqref{eq:linebound} not attained for any $d$ & --- & --- & from \cite{CGKLT} and an exact algebraic check (Remark~\ref{rem:rp2noeight}) \\
 \end{longtable}
 \endgroup
@@ -2543,7 +2543,7 @@ in the \code{lean} trust model, by pure-Lean checkers with no C code. The trust 
 \code{iv}, and \code{c} are defined in \code{docs/TRUST\_MODELS.md} of realfp. There is no \code{sorry} in the proof
 files.
 
-The GitHub repository \url{https://github.com/schlafly1/sphere-packing} contains the Lean sources, with the Lean toolchain and the
+The GitHub repository \url{https://github.com/schlafly1/sphere-packing} \cite{githubFiles} contains the Lean sources, with the Lean toolchain and the
 Mathlib version pinned, and the instructions for checking them (\code{VERIFY.md}): the \code{lake build}
 commands, a script that prints the axioms of every main theorem, the Comparator configurations that compare the
 statement files with the proofs, and, for $N=5$, a script that restores the \code{native\_decide} sources and the
@@ -2553,7 +2553,7 @@ technical manuscripts \cite{ManN234,ManN5,ManSquares,ManNGonLean,ManN6,ManSq4Cer
 regular polygons in $\RP$ of Section~\ref{sec:rp2ngon} are in \code{programs/rp2\_line\_polygons/}. The Lean proofs of Theorem~\ref{thm:pent3} on three pentagons
 (\code{PentagonN3}), Theorems~\ref{thm:three-even} and~\ref{thm:three-odd} on three regular $d$-gons (\code{NGonN3}, described in \cite{ManNGonLean}), Theorems~\ref{thm:ngon4} and~\ref{thm:ngon56} on four, five, and six regular $d$-gons and the case $N=2$ (\code{lean/NGonN3/Many}), the results for $\RP$ in
 Section~\ref{sec:rp2} (directory \code{lean/RP2}), five squares (\code{lean/SphereTriangles/SquaresN5.lean},
-Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}; local non-maximality in \code{N19Local.lean}. The strict local maximum of Theorem~\ref{thm:n19max} in \code{lean/N19Opt}, ending in \code{Kz/Attained.lean}), and the
+Theorem~\ref{thm:sq5}), nineteen triangles (\code{lean/SphereTriangles/N19.lean}, Theorem~\ref{thm:n19}; local non-maximality in \code{N19Local.lean}; the strict local maximum of Theorem~\ref{thm:n19max} in \code{lean/N19Opt}, ending in \code{Kz/Attained.lean}), and the
 $N=5$ global search (\code{lean/N5Native}) are in that repository. The reduced-slice $N=3$ saddle identities of
 Section~\ref{sec:saddles} are in \code{lean/SphereTriangles/N3Optimal.lean}. The packing-level saddle theorems of
 that section are in \code{lean/SphereTriangles/N3Saddles.lean}. Contact completeness of the listed tight contacts
@@ -2620,7 +2620,7 @@ Colin Adams, {\em The Tiling Book: An Introduction to the Mathematical Theory of
 
 \bibitem{Adams2} Colin Adams, {\em The Rest of the Tilings of the Sphere by Regular Polygons,} Math Intelligencer 47, 252--260 (2025). https://doi.org/10.1007/s00283-025-10417-x
 
-\bibitem{Adams3} Colin Adams, Cameron Edgar, Peter Hollander, and Liza Jacoby. {\em The non-edge-to-edge tilings of the sphere by regular polygons} Discrete Comput. Geom. 72 (2024), 1029--1085.
+\bibitem{Adams3} Colin Adams, Cameron Edgar, Peter Hollander, and Liza Jacoby. {\em The non-edge-to-edge tilings of the sphere by regular polygons}, Discrete Comput. Geom. 72 (2024), 1029--1085.
 \bibitem{Aristotle} Aristotle. Stocks, John Leofric (translator). ``De caelo''. Oxford, Clarendon Press (1922), 306b.
 
 \bibitem{BHS}

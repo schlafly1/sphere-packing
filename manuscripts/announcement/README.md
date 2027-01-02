@@ -5,11 +5,13 @@ J. Hass and R. Schlafly, *Maximal Polygonal Packings on the Sphere*,
 [v1](https://arxiv.org/abs/2612.01131v1) submitted December 1, 2026, and
 [v2](https://arxiv.org/abs/2612.01131v2) submitted December 31, 2026 (UTC).
 
-`announcement.tex` and `announcement.pdf` in this folder (dated December 29, 2026, 61 pages) are **version 2**,
-which incorporates Joel Hass's edits of December 30, 2026 (commit f7fb17e). Version 2 is posted on arXiv as
-[arXiv:2612.01131v2](https://arxiv.org/abs/2612.01131v2). The arXiv v2 PDF (dated December 30, 2026, also 61 pages)
-differs from the repository copy in the date and in several minor wording changes (15 lines of the LaTeX source
-differ in all).
+`announcement.tex` and `announcement.pdf` in this folder (dated December 30, 2026, 61 pages) are **version 2**,
+the text posted as [arXiv:2612.01131v2](https://arxiv.org/abs/2612.01131v2), which incorporates Joel Hass's edits
+of December 30, 2026. This version is frozen in this repository at the annotated git tag
+[`arxiv-v2`](https://github.com/schlafly1/sphere-packing/tree/arxiv-v2). To see it:
+
+    git show arxiv-v2:manuscripts/announcement/announcement.tex
+    git show arxiv-v2:manuscripts/announcement/announcement.pdf > announcement-v2.pdf
 
 Compared with version 1, version 2 adds:
 
